@@ -145,8 +145,16 @@ class JoygiversLandingTest extends TestCase
         $response->assertDontSee('Pause 3D');
         $response->assertDontSee('Featured Vocalist');
         $response->assertDontSee('Watch &rarr;', false);
-        $response->assertDontSee('Kuldeep Sagar');
-        $response->assertDontSee('Kuldeep');
+        $response->assertSee('Kuldeep Sagar');
+        $response->assertSee('Namratha Othayoth');
+        $response->assertSee('Hexon');
+        $response->assertSee('Jobin');
+        $response->assertSee('Rajat Behera');
+        $response->assertSee('Sanvin Jenil');
+        $response->assertSee('Yani');
+        $response->assertDontSee('Main Singer 01');
+        $response->assertDontSee('Main Singer 02');
+        $response->assertDontSee('Musician 01');
         $response->assertSee('Presents');
         $response->assertSee('Raag-e-ishq');
         $response->assertSee('Raag-E-Ishq');

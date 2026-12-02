@@ -96,6 +96,16 @@ class TheatreSeatingSelectionTest extends TestCase
         $response->assertDontSee('Timeless Classics');
         $response->assertSee('artist-singer-1.jpg');
         $response->assertSee('artist-singer-2.jpg');
+        $response->assertSee('Kuldeep Sagar');
+        $response->assertSee('Namratha Othayoth');
+        $response->assertSee('Hexon');
+        $response->assertSee('Jobin');
+        $response->assertSee('Rajat Behera');
+        $response->assertSee('Sanvin Jenil');
+        $response->assertSee('Yani');
+        $response->assertDontSee('Main Singer 01');
+        $response->assertDontSee('Main Singer 02');
+        $response->assertDontSee('Musician 01');
         $response->assertSee('artist-musician-guitar.jpg');
         $response->assertSee('artist-musician-keyboard.jpg');
         $response->assertSee('artist-musician-dholak.jpg');
