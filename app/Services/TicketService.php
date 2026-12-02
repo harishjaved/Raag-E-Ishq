@@ -40,11 +40,13 @@ class TicketService
             $ticketIndex = 1;
 
             foreach ($booking->items as $item) {
+                $seatCodes = is_array($item->seat_codes) ? array_values($item->seat_codes) : [];
                 for ($i = 0; $i < $item->quantity; $i++) {
                     $attendeeName = $ticketIndex === 1
                         ? $booking->contact->full_name
                         : "{$booking->contact->full_name} (Guest #{$ticketIndex})";
 
+                    $seatCode = !empty($seatCodes[$i]) ? (string) $seatCodes[$i] : null;
                     $ticketNumber = $this->generateUniqueTicketNumber();
                     $qrUuid = (string) Str::uuid();
                     $qrNonce = Str::random(32);
@@ -54,6 +56,7 @@ class TicketService
                         'booking_item_id' => $item->id,
                         'ticket_category_id' => $item->ticket_category_id,
                         'ticket_number' => $ticketNumber,
+                        'seat_code' => $seatCode,
                         'qr_uuid' => $qrUuid,
                         'qr_nonce' => $qrNonce,
                         'attendee_name' => $attendeeName,
@@ -296,11 +299,11 @@ class TicketService
             $defaultAttendee = $idx === 0 ? $holderName : "{$holderName} (Guest #" . ($idx + 1) . ")";
             $ticketCat = $ticket->category?->name ?? 'Admission';
 
-            if ($ticket->attendee_name === $defaultAttendee && $ticketCat === $defaultCategory) {
+            if ($ticket->attendee_name === $defaultAttendee && $ticketCat === $defaultCategory && empty($ticket->seat_code)) {
                 return $ticket->ticket_number;
             }
 
-            return [$ticket->ticket_number, $ticketCat, $ticket->attendee_name];
+            return [$ticket->ticket_number, $ticketCat, $ticket->attendee_name, $ticket->seat_code];
         })->all();
 
         $compactPayload = [
@@ -384,10 +387,12 @@ class TicketService
                 $cat = is_array($t) ? (string) ($t[1] ?? $defaultCategory) : $defaultCategory;
                 $defaultAtt = $idx === 0 ? $holderName : "{$holderName} (Guest #" . ($idx + 1) . ")";
                 $att = is_array($t) ? (string) ($t[2] ?? $defaultAtt) : $defaultAtt;
+                $seat = is_array($t) && !empty($t[3]) ? (string) $t[3] : null;
 
                 return [
                     'id' => $idx + 1,
                     'num' => $num,
+                    'seat' => $seat,
                     'u' => $this->deriveDeterministicUuid($reference, $num),
                     'nc' => $this->deriveDeterministicNonce($reference, $num),
                     'cat' => $cat,
@@ -469,6 +474,7 @@ class TicketService
         $tickets = collect($data['t'] ?? [])->map(function (array $t) {
             $ticket = new Ticket([
                 'ticket_number' => (string) ($t['num'] ?? ''),
+                'seat_code' => !empty($t['seat']) ? (string) $t['seat'] : null,
                 'qr_uuid' => (string) ($t['u'] ?? ''),
                 'qr_nonce' => (string) ($t['nc'] ?? ''),
                 'attendee_name' => (string) ($t['att'] ?? 'Guest'),
@@ -518,25 +524,29 @@ class TicketService
                 "*Official Supporter & Donation Receipt*",
                 "",
                 "Dear *" . $booking->contact->full_name . "*,",
-                "Thank you for your generous contribution of *₹" . $amountFormatted . "* supporting girl education!",
+                "Thank you for your generous contribution of *₹" . $amountFormatted . "* in aid of supporting education!",
                 "",
                 "• *Booking Reference:* " . $booking->booking_reference,
                 "• *Official Supporter Receipt:*",
                 $ticketsUrl,
                 "",
-                "100% of proceeds fund girl education and welfare programmes. Thank you for making a lasting difference!",
+                "100% of net proceeds fund supporting education and community programmes. Thank you for making a lasting difference!",
             ];
             return implode("\n", $lines);
         }
 
         $categorySummary = $booking->items->map(function ($item) {
-            return ($item->category->name ?? 'Tier') . " (" . $item->quantity . " " . ($item->quantity === 1 ? 'Seat' : 'Seats') . ")";
+            $seats = is_array($item->seat_codes) && !empty($item->seat_codes)
+                ? ' [Seats: ' . implode(', ', $item->seat_codes) . ']'
+                : '';
+            return ($item->category->name ?? 'Tier') . " (" . $item->quantity . " " . ($item->quantity === 1 ? 'Seat' : 'Seats') . ")" . $seats;
         })->implode(', ');
 
         $ticketSummary = '';
         if ($booking->tickets->isNotEmpty()) {
             $ticketSummary = $booking->tickets->map(function ($ticket, $idx) {
-                return "Pass #" . ($idx + 1) . " (" . ($ticket->category->name ?? 'Admission') . " - " . $ticket->ticket_number . ")";
+                $seatText = $ticket->seat_code ? " • Seat " . $ticket->seat_code : '';
+                return "Pass #" . ($idx + 1) . " (" . ($ticket->category->name ?? 'Admission') . $seatText . " - " . $ticket->ticket_number . ")";
             })->implode(', ');
         } else {
             $ticketSummary = $categorySummary ?: 'Admission Pass';
@@ -557,7 +567,7 @@ class TicketService
             $ticketsUrl,
             "",
             "Present this QR pass at the entrance for instant check-in.",
-            "(100% proceeds dedicated to girl education)",
+            "(100% net proceeds dedicated to supporting education)",
         ];
 
         return implode("\n", $lines);
@@ -572,6 +582,12 @@ class TicketService
             ? number_format($booking->total_amount_paise / 100, 0)
             : number_format($booking->total_amount_paise / 100, 2);
         $vpa = config('services.razorpay.merchant_vpa', 'mujammilibrahim007@okhdfcbank');
+        $selectedSeats = $booking->items
+            ->flatMap(fn ($item) => is_array($item->seat_codes) ? $item->seat_codes : [])
+            ->filter()
+            ->values()
+            ->all();
+
         $lines = [
             "*Joygivers Presents: Raag-E-Ishq*",
             "*Reservation Request & Payment Instructions*",
@@ -580,6 +596,7 @@ class TicketService
             "Thank you for reserving your seats for Raag-E-Ishq at Chavara Hall, Kochi.",
             "",
             "• *Booking Reference:* " . $booking->booking_reference,
+            (!empty($selectedSeats) ? "• *Selected Seats:* " . implode(', ', $selectedSeats) : null),
             "• *Total Amount Payable:* ₹" . $amountFormatted,
             "",
             "*UPI Payment Details:*",
@@ -588,7 +605,7 @@ class TicketService
             "",
             "Please submit your UTR / payment screenshot reference on your booking page within 30 minutes so our team can verify payment and send your QR Entry Passes immediately.",
         ];
-        return implode("\n", $lines);
+        return implode("\n", array_values(array_filter($lines, fn ($l) => $l !== null)));
     }
 
     /**

@@ -78,6 +78,8 @@ class ReportController extends Controller
                 ->chunk(100, function ($bookings) use ($handle) {
                     foreach ($bookings as $booking) {
                         $item = $booking->items->first();
+                        $categorySummary = $booking->items->map(fn ($bi) => ($bi->category?->name ?? 'General') . ' × ' . $bi->quantity)->implode(', ') ?: 'General';
+                        $totalQty = max(1, (int) $booking->items->sum('quantity'));
                         $payment = $booking->paymentAttempts()->where('status', 'CAPTURED')->latest()->first();
 
                         $type = $booking->is_donation
@@ -89,9 +91,9 @@ class ReportController extends Controller
                             $booking->booking_reference,
                             $booking->confirmed_at?->format('Y-m-d H:i:s') ?? $booking->created_at->format('Y-m-d H:i:s'),
                             $booking->status,
-                            $item?->category?->name ?? 'General',
-                            $item?->quantity ?? 1,
-                            number_format(($item?->unit_price_paise ?? 0) / 100, 2),
+                            $categorySummary,
+                            $totalQty,
+                            $booking->items->count() > 1 ? 'Mixed' : number_format(($item?->unit_price_paise ?? 0) / 100, 2),
                             number_format($booking->total_amount_paise / 100, 2),
                             $booking->payment_channel ?? ($booking->is_offline_booking ? 'OFFLINE' : 'ONLINE'),
                             $payment?->method ?? 'UPI',

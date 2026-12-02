@@ -56,7 +56,7 @@ class AllocationController extends Controller
         $globalAvailable = $inventoryService->getGlobalRemainingCapacity($event);
         if ($globalAvailable < $validated['quantity']) {
             return back()->withInput()->withErrors([
-                'quantity' => "Cannot exceed total event capacity of 450. Only {$globalAvailable} seats remain unallocated."
+                'quantity' => "Cannot exceed total event bookable capacity of {$event->total_capacity}. Only {$globalAvailable} seats remain unallocated."
             ]);
         }
 

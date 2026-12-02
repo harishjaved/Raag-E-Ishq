@@ -47,4 +47,9 @@ class Event extends Model
     {
         return $this->hasMany(TicketAllocation::class);
     }
+
+    public function seats(): HasMany
+    {
+        return $this->hasMany(HallSeat::class)->orderBy('display_order');
+    }
 }

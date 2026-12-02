@@ -9,7 +9,7 @@
             <span>Capacity Quota Reserves</span>
         </div>
         <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-100 font-serif-display">Complimentary &amp; Sponsor Allocations</h1>
-        <p class="text-xs text-slate-400 mt-1">Deduct non-paid VIP, comp, and sponsor seats from the 450 capacity ceiling.</p>
+        <p class="text-xs text-slate-400 mt-1">Deduct non-paid VIP, comp, and sponsor seats from the {{ $event->total_capacity ?? \App\Services\HallLayoutService::TOTAL_BOOKABLE_CAPACITY }} bookable capacity ceiling.</p>
     </div>
 
     <!-- Allocation Form -->

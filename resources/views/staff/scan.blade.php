@@ -23,7 +23,7 @@
 </head>
 <body class="min-h-full flex flex-col bg-slate-950 text-slate-100">
     <!-- Top Navigation Bar -->
-    <header class="border-b border-[#D4AF37]/30 bg-[#2C060E]/95 backdrop-blur sticky top-0 z-50 px-4 py-3">
+    <header class="border-b border-[#D4AF37]/30 bg-[#2C060E]/95 backdrop-blur sticky top-0 z-50 px-5 py-3">
         <div class="max-w-md mx-auto flex items-center justify-between">
             <div class="flex items-center gap-2">
                 <span class="w-7 h-7 rounded-lg bg-[#D4AF37]/20 text-[#E5C158] font-bold text-xs flex items-center justify-center border border-[#D4AF37]/40">GS</span>
@@ -43,7 +43,7 @@
         </div>
     </header>
 
-    <main class="flex-grow max-w-md w-full mx-auto p-4 space-y-4">
+    <main class="flex-grow max-w-md w-full mx-auto px-5 py-5 space-y-4">
         <!-- Live Tri-State Result Display Overlay -->
         <div id="result_container" class="hidden transition-all duration-300 transform">
             <!-- Dynamic Result Card injected via JS -->
@@ -260,6 +260,7 @@
                         <div class="pt-2 border-t border-slate-700/60 text-xs space-y-1">
                             <div class="flex justify-between"><span>Attendee:</span> <strong class="text-white">${details.attendee_name}</strong></div>
                             <div class="flex justify-between"><span>Category:</span> <span class="font-bold text-amber-400">${details.category || 'General'}</span></div>
+                            ${details.seat_code ? `<div class="flex justify-between"><span>Seat:</span> <span class="font-mono font-bold text-emerald-300">${details.seat_code}</span></div>` : ''}
                             <div class="flex justify-between"><span>Ticket #:</span> <span class="font-mono">${details.ticket_number || ''}</span></div>
                             ${details.checked_in_at ? `<div class="flex justify-between text-[11px] text-slate-400"><span>Admitted At:</span> <span>${details.checked_in_at}</span></div>` : ''}
                         </div>

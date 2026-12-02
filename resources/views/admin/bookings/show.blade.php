@@ -227,9 +227,16 @@
             </div>
             <div class="space-y-2 text-xs">
                 @foreach ($booking->items as $item)
-                    <div class="flex justify-between items-center text-slate-200 font-semibold p-2 rounded-xl bg-slate-950/60 border border-slate-800">
-                        <span>{{ $item->category->name }} &times; {{ $item->quantity }}</span>
-                        <span class="font-mono font-bold text-amber-400">₹{{ number_format($item->subtotal_paise / 100, 2) }}</span>
+                    <div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-1">
+                        <div class="flex justify-between items-center text-slate-200 font-semibold">
+                            <span>{{ $item->category->name }} &times; {{ $item->quantity }}</span>
+                            <span class="font-mono font-bold text-amber-400">₹{{ number_format($item->subtotal_paise / 100, 2) }}</span>
+                        </div>
+                        @if (is_array($item->seat_codes) && !empty($item->seat_codes))
+                            <div class="font-mono text-[11px] text-amber-300">
+                                Seats: {{ implode(', ', $item->seat_codes) }}
+                            </div>
+                        @endif
                     </div>
                 @endforeach
             </div>
@@ -277,6 +284,11 @@
                                 {{ $ticket->category->name }} &bull; Admit 1
                             </div>
                             <div class="font-bold text-slate-100 text-sm">{{ $ticket->attendee_name }}</div>
+                            @if (!empty($ticket->seat_code))
+                                <div class="inline-block px-2 py-0.5 rounded bg-slate-900 border border-amber-500/40 font-mono text-[11px] font-bold text-amber-300">
+                                    Seat: {{ $ticket->seat_code }}
+                                </div>
+                            @endif
                             <div class="font-mono text-[11px] text-slate-400 font-bold">{{ $ticket->ticket_number }}</div>
 
                             <div class="pt-1 flex items-center gap-2">
@@ -397,7 +409,7 @@
                 Scan at Chavara Hall gate entrance for instant check-in
             </div>
             <div class="text-[10px] text-amber-800 font-bold italic">
-                100% Proceeds Dedicated to Girl Education
+                100% Proceeds Dedicated to Supporting Education
             </div>
         </div>
 
@@ -543,7 +555,7 @@ function renderTicketCanvas(svgEl, attendeeName, ref, categoryName, ticketNum) {
 
                 ctx.fillStyle = '#94a3b8';
                 ctx.font = 'italic 10px sans-serif';
-                ctx.fillText('100% Proceeds Dedicated to Girl Education & Welfare', canvas.width / 2, 696);
+                ctx.fillText('100% Proceeds Dedicated to Supporting Education', canvas.width / 2, 696);
 
                 ctx.textAlign = 'left';
                 resolve(canvas);

@@ -1,8 +1,12 @@
 {
     "private": true,
     "scripts": {
-        "build": "vite build",
+        "postinstall": "node scripts/vercel-build.cjs",
+        "build": "node scripts/vercel-build.cjs && vite build",
         "dev": "vite"
+    },
+    "dependencies": {
+        "@libphp/amazon-linux-2-v83": "0.0.14"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",

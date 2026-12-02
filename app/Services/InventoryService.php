@@ -22,6 +22,11 @@ use Illuminate\Support\Str;
 
 class InventoryService
 {
+    public function __construct(
+        protected ?HallLayoutService $hallLayoutService = null
+    ) {
+        $this->hallLayoutService = $hallLayoutService ?? app(HallLayoutService::class);
+    }
     /**
      * Compute real-time remaining capacity for a specific category within a transaction or snapshot.
      */
@@ -161,24 +166,85 @@ class InventoryService
         $isAttending = !isset($data['attending']) || in_array(strtolower((string) $data['attending']), ['yes', 'true', '1'], true);
 
         return DB::transaction(function () use ($data, $isAttending, $holdExpiresAt, $ipAddress, $userAgent) {
-            $category = TicketCategory::where('id', $data['ticket_category_id'])
-                ->lockForUpdate()
-                ->firstOrFail();
+            $normalizedItems = [];
+            $requestedSeatsByCat = [];
 
-            $event = $category->event()->lockForUpdate()->firstOrFail();
-            $requestedQuantity = (int) $data['quantity'];
+            if (!empty($data['items']) && is_array($data['items'])) {
+                foreach ($data['items'] as $entry) {
+                    $catId = (int) ($entry['ticket_category_id'] ?? 0);
+                    $qty = (int) ($entry['quantity'] ?? 0);
+                    if ($catId > 0 && $qty > 0) {
+                        $normalizedItems[$catId] = ($normalizedItems[$catId] ?? 0) + $qty;
+                        if (!empty($entry['seat_codes']) && is_array($entry['seat_codes'])) {
+                            $requestedSeatsByCat[$catId] = array_merge(
+                                $requestedSeatsByCat[$catId] ?? [],
+                                array_map(fn ($s) => strtoupper(trim((string) $s)), $entry['seat_codes'])
+                            );
+                        }
+                    }
+                }
+            } elseif (!empty($data['ticket_category_id'])) {
+                $catId = (int) $data['ticket_category_id'];
+                $qty = (int) ($data['quantity'] ?? 0);
+                if ($catId > 0 && $qty > 0) {
+                    $normalizedItems[$catId] = $qty;
+                    if (!empty($data['seat_codes']) && is_array($data['seat_codes'])) {
+                        $requestedSeatsByCat[$catId] = array_map(
+                            fn ($s) => strtoupper(trim((string) $s)),
+                            $data['seat_codes']
+                        );
+                    }
+                }
+            }
+
+            if (empty($normalizedItems)) {
+                throw new \InvalidArgumentException('At least one ticket category and quantity is required.');
+            }
+
+            $categoryIds = array_keys($normalizedItems);
+            sort($categoryIds);
+
+            $lockedCategories = TicketCategory::whereIn('id', $categoryIds)
+                ->orderBy('id')
+                ->lockForUpdate()
+                ->get()
+                ->keyBy('id');
+
+            if ($lockedCategories->count() !== count($categoryIds)) {
+                throw new \Illuminate\Database\Eloquent\ModelNotFoundException('Selected ticket category not found.');
+            }
+
+            $eventId = $lockedCategories->first()->event_id;
+            $event = Event::where('id', $eventId)->lockForUpdate()->firstOrFail();
+
+            $totalRequestedQuantity = array_sum($normalizedItems);
+            $assignedSeatsByCat = [];
 
             if ($isAttending) {
-                $categoryAvailable = $this->getAvailableCapacity($category);
-                if ($categoryAvailable < $requestedQuantity) {
-                    throw new OutOfStockException(
-                        "Only {$categoryAvailable} ticket(s) remaining in {$category->display_name}.",
-                        $categoryAvailable
+                $occupiedMap = $this->hallLayoutService->getOccupiedSeatMap($event);
+
+                foreach ($categoryIds as $catId) {
+                    $category = $lockedCategories->get($catId);
+                    $qty = $normalizedItems[$catId];
+                    $categoryAvailable = $this->getAvailableCapacity($category);
+                    if ($categoryAvailable < $qty) {
+                        throw new OutOfStockException(
+                            "Only {$categoryAvailable} ticket(s) remaining in {$category->display_name}.",
+                            $categoryAvailable
+                        );
+                    }
+
+                    $assignedSeatsByCat[$catId] = $this->allocateCategorySeats(
+                        event: $event,
+                        category: $category,
+                        quantity: $qty,
+                        requestedCodes: $requestedSeatsByCat[$catId] ?? [],
+                        occupiedMap: $occupiedMap
                     );
                 }
 
                 $globalAvailable = $this->getGlobalRemainingCapacity($event);
-                if ($globalAvailable < $requestedQuantity) {
+                if ($globalAvailable < $totalRequestedQuantity) {
                     throw new OutOfStockException(
                         "Only {$globalAvailable} ticket(s) remaining for the entire event.",
                         $globalAvailable
@@ -188,8 +254,21 @@ class InventoryService
 
             $contact = $this->upsertContact($data);
 
-            $unitPricePaise = $category->price_paise;
-            $totalAmountPaise = $unitPricePaise * $requestedQuantity;
+            $totalAmountPaise = 0;
+            $auditItems = [];
+            foreach ($categoryIds as $catId) {
+                $category = $lockedCategories->get($catId);
+                $qty = $normalizedItems[$catId];
+                $subtotal = $category->price_paise * $qty;
+                $totalAmountPaise += $subtotal;
+                $auditItems[] = [
+                    'category' => $category->name,
+                    'quantity' => $qty,
+                    'seat_codes' => $assignedSeatsByCat[$catId] ?? [],
+                    'subtotal_paise' => $subtotal,
+                ];
+            }
+
             $bookingReference = $this->generateUniqueBookingReference();
 
             $booking = Booking::create([
@@ -207,22 +286,31 @@ class InventoryService
                 'user_agent' => $userAgent,
             ]);
 
-            BookingItem::create([
-                'booking_id' => $booking->id,
-                'ticket_category_id' => $category->id,
-                'quantity' => $requestedQuantity,
-                'unit_price_paise' => $unitPricePaise,
-                'subtotal_paise' => $totalAmountPaise,
-            ]);
+            foreach ($categoryIds as $catId) {
+                $category = $lockedCategories->get($catId);
+                $qty = $normalizedItems[$catId];
+                $subtotal = $category->price_paise * $qty;
+                $seatCodes = $assignedSeatsByCat[$catId] ?? null;
 
-            if ($isAttending) {
-                InventoryHold::create([
+                BookingItem::create([
                     'booking_id' => $booking->id,
                     'ticket_category_id' => $category->id,
-                    'quantity' => $requestedQuantity,
-                    'expires_at' => $holdExpiresAt,
-                    'status' => InventoryHold::STATUS_ACTIVE,
+                    'quantity' => $qty,
+                    'unit_price_paise' => $category->price_paise,
+                    'subtotal_paise' => $subtotal,
+                    'seat_codes' => !empty($seatCodes) ? $seatCodes : null,
                 ]);
+
+                if ($isAttending) {
+                    InventoryHold::create([
+                        'booking_id' => $booking->id,
+                        'ticket_category_id' => $category->id,
+                        'quantity' => $qty,
+                        'seat_codes' => !empty($seatCodes) ? $seatCodes : null,
+                        'expires_at' => $holdExpiresAt,
+                        'status' => InventoryHold::STATUS_ACTIVE,
+                    ]);
+                }
             }
 
             AuditLog::log(
@@ -232,8 +320,8 @@ class InventoryService
                 newValues: [
                     'stage' => Booking::STATUS_REQUEST_SUBMITTED . ' -> ' . Booking::STATUS_PAYMENT_PENDING,
                     'booking_reference' => $bookingReference,
-                    'category' => $category->name,
-                    'quantity' => $requestedQuantity,
+                    'items' => $auditItems,
+                    'total_quantity' => $totalRequestedQuantity,
                     'total_amount_paise' => $totalAmountPaise,
                     'hold_expires_at' => $holdExpiresAt->toIso8601String(),
                 ]
@@ -279,6 +367,18 @@ class InventoryService
                 );
             }
 
+            $occupiedMap = $this->hallLayoutService->getOccupiedSeatMap($event);
+            $requestedCodes = !empty($data['seat_codes']) && is_array($data['seat_codes'])
+                ? array_map(fn ($s) => strtoupper(trim((string) $s)), $data['seat_codes'])
+                : [];
+            $assignedSeatCodes = $this->allocateCategorySeats(
+                event: $event,
+                category: $category,
+                quantity: $requestedQuantity,
+                requestedCodes: $requestedCodes,
+                occupiedMap: $occupiedMap
+            );
+
             $contact = $this->upsertContact($data);
             $unitPricePaise = $channel === 'COMPLIMENTARY' ? 0 : $category->price_paise;
             $totalAmountPaise = $unitPricePaise * $requestedQuantity;
@@ -314,12 +414,14 @@ class InventoryService
                 'quantity' => $requestedQuantity,
                 'unit_price_paise' => $unitPricePaise,
                 'subtotal_paise' => $totalAmountPaise,
+                'seat_codes' => !empty($assignedSeatCodes) ? $assignedSeatCodes : null,
             ]);
 
             InventoryHold::create([
                 'booking_id' => $booking->id,
                 'ticket_category_id' => $category->id,
                 'quantity' => $requestedQuantity,
+                'seat_codes' => !empty($assignedSeatCodes) ? $assignedSeatCodes : null,
                 'expires_at' => $holdExpiresAt,
                 'status' => $markPaid ? InventoryHold::STATUS_CONVERTED : InventoryHold::STATUS_ACTIVE,
             ]);
@@ -576,6 +678,98 @@ class InventoryService
         }
 
         return $count;
+    }
+
+    /**
+     * Validate explicitly selected seats or deterministically auto-assign available unreserved seats.
+     *
+     * @param array<int, string> $requestedCodes
+     * @param array<string, string> $occupiedMap
+     * @return array<int, string>
+     *
+     * @throws OutOfStockException
+     */
+    protected function allocateCategorySeats(
+        Event $event,
+        TicketCategory $category,
+        int $quantity,
+        array $requestedCodes,
+        array &$occupiedMap
+    ): array {
+        $requestedCodes = array_values(array_filter(array_map(
+            fn ($c) => strtoupper(trim((string) $c)),
+            $requestedCodes
+        )));
+
+        $categorySeats = \App\Models\HallSeat::where('event_id', $event->id)
+            ->where('ticket_category_id', $category->id)
+            ->orderBy('display_order')
+            ->lockForUpdate()
+            ->get();
+
+        if ($categorySeats->isEmpty()) {
+            if (!empty($requestedCodes)) {
+                throw new OutOfStockException("Seat selection is unavailable for {$category->name}.");
+            }
+            return [];
+        }
+
+        $seatsByCode = $categorySeats->keyBy('seat_code');
+
+        if (!empty($requestedCodes)) {
+            $uniqueCodes = array_values(array_unique($requestedCodes));
+            if (count($uniqueCodes) !== count($requestedCodes) || count($uniqueCodes) !== $quantity) {
+                throw new OutOfStockException(
+                    "Selected seat count must match the requested quantity ({$quantity}) in {$category->name}."
+                );
+            }
+
+            foreach ($uniqueCodes as $code) {
+                $seat = $seatsByCode->get($code);
+                if (!$seat) {
+                    throw new OutOfStockException(
+                        "Seat {$code} is not valid for the {$category->name} section."
+                    );
+                }
+                if ($seat->is_reserved) {
+                    throw new OutOfStockException(
+                        "Seat {$code} is VIP / Organiser reserved and not available for booking."
+                    );
+                }
+                if (isset($occupiedMap[$code])) {
+                    throw new OutOfStockException(
+                        "Seat {$code} has already been booked or temporarily held by another guest. Please select another seat."
+                    );
+                }
+            }
+
+            foreach ($uniqueCodes as $code) {
+                $occupiedMap[$code] = 'HELD';
+            }
+
+            return $uniqueCodes;
+        }
+
+        $picked = [];
+        foreach ($categorySeats as $seat) {
+            if ($seat->is_reserved || isset($occupiedMap[$seat->seat_code])) {
+                continue;
+            }
+            $picked[] = $seat->seat_code;
+            $occupiedMap[$seat->seat_code] = 'HELD';
+            if (count($picked) === $quantity) {
+                break;
+            }
+        }
+
+        if (count($picked) < $quantity) {
+            throw new OutOfStockException(
+                "Only " . count($picked) . " assignable seat(s) remaining in {$category->display_name}.",
+                count($picked)
+            );
+        }
+
+        return $picked;
     }
 
     protected function generateUniqueBookingReference(): string

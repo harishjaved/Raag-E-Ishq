@@ -3,12 +3,12 @@
 @section('title', 'Two-Factor Verification — Raag-E-Ishq')
 
 @section('content')
-<div class="bg-[#FAF6F0] text-[#231715] py-14 sm:py-20 px-4">
+<div class="bg-[#FAF6F0] text-[#231715] py-14 sm:py-20 lg:py-24 px-5 sm:px-8 lg:px-10">
     <div class="max-w-md mx-auto space-y-6">
-        <div class="text-center space-y-2">
+        <div class="text-center space-y-3.5">
             <span class="inline-block text-[11px] uppercase font-semibold tracking-[0.2em] text-[#7A5C2E]">Security Check</span>
-            <h1 class="text-3xl font-semibold font-serif-display text-[#3B0A14]">Two-Factor Verification</h1>
-            <p class="text-xs text-[#5A4640]">Enter the 6-digit code from your authenticator app or an 8-character recovery code.</p>
+            <h1 class="text-3xl font-semibold font-serif-display text-[#3B0A14] leading-[1.38]">Two-Factor Verification</h1>
+            <p class="text-xs text-[#5A4640] leading-relaxed">Enter the 6-digit code from your authenticator app or an 8-character recovery code.</p>
         </div>
 
         <div class="p-6 sm:p-8 rounded-xl bg-white border border-[#D4AF37]/40 space-y-5">

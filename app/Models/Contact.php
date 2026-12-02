@@ -33,6 +33,11 @@ class Contact extends Model
         return $this->hasMany(Booking::class);
     }
 
+    public function donations(): HasMany
+    {
+        return $this->hasMany(Donation::class);
+    }
+
     /**
      * Extract local phone digits when searching with +91, spaces, or dashes.
      */

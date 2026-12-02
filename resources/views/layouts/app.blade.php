@@ -3,22 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Raag-E-Ishq Featuring Kuldeep Sagar | Joygivers')</title>
-    <meta name="description" content="@yield('meta_description', 'An evening celebrating timeless Hindi melodies with a live orchestra, in support of girls’ education. 17 January 2027, 7:00 PM at Chavara Hall, Kochi.')">
+    <title>@yield('title', 'Raag-E-Ishq Live Concert | Joygivers')</title>
+    <meta name="description" content="@yield('meta_description', 'An evening celebrating timeless Hindi melodies with a live orchestra, in aid of supporting education. 17th January 2027, 7:00 PM IST at Chavara Hall, Kochi.')">
 
     <!-- OpenGraph & WhatsApp Rich Link Preview Meta Tags -->
     <meta property="og:site_name" content="Joygivers — Raag-E-Ishq">
-    <meta property="og:title" content="@yield('og_title', 'Raag-E-Ishq Featuring Kuldeep Sagar | Joygivers')">
-    <meta property="og:description" content="@yield('og_description', 'Timeless melodies. Brighter tomorrows. Sunday, 17 January 2027 • 7:00 PM • Chavara Hall, Kochi. Proceeds support girls’ education.')">
-    <meta property="og:image" content="@yield('og_image', asset('images/hero-stage-desktop.jpg'))">
+    <meta property="og:title" content="@yield('og_title', 'Raag-E-Ishq Live Concert | Joygivers')">
+    <meta property="og:description" content="@yield('og_description', 'Timeless melodies. Brighter tomorrows. 17th January 2027 • 7:00 PM IST • Chavara Hall, Kochi. Proceeds go towards supporting education.')">
+    <meta property="og:image" content="@yield('og_image', asset('images/programme-instruments.jpg'))">
     <meta property="og:url" content="@yield('og_url', url()->current())">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="@yield('og_title', 'Raag-E-Ishq Featuring Kuldeep Sagar | Joygivers')">
-    <meta name="twitter:description" content="@yield('og_description', '17 January 2027 • 7:00 PM • Chavara Hall, Kochi. An evening of timeless Hindi melodies for girls’ education.')">
-    <meta name="twitter:image" content="@yield('og_image', asset('images/hero-stage-desktop.jpg'))">
+    <meta name="twitter:title" content="@yield('og_title', 'Raag-E-Ishq Live Concert | Joygivers')">
+    <meta name="twitter:description" content="@yield('og_description', '17th January 2027 • 7:00 PM IST • Chavara Hall, Kochi. An evening of timeless Hindi melodies in aid of supporting education.')">
+    <meta name="twitter:image" content="@yield('og_image', asset('images/programme-instruments.jpg'))">
 
-    <!-- Fonts: Cormorant Garamond, Playfair Display, Plus Jakarta Sans & JetBrains Mono -->
+    <!-- Fonts: Kugile Display Serif, Cormorant Garamond, Playfair Display, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preload" href="{{ asset('fonts/Kugile_Demo.ttf') }}" as="font" type="font/ttf" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -29,28 +30,45 @@
             theme: {
                 extend: {
                     colors: {
+                        obsidian: {
+                            950: '#090E16',
+                            900: '#0D141F',
+                            850: '#111927',
+                            800: '#162030',
+                            700: '#1F2C40',
+                        },
                         burgundy: {
-                            950: '#24050B',
-                            900: '#3B0A14',
-                            800: '#4A0E1B',
-                            700: '#641728',
+                            950: '#090E16',
+                            900: '#0D141F',
+                            800: '#162030',
+                            700: '#1F2C40',
+                        },
+                        emerald: {
+                            950: '#090E16',
+                            900: '#0D141F',
+                            800: '#162030',
+                        },
+                        sage: {
+                            200: '#F5F3EE',
+                            400: '#9BA3B0',
+                            500: '#727C8C',
                         },
                         gold: {
                             300: '#EBD383',
-                            400: '#E5C158',
+                            400: '#E2B96F',
                             500: '#D4AF37',
-                            600: '#C59B27',
-                            700: '#B8860B',
+                            600: '#B89228',
+                            700: '#8D662A',
                         },
                         ivory: {
-                            50: '#FAF6F0',
-                            100: '#F5EFE6',
-                            200: '#EBE0D0',
+                            50: '#F5F3EE',
+                            100: '#EBE7DE',
+                            200: '#D4CFC4',
                         },
-                        espresso: '#231715',
+                        espresso: '#162030',
                     },
                     fontFamily: {
-                        serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+                        serif: ['"Kugile"', '"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
                         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
                         mono: ['"JetBrains Mono"', 'monospace'],
                     }
@@ -59,23 +77,43 @@
         };
     </script>
     <style>
+        @font-face {
+            font-family: 'Kugile';
+            src: local('Kugile'), url('{{ asset('fonts/Kugile_Demo.ttf') }}') format('truetype');
+            font-weight: 100 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        html, body {
+            overflow-x: clip;
+            max-width: 100%;
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-            background-color: #FAF6F0;
-            color: #231715;
+            background-color: #0D141F;
+            color: #F5F3EE;
         }
 
         .font-serif-display {
-            font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+            font-family: 'Kugile', 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+            font-synthesis: none;
+        }
+        :where(.font-serif-display) {
+            line-height: 1.38;
         }
 
         .btn-antique-gold {
-            background: linear-gradient(135deg, #E5C158 0%, #D4AF37 48%, #B8860B 100%);
-            color: #231715;
-            border: 1px solid rgba(255, 240, 195, 0.45);
+            background: linear-gradient(135deg, #E2B96F 0%, #D4AF37 55%, #B88F2A 100%);
+            color: #0B0D10;
+            border: 1px solid rgba(255, 244, 214, 0.45);
+            position: relative;
+            overflow: hidden;
         }
         .btn-antique-gold:hover {
-            filter: brightness(1.06);
+            filter: brightness(1.07);
+            transform: translateY(-1px);
         }
 
         .btn-deep-burgundy {
@@ -84,7 +122,295 @@
             border: 1px solid rgba(212, 175, 55, 0.45);
         }
         .btn-deep-burgundy:hover {
-            background-color: #4A0E1B;
+            background-color: #52101D;
+            transform: translateY(-1px);
+        }
+
+        .btn-obsidian-outline {
+            background-color: rgba(18, 21, 27, 0.85);
+            color: #F5F3EE;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+        .btn-obsidian-outline:hover {
+            background-color: #1A1E26;
+            border-color: rgba(212, 175, 55, 0.48);
+            color: #E2B96F;
+            transform: translateY(-1px);
+        }
+
+        .btn-ivory-primary {
+            background-color: #F5F3EE;
+            color: #0B0D10;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+        }
+        .btn-ivory-primary:hover {
+            background-color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+
+        /* Pointer Spotlight Custom Properties (Baseline Progressive Enhancement) */
+        @property --spot-size {
+            syntax: "<length-percentage>";
+            inherits: true;
+            initial-value: 0px;
+        }
+        @property --spot-outer {
+            syntax: "<length-percentage>";
+            inherits: true;
+            initial-value: 0px;
+        }
+
+        .hero-spotlight-host {
+            --mouse-x: 50%;
+            --mouse-y: 35%;
+            --spot-size: 90px;
+            --spot-outer: 360px;
+        }
+        .hero-spotlight-layer {
+            pointer-events: none;
+            transition: --spot-size 0.25s ease-out, --spot-outer 0.25s ease-out;
+            background: radial-gradient(
+                circle at var(--mouse-x) var(--mouse-y),
+                rgba(229, 193, 88, 0.20) var(--spot-size, 80px),
+                rgba(59, 10, 20, 0.0) var(--spot-outer, 340px)
+            );
+        }
+
+        /* Subtle Antique Gold Ornamental Frame Shimmer */
+        @keyframes goldSweep {
+            0% { transform: translateX(-140%) skewX(-18deg); }
+            55%, 100% { transform: translateX(240%) skewX(-18deg); }
+        }
+        @keyframes marqueeVerticalKinetic {
+            0%, 100% { transform: translateY(0%); }
+            50% { transform: translateY(-22%); }
+        }
+        @keyframes heroParallaxDrift {
+            from { transform: scale(1.06) translateY(-2.5%); }
+            to { transform: scale(1.0) translateY(3.5%); }
+        }
+        @keyframes heroBeamsSweep {
+            0%, 100% { transform: translateX(-4%) skewX(-8deg); opacity: 0.12; }
+            50% { transform: translateX(4%) skewX(-5deg); opacity: 0.24; }
+        }
+        @keyframes heroCardBreathe {
+            0% { transform: scale(1.0) translate3d(0%, 0%, 0); }
+            50% { transform: scale(1.03) translate3d(-0.4%, -0.3%, 0); }
+            100% { transform: scale(1.01) translate3d(0.3%, 0.2%, 0); }
+        }
+        @keyframes fpLayerGlide {
+            0% { transform: translate3d(-1.5%, -1%, 0) scale(1.02); opacity: 0.62; }
+            50% { transform: translate3d(1.5%, 1.2%, 0) scale(1.06); opacity: 0.88; }
+            100% { transform: translate3d(-0.8%, 0.6%, 0) scale(1.03); opacity: 0.68; }
+        }
+        @keyframes fpGroupBreath {
+            0%, 100% { opacity: 0.38; stroke-dashoffset: 0; }
+            50% { opacity: 0.72; stroke-dashoffset: -140; }
+        }
+
+        .floating-paths-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+        .floating-paths-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+            opacity: 0.4;
+        }
+        .floating-paths-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .floating-paths-content {
+            position: relative;
+            z-index: 2;
+        }
+        .no-number-spin::-webkit-inner-spin-button,
+        .no-number-spin::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .no-number-spin {
+            -moz-appearance: textfield;
+        }
+
+        /* Adaptive 3D Silk Wave Shader Backdrop (Low Opacity Tuned for Midnight Navy Slate) */
+        .silk-wave-wrapper {
+            position: relative;
+            width: 100%;
+            height: auto;
+            overflow: hidden;
+            background-color: #0D141F;
+        }
+        .silk-wave-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.34;
+        }
+        .silk-wave-grain {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+        .silk-wave-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .btn-antique-gold::after {
+                content: '';
+                position: absolute;
+                inset: 0 auto 0 0;
+                width: 45%;
+                background: linear-gradient(90deg, transparent, rgba(255, 250, 224, 0.42), transparent);
+                animation: goldSweep 5.5s ease-in-out infinite;
+                pointer-events: none;
+            }
+            .kinetic-poster-scroll {
+                animation: marqueeVerticalKinetic 8s ease-in-out infinite;
+            }
+            .hero-beams-sweep {
+                background: radial-gradient(ellipse 60% 90% at 65% 20%, rgba(56, 139, 253, 0.22), transparent 65%),
+                            radial-gradient(ellipse 45% 70% at 30% 80%, rgba(212, 175, 55, 0.12), transparent 70%);
+                animation: heroBeamsSweep 36s ease-in-out infinite alternate;
+            }
+            .hero-card-breathe {
+                animation: heroCardBreathe 34s ease-in-out infinite alternate;
+            }
+            .floating-paths-svg {
+                animation: fpLayerGlide 48s ease-in-out infinite alternate;
+            }
+            .floating-paths-svg-secondary {
+                animation: fpLayerGlide 62s ease-in-out infinite alternate-reverse;
+            }
+            .fp-tier-a {
+                stroke-dasharray: 420 180;
+                animation: fpGroupBreath 38s ease-in-out infinite alternate;
+            }
+            .fp-tier-b {
+                stroke-dasharray: 360 200;
+                animation: fpGroupBreath 48s ease-in-out -12s infinite alternate;
+            }
+            .fp-tier-c {
+                stroke-dasharray: 480 160;
+                animation: fpGroupBreath 58s ease-in-out -24s infinite alternate;
+            }
+            @supports ((animation-timeline: view()) and (animation-range: entry)) {
+                .hero-parallax-img {
+                    animation: heroParallaxDrift linear both;
+                    animation-timeline: view();
+                    animation-range: exit-crossing -10% exit 100%;
+                }
+            }
+
+            /* Scroll Reveal (Desktop staggered entrance; mobile stays immediately visible so zero blank gaps occur on phone scroll) */
+            @media (min-width: 768px) {
+                .js-motion-armed .scroll-reveal {
+                    opacity: 0;
+                    transform: translateY(20px);
+                    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+                    transition-delay: var(--reveal-delay, 0ms);
+                }
+                .js-motion-armed .scroll-reveal.is-revealed {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            .motion-card-lift {
+                transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+            }
+            .motion-card-lift:hover {
+                transform: translateY(-4px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-spotlight-layer,
+            .hero-beams-sweep,
+            .hero-card-breathe,
+            .floating-paths-svg,
+            .floating-paths-svg-secondary,
+            .fp-tier-a,
+            .fp-tier-b,
+            .fp-tier-c,
+            .scroll-reveal,
+            .motion-card-lift {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+
+        /* Stacked Burgundy/Gold Event Hero Carousel */
+        .event-hero-track {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .event-hero-slide {
+            grid-area: 1 / 1;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.7s;
+            z-index: 1;
+        }
+        .event-hero-slide.is-active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            z-index: 2;
+        }
+        .event-hero-progress {
+            width: 0%;
+            transition: none;
+        }
+        .event-hero-progress.is-running {
+            width: 100%;
+            transition: width 3500ms linear;
+        }
+
+        /* Curved Orbital Card Deck ("Orbit" showcase) */
+        .orbit-stage {
+            perspective: 1200px;
+            touch-action: pan-y;
+        }
+        .orbit-card {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 175px;
+            height: 245px;
+            margin-left: -87.5px;
+            margin-top: -122.5px;
+            border-radius: 14px;
+            transform-origin: center 480px;
+            transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease, border-color 0.4s ease;
+            will-change: transform, opacity;
+            user-select: none;
+        }
+        @media (min-width: 640px) {
+            .orbit-card {
+                width: 210px;
+                height: 292px;
+                margin-left: -105px;
+                margin-top: -146px;
+                transform-origin: center 560px;
+            }
         }
 
         /* Accordion accessible summary & animation */
@@ -106,7 +432,7 @@
             overscroll-behavior: contain;
         }
         dialog::backdrop {
-            background: rgba(36, 5, 11, 0.82);
+            background: rgba(9, 14, 22, 0.82);
             backdrop-filter: blur(4px);
             overflow: hidden;
             overscroll-behavior: contain;
@@ -128,45 +454,54 @@
     </style>
 </head>
 @php
-    $isLandingPage = request()->routeIs('home') || request()->routeIs('event.show');
-    $baseHref = $isLandingPage ? '' : route('home');
+    $isEventPage = request()->routeIs('event.show');
+    $useEventTheme = request()->routeIs('event.show', 'booking.*', 'donation.*', 'ticket.*', 'tickets.*');
+    $baseHref = $isEventPage ? '' : route('event.show');
 @endphp
-<body id="top" class="min-h-full flex flex-col bg-[#FAF6F0] text-[#231715] antialiased selection:bg-[#D4AF37]/30 selection:text-[#3B0A14]">
+<body id="top" class="min-h-full flex flex-col {{ $useEventTheme ? 'bg-[#0D141F] text-[#F5F3EE]' : 'bg-[#FAF6F0] text-[#231715]' }} antialiased selection:bg-[#D4AF37]/30 selection:text-[#F5F3EE]">
 
-    <!-- Slim Sticky Header & Navigation Bar -->
-    <header class="sticky top-0 z-50 bg-[#2C060E]/95 text-[#FAF6F0] border-b border-[#D4AF37]/30 backdrop-blur-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4">
-            <!-- Left: Lotus Emblem + Joygivers -->
-            <a href="{{ route('home') }}" class="flex items-center gap-2.5 group flex-shrink-0" aria-label="Joygivers Home">
-                <svg class="w-7 h-7 text-[#E5C158] transition-transform group-hover:scale-105" viewBox="0 0 48 36" fill="none" aria-hidden="true">
-                    <path d="M24 4C21.5 10.5 19.5 16.5 24 24C28.5 16.5 26.5 10.5 24 4Z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.16"/>
-                    <path d="M24 24C16.5 20.5 12.5 15 11.5 9.5C16.5 11 20.5 15.5 24 24Z" stroke="currentColor" stroke-width="1.5"/>
-                    <path d="M24 24C31.5 20.5 35.5 15 36.5 9.5C31.5 11 27.5 15.5 24 24Z" stroke="currentColor" stroke-width="1.5"/>
-                    <path d="M24 25C15 24.5 9.5 21 5.5 17C10.5 16.5 17 18.5 24 25Z" stroke="currentColor" stroke-width="1.4"/>
-                    <path d="M24 25C33 24.5 38.5 21 42.5 17C37.5 16.5 31 18.5 24 25Z" stroke="currentColor" stroke-width="1.4"/>
-                    <path d="M12 29.5H36" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-                </svg>
-                <div class="border-l border-[#D4AF37]/30 pl-2.5">
-                    <span class="font-serif-display text-lg sm:text-xl font-semibold tracking-wide text-[#FAF6F0]">Joygivers</span>
-                </div>
-            </a>
+    <!-- Slim Sticky Header & Navigation Bar (Midnight Navy Slate & Champagne Gold) -->
+    <header class="sticky top-0 z-50 bg-[#0D141F]/[0.95] text-[#F5F3EE] border-b border-white/[0.08] backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 py-3.5 flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-3 sm:gap-4">
+            <!-- Left: Official Joygivers White Logo -->
+            <div class="flex items-center gap-3 flex-shrink-0 lg:justify-self-start">
+                <a href="{{ route('home') }}" class="flex items-center gap-2 group flex-shrink-0" aria-label="Joygivers Home">
+                    <img src="{{ asset('images/joygivers-brand-logo.png') }}" alt="Joygivers" width="930" height="216"
+                         class="h-5 sm:h-6 w-auto object-contain transition-transform group-hover:scale-[1.03]" />
+                </a>
+            </div>
 
-            <!-- Center Desktop Links -->
-            <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-[#E8DFD3]">
-                <a href="{{ $baseHref }}#top" class="hover:text-[#E5C158] transition-colors whitespace-nowrap">Home</a>
-                <a href="{{ $baseHref }}#the-event" class="hover:text-[#E5C158] transition-colors whitespace-nowrap">The Event</a>
-                <a href="{{ $baseHref }}#artist" class="hover:text-[#E5C158] transition-colors whitespace-nowrap">Artist</a>
-                <a href="{{ $baseHref }}#the-cause" class="hover:text-[#E5C158] transition-colors whitespace-nowrap">The Cause</a>
-                <a href="{{ $baseHref }}#tickets" class="hover:text-[#E5C158] transition-colors whitespace-nowrap">Tickets</a>
-                <a href="{{ $baseHref }}#faqs" class="hover:text-[#E5C158] transition-colors whitespace-nowrap">FAQs</a>
-                <a href="{{ $baseHref }}#contact" class="hover:text-[#E5C158] transition-colors whitespace-nowrap">Contact</a>
+            <!-- Center Desktop Links (Home, The Event, Artist, The Cause, Tickets, Gallery, Contact) -->
+            <nav aria-label="Primary Navigation" class="hidden lg:inline-flex lg:justify-self-center items-center gap-4 xl:gap-6">
+                <a href="{{ $isEventPage ? '#top' : route('home') }}" class="text-xs xl:text-[13px] font-medium tracking-wide {{ $isEventPage ? 'text-[#F5F3EE]' : 'text-[#A8A59E] hover:text-[#E2B96F]' }} transition-colors whitespace-nowrap">Home</a>
+                <a href="{{ $baseHref }}#the-event" class="text-xs xl:text-[13px] font-medium tracking-wide text-[#A8A59E] hover:text-[#E2B96F] transition-colors whitespace-nowrap">The Event</a>
+                <a href="{{ $baseHref }}#artist" class="text-xs xl:text-[13px] font-medium tracking-wide text-[#A8A59E] hover:text-[#E2B96F] transition-colors whitespace-nowrap">Artist</a>
+                <a href="{{ $baseHref }}#the-cause" class="text-xs xl:text-[13px] font-medium tracking-wide text-[#A8A59E] hover:text-[#E2B96F] transition-colors whitespace-nowrap">The Cause</a>
+                <a href="{{ $baseHref }}#tickets" class="text-xs xl:text-[13px] font-medium tracking-wide text-[#A8A59E] hover:text-[#E2B96F] transition-colors whitespace-nowrap">Tickets</a>
+                <a href="{{ $baseHref }}#gallery" class="text-xs xl:text-[13px] font-medium tracking-wide text-[#A8A59E] hover:text-[#E2B96F] transition-colors whitespace-nowrap">Gallery</a>
+                <a href="{{ $baseHref }}#contact" class="text-xs xl:text-[13px] font-medium tracking-wide text-[#A8A59E] hover:text-[#E2B96F] transition-colors whitespace-nowrap">Contact</a>
             </nav>
 
-            <!-- Right Actions: Compact Gold CTA + Mobile Drawer Trigger -->
-            <div class="flex items-center gap-2.5 flex-shrink-0">
+            <!-- Right Actions: ← Joygivers + Instagram + Reserve Seats + Mobile Drawer Trigger -->
+            <div class="flex items-center gap-2 sm:gap-2.5 flex-shrink-0 lg:justify-self-end">
+                <a href="{{ route('home') }}"
+                    class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/[0.14] bg-[#12151B] hover:border-[#D4AF37]/45 text-xs font-medium text-[#F5F3EE] transition whitespace-nowrap">
+                    <span aria-hidden="true">&larr;</span>
+                    <span>Joygivers</span>
+                </a>
+                <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer"
+                    aria-label="Joygivers on Instagram (@joy_givers2022)" title="Follow @joy_givers2022 on Instagram"
+                    class="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-white/[0.14] bg-[#12151B] text-[#E2B96F] hover:border-[#D4AF37]/60 hover:bg-[#1A1E26] transition">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                </a>
                 <a href="{{ $baseHref }}#register"
-                    class="btn-antique-gold inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-lg transition whitespace-nowrap">
-                    <span>Reserve Seats</span>
+                    class="btn-antique-gold inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg transition whitespace-nowrap">
+                    <span class="sm:hidden">Reserve</span>
+                    <span class="hidden sm:inline">Reserve Seats</span>
                 </a>
 
                 <button type="button"
@@ -175,7 +510,7 @@
                     aria-controls="mobile_nav_drawer"
                     aria-expanded="false"
                     onclick="openMobileNav()"
-                    class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#D4AF37]/40 text-[#E5C158] hover:bg-[#4A0E1B] transition">
+                    class="lg:hidden inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-white/[0.14] bg-[#12151B] text-[#E2B96F] hover:border-[#D4AF37]/50 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
@@ -186,25 +521,30 @@
 
     <!-- Accessible Mobile Navigation Drawer -->
     <dialog id="mobile_nav_drawer" closedby="any" aria-label="Mobile Navigation"
-        class="ml-auto mr-0 my-0 h-full max-h-none w-[min(82vw,19rem)] bg-[#2C060E] text-[#FAF6F0] border-l border-[#D4AF37]/30 p-5">
+        class="ml-auto mr-0 my-0 h-full max-h-none w-[min(82vw,19rem)] bg-[#0B0D10] text-[#F5F3EE] border-l border-[#D4AF37]/25 p-5">
         <div class="flex flex-col h-full justify-between">
             <div class="space-y-5">
-                <div class="flex items-center justify-between pb-3 border-b border-[#D4AF37]/25">
-                    <span class="font-serif-display text-lg font-semibold text-[#E5C158]">Raag-E-Ishq</span>
+                <div class="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+                    <img src="{{ asset('images/joygivers-brand-logo.png') }}" alt="Joygivers" width="930" height="216" class="h-5 w-auto object-contain" />
                     <button type="button" onclick="closeMobileNav()" aria-label="Close navigation menu"
-                        class="w-8 h-8 rounded-lg border border-[#D4AF37]/35 text-[#FAF6F0] flex items-center justify-center hover:bg-[#4A0E1B]">
+                        class="w-8 h-8 rounded-lg border border-white/[0.16] text-[#F5F3EE] flex items-center justify-center hover:border-[#D4AF37]">
                         &times;
                     </button>
                 </div>
-                <nav class="flex flex-col gap-1.5 text-sm font-medium text-[#E8DFD3]">
-                    <a href="{{ $baseHref }}#top" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#4A0E1B] hover:text-[#E5C158]">Home</a>
-                    <a href="{{ $baseHref }}#the-event" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#4A0E1B] hover:text-[#E5C158]">The Event</a>
-                    <a href="{{ $baseHref }}#artist" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#4A0E1B] hover:text-[#E5C158]">Artist</a>
-                    <a href="{{ $baseHref }}#the-cause" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#4A0E1B] hover:text-[#E5C158]">The Cause</a>
-                    <a href="{{ $baseHref }}#tickets" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#4A0E1B] hover:text-[#E5C158]">Tickets</a>
-                    <a href="{{ $baseHref }}#donate" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#4A0E1B] hover:text-[#E5C158]">Support the Cause</a>
-                    <a href="{{ $baseHref }}#faqs" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#4A0E1B] hover:text-[#E5C158]">FAQs</a>
-                    <a href="{{ $baseHref }}#contact" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#4A0E1B] hover:text-[#E5C158]">Contact</a>
+                <nav class="flex flex-col gap-1.5 text-sm font-medium text-[#A8A59E]">
+                    <a href="{{ $isEventPage ? '#top' : route('home') }}" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">Home</a>
+                    <a href="{{ $baseHref }}#the-event" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">The Event</a>
+                    <a href="{{ $baseHref }}#artist" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">Artist</a>
+                    <a href="{{ $baseHref }}#the-cause" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">The Cause</a>
+                    <a href="{{ $baseHref }}#tickets" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">Tickets</a>
+                    <a href="{{ $baseHref }}#gallery" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">Gallery</a>
+                    <a href="{{ $baseHref }}#contact" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">Contact</a>
+                    <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg hover:bg-[#12151B] text-[#E2B96F] flex items-center gap-2 mt-2 border-t border-white/[0.08] pt-3">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                        </svg>
+                        <span>Instagram (@joy_givers2022)</span>
+                    </a>
                 </nav>
             </div>
             <a href="{{ $baseHref }}#register" onclick="closeMobileNav()"
@@ -216,18 +556,18 @@
 
     <main class="flex-grow">
         @if (session('success'))
-            <div class="max-w-5xl mx-auto px-4 pt-4">
-                <div class="p-4 rounded-xl bg-white border border-[#C59B27] text-[#231715] text-sm flex items-start gap-3">
-                    <span class="w-5 h-5 rounded-full bg-[#3B0A14] text-[#E5C158] flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">&#10003;</span>
+            <div class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 pt-5">
+                <div class="p-4 rounded-xl bg-[#162030] border border-[#D4AF37]/60 text-[#F5F3EE] text-sm flex items-start gap-3">
+                    <span class="w-5 h-5 rounded-full bg-[#D4AF37] text-[#0B0D10] flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">&#10003;</span>
                     <span>{{ session('success') }}</span>
                 </div>
             </div>
         @endif
 
         @if ($errors->any())
-            <div class="max-w-5xl mx-auto px-4 pt-4">
-                <div class="p-4 rounded-xl bg-[#FDF2F4] border border-[#641728]/40 text-[#3B0A14] text-sm">
-                    <div class="font-semibold mb-1">Please review the details below:</div>
+            <div class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 pt-5">
+                <div class="p-4 rounded-xl bg-[#2A1016] border border-[#F87171]/40 text-[#FEE2E2] text-sm">
+                    <div class="font-semibold mb-1 text-[#FCA5A5]">Please review the details below:</div>
                     <ul class="list-disc list-inside space-y-1 text-xs">
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>
@@ -240,72 +580,97 @@
         @yield('content')
     </main>
 
-    <!-- Contact Footer (Deep Burgundy) -->
-    <footer id="contact" class="scroll-mt-16 bg-[#2C060E] text-[#E8DFD3] border-t border-[#D4AF37]/30 no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-            <div class="grid gap-8 md:grid-cols-3">
-                <div class="space-y-3">
-                    <div class="flex items-center gap-2">
-                        <svg class="w-6 h-6 text-[#E5C158]" viewBox="0 0 48 36" fill="none" aria-hidden="true">
-                            <path d="M24 4C21.5 10.5 19.5 16.5 24 24C28.5 16.5 26.5 10.5 24 4Z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.16"/>
-                            <path d="M24 24C16.5 20.5 12.5 15 11.5 9.5C16.5 11 20.5 15.5 24 24Z" stroke="currentColor" stroke-width="1.5"/>
-                            <path d="M24 24C31.5 20.5 35.5 15 36.5 9.5C31.5 11 27.5 15.5 24 24Z" stroke="currentColor" stroke-width="1.5"/>
-                        </svg>
-                        <span class="font-serif-display text-xl font-semibold text-[#FAF6F0]">Joygivers Presents: <em class="text-[#E5C158]">Raag-E-Ishq</em></span>
+    <!-- Contact Footer (Deep Midnight Navy Slate & Champagne Gold) -->
+    <footer id="contact" class="scroll-mt-16 bg-[#090E16] text-[#9BA3B0] border-t border-white/[0.08] no-print">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 py-14 sm:py-16 lg:py-20">
+            <div class="grid gap-10 sm:grid-cols-2 md:grid-cols-12 items-start">
+                <div class="sm:col-span-2 md:col-span-5 space-y-4">
+                    <div class="flex flex-wrap items-baseline gap-2.5">
+                        <a href="{{ route('home') }}" class="inline-flex items-center" aria-label="Joygivers Home">
+                            <img src="{{ asset('images/joygivers-brand-logo.png') }}" alt="Joygivers" loading="lazy" width="930" height="216" class="h-5 w-auto object-contain" />
+                        </a>
+                        <span class="text-xs tracking-wide text-[#9BA3B0]">Presents</span>
                     </div>
-                    <p class="text-xs leading-relaxed text-[#D8CBB8] max-w-sm">
-                        An evening celebrating timeless Hindi melodies with a live orchestra, in support of girls’ education across Kerala.
+                    <div class="font-serif-display text-4xl sm:text-5xl font-medium text-[#D4AF37] leading-[1.3] pt-0.5 pb-1 tracking-tight">
+                        Raag-e-ishq
+                    </div>
+                    <p class="text-xs leading-relaxed text-[#9BA3B0] max-w-sm">
+                        An evening celebrating timeless Hindi melodies with a live orchestra, in aid of supporting education across Kerala.
                     </p>
+                    <div class="pt-1">
+                        <a href="mailto:events@joygivers.org"
+                           class="inline-flex items-center justify-between gap-4 px-3.5 py-2 rounded-lg bg-[#162030] border border-white/[0.1] hover:border-[#D4AF37]/40 text-xs text-[#F5F3EE] transition w-full sm:w-auto sm:min-w-[210px]">
+                            <span>events@joygivers.org</span>
+                            <span class="text-[#D4AF37]">&rarr;</span>
+                        </a>
+                    </div>
                 </div>
 
-                <div class="space-y-2.5 text-xs">
-                    <h3 class="font-serif-display text-base font-semibold text-[#E5C158]">Venue &amp; Official Contact</h3>
-                    <p>Chavara Cultural Centre (Chavara Hall)<br>Near South Railway Station, Kochi, Kerala</p>
-                    <p>
-                        WhatsApp Support:
-                        <a href="https://wa.me/917736606506" target="_blank" rel="noopener noreferrer" class="text-[#E5C158] font-semibold hover:underline">+91 77366 06506</a>
-                    </p>
+                <div class="md:col-span-3 space-y-2.5 text-xs">
+                    <h3 class="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#F5F3EE]">Pages</h3>
+                    <ul class="space-y-2 text-[#A8A59E]">
+                        <li><a href="{{ $isEventPage ? '#top' : route('home') }}" class="hover:text-[#E2B96F] transition">Home</a></li>
+                        <li><a href="{{ $baseHref }}#the-event" class="hover:text-[#E2B96F] transition">The Event</a></li>
+                        <li><a href="{{ $baseHref }}#the-cause" class="hover:text-[#E2B96F] transition">The Cause</a></li>
+                        <li><a href="{{ $baseHref }}#tickets" class="hover:text-[#E2B96F] transition">Tickets</a></li>
+                        <li><a href="{{ $baseHref }}#gallery" class="hover:text-[#E2B96F] transition">Gallery</a></li>
+                        <li><a href="{{ $baseHref }}#contact" class="hover:text-[#E2B96F] transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4 space-y-2.5 text-xs">
+                    <h3 class="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#F5F3EE]">Venue &amp; Official Contact</h3>
+                    <p class="text-[#F5F3EE]">Chavara Cultural Centre (Chavara Hall)<br><span class="text-[#A8A59E]">Near South Railway Station, Kochi, Kerala</span></p>
                     <p>
                         Email:
-                        <a href="mailto:events@joygivers.org" class="text-[#FAF6F0] hover:text-[#E5C158] underline-offset-2 hover:underline">events@joygivers.org</a>
+                        <a href="mailto:events@joygivers.org" class="text-[#F5F3EE] hover:text-[#E2B96F] underline-offset-2 hover:underline">events@joygivers.org</a>
                     </p>
-                </div>
-
-                <div class="space-y-2.5 text-xs">
-                    <h3 class="font-serif-display text-base font-semibold text-[#E5C158]">Quick Access &amp; Policies</h3>
-                    <ul class="space-y-1.5">
-                        <li><a href="{{ route('tickets.resend.show') }}" class="hover:text-[#E5C158] transition">Retrieve Existing Passes &rarr;</a></li>
-                        <li><a href="{{ route('event.calendar') }}" class="hover:text-[#E5C158] transition">Add Event to Calendar (.ics) &rarr;</a></li>
-                        <li><button type="button" onclick="document.getElementById('privacy_policy_dialog')?.showModal()" class="hover:text-[#E5C158] underline-offset-2 hover:underline">Privacy Policy &amp; Terms</button></li>
-                        <li><a href="{{ route('login') }}" class="text-[#BFA89A] hover:text-[#E5C158] transition">Staff &amp; Gate Sign In</a></li>
-                    </ul>
+                    <p>
+                        WhatsApp Support:
+                        <a href="https://wa.me/917736606506" target="_blank" rel="noopener noreferrer" class="text-[#E2B96F] font-semibold hover:underline">+91 77366 06506</a>
+                    </p>
+                    <p>
+                        Social:
+                        <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[#E2B96F] font-semibold hover:underline">
+                            <span>@joy_givers2022</span>
+                        </a>
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-4 text-[11px] text-[#7D7A72]">
+                        <a href="{{ route('tickets.resend.show') }}" class="hover:text-[#E2B96F] transition">Retrieve Existing Passes</a>
+                        <a href="{{ route('event.calendar') }}" class="hover:text-[#E2B96F] transition">Calendar (.ics)</a>
+                        <a href="{{ route('login') }}" class="hover:text-[#E2B96F] transition">Staff Sign In</a>
+                    </div>
                 </div>
             </div>
 
-            <div class="mt-8 pt-6 border-t border-[#D4AF37]/20 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#C8B8AA]">
-                <p>&copy; 2026&ndash;2027 Joygivers Charitable Initiative &bull; Kochi, Kerala</p>
-                <p>17 January 2027 (Sunday) &bull; Gates 6:15 PM &bull; Programme 7:00 PM Onwards</p>
+            <div class="mt-10 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#7D7A72]">
+                <p>&copy; 2026&ndash;2027 JoyGivers Collective &bull; Kochi, Kerala</p>
+                <p>17th January 2027 &bull; 7:00 PM IST &bull; Gates Open 6:15 PM</p>
+                <div class="flex items-center gap-4">
+                    <button type="button" onclick="document.getElementById('privacy_policy_dialog')?.showModal()" class="hover:text-[#E2B96F] underline-offset-2 hover:underline">Privacy Policy</button>
+                    <button type="button" onclick="document.getElementById('privacy_policy_dialog')?.showModal()" class="hover:text-[#E2B96F] underline-offset-2 hover:underline">Terms</button>
+                </div>
             </div>
         </div>
     </footer>
 
-    <!-- Privacy Policy & Booking Terms Native Modal -->
+    <!-- Privacy Policy & Booking Terms Native Modal (Obsidian Dark) -->
     <dialog id="privacy_policy_dialog" closedby="any" aria-labelledby="privacy_dialog_title"
-        class="m-auto w-[min(92vw,38rem)] max-h-[85vh] overflow-y-auto rounded-xl border border-[#D4AF37]/50 bg-[#FAF6F0] text-[#231715] p-6 shadow-xl">
-        <div class="flex items-start justify-between gap-4 pb-3 border-b border-[#E3D8C8]">
-            <div>
-                <div class="text-[10px] uppercase tracking-[0.18em] text-[#7A5C2E] font-semibold">Joygivers Policy Notice</div>
-                <h2 id="privacy_dialog_title" class="font-serif-display text-2xl font-semibold text-[#3B0A14]">Privacy Policy &amp; Event Terms</h2>
+        class="m-auto w-[min(92vw,38rem)] max-h-[85vh] overflow-y-auto rounded-xl border border-[#D4AF37]/35 bg-[#12151B] text-[#F5F3EE] p-6 shadow-2xl">
+        <div class="flex items-start justify-between gap-4 pb-3 border-b border-white/[0.1]">
+            <div class="space-y-2">
+                <div class="text-[10px] uppercase tracking-[0.18em] text-[#D4AF37] font-semibold">JoyGivers Policy Notice</div>
+                <h2 id="privacy_dialog_title" class="font-serif-display text-2xl font-semibold text-[#F5F3EE] leading-[1.35]">Privacy Policy &amp; Event Terms</h2>
             </div>
             <form method="dialog">
-                <button type="submit" aria-label="Close privacy policy" class="w-8 h-8 rounded-full border border-[#D4AF37]/50 text-[#3B0A14] hover:bg-[#3B0A14] hover:text-[#FAF6F0] flex items-center justify-center transition">&times;</button>
+                <button type="submit" aria-label="Close privacy policy" class="w-8 h-8 rounded-full border border-white/[0.18] text-[#F5F3EE] hover:bg-[#D4AF37] hover:text-[#0B0D10] flex items-center justify-center transition">&times;</button>
             </form>
         </div>
-        <div class="mt-4 space-y-3 text-xs leading-relaxed text-[#42322D]">
-            <p><strong>Data Collection &amp; Use:</strong> Guest names, WhatsApp numbers, and email addresses are used solely to issue your unique Booking Reference, verify payment, deliver QR Entry Passes, and coordinate gate entry at Chavara Hall.</p>
-            <p><strong>Marketing Opt-In:</strong> Future Joygivers cultural event updates are strictly opt-in and unchecked by default.</p>
-            <p><strong>Charitable Booking &amp; Transfer Policy:</strong> As this is a charitable fundraising event, all confirmed and paid bookings are non-refundable. Ticket transfers to another guest are permitted prior to the event; in the unlikely event of cancellation or postponement, full refunds or rescheduled dates will be offered.</p>
-            <p><strong>Data Security:</strong> Payment proofs and patron records are stored securely with role-restricted back-office access. Gate volunteers can only verify admission QR passes and cannot view financial ledgers or exports.</p>
+        <div class="mt-4 space-y-3 text-xs leading-relaxed text-[#A8A59E]">
+            <p><strong class="text-[#F5F3EE]">Data Collection &amp; Use:</strong> Guest names, WhatsApp numbers, and email addresses are used solely to issue your unique Booking Reference, verify payment, deliver QR Entry Passes, and coordinate gate entry at Chavara Hall.</p>
+            <p><strong class="text-[#F5F3EE]">Marketing Opt-In:</strong> Future Joygivers cultural event updates are strictly opt-in and unchecked by default.</p>
+            <p><strong class="text-[#F5F3EE]">Charitable Booking &amp; Transfer Policy:</strong> As this is a charitable fundraising event, all confirmed and paid bookings are non-refundable. Ticket transfers to another guest are permitted prior to the event; in the unlikely event of cancellation or postponement, full refunds or rescheduled dates will be offered.</p>
+            <p><strong class="text-[#F5F3EE]">Data Security:</strong> Payment proofs and patron records are stored securely with role-restricted back-office access. Gate volunteers can only verify admission QR passes and cannot view financial ledgers or exports.</p>
         </div>
     </dialog>
 
@@ -340,6 +705,205 @@
                 dialog.addEventListener('pointerup', (e) => { if (pressedOut && isOutside(e)) dialog.close(); });
             });
         }
+
+        // Scroll-reveal & pointer spotlight (compositor-only, respects reduced motion)
+        (function () {
+            if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+                return;
+            }
+            const revealEls = document.querySelectorAll('.scroll-reveal');
+            const revealAll = () => revealEls.forEach((el) => el.classList.add('is-revealed'));
+            if (window.innerWidth < 768) {
+                revealAll();
+            } else if ('IntersectionObserver' in window && revealEls.length > 0) {
+                document.documentElement.classList.add('js-motion-armed');
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-revealed');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.01, rootMargin: '120px 0px 120px 0px' });
+
+                revealEls.forEach((el) => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight * 0.96) {
+                        el.classList.add('is-revealed');
+                    } else {
+                        observer.observe(el);
+                    }
+                });
+                window.addEventListener('hashchange', revealAll, { passive: true });
+            }
+
+            // Interactive hero radial spotlight follow
+            document.querySelectorAll('.hero-spotlight-host').forEach((host) => {
+                let rect = host.getBoundingClientRect();
+                if ('ResizeObserver' in window) {
+                    new ResizeObserver(() => { rect = host.getBoundingClientRect(); }).observe(host);
+                }
+                host.addEventListener('pointermove', (e) => {
+                    rect = host.getBoundingClientRect();
+                    const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+                    const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+                    host.style.setProperty('--mouse-x', `${x.toFixed(1)}%`);
+                    host.style.setProperty('--mouse-y', `${y.toFixed(1)}%`);
+                }, { passive: true });
+            });
+        })();
+
+        // Adaptive 3D Silk Wave WebGL Stage Motion Backdrop
+        document.addEventListener('DOMContentLoaded', () => {
+            const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const wrappers = document.querySelectorAll('.silk-wave-wrapper');
+            if (!wrappers.length) return;
+
+            const vertexShaderSource = `
+                attribute vec2 a_position;
+                void main() {
+                    gl_Position = vec4(a_position, 0.0, 1.0);
+                }
+            `;
+
+            const fragmentShaderSource = `
+                precision mediump float;
+                uniform vec2 u_resolution;
+                uniform float u_time;
+
+                mat2 rot(float a) {
+                    float s = sin(a), c = cos(a);
+                    return mat2(c, -s, s, c);
+                }
+
+                void main() {
+                    vec2 uv = (gl_FragCoord.xy - 0.5 * u_resolution.xy) / max(u_resolution.y, 1.0);
+                    vec2 p = rot(-0.32) * uv;
+                    p.x *= 0.55;
+                    p.y *= 1.65;
+
+                    float t = u_time * 0.18;
+
+                    float w1 = sin(p.x * 2.4 + t + sin(p.y * 2.1 - t * 0.7) * 1.1);
+                    float w2 = cos(p.y * 3.1 - t * 0.85 + w1 * 1.35);
+                    float w3 = sin((p.x - p.y) * 2.8 + w2 * 1.2 + t * 0.5);
+
+                    float field = (w1 * 0.45 + w2 * 0.35 + w3 * 0.2);
+
+                    float ridge1 = 1.0 - abs(sin(field * 3.2 + p.y * 1.8));
+                    ridge1 = pow(clamp(ridge1, 0.0, 1.0), 7.5);
+
+                    float ridge2 = 1.0 - abs(cos(field * 2.3 - p.x * 1.4 + 0.6));
+                    ridge2 = pow(clamp(ridge2, 0.0, 1.0), 11.0);
+
+                    float glow = pow(clamp(1.0 - abs(sin(field * 3.2 + p.y * 1.8)), 0.0, 1.0), 2.2);
+
+                    vec3 colBase     = vec3(0.01, 0.03, 0.11);
+                    vec3 colDeepBlue = vec3(0.03, 0.16, 0.48);
+                    vec3 colElectric = vec3(0.14, 0.48, 0.96);
+                    vec3 colCore     = vec3(0.76, 0.91, 1.00);
+
+                    vec3 color = mix(colBase, colDeepBlue, glow * 0.88);
+                    color = mix(color, colElectric, ridge2 * 0.65);
+                    color = mix(color, colElectric, ridge1 * 0.92);
+                    color += colCore * pow(ridge1, 2.3) * 0.85;
+
+                    float vig = 1.0 - dot(uv * 0.85, uv * 0.85);
+                    color *= clamp(vig + 0.28, 0.0, 1.0);
+
+                    gl_FragColor = vec4(color, 1.0);
+                }
+            `;
+
+            function compileShader(gl, type, source) {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                    gl.deleteShader(shader);
+                    return null;
+                }
+                return shader;
+            }
+
+            wrappers.forEach((wrapper) => {
+                const canvas = wrapper.querySelector('.silk-wave-canvas');
+                if (!canvas) return;
+
+                const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
+                if (!gl) return;
+
+                const vs = compileShader(gl, gl.VERTEX_SHADER, vertexShaderSource);
+                const fs = compileShader(gl, gl.FRAGMENT_SHADER, fragmentShaderSource);
+                if (!vs || !fs) return;
+
+                const program = gl.createProgram();
+                gl.attachShader(program, vs);
+                gl.attachShader(program, fs);
+                gl.linkProgram(program);
+                gl.useProgram(program);
+
+                gl.deleteShader(vs);
+                gl.deleteShader(fs);
+
+                const buffer = gl.createBuffer();
+                gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+                gl.bufferData(
+                    gl.ARRAY_BUFFER,
+                    new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+                    gl.STATIC_DRAW
+                );
+
+                const posLoc = gl.getAttribLocation(program, 'a_position');
+                gl.enableVertexAttribArray(posLoc);
+                gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+                const resLoc = gl.getUniformLocation(program, 'u_resolution');
+                const timeLoc = gl.getUniformLocation(program, 'u_time');
+
+                function resize() {
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    const width = Math.max(1, wrapper.clientWidth);
+                    const height = Math.max(1, wrapper.clientHeight);
+                    if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
+                        canvas.width = Math.round(width * dpr);
+                        canvas.height = Math.round(height * dpr);
+                        gl.viewport(0, 0, canvas.width, canvas.height);
+                    }
+                }
+
+                window.addEventListener('resize', resize, { passive: true });
+                if ('ResizeObserver' in window) {
+                    new ResizeObserver(resize).observe(wrapper);
+                }
+                resize();
+
+                const startTime = performance.now();
+                let isVisible = true;
+
+                if ('IntersectionObserver' in window) {
+                    const observer = new IntersectionObserver((entries) => {
+                        isVisible = entries[0]?.isIntersecting ?? true;
+                    });
+                    observer.observe(wrapper);
+                }
+
+                function render(now) {
+                    if (isVisible && !document.hidden) {
+                        resize();
+                        const elapsed = prefersReducedMotion ? 0 : (now - startTime) * 0.001;
+                        gl.uniform2f(resLoc, canvas.width, canvas.height);
+                        gl.uniform1f(timeLoc, elapsed);
+                        gl.drawArrays(gl.TRIANGLES, 0, 6);
+                    }
+                    if (!prefersReducedMotion) {
+                        requestAnimationFrame(render);
+                    }
+                }
+
+                requestAnimationFrame(render);
+            });
+        });
     </script>
 </body>
 </html>

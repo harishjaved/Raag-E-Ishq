@@ -3,29 +3,37 @@
 @section('title', 'Reservation Hold & Payment — ' . $booking->booking_reference . ' | Raag-E-Ishq')
 
 @section('content')
-<div class="bg-[#FAF6F0] text-[#231715] py-8 sm:py-12 px-4">
+<div class="bg-[#0D141F] bg-[radial-gradient(ellipse_90%_55%_at_50%_-5%,rgba(37,99,235,0.28),transparent_68%),radial-gradient(circle_at_85%_85%,rgba(29,78,216,0.16),transparent_55%)] text-[#F5F3EE] py-10 sm:py-14 lg:py-16 px-5 sm:px-8 lg:px-10">
     <div class="max-w-3xl mx-auto space-y-6">
         <!-- Top Countdown Banner (Explicit Hold Timer + Expiry Warning) -->
         @if ($booking->is_attending)
-            <div id="hold_countdown_banner" class="p-4 sm:p-5 rounded-xl bg-[#3B0A14] text-[#FAF6F0] border border-[#D4AF37]/55 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="space-y-1">
-                    <div class="text-[11px] uppercase tracking-[0.16em] text-[#E5C158] font-semibold">
+            <div id="hold_countdown_banner" class="relative p-4 sm:p-5 pr-14 sm:pr-14 rounded-xl bg-[#162030] bg-gradient-to-br from-[#0F2752] via-[#13294B] to-[#162030] text-[#F5F3EE] border border-[#D4AF37]/50 shadow-lg shadow-blue-950/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <a href="{{ route('home') }}"
+                    aria-label="Close and return to main page"
+                    title="Close &amp; return to main page"
+                    class="no-print absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-[#09152B] hover:bg-[#D4AF37] text-[#F5F3EE] hover:text-[#0B0D10] border border-[#D4AF37]/45 flex items-center justify-center transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </a>
+                <div class="space-y-2.5">
+                    <div class="text-[11px] uppercase tracking-[0.16em] text-[#E2B96F] font-semibold">
                         {{ $booking->isPaymentSubmitted() ? 'Stage 3 of 6 • Payment Proof Under Review' : 'Stage 2 of 6 • Temporary Seat Hold Active' }}
                     </div>
-                    <h2 class="font-serif-display text-lg sm:text-xl font-semibold text-[#FAF6F0]">
+                    <h2 class="font-serif-display text-lg sm:text-xl font-semibold text-[#F5F3EE] leading-[1.38]">
                         @if ($booking->isPaymentSubmitted())
                             UTR Reference Received — Verification Pending
                         @else
                             Your seats are held for {{ $holdMinutes }} minutes while awaiting payment
                         @endif
                     </h2>
-                    <p class="text-xs text-[#E8DFD3]">
-                        Unpaid holds automatically release at <strong class="text-[#E5C158]">{{ $booking->hold_expires_at?->format('h:i A') ?? 'expiry' }}</strong> back into public inventory.
+                    <p class="text-xs text-[#9BA3B0] pt-0.5">
+                        Unpaid holds automatically release at <strong class="text-[#E2B96F]">{{ $booking->hold_expires_at?->format('h:i A') ?? 'expiry' }}</strong> back into public inventory.
                     </p>
                 </div>
-                <div class="flex-shrink-0 text-left sm:text-right bg-[#24050B] border border-[#D4AF37]/40 rounded-lg px-4 py-2.5 min-w-[140px]">
-                    <div class="text-[10px] uppercase tracking-wider text-[#D8CBB8]">Remaining Hold Time</div>
-                    <div id="countdown_clock" class="font-mono text-2xl font-semibold text-[#E5C158] tracking-wider">
+                <div class="flex-shrink-0 text-left sm:text-right bg-[#111927] border border-[#D4AF37]/40 rounded-lg px-4 py-2.5 min-w-[140px]">
+                    <div class="text-[10px] uppercase tracking-wider text-[#9BA3B0]">Remaining Hold Time</div>
+                    <div id="countdown_clock" class="font-mono text-2xl font-semibold text-[#E2B96F] tracking-wider">
                         {{ str_pad((string) floor($remainingSeconds / 60), 2, '0', STR_PAD_LEFT) }}:{{ str_pad((string) ($remainingSeconds % 60), 2, '0', STR_PAD_LEFT) }}
                     </div>
                 </div>
@@ -33,35 +41,35 @@
         @endif
 
         <!-- Header -->
-        <div class="text-center space-y-2">
-            <span class="inline-block px-3 py-1 rounded-lg bg-[#3B0A14]/10 border border-[#D4AF37]/40 text-[#3B0A14] text-xs font-semibold uppercase tracking-wider">
+        <div class="text-center space-y-3.5">
+            <span class="inline-block px-3 py-1 rounded-lg bg-[#162030] border border-[#D4AF37]/40 text-[#E2B96F] text-xs font-semibold uppercase tracking-wider">
                 {{ $booking->isPaymentSubmitted() ? 'Payment Submitted — Awaiting Admin Verification' : 'Reservation Request — Awaiting Payment' }}
             </span>
-            <h1 class="text-3xl sm:text-4xl font-semibold text-[#3B0A14] font-serif-display">
+            <h1 class="text-3xl sm:text-4xl font-semibold text-[#F5F3EE] font-serif-display leading-[1.36]">
                 Complete Payment for Your Reservation
             </h1>
-            <p class="text-xs text-[#5A4640]">
-                Booking Reference: <span class="font-mono text-[#3B0A14] font-bold text-sm bg-white px-2 py-0.5 rounded border border-[#D4AF37]/40">{{ $booking->booking_reference }}</span>
-                <span class="block mt-1 text-[11px] text-[#7A5C2E]">(Your reservation is only confirmed once payment verification completes.)</span>
+            <p class="text-xs text-[#9BA3B0]">
+                Booking Reference: <span class="font-mono text-[#E2B96F] font-bold text-sm bg-[#162030] px-2.5 py-0.5 rounded border border-[#D4AF37]/40">{{ $booking->booking_reference }}</span>
+                <span class="block mt-1.5 text-[11px] text-[#9BA3B0]">(Your reservation is only confirmed once payment verification completes.)</span>
             </p>
         </div>
 
         <!-- 6-Stage Reservation Lifecycle Progress -->
-        <div class="p-5 sm:p-6 rounded-xl bg-white border border-[#D4AF37]/40 space-y-4">
-            <div class="flex items-center justify-between border-b border-[#EBE0D0] pb-2.5">
-                <h2 class="text-xs font-semibold uppercase tracking-wider text-[#3B0A14]">Reservation &amp; Verification Status</h2>
-                <span class="text-[11px] font-medium text-[#7A5C2E]" id="polling_status">Checking verification status automatically...</span>
+        <div class="p-5 sm:p-6 rounded-xl bg-[#162030] border border-white/[0.1] space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2.5">
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-[#F5F3EE]">Reservation &amp; Verification Status</h2>
+                <span class="text-[11px] font-medium text-[#E2B96F]" id="polling_status">Checking verification status automatically...</span>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
                 @foreach ($booking->lifecycle_stages as $idx => $stage)
-                    <div class="p-2.5 rounded-lg border text-left {{ $stage['state'] === 'completed' ? 'bg-[#F5EFE6] border-[#C59B27]' : ($stage['state'] === 'active' ? 'bg-[#3B0A14] text-[#FAF6F0] border-[#D4AF37]' : 'bg-[#FAF6F0]/70 border-[#E5DDD2] text-[#7B6862]') }}">
+                    <div class="p-2.5 rounded-lg border text-left {{ $stage['state'] === 'completed' ? 'bg-[#111927] border-[#D4AF37]/50' : ($stage['state'] === 'active' ? 'bg-[#1C283B] text-[#F5F3EE] border-[#D4AF37] shadow-sm shadow-[#D4AF37]/15' : 'bg-[#0D141F]/80 border-white/[0.08] text-[#9BA3B0]') }}">
                         <div class="flex items-center gap-1.5 mb-1">
-                            <span class="w-4 h-4 rounded-full text-[10px] font-bold flex items-center justify-center {{ $stage['state'] === 'completed' ? 'bg-[#3B0A14] text-[#E5C158]' : ($stage['state'] === 'active' ? 'bg-[#E5C158] text-[#231715]' : 'bg-[#E3D8C8] text-[#6E5952]') }}">
+                            <span class="w-4 h-4 rounded-full text-[10px] font-bold flex items-center justify-center {{ $stage['state'] === 'completed' ? 'bg-[#D4AF37] text-[#0B0D10]' : ($stage['state'] === 'active' ? 'bg-[#E2B96F] text-[#0B0D10]' : 'bg-[#162030] text-[#9BA3B0] border border-white/[0.1]') }}">
                                 {{ $stage['state'] === 'completed' ? '✓' : ($idx + 1) }}
                             </span>
                             <span class="text-[10px] font-mono opacity-80">STEP {{ $idx + 1 }}</span>
                         </div>
-                        <div class="text-[11px] font-semibold leading-snug {{ $stage['state'] === 'active' ? 'text-[#FAF6F0]' : ($stage['state'] === 'completed' ? 'text-[#3B0A14]' : 'text-[#6E5952]') }}">
+                        <div class="text-[11px] font-semibold leading-snug {{ $stage['state'] === 'active' ? 'text-[#F5F3EE]' : ($stage['state'] === 'completed' ? 'text-[#E2B96F]' : 'text-[#9BA3B0]') }}">
                             {{ $stage['label'] }}
                         </div>
                     </div>
@@ -72,24 +80,24 @@
         <!-- Two-Column UPI QR + UTR Proof Submission -->
         <div class="grid md:grid-cols-12 gap-6 items-start">
             <!-- Left: UPI QR & Payment Instructions -->
-            <div class="md:col-span-6 p-6 rounded-xl bg-white border border-[#D4AF37]/40 space-y-4 text-center">
-                <div class="text-xs font-semibold uppercase tracking-wider text-[#7A5C2E]">Scan &amp; Pay via UPI</div>
-                <div class="inline-block p-3 bg-white rounded-lg border border-[#D4AF37]/45">
+            <div class="md:col-span-6 p-6 rounded-xl bg-[#162030] border border-white/[0.1] space-y-4 text-center">
+                <div class="text-xs font-semibold uppercase tracking-wider text-[#E2B96F]">Scan &amp; Pay via UPI</div>
+                <div class="inline-block p-3 bg-white rounded-lg border border-[#D4AF37]/45 shadow-sm">
                     {!! $qrSvg !!}
                 </div>
                 <div class="space-y-1 text-xs">
-                    <div class="text-lg font-serif-display font-semibold text-[#3B0A14]">Pay {{ $booking->formatted_total }}</div>
-                    <div>UPI ID: <strong class="font-mono text-[#3B0A14]">{{ $upiVpa }}</strong></div>
-                    <div class="text-[#5A4640]">Payee: {{ $upiPayee }}</div>
+                    <div class="text-lg font-serif-display font-semibold text-[#F5F3EE]">Pay <span class="text-[#E2B96F]">{{ $booking->formatted_total }}</span></div>
+                    <div class="text-[#9BA3B0]">UPI ID: <strong class="font-mono text-[#F5F3EE]">{{ $upiVpa }}</strong></div>
+                    <div class="text-[#9BA3B0]">Payee: <span class="text-[#F5F3EE]">{{ $upiPayee }}</span></div>
                 </div>
                 <div class="flex flex-wrap justify-center gap-2 pt-1">
                     <a href="{{ $paymentAttempt->qr_payload }}"
-                        class="btn-antique-gold px-4 py-2 rounded-lg text-xs font-semibold">
+                        class="btn-antique-gold px-4 py-2 rounded-lg text-xs font-semibold transition">
                         Open UPI App to Pay &rarr;
                     </a>
                     <a href="https://wa.me/917736606506?text={{ urlencode('Hi Joygivers, I have submitted reservation request ' . $booking->booking_reference . ' for ' . $booking->contact->full_name . ' (' . $booking->formatted_total . '). Please confirm payment details.') }}"
                         target="_blank" rel="noopener noreferrer"
-                        class="btn-deep-burgundy px-4 py-2 rounded-lg text-xs font-semibold">
+                        class="btn-obsidian-outline px-4 py-2 rounded-lg text-xs font-semibold transition">
                         WhatsApp Payment Desk
                     </a>
                 </div>
@@ -97,25 +105,25 @@
 
             <!-- Right: Submit UTR / Screenshot Proof + Booking Summary -->
             <div class="md:col-span-6 space-y-5">
-                <div class="p-6 rounded-xl bg-white border border-[#D4AF37]/40 space-y-4">
-                    <div>
-                        <h3 class="font-serif-display text-xl font-semibold text-[#3B0A14]">Submit UTR / Payment Proof</h3>
-                        <p class="text-xs text-[#5A4640] mt-1">Once your UPI transfer is complete, enter your 12-digit UTR or transaction reference below so our team can verify and issue your QR Entry Passes.</p>
+                <div class="p-6 rounded-xl bg-[#162030] border border-white/[0.1] space-y-4">
+                    <div class="space-y-2">
+                        <h3 class="font-serif-display text-xl font-semibold text-[#F5F3EE] leading-[1.35]">Submit UTR / Payment Proof</h3>
+                        <p class="text-xs text-[#9BA3B0] leading-relaxed">Once your UPI transfer is complete, enter your 12-digit UTR or transaction reference below so our team can verify and issue your QR Entry Passes.</p>
                     </div>
 
                     <form action="{{ route('booking.submit-payment', $booking->booking_reference) }}" method="POST" class="space-y-3">
                         @csrf
                         <div class="space-y-1">
-                            <label for="utr_reference" class="block text-xs font-semibold text-[#3B0A14]">UTR / Transaction Reference *</label>
+                            <label for="utr_reference" class="block text-xs font-semibold text-[#F5F3EE]">UTR / Transaction Reference <span class="text-[#D4AF37]">*</span></label>
                             <input type="text" id="utr_reference" name="utr_reference" value="{{ old('utr_reference', $booking->utr_reference) }}" required
                                 placeholder="e.g. 432918273645"
-                                class="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF6F0] border border-[#D4AF37]/45 text-sm font-mono text-[#231715] focus:outline-none focus:border-[#3B0A14]">
+                                class="w-full px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-sm font-mono text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
                         </div>
                         <div class="space-y-1">
-                            <label for="payment_screenshot_reference" class="block text-xs font-semibold text-[#3B0A14]">Payment App / Note (Optional)</label>
+                            <label for="payment_screenshot_reference" class="block text-xs font-semibold text-[#F5F3EE]">Payment App / Note (Optional)</label>
                             <input type="text" id="payment_screenshot_reference" name="payment_screenshot_reference" value="{{ old('payment_screenshot_reference', $booking->payment_screenshot_reference) }}"
                                 placeholder="e.g. GPay from +91 98... or sent screenshot on WhatsApp"
-                                class="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF6F0] border border-[#D4AF37]/45 text-xs text-[#231715] focus:outline-none focus:border-[#3B0A14]">
+                                class="w-full px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-xs text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
                         </div>
                         <button type="submit" class="btn-antique-gold w-full py-2.5 px-5 rounded-lg text-xs font-semibold transition">
                             {{ $booking->isPaymentSubmitted() ? 'Update UTR Payment Reference' : 'Submit Payment Proof & Notify Desk' }}
@@ -124,31 +132,38 @@
                 </div>
 
                 <!-- Summary Card -->
-                <div class="p-5 rounded-xl bg-white border border-[#E3D8C8] space-y-3 text-xs">
-                    <div class="flex justify-between items-start pb-2.5 border-b border-[#EBE0D0]">
-                        <div>
-                            <div class="text-[#7A5C2E] uppercase tracking-wider text-[10px] font-semibold">Guest</div>
-                            <div class="font-semibold text-[#3B0A14] text-sm">{{ $booking->contact->full_name }}</div>
-                            <div class="text-[#5A4640] font-mono">{{ $booking->contact->phone }} &bull; {{ $booking->contact->email }}</div>
+                <div class="p-5 rounded-xl bg-[#162030] border border-white/[0.1] space-y-3 text-xs">
+                    <div class="flex justify-between items-start gap-3 pb-2.5 border-b border-white/[0.08]">
+                        <div class="min-w-0">
+                            <div class="text-[#E2B96F] uppercase tracking-wider text-[10px] font-semibold">Guest</div>
+                            <div class="font-semibold text-[#F5F3EE] text-sm truncate">{{ $booking->contact->full_name }}</div>
+                            <div class="text-[#9BA3B0] font-mono break-words">{{ $booking->contact->phone }} &bull; {{ $booking->contact->email }}</div>
                         </div>
-                        <span class="px-2 py-0.5 rounded bg-[#FAF6F0] border border-[#D4AF37]/40 text-[#3B0A14] font-semibold">
+                        <span class="flex-shrink-0 px-2.5 py-0.5 rounded bg-[#111927] border border-[#D4AF37]/40 text-[#E2B96F] font-semibold">
                             {{ $booking->is_attending ? 'In-Person' : 'Supporter' }}
                         </span>
                     </div>
 
                     @foreach ($booking->items as $item)
-                        <div class="flex justify-between text-[#42322D]">
-                            <span>{{ $item->category->name }} &times; {{ $item->quantity }}</span>
-                            <span class="font-semibold text-[#3B0A14]">{{ '₹' . number_format($item->subtotal_paise / 100, 0) }}</span>
+                        <div class="p-2.5 rounded-lg bg-[#111927] border border-white/[0.06] space-y-1">
+                            <div class="flex justify-between text-[#9BA3B0]">
+                                <span>{{ $item->category->name }} &times; {{ $item->quantity }}</span>
+                                <span class="font-semibold text-[#F5F3EE]">{{ '₹' . number_format($item->subtotal_paise / 100, 0) }}</span>
+                            </div>
+                            @if (is_array($item->seat_codes) && !empty($item->seat_codes))
+                                <div class="text-[11px] font-mono text-[#E2B96F]">
+                                    Seats: {{ implode(', ', $item->seat_codes) }}
+                                </div>
+                            @endif
                         </div>
                     @endforeach
 
-                    <div class="pt-2 border-t border-[#EBE0D0] flex justify-between items-center text-sm font-semibold text-[#3B0A14]">
+                    <div class="pt-2 border-t border-white/[0.08] flex justify-between items-center text-sm font-semibold text-[#F5F3EE]">
                         <span>Total Amount</span>
-                        <span class="font-serif-display text-xl">₹{{ $rupeesFormatted }}</span>
+                        <span class="font-serif-display text-xl text-[#E2B96F]">₹{{ $rupeesFormatted }}</span>
                     </div>
 
-                    <p class="pt-2 border-t border-[#EBE0D0] text-[11px] leading-relaxed text-[#5A4640]">
+                    <p class="pt-2 border-t border-white/[0.08] text-[11px] leading-relaxed text-[#9BA3B0]">
                         As this is a charitable fundraising event, all confirmed and paid bookings are non-refundable. Ticket transfers to another guest are permitted prior to the event.
                     </p>
                 </div>

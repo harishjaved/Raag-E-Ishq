@@ -1,0 +1,246 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Booking;
+use App\Models\Event;
+use App\Models\HallSeat;
+use App\Models\InventoryHold;
+use App\Models\TicketCategory;
+use App\Models\User;
+use App\Services\HallLayoutService;
+use App\Services\InventoryService;
+use App\Services\TicketService;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Queue;
+use Tests\TestCase;
+
+class TheatreSeatingSelectionTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected Event $event;
+    protected TicketCategory $platinum;
+    protected TicketCategory $gold;
+    protected TicketCategory $silver;
+    protected TicketCategory $bronze;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed();
+
+        $this->event = Event::where('slug', 'sagar-kinare-2026')->firstOrFail();
+        $this->platinum = $this->event->categories()->where('name', 'Platinum')->firstOrFail();
+        $this->gold = $this->event->categories()->where('name', 'Gold')->firstOrFail();
+        $this->silver = $this->event->categories()->where('name', 'Silver')->firstOrFail();
+        $this->bronze = $this->event->categories()->where('name', 'Bronze')->firstOrFail();
+    }
+
+    public function test_chavara_hall_seats_and_reserved_locks_match_specification(): void
+    {
+        $seats = HallSeat::where('event_id', $this->event->id)->get();
+        $this->assertCount(460, $seats);
+
+        $reserved = $seats->where('is_reserved', true)->pluck('seat_code')->sort()->values()->all();
+        $expectedReserved = collect(HallLayoutService::RESERVED_SEAT_CODES)->sort()->values()->all();
+        $this->assertEquals($expectedReserved, $reserved);
+        $this->assertCount(24, $reserved);
+
+        // Per-category physical vs bookable seats
+        $this->assertEquals(38, $seats->where('ticket_category_id', $this->platinum->id)->count());
+        $this->assertEquals(26, $seats->where('ticket_category_id', $this->platinum->id)->where('is_reserved', false)->count());
+        $this->assertEquals(96, $seats->where('ticket_category_id', $this->gold->id)->count());
+        $this->assertEquals(90, $seats->where('ticket_category_id', $this->gold->id)->where('is_reserved', false)->count());
+        $this->assertEquals(96, $seats->where('ticket_category_id', $this->silver->id)->count());
+        $this->assertEquals(90, $seats->where('ticket_category_id', $this->silver->id)->where('is_reserved', false)->count());
+        $this->assertEquals(230, $seats->where('ticket_category_id', $this->bronze->id)->count());
+        $this->assertEquals(230, $seats->where('ticket_category_id', $this->bronze->id)->where('is_reserved', false)->count());
+
+        // Public /event renders full-bleed hero image + Booking Time 9 AM to 9 PM + interactive theatre seat map
+        $response = $this->get('/event');
+        $response->assertOk();
+        $response->assertSee('hero-stage-royal.jpg');
+        $response->assertSee('absolute inset-0 w-full h-full object-cover', false);
+        $response->assertSee('Booking Time: 9:00 AM &ndash; 9:00 PM IST', false);
+        $response->assertSee('data-seat-code="SOFA-5"', false);
+        $response->assertSee('data-seat-code="SOFA-1"', false);
+        $response->assertSee('LANDING &bull; CROSS AISLE', false);
+    }
+
+    public function test_guest_can_select_specific_seats_hold_lock_prevents_double_booking_and_releases_on_expiry(): void
+    {
+        Queue::fake();
+
+        $res = $this->postJson('/register', [
+            'full_name' => 'Aarav Nair',
+            'email' => 'aarav.seats@example.com',
+            'phone' => '9876512345',
+            'attending' => 'yes',
+            'privacy_consent' => 1,
+            'items' => [
+                [
+                    'ticket_category_id' => $this->platinum->id,
+                    'quantity' => 2,
+                    'seat_codes' => ['SOFA-1', 'S16'],
+                ],
+                [
+                    'ticket_category_id' => $this->gold->id,
+                    'quantity' => 1,
+                    'seat_codes' => ['R1'],
+                ],
+            ],
+        ]);
+
+        $res->assertCreated();
+        $booking = Booking::with(['items', 'inventoryHolds'])
+            ->where('booking_reference', $res->json('booking_reference'))
+            ->firstOrFail();
+
+        $this->assertEquals(700000, $booking->total_amount_paise); // 2 x 2500 + 1 x 2000 = 7000 INR
+
+        $platinumItem = $booking->items->firstWhere('ticket_category_id', $this->platinum->id);
+        $this->assertEquals(['SOFA-1', 'S16'], $platinumItem->seat_codes);
+
+        // Concurrent guest tries to book S16 -> must be rejected cleanly
+        $conflictRes = $this->postJson('/register', [
+            'full_name' => 'Other Guest',
+            'email' => 'other@example.com',
+            'phone' => '9876599999',
+            'attending' => 'yes',
+            'privacy_consent' => 1,
+            'items' => [
+                [
+                    'ticket_category_id' => $this->platinum->id,
+                    'quantity' => 1,
+                    'seat_codes' => ['S16'],
+                ],
+            ],
+        ]);
+        $conflictRes->assertStatus(422);
+
+        // Simulate hold expiry -> S16 becomes bookable again
+        InventoryHold::where('booking_id', $booking->id)->update(['expires_at' => Carbon::now()->subMinute()]);
+        app(InventoryService::class)->releaseExpiredHolds();
+
+        $retryRes = $this->postJson('/register', [
+            'full_name' => 'Other Guest',
+            'email' => 'other@example.com',
+            'phone' => '9876599999',
+            'attending' => 'yes',
+            'privacy_consent' => 1,
+            'items' => [
+                [
+                    'ticket_category_id' => $this->platinum->id,
+                    'quantity' => 1,
+                    'seat_codes' => ['S16'],
+                ],
+            ],
+        ]);
+        $retryRes->assertCreated();
+    }
+
+    public function test_reserved_seats_and_category_mismatch_tampering_are_strictly_blocked(): void
+    {
+        foreach (['SOFA-5', 'SOFA-10', 'S10', 'S15', 'R10', 'R15', 'N10', 'N15'] as $idx => $reservedCode) {
+            $categoryId = match (true) {
+                str_starts_with($reservedCode, 'SOFA'), str_starts_with($reservedCode, 'S') => $this->platinum->id,
+                str_starts_with($reservedCode, 'R') => $this->gold->id,
+                default => $this->silver->id,
+            };
+
+            $resp = $this->postJson('/register', [
+                'full_name' => 'Bypass Attempt',
+                'email' => "bypass{$idx}@example.com",
+                'phone' => '987650000' . ($idx % 10),
+                'attending' => 'yes',
+                'privacy_consent' => 1,
+                'items' => [
+                    [
+                        'ticket_category_id' => $categoryId,
+                        'quantity' => 1,
+                        'seat_codes' => [$reservedCode],
+                    ],
+                ],
+            ]);
+            $resp->assertStatus(422);
+        }
+
+        // Price-tier spoofing: try booking Platinum seat S1 under Bronze price
+        $spoofResp = $this->postJson('/register', [
+            'full_name' => 'Price Spoofer',
+            'email' => 'spoofer@example.com',
+            'phone' => '9876540000',
+            'attending' => 'yes',
+            'privacy_consent' => 1,
+            'items' => [
+                [
+                    'ticket_category_id' => $this->bronze->id,
+                    'quantity' => 1,
+                    'seat_codes' => ['S1'],
+                ],
+            ],
+        ]);
+        $spoofResp->assertStatus(422);
+    }
+
+    public function test_confirmed_tickets_and_short_pass_urls_preserve_assigned_seat_numbers(): void
+    {
+        Queue::fake();
+
+        $res = $this->postJson('/register', [
+            'full_name' => 'Divya Krishnan',
+            'email' => 'divya@example.com',
+            'phone' => '9847112233',
+            'attending' => 'yes',
+            'privacy_consent' => 1,
+            'items' => [
+                [
+                    'ticket_category_id' => $this->platinum->id,
+                    'quantity' => 2,
+                    'seat_codes' => ['SOFA-2', 'S24'],
+                ],
+            ],
+        ]);
+        $res->assertCreated();
+
+        $booking = Booking::where('booking_reference', $res->json('booking_reference'))->firstOrFail();
+        $financeOfficer = User::where('role', User::ROLE_FINANCE)->firstOrFail();
+        $gateStaff = User::where('role', User::ROLE_GATE_STAFF)->firstOrFail();
+
+        $this->actingAs($financeOfficer)
+            ->post(route('admin.bookings.confirm-payment', $booking->id))
+            ->assertRedirect();
+
+        $booking->refresh();
+        $tickets = $booking->tickets()->orderBy('id')->get();
+        $this->assertCount(2, $tickets);
+        $this->assertEquals('SOFA-2', $tickets[0]->seat_code);
+        $this->assertEquals('S24', $tickets[1]->seat_code);
+
+        // Confirmed pass page displays assigned seat numbers
+        $this->get(route('booking.confirmed', $booking->booking_reference))
+            ->assertOk()
+            ->assertSee('SOFA-2')
+            ->assertSee('S24');
+
+        // Compact signed /p/{token} pass link preserves seat codes too
+        $ticketService = app(TicketService::class);
+        $shortUrl = $ticketService->buildSignedPassUrl($booking);
+        $this->get($shortUrl)
+            ->assertOk()
+            ->assertSee('SOFA-2')
+            ->assertSee('S24');
+
+        // Gate scanner verify returns seat_code in payload
+        $sig = $ticketService->generateHmacSignature($tickets[0]);
+        $this->actingAs($gateStaff)->postJson('/staff/scan/verify', [
+            'uuid' => $tickets[0]->qr_uuid,
+            'signature' => $sig,
+        ])->assertOk()->assertJson([
+            'result' => 'GREEN_VALID',
+            'seat_code' => 'SOFA-2',
+        ]);
+    }
+}

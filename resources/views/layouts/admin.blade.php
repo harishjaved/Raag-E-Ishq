@@ -99,6 +99,20 @@
                             @endif
                         </a>
                     @endif
+
+                    <!-- Cause Donations (Visible to All Back Office Roles) -->
+                    <a href="{{ route('admin.donations') }}"
+                        class="flex items-center justify-between px-3 py-2.5 rounded-xl transition {{ request()->routeIs('admin.donations*') ? 'bg-gradient-to-r from-amber-500/20 to-transparent border-l-2 border-amber-400 text-amber-400 font-bold' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50' }}">
+                        <div class="flex items-center gap-2.5">
+                            <svg class="w-4 h-4 {{ request()->routeIs('admin.donations*') ? 'text-amber-400' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                            <span>Cause Donations</span>
+                        </div>
+                        @if (($sidebarPendingDonationsCount ?? 0) > 0)
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold text-[10px]">
+                                {{ $sidebarPendingDonationsCount }}
+                            </span>
+                        @endif
+                    </a>
                 </div>
 
                 <!-- Group 2: CRM & Allocations -->
@@ -200,7 +214,7 @@
     <!-- Main Content Area -->
     <div class="flex-grow flex flex-col min-w-0 bg-[#080c14]">
         <!-- Top Command & Status Bar -->
-        <header class="border-b border-slate-800/70 bg-[#0d121f]/90 backdrop-blur sticky top-0 z-40 px-6 py-3.5">
+        <header class="border-b border-slate-800/70 bg-[#0d121f]/90 backdrop-blur sticky top-0 z-40 px-5 sm:px-6 lg:px-10 py-3.5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <!-- Left: Breadcrumb / Section Context -->
                 <div class="flex items-center gap-2 text-xs">
@@ -214,7 +228,7 @@
                     <!-- Event Status Badge -->
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-slate-800 text-[11px] text-slate-300 shadow-sm">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span class="font-semibold">Shared Pool: 450 Seats</span>
+                        <span class="font-semibold">Shared Pool: {{ \App\Services\HallLayoutService::TOTAL_BOOKABLE_CAPACITY }} Bookable Seats</span>
                         <span class="text-slate-600">&bull;</span>
                         <span class="text-amber-400 font-mono font-bold">17 Jan, 7PM</span>
                     </div>
@@ -277,7 +291,7 @@
         @endif
 
         <!-- Main View Container -->
-        <main class="p-6 md:p-8 flex-grow">
+        <main class="p-5 sm:p-6 md:p-8 lg:p-10 flex-grow">
             @yield('content')
         </main>
     </div>

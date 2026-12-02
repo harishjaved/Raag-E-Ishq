@@ -86,5 +86,11 @@
             {{ $payments->links() }}
         </div>
     </div>
+
+    @include('admin.partials.donations-table', [
+        'donations' => $donations,
+        'title' => 'Standalone Cause Donations (UPI & UTR Verification)',
+        'subtitle' => 'Direct cause contributions from Support the Cause. Verify UTR and click Acknowledge to issue receipt.',
+    ])
 </div>
 @endsection

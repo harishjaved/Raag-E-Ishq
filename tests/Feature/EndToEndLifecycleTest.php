@@ -34,7 +34,7 @@ class EndToEndLifecycleTest extends TestCase
         $this->seed();
 
         $this->event = Event::where('slug', 'sagar-kinare-2026')->first();
-        $this->tier1 = $this->event->categories()->where('name', 'Gold')->first();
+        $this->tier1 = $this->event->categories()->where('name', 'Platinum')->first();
         $this->gateStaff = User::where('email', 'gate@joygivers.org')->first();
         $this->superAdmin = User::where('email', 'superadmin@joygivers.org')->first();
 
@@ -225,7 +225,7 @@ class EndToEndLifecycleTest extends TestCase
         $this->assertEquals('5,000.00', $metrics['gross_collections_rupees']);
         $this->assertEquals(2, $metrics['paid_tickets_issued']);
         $this->assertEquals(1, $metrics['total_checked_in']);
-        $this->assertEquals(448, $metrics['global_remaining']); // 450 - 2 = 448
+        $this->assertEquals(434, $metrics['global_remaining']); // 436 - 2 = 434
         $this->assertEquals(50.0, $metrics['showup_rate']); // 1 of 2 checked in = 50%
     }
 }

@@ -172,29 +172,85 @@ class RaagEIshqRefactorAndSecurityTest extends TestCase
             'formatted_amount' => '₹2,500',
             'amount_paise' => 250000,
         ]);
+        $this->assertStringContainsString('<svg', (string) $donateRes->json('qr_svg'));
+        $this->assertStringNotContainsString('Thank you,', (string) $donateRes->json('message'));
 
         $donationRef = $donateRes->json('donation_reference');
         $this->assertStringStartsWith('REI-DON-', $donationRef);
 
-        // Critical invariant: 0 seats deducted from any category or 450-seat global capacity
-        $this->assertEquals(450, $inventoryService->getGlobalRemainingCapacity($this->event));
-        $this->assertEquals(100, $inventoryService->getAvailableCapacity($this->gold));
-        $this->assertEquals(100, $inventoryService->getAvailableCapacity($this->silver));
-        $this->assertEquals(250, $inventoryService->getAvailableCapacity($this->bronze));
+        // Critical invariant: 0 seats deducted from any category or 436-seat bookable capacity
+        $this->assertEquals(436, $inventoryService->getGlobalRemainingCapacity($this->event));
+        $this->assertEquals(90, $inventoryService->getAvailableCapacity($this->gold));
+        $this->assertEquals(90, $inventoryService->getAvailableCapacity($this->silver));
+        $this->assertEquals(230, $inventoryService->getAvailableCapacity($this->bronze));
 
-        // Donor opens acknowledgement page & submits UTR proof
+        // Donor opens payment page while pending -> shows QR & awaiting payment (not premature thank-you)
         $this->get(route('donation.show', $donationRef))
             ->assertOk()
             ->assertSee($donationRef)
-            ->assertSee('₹2,500');
+            ->assertSee('₹2,500')
+            ->assertSee('Complete Your Cause Contribution')
+            ->assertDontSee('Thank You for Supporting Education')
+            ->assertSee('bg-[#0D141F]', false)
+            ->assertDontSee('bg-[#FAF6F0]', false)
+            ->assertDontSee('bg-[#3B0A14]', false);
 
-        $this->post(route('donation.submit-payment', $donationRef), [
+        // Submitting UTR via JSON shows thank-you payload & unlocks thank-you view
+        $this->postJson(route('donation.submit-payment', $donationRef), [
             'utr_reference' => 'UTR-DON-998877',
-        ])->assertRedirect();
+        ])->assertOk()
+            ->assertJson([
+                'status' => 'success',
+                'donation_status' => Donation::STATUS_PAYMENT_SUBMITTED,
+                'donation_reference' => $donationRef,
+            ]);
+
+        $this->get(route('donation.show', $donationRef))
+            ->assertOk()
+            ->assertSee('Thank You for Supporting Education');
 
         $donation = Donation::where('donation_reference', $donationRef)->firstOrFail();
         $this->assertEquals(Donation::STATUS_PAYMENT_SUBMITTED, $donation->status);
         $this->assertEquals('UTR-DON-998877', $donation->utr_reference);
+
+        // Donations appear across Back Office navigation, dashboard, donations desk, payments, reports, and CRM
+        $this->actingAs($this->gateStaff)->get(route('admin.donations'))->assertStatus(403);
+
+        $this->actingAs($this->eventManager)
+            ->get(route('admin.donations'))
+            ->assertOk()
+            ->assertSee($donationRef)
+            ->assertSee('Arundhati Verma')
+            ->assertSee('UTR-DON-998877');
+
+        $this->actingAs($this->eventManager)
+            ->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee($donationRef)
+            ->assertSee('Cause Donations');
+
+        $this->actingAs($this->eventManager)
+            ->get(route('admin.crm.contacts'))
+            ->assertOk()
+            ->assertSee('Arundhati Verma')
+            ->assertSee('₹2,500');
+
+        $this->actingAs($this->financeOfficer)
+            ->get(route('admin.donations'))
+            ->assertOk()
+            ->assertSee($donationRef);
+
+        $this->actingAs($this->financeOfficer)
+            ->get(route('admin.payments'))
+            ->assertOk()
+            ->assertSee($donationRef)
+            ->assertSee('Arundhati Verma');
+
+        $this->actingAs($this->financeOfficer)
+            ->get(route('admin.reports.sales'))
+            ->assertOk()
+            ->assertSee($donationRef)
+            ->assertSee('Arundhati Verma');
 
         // Admin verifies and acknowledges donation
         $this->actingAs($this->eventManager)
@@ -233,12 +289,26 @@ class RaagEIshqRefactorAndSecurityTest extends TestCase
         $this->assertEquals(300000, $booking->total_amount_paise); // 2 x ₹1,500 = ₹3,000
         $this->assertTrue($booking->hold_expires_at->greaterThan(now()->addMinutes(25)));
 
-        // Payment page shows 30-min countdown banner + UPI QR + 6 stages
+        // Payment page shows 30-min countdown banner + UPI QR + 6 stages in Nocturne Royal Navy & Gold theme
         $this->get(route('booking.payment', $booking->booking_reference))
             ->assertOk()
             ->assertSee('Your seats are held for 30 minutes while awaiting payment')
             ->assertSee('₹3,000')
-            ->assertSee('Stage 2 of 6');
+            ->assertSee('Stage 2 of 6')
+            ->assertSee('bg-[#0D141F]', false)
+            ->assertSee('bg-[#162030]', false)
+            ->assertDontSee('bg-[#FAF6F0]', false)
+            ->assertDontSee('bg-[#3B0A14]', false);
+
+        // Alphabetic phone numbers must be rejected rather than silently stripped to valid digits
+        $this->post('/register', [
+            'full_name' => 'Alpha Phone Test',
+            'email' => 'alphaphone@example.com',
+            'phone' => '9876543210abc',
+            'ticket_category_id' => $this->silver->id,
+            'quantity' => 1,
+            'privacy_consent' => '1',
+        ])->assertSessionHasErrors(['phone']);
 
         // Stage 3: Guest submits UTR payment proof
         $this->post(route('booking.submit-payment', $booking->booking_reference), [
@@ -261,6 +331,18 @@ class RaagEIshqRefactorAndSecurityTest extends TestCase
         $this->assertNotNull($booking->payment_verified_at);
         $this->assertCount(2, $booking->tickets);
 
+        $this->get(route('booking.confirmed', $booking->booking_reference))
+            ->assertOk()
+            ->assertSee('bg-[#0D141F]', false)
+            ->assertSee('bg-[#162030]', false)
+            ->assertDontSee('bg-[#FAF6F0]', false)
+            ->assertDontSee('bg-[#3B0A14]', false);
+
+        $this->get(route('tickets.resend.show'))
+            ->assertOk()
+            ->assertSee('bg-[#0D141F]', false)
+            ->assertDontSee('bg-[#FAF6F0]', false);
+
         $this->actingAs($this->eventManager)
             ->post(route('admin.bookings.resend', $booking->id))
             ->assertRedirect()
@@ -273,7 +355,8 @@ class RaagEIshqRefactorAndSecurityTest extends TestCase
         $icsRes->assertOk();
         $icsRes->assertHeader('Content-Type', 'text/calendar; charset=utf-8');
         $this->assertStringContainsString('BEGIN:VCALENDAR', $icsRes->getContent());
-        $this->assertStringContainsString('Raag-E-Ishq Featuring Kuldeep Sagar', $icsRes->getContent());
+        $this->assertStringContainsString('Raag-E-Ishq Live Concert | Joygivers', $icsRes->getContent());
+        $this->assertStringNotContainsString('Kuldeep', $icsRes->getContent());
     }
 
     public function test_offline_booking_entry_prevents_oversell_and_exports_utr_in_reconciliation_csv(): void
@@ -298,9 +381,9 @@ class RaagEIshqRefactorAndSecurityTest extends TestCase
         $this->assertTrue($offlineBooking->isConfirmed());
         $this->assertCount(4, $offlineBooking->tickets);
 
-        // Remaining Gold seats dropped from 100 to 96
+        // Remaining Gold seats dropped from 90 to 86
         $inventoryService = app(InventoryService::class);
-        $this->assertEquals(96, $inventoryService->getAvailableCapacity($this->gold));
+        $this->assertEquals(86, $inventoryService->getAvailableCapacity($this->gold));
 
         // 2. Oversell prevention when remaining capacity drops below requested offline quantity
         $this->silver->update(['capacity' => 2]);

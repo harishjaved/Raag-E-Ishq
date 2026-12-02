@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Booking;
+use App\Models\Donation;
 use App\Models\TicketCategory;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
@@ -23,13 +24,21 @@ class AppServiceProvider extends ServiceProvider
         }
 
         // Auto-initialize and upgrade managed PostgreSQL schema on cold serverless requests
-        if (config('database.default') === 'pgsql' && !app()->runningInConsole() && !file_exists('/tmp/.pg_schema_v2_ready')) {
+        if (config('database.default') === 'pgsql' && !app()->runningInConsole() && !file_exists('/tmp/.pg_schema_v5_seats_ready')) {
             try {
+                $missingFourTiers = Schema::hasTable('ticket_categories')
+                    && !TicketCategory::where('name', 'Platinum')->exists();
+                $missingSeatSchema = !Schema::hasTable('hall_seats')
+                    || !Schema::hasColumn('tickets', 'seat_code')
+                    || !Schema::hasColumn('booking_items', 'seat_codes');
+
                 if (
                     !Schema::hasTable('events')
                     || !Schema::hasTable('donations')
                     || !Schema::hasColumn('users', 'two_factor_secret')
                     || !Schema::hasColumn('bookings', 'utr_reference')
+                    || $missingFourTiers
+                    || $missingSeatSchema
                 ) {
                     \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
                 }
@@ -40,13 +49,15 @@ class AppServiceProvider extends ServiceProvider
                         \App\Models\Event::count() === 0
                         || \App\Models\User::count() === 0
                         || TicketCategory::where('name', 'Tier 1')->exists()
+                        || !TicketCategory::where('name', 'Platinum')->exists()
+                        || (Schema::hasTable('hall_seats') && \App\Models\HallSeat::count() === 0)
                     )
                 ) {
                     \Illuminate\Support\Facades\Artisan::call('db:seed', ['--force' => true]);
                 }
 
                 if (is_dir('/tmp')) {
-                    @file_put_contents('/tmp/.pg_schema_v2_ready', '1');
+                    @file_put_contents('/tmp/.pg_schema_v5_seats_ready', '1');
                 }
             } catch (\Throwable $e) {
                 \Illuminate\Support\Facades\Log::error('PostgreSQL auto-bootstrap failed: ' . $e->getMessage());
@@ -81,10 +92,16 @@ class AppServiceProvider extends ServiceProvider
                     ])
                     ->count();
 
+                $pendingDonationsCount = Donation::whereIn('status', [
+                    Donation::STATUS_PENDING_PAYMENT,
+                    Donation::STATUS_PAYMENT_SUBMITTED,
+                ])->count();
+
                 $view->with([
                     'sidebarPendingCount' => (int) ($statusAgg->pending_count ?? 0),
                     'sidebarInProcessCount' => (int) ($statusAgg->payment_submitted_count ?? 0),
                     'sidebarNeedsDispatchCount' => $needsDispatchCount,
+                    'sidebarPendingDonationsCount' => $pendingDonationsCount,
                 ]);
             } catch (\Throwable $e) {
                 // Skip if database has not finished migrating yet

@@ -28,7 +28,7 @@ class Phase2RegistrationAndConcurrencyTest extends TestCase
         $this->seed();
 
         $this->event = Event::where('slug', 'sagar-kinare-2026')->first();
-        $this->tier1 = $this->event->categories()->where('name', 'Gold')->first();
+        $this->tier1 = $this->event->categories()->where('name', 'Platinum')->first();
         $this->tier2 = $this->event->categories()->where('name', 'Silver')->first();
         $this->tier3 = $this->event->categories()->where('name', 'Bronze')->first();
     }
@@ -39,10 +39,12 @@ class Phase2RegistrationAndConcurrencyTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Raag-E-Ishq');
         $response->assertSee('Chavara Hall');
+        $response->assertSee('Platinum');
         $response->assertSee('Gold');
         $response->assertSee('Silver');
         $response->assertSee('Bronze');
         $response->assertSee('₹2,500');
+        $response->assertSee('₹2,000');
         $response->assertSee('₹1,500');
         $response->assertSee('₹1,000');
         $response->assertDontSee('450 seats available');
@@ -189,7 +191,7 @@ class Phase2RegistrationAndConcurrencyTest extends TestCase
         ]);
 
         $initialAvailable = $inventoryService->getAvailableCapacity($this->tier1);
-        $this->assertEquals(95, $initialAvailable); // 100 - 5 = 95
+        $this->assertEquals(21, $initialAvailable); // 26 - 5 = 21
 
         // Fast-forward hold expiration past 10 minutes
         $hold = $booking->inventoryHolds->first();
@@ -208,8 +210,8 @@ class Phase2RegistrationAndConcurrencyTest extends TestCase
         $booking->refresh();
         $this->assertEquals(Booking::STATUS_HOLD_EXPIRED, $booking->status);
 
-        // Available capacity must be restored back to 100
+        // Available capacity must be restored back to 26
         $restoredAvailable = $inventoryService->getAvailableCapacity($this->tier1);
-        $this->assertEquals(100, $restoredAvailable);
+        $this->assertEquals(26, $restoredAvailable);
     }
 }

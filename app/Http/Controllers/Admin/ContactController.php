@@ -11,9 +11,13 @@ class ContactController extends Controller
 {
     public function index(Request $request): View
     {
-        $query = Contact::withCount(['bookings', 'bookings as confirmed_bookings_count' => function ($q) {
-            $q->where('status', 'CONFIRMED');
-        }]);
+        $query = Contact::withCount([
+            'bookings',
+            'bookings as confirmed_bookings_count' => function ($q) {
+                $q->where('status', 'CONFIRMED');
+            },
+            'donations',
+        ])->withSum('donations', 'amount_paise');
 
         $search = trim((string) $request->query('search', ''));
         if ($search !== '') {

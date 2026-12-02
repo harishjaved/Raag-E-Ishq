@@ -106,12 +106,15 @@
                 </thead>
                 <tbody class="divide-y divide-slate-800/60">
                     @forelse ($settlements as $row)
-                        @php $item = $row->items->first(); $payment = $row->paymentAttempts->where('status', 'CAPTURED')->first(); @endphp
+                        @php
+                            $summaryLabel = $row->items->map(fn ($bi) => ($bi->category?->name ?? 'General') . ' × ' . $bi->quantity)->implode(', ') ?: 'General × 1';
+                            $payment = $row->paymentAttempts->where('status', 'CAPTURED')->first();
+                        @endphp
                         <tr>
                             <td class="py-3 px-3 font-mono font-bold text-amber-400">
                                 <a href="{{ route('admin.bookings.show', $row->id) }}" class="hover:underline">{{ $row->booking_reference }}</a>
                             </td>
-                            <td class="py-3 px-3 text-slate-300">{{ $item?->category?->name ?? 'General' }} &times; {{ $item?->quantity ?? 1 }}</td>
+                            <td class="py-3 px-3 text-slate-300">{{ $summaryLabel }}</td>
                             <td class="py-3 px-3 text-slate-400 font-mono text-[11px]">{{ $row->payment_channel ?? ($row->is_offline_booking ? 'OFFLINE' : 'ONLINE') }}</td>
                             <td class="py-3 px-3 font-mono text-sky-300">{{ $row->utr_reference ?: ($payment?->provider_payment_id ?? 'N/A') }}</td>
                             <td class="py-3 px-3 text-right font-mono font-bold text-emerald-400">{{ $row->formatted_total }}</td>
@@ -124,5 +127,12 @@
         </div>
         <div>{{ $settlements->links() }}</div>
     </div>
+
+    <!-- Standalone Cause Donations Ledger -->
+    @include('admin.partials.donations-table', [
+        'donations' => $donations,
+        'title' => 'Standalone Cause Donations (Support the Cause)',
+        'subtitle' => 'Direct cause contributions recorded separately from ticket inventory with UTR acknowledgement status.',
+    ])
 </div>
 @endsection

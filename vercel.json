@@ -1,29 +1,30 @@
 {
   "version": 2,
   "framework": null,
+  "buildCommand": "npm run build",
   "outputDirectory": "public",
   "regions": ["sin1"],
   "functions": {
-    "api/index.php": {
-      "runtime": "vercel-php@0.7.3"
+    "api/index.js": {
+      "includeFiles": "{app/**,bootstrap/**,config/**,database/**,joygivers-website/**,public/**,resources/**,routes/**,vendor/**,runtime-php/**,composer.json}",
+      "excludeFiles": "{node_modules/**,tests/**,database/database.sqlite,storage/**,joygivers-website/.vercel/**}",
+      "maxDuration": 30
     }
   },
   "routes": [
     {
-      "src": "/(build|css|js|images|fonts)/(.*)",
-      "dest": "/public/$1/$2"
+      "src": "/(build|css|js|images|videos|fonts)/(.*)",
+      "dest": "/$1/$2",
+      "check": true
     },
     {
-      "src": "/favicon.ico",
-      "dest": "/public/favicon.ico"
-    },
-    {
-      "src": "/robots.txt",
-      "dest": "/public/robots.txt"
+      "src": "/(favicon\\.ico|robots\\.txt)",
+      "dest": "/$1",
+      "check": true
     },
     {
       "src": "/(.*)",
-      "dest": "/api/index.php"
+      "dest": "/api/index.js"
     }
   ],
   "env": {

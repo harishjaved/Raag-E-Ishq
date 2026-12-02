@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Models\Event;
 use App\Models\EventSetting;
+use App\Services\HallLayoutService;
 use App\Services\InventoryService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -12,7 +13,7 @@ use Illuminate\View\View;
 
 class EventController extends Controller
 {
-    public function show(Request $request, InventoryService $inventoryService): View
+    public function show(Request $request, InventoryService $inventoryService, HallLayoutService $hallLayoutService): View
     {
         $inventoryService->releaseExpiredHolds();
 
@@ -30,11 +31,13 @@ class EventController extends Controller
             return $category;
         });
 
+        $seatMap = $hallLayoutService->getPublicSeatMap($event, $categoriesWithAvailability);
         $holdMinutes = max(1, (int) EventSetting::get('hold_duration_minutes', 30));
 
         return view('public.event', [
             'event' => $event,
             'categories' => $categoriesWithAvailability,
+            'seatMap' => $seatMap,
             'holdMinutes' => $holdMinutes,
             'utmParams' => [
                 'utm_source' => $request->query('utm_source'),
@@ -58,9 +61,9 @@ class EventController extends Controller
             'DTSTAMP:' . gmdate('Ymd\THis\Z'),
             'DTSTART:20270117T133000Z',
             'DTEND:20270117T163000Z',
-            'SUMMARY:Raag-E-Ishq Featuring Kuldeep Sagar | Joygivers',
+            'SUMMARY:Raag-E-Ishq Live Concert | Joygivers',
             'LOCATION:Chavara Cultural Centre (Chavara Hall), Near South Railway Station, Kochi, Kerala',
-            'DESCRIPTION:An evening celebrating timeless Hindi melodies with a live orchestra, in support of girls\' education by Joygivers. Gates open 6:15 PM IST; programme starts 7:00 PM IST.',
+            'DESCRIPTION:An evening celebrating timeless Hindi melodies with a live orchestra, in aid of supporting education by JoyGivers. Gates open 6:15 PM IST; programme starts 7:00 PM IST.',
             'STATUS:CONFIRMED',
             'END:VEVENT',
             'END:VCALENDAR',

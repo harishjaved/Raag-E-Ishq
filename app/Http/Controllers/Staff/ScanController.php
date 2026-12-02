@@ -41,6 +41,7 @@ class ScanController extends Controller
             'message' => $result['message'],
             'attendee_name' => $result['ticket']?->attendee_name,
             'category' => $result['ticket']?->category?->name,
+            'seat_code' => $result['ticket']?->seat_code,
             'ticket_number' => $result['ticket']?->ticket_number,
             'checked_in_at' => $result['checkin']?->checked_in_at?->format('H:i:s d M Y'),
         ];
@@ -68,6 +69,7 @@ class ScanController extends Controller
             'message' => $result['message'],
             'attendee_name' => $result['ticket']?->attendee_name,
             'category' => $result['ticket']?->category?->name,
+            'seat_code' => $result['ticket']?->seat_code,
             'ticket_number' => $result['ticket']?->ticket_number,
             'checked_in_at' => $result['checkin']?->checked_in_at?->format('H:i:s d M Y'),
         ];

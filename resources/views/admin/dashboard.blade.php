@@ -44,7 +44,7 @@
             @endphp
             <div class="text-[11px] text-slate-400 space-y-1.5 pt-2 border-t border-slate-800/60">
                 <div class="flex justify-between items-center">
-                    <span>Full-Capacity Target (450):</span>
+                    <span>Full-Capacity Target ({{ $metrics['total_capacity'] }}):</span>
                     <span class="text-slate-200 font-mono font-bold">₹{{ $metrics['target_full_capacity_rupees'] }}</span>
                 </div>
                 <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
@@ -61,7 +61,7 @@
         <div class="p-6 rounded-2xl bg-[#0e1424] border border-slate-800/80 space-y-3">
             <div class="flex items-center justify-between">
                 <div class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">Cause Donations (No Seat)</div>
-                <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-bold">SEPARATE</span>
+                <a href="{{ route('admin.donations') }}" class="px-2 py-0.5 rounded bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 text-[10px] font-bold transition">VIEW ALL &rarr;</a>
             </div>
             <div>
                 <div class="text-3xl font-extrabold text-emerald-400 font-mono">₹{{ $metrics['combined_donations_rupees'] }}</div>
@@ -121,7 +121,7 @@
             </div>
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <div class="text-2xl font-extrabold text-emerald-400 font-mono">{{ $metrics['global_remaining'] }} <span class="text-xs text-slate-500">/450</span></div>
+                    <div class="text-2xl font-extrabold text-emerald-400 font-mono">{{ $metrics['global_remaining'] }} <span class="text-xs text-slate-500">/{{ $metrics['total_capacity'] }}</span></div>
                     <div class="text-[10px] text-slate-400">Available Seats</div>
                 </div>
                 <div>
@@ -176,7 +176,7 @@
                 <div class="space-y-1">
                     <div class="text-[10px] uppercase font-bold tracking-widest text-purple-400">Sponsor &amp; VIP Pool</div>
                     <div class="text-sm font-bold text-slate-100 group-hover:text-purple-300 transition">Comps &amp; Sponsor Allocations</div>
-                    <div class="text-xs text-slate-400">Manage non-paid sponsor/VIP allocations in the 450-seat pool</div>
+                    <div class="text-xs text-slate-400">Manage non-paid sponsor/VIP allocations in the {{ $metrics['total_capacity'] }}-seat bookable pool</div>
                 </div>
                 <div class="w-9 h-9 rounded-lg bg-slate-800 text-slate-300 group-hover:bg-purple-500 group-hover:text-slate-950 flex items-center justify-center transition flex-shrink-0">&rarr;</div>
             </a>
@@ -187,8 +187,8 @@
     <div class="p-6 rounded-2xl bg-[#0e1424] border border-slate-800/80 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-800/60">
             <div>
-                <h2 class="text-lg font-bold text-slate-100 font-serif-display">Seat Categories &amp; Revenue Breakdown (Gold / Silver / Bronze)</h2>
-                <p class="text-xs text-slate-400">Live capacity, paid tickets, active 30m holds, comps/sponsors, and verified collections across 450 seats.</p>
+                <h2 class="text-lg font-bold text-slate-100 font-serif-display">Seat Categories &amp; Revenue Breakdown (Platinum / Gold / Silver / Bronze)</h2>
+                <p class="text-xs text-slate-400">Live capacity, paid tickets, active 30m holds, comps/sponsors, and verified collections across {{ $metrics['total_capacity'] }} bookable seats.</p>
             </div>
             <span class="text-xs text-slate-400 font-mono">Target Capacity Revenue: ₹{{ $metrics['target_full_capacity_rupees'] }}</span>
         </div>
@@ -265,6 +265,13 @@
             </table>
         </div>
     </div>
+
+    <!-- Recent Standalone Cause Donations -->
+    @include('admin.partials.donations-table', [
+        'donations' => $recentDonations,
+        'title' => 'Recent Cause Donations (Support the Cause)',
+        'subtitle' => 'Latest standalone contributions submitted without taking hall seating.',
+    ])
 
     <!-- Campaign & Attribution Intelligence -->
     @if (!empty($metrics['campaign_attribution']) && count($metrics['campaign_attribution']) > 0)

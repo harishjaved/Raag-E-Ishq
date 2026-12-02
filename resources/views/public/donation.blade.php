@@ -3,68 +3,100 @@
 @section('title', 'Contribution Acknowledgement — Joygivers Cause')
 
 @section('content')
-<div class="max-w-2xl mx-auto px-4 py-10 space-y-6">
-    <div class="relative p-6 sm:p-8 rounded-xl bg-[#3B0A14] text-[#FAF6F0] border border-[#D4AF37]/50 text-center space-y-3">
+@php
+    $isPaidOrSubmitted = in_array($donation->status, ['PAYMENT_SUBMITTED', 'ACKNOWLEDGED'], true);
+@endphp
+<div class="bg-[#0D141F] bg-[radial-gradient(ellipse_90%_55%_at_50%_-5%,rgba(37,99,235,0.28),transparent_68%),radial-gradient(circle_at_85%_85%,rgba(29,78,216,0.16),transparent_55%)] text-[#F5F3EE] py-10 sm:py-14 lg:py-16 px-5 sm:px-8 lg:px-10">
+<div class="max-w-2xl mx-auto space-y-6">
+    <div class="relative p-6 sm:p-8 rounded-xl bg-[#162030] bg-gradient-to-br from-[#0F2752] via-[#13294B] to-[#162030] text-[#F5F3EE] border border-[#D4AF37]/50 shadow-lg shadow-blue-950/40 text-center space-y-3.5">
         <a href="{{ route('home') }}"
             aria-label="Close acknowledgement and return to main page"
             title="Return to Main Page"
-            class="no-print absolute top-4 right-4 w-9 h-9 rounded-full bg-[#24050B] hover:bg-[#D4AF37] text-[#FAF6F0] hover:text-[#231715] border border-[#D4AF37]/40 flex items-center justify-center transition">
+            class="no-print absolute top-4 right-4 w-9 h-9 rounded-full bg-[#0D141F] hover:bg-[#D4AF37] text-[#F5F3EE] hover:text-[#0B0D10] border border-[#D4AF37]/40 flex items-center justify-center transition">
             &times;
         </a>
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#E5C158] text-[11px] font-semibold uppercase tracking-wider">
-            <span>{{ $donation->status === 'ACKNOWLEDGED' ? 'Contribution Acknowledged' : ($donation->status === 'PAYMENT_SUBMITTED' ? 'UTR Received — Verifying' : 'Contribution Registered') }}</span>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#111927] border border-[#D4AF37]/40 text-[#E2B96F] text-[11px] font-semibold uppercase tracking-wider">
+            <span>{{ $donation->status === 'ACKNOWLEDGED' ? 'Payment Verified & Contribution Acknowledged' : ($donation->status === 'PAYMENT_SUBMITTED' ? 'Payment Reference Received — Thank You' : 'Awaiting UPI Payment') }}</span>
         </div>
-        <h1 class="font-serif-display text-3xl font-semibold text-[#FAF6F0]">Thank You for Supporting Girls’ Education</h1>
-        <p class="text-xs text-[#E8DFD3] max-w-md mx-auto">
-            Your standalone contribution goes directly towards Joygivers educational initiatives without deducting any hall seating.
+        <h1 class="font-serif-display text-3xl font-semibold text-[#F5F3EE] leading-[1.36]">
+            {{ $isPaidOrSubmitted ? 'Thank You for Supporting Education' : 'Complete Your Cause Contribution' }}
+        </h1>
+        <p class="text-xs text-[#9BA3B0] max-w-md mx-auto pt-0.5 leading-relaxed">
+            @if ($isPaidOrSubmitted)
+                Your standalone contribution goes directly towards Joygivers educational initiatives without deducting any hall seating.
+            @else
+                Scan the UPI QR code below or transfer to our UPI ID, then submit your 12-digit UTR reference to receive your thank-you acknowledgement.
+            @endif
         </p>
-        <div class="pt-1 text-xs text-[#E5C158] font-mono">
+        <div class="pt-1 text-xs text-[#E2B96F] font-mono">
             Donation Reference: <strong>{{ $donation->donation_reference }}</strong>
         </div>
     </div>
 
-    <div class="p-6 sm:p-7 rounded-xl bg-white border border-[#D4AF37]/40 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#EBE0D0]">
+    <div class="p-6 sm:p-7 rounded-xl bg-[#162030] border border-white/[0.1] space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/[0.08]">
             <div>
-                <div class="text-[11px] uppercase tracking-wider text-[#7A5C2E] font-semibold">Donor Details</div>
-                <div class="text-base font-semibold text-[#3B0A14]">{{ $donation->contact->full_name }}</div>
-                <div class="text-xs text-[#5A4640]">{{ $donation->contact->phone }} &bull; {{ $donation->contact->email }}</div>
+                <div class="text-[11px] uppercase tracking-wider text-[#E2B96F] font-semibold">Donor Details</div>
+                <div class="text-base font-semibold text-[#F5F3EE]">{{ $donation->contact->full_name }}</div>
+                <div class="text-xs text-[#9BA3B0]">{{ $donation->contact->phone }} &bull; {{ $donation->contact->email }}</div>
             </div>
             <div class="text-right">
-                <div class="text-[11px] uppercase tracking-wider text-[#7A5C2E] font-semibold">Amount</div>
-                <div class="text-2xl font-serif-display font-semibold text-[#3B0A14]">{{ $donation->formatted_amount }}</div>
+                <div class="text-[11px] uppercase tracking-wider text-[#E2B96F] font-semibold">Amount</div>
+                <div class="text-2xl font-serif-display font-semibold text-[#E2B96F]">{{ $donation->formatted_amount }}</div>
             </div>
         </div>
 
         @if ($donation->status !== 'ACKNOWLEDGED')
-            <div class="p-4 rounded-lg bg-[#FAF6F0] border border-[#E3D8C8] space-y-3 text-xs">
-                <div class="font-semibold text-[#3B0A14]">Complete UPI Transfer &amp; Submit Reference</div>
-                <p class="text-[#5A4640]">UPI ID: <strong class="font-mono text-[#3B0A14]">{{ $upiVpa }}</strong></p>
-                <div class="flex flex-wrap gap-2">
-                    <a href="{{ $upiUri }}" class="btn-antique-gold px-4 py-2 rounded-lg text-xs font-semibold">Pay via UPI App</a>
+            <div class="p-5 rounded-xl bg-[#111927] border border-white/[0.08] space-y-4 text-xs">
+                <div class="grid sm:grid-cols-12 gap-5 items-center">
+                    <div class="sm:col-span-5 text-center space-y-2">
+                        <div class="inline-block p-2.5 bg-white rounded-lg border border-[#D4AF37]/45 shadow-sm max-w-[180px] [&>svg]:w-full [&>svg]:h-auto">
+                            {!! $qrSvg !!}
+                        </div>
+                        <div class="text-[10px] uppercase tracking-wider text-[#E2B96F] font-semibold">Scan with Any UPI App</div>
+                    </div>
+                    <div class="sm:col-span-7 space-y-3">
+                        <div class="font-semibold text-[#F5F3EE] text-sm">Complete UPI Transfer &amp; Submit Reference</div>
+                        <p class="text-[#9BA3B0]">UPI ID: <strong class="font-mono text-[#F5F3EE]">{{ $upiVpa }}</strong> ({{ $upiPayee }})</p>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="{{ $upiUri }}" class="btn-antique-gold px-4 py-2 rounded-lg text-xs font-semibold">Open UPI App on Mobile &rarr;</a>
+                        </div>
+                    </div>
                 </div>
-                <form action="{{ route('donation.submit-payment', $donation->donation_reference) }}" method="POST" class="flex flex-wrap gap-2 pt-2">
+
+                @if ($donation->status === 'PAYMENT_SUBMITTED')
+                    <div class="p-3 rounded-lg bg-[#162030] border border-[#D4AF37]/45 text-xs text-[#F5F3EE]">
+                        Payment UTR <span class="font-mono font-semibold text-[#E2B96F]">{{ $donation->utr_reference }}</span> recorded — thank you! Our desk will issue final verification shortly.
+                    </div>
+                @endif
+
+                <form action="{{ route('donation.submit-payment', $donation->donation_reference) }}" method="POST" class="flex flex-wrap gap-2 pt-2 border-t border-white/[0.08]">
                     @csrf
                     <input type="text" name="utr_reference" value="{{ $donation->utr_reference }}" required placeholder="Enter 12-digit UTR / UPI Ref"
-                        class="flex-grow min-w-[200px] px-3 py-2 rounded-lg bg-white border border-[#D4AF37]/50 text-xs font-mono text-[#231715]">
-                    <button type="submit" class="btn-deep-burgundy px-4 py-2 rounded-lg text-xs font-semibold">
-                        Submit UTR Reference
+                        class="w-full sm:w-auto sm:flex-grow sm:min-w-[200px] px-3 py-2 rounded-lg bg-[#1C283B] border border-white/[0.14] text-xs font-mono text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
+                    <button type="submit" class="btn-obsidian-outline px-4 py-2 rounded-lg text-xs font-semibold">
+                        {{ $donation->status === 'PAYMENT_SUBMITTED' ? 'Update UTR Reference' : 'Confirm Payment & Submit UTR' }}
                     </button>
                 </form>
             </div>
         @else
-            <div class="p-4 rounded-lg bg-[#FAF6F0] border border-[#D4AF37]/50 text-xs text-[#3B0A14]">
+            <div class="p-4 rounded-lg bg-[#111927] border border-[#D4AF37]/45 text-xs text-[#F5F3EE]">
                 Official Acknowledgement confirmed on {{ $donation->acknowledged_at?->format('d M Y, h:i A') }}
                 @if ($donation->utr_reference)
-                    &bull; UTR: <span class="font-mono font-semibold">{{ $donation->utr_reference }}</span>
+                    &bull; UTR: <span class="font-mono font-semibold text-[#E2B96F]">{{ $donation->utr_reference }}</span>
                 @endif
             </div>
         @endif
 
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2 no-print">
-            <button onclick="window.print()" class="btn-deep-burgundy px-4 py-2 rounded-lg text-xs font-semibold">Print Acknowledgement</button>
-            <a href="{{ route('home') }}" class="text-xs font-semibold text-[#7A5C2E] hover:underline">&larr; Return to Main Page</a>
+            @if ($isPaidOrSubmitted)
+                <button onclick="window.print()" class="btn-obsidian-outline px-4 py-2 rounded-lg text-xs font-semibold">Print Acknowledgement</button>
+            @else
+                <span class="text-[11px] text-[#9BA3B0]">Submit UTR above to unlock printable receipt</span>
+            @endif
+            <a href="{{ route('home') }}" class="text-xs font-semibold text-[#E2B96F] hover:underline">&larr; Return to Main Page</a>
         </div>
     </div>
+</div>
 </div>
 @endsection

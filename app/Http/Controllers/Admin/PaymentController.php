@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\Booking;
+use App\Models\Donation;
 use App\Models\PaymentAttempt;
 use App\Services\InventoryService;
 use Illuminate\Http\RedirectResponse;
@@ -25,8 +26,19 @@ class PaymentController extends Controller
 
         $payments = $query->paginate(20)->withQueryString();
 
+        $donationsQuery = Donation::with('contact')->latest('id');
+        if ($status === 'CAPTURED') {
+            $donationsQuery->where('status', Donation::STATUS_ACKNOWLEDGED);
+        } elseif ($status === 'AWAITING_PAYMENT') {
+            $donationsQuery->whereIn('status', [Donation::STATUS_PENDING_PAYMENT, Donation::STATUS_PAYMENT_SUBMITTED]);
+        } elseif (in_array($status, ['EXPIRED', 'RECONCILIATION_REQUIRED'], true)) {
+            $donationsQuery->whereRaw('1 = 0');
+        }
+        $donations = $donationsQuery->limit(25)->get();
+
         return view('admin.payments.index', [
             'payments' => $payments,
+            'donations' => $donations,
             'currentStatus' => $status,
         ]);
     }

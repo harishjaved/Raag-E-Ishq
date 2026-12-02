@@ -31,6 +31,7 @@ class Phase1FoundationTest extends TestCase
             'jobs',
             'events',
             'ticket_categories',
+            'hall_seats',
             'contacts',
             'bookings',
             'booking_items',
@@ -56,28 +57,32 @@ class Phase1FoundationTest extends TestCase
     {
         $event = Event::where('slug', 'sagar-kinare-2026')->first();
         $this->assertNotNull($event);
-        $this->assertEquals(450, $event->total_capacity);
+        $this->assertEquals(436, $event->total_capacity);
         $this->assertFalse($event->is_published);
         $this->assertFalse($event->live_payments_enabled);
 
         $categories = $event->categories;
-        $this->assertCount(3, $categories);
+        $this->assertCount(4, $categories);
 
+        $platinum = $categories->firstWhere('name', 'Platinum');
         $gold = $categories->firstWhere('name', 'Gold');
         $silver = $categories->firstWhere('name', 'Silver');
         $bronze = $categories->firstWhere('name', 'Bronze');
 
-        $this->assertEquals(250000, $gold->price_paise);
-        $this->assertEquals(100, $gold->capacity);
+        $this->assertEquals(250000, $platinum->price_paise);
+        $this->assertEquals(26, $platinum->capacity);
+
+        $this->assertEquals(200000, $gold->price_paise);
+        $this->assertEquals(90, $gold->capacity);
 
         $this->assertEquals(150000, $silver->price_paise);
-        $this->assertEquals(100, $silver->capacity);
+        $this->assertEquals(90, $silver->capacity);
 
         $this->assertEquals(100000, $bronze->price_paise);
-        $this->assertEquals(250, $bronze->capacity);
+        $this->assertEquals(230, $bronze->capacity);
 
-        // Sum of tier capacities MUST equal 450
-        $this->assertEquals(450, $categories->sum('capacity'));
+        // Sum of bookable tier capacities MUST equal 436 (460 physical seats minus 24 pre-reserved)
+        $this->assertEquals(436, $categories->sum('capacity'));
     }
 
     public function test_rbac_users_and_role_permissions(): void

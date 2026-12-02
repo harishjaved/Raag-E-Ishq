@@ -34,6 +34,7 @@
                     <th class="py-3 px-3">Opt-in (Updates)</th>
                     <th class="py-3 px-3">Campaign Source</th>
                     <th class="py-3 px-3">Total Orders</th>
+                    <th class="py-3 px-3">Cause Donations</th>
                     <th class="py-3 px-3 text-right">Confirmed Tickets</th>
                 </tr>
             </thead>
@@ -66,11 +67,21 @@
                         </td>
                         <td class="py-3.5 px-3 text-slate-400 font-mono text-[11px]">{{ $contact->utm_source ?? 'Direct' }}</td>
                         <td class="py-3.5 px-3 font-semibold text-slate-200">{{ $contact->bookings_count }}</td>
+                        <td class="py-3.5 px-3">
+                            @if (($contact->donations_count ?? 0) > 0)
+                                <a href="{{ route('admin.donations', ['search' => $contact->email]) }}"
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 text-[10px] font-bold hover:border-emerald-400">
+                                    <span>{{ $contact->donations_count }} &bull; ₹{{ number_format(((int) ($contact->donations_sum_amount_paise ?? 0)) / 100, 0) }}</span>
+                                </a>
+                            @else
+                                <span class="text-slate-600 text-[11px]">—</span>
+                            @endif
+                        </td>
                         <td class="py-3.5 px-3 text-right font-bold font-mono text-emerald-400 text-sm">{{ $contact->confirmed_bookings_count }}</td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="py-10 text-center text-slate-500">No CRM registrants found.</td>
+                        <td colspan="7" class="py-10 text-center text-slate-500">No CRM registrants found.</td>
                     </tr>
                 @endforelse
             </tbody>

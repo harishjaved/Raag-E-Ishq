@@ -18,6 +18,7 @@ class Ticket extends Model
         'booking_item_id',
         'ticket_category_id',
         'ticket_number',
+        'seat_code',
         'qr_uuid',
         'qr_nonce',
         'attendee_name',

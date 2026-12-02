@@ -4,5 +4,11 @@ node_modules
 tests
 tests-coverage
 .env
+.env.*
 phpunit.xml
 README.md
+CLIENT_REQUIREMENTS_CHECKLIST.md
+database/database.sqlite
+storage/logs/*
+storage/framework/views/*
+joygivers-website/.vercel

@@ -1,9 +1,12 @@
 <?php
 
-// Ensure HTTPS is strictly recognized in Vercel serverless environment
+// Ensure HTTPS and root SCRIPT_NAME are strictly recognized in Vercel serverless environment
 $_SERVER['HTTPS'] = 'on';
 $_SERVER['SERVER_PORT'] = 443;
 $_SERVER['HTTP_X_FORWARDED_PROTO'] = 'https';
+$_SERVER['SCRIPT_NAME'] = '/index.php';
+$_SERVER['PHP_SELF'] = '/index.php';
+$_SERVER['DOCUMENT_ROOT'] = __DIR__ . '/../public';
 
 // Vercel Serverless Function entry point for Laravel
 // Create writable directories in /tmp since Vercel's root filesystem is read-only

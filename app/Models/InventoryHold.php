@@ -15,6 +15,7 @@ class InventoryHold extends Model
         'booking_id',
         'ticket_category_id',
         'quantity',
+        'seat_codes',
         'expires_at',
         'status',
     ];
@@ -23,6 +24,7 @@ class InventoryHold extends Model
     {
         return [
             'quantity' => 'integer',
+            'seat_codes' => 'array',
             'expires_at' => 'datetime',
         ];
     }

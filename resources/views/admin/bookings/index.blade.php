@@ -33,7 +33,7 @@
         <div class="flex items-center justify-between border-b border-slate-800 pb-3">
             <div>
                 <h2 class="text-sm font-bold text-amber-300 uppercase tracking-wider">Manual Offline / Cash / VIP Booking Entry</h2>
-                <p class="text-xs text-slate-400">Deducts directly from live Gold, Silver, or Bronze seat inventory and can issue QR Entry Passes immediately.</p>
+                <p class="text-xs text-slate-400">Deducts directly from live Platinum, Gold, Silver, or Bronze seat inventory and can issue QR Entry Passes immediately.</p>
             </div>
             <button type="button" onclick="document.getElementById('offlineBookingPanel').classList.add('hidden')" class="text-xs text-slate-400 hover:text-slate-200">&times; Close</button>
         </div>
@@ -51,7 +51,8 @@
             </div>
             <div class="space-y-1">
                 <label class="font-semibold text-slate-300">10-Digit WhatsApp *</label>
-                <input type="tel" name="phone" required maxlength="10" pattern="[0-9]{10}" placeholder="9876543210"
+                <input type="tel" name="phone" required maxlength="10" pattern="[0-9]{10}" inputmode="numeric" autocomplete="tel-national"
+                    oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" placeholder="9876543210"
                     class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-100 font-mono focus:outline-none focus:border-amber-400">
             </div>
             <div class="space-y-1">
@@ -342,13 +343,21 @@
                             @foreach ($booking->items as $item)
                                 @php
                                     $cNameLower = strtolower($item->category->name);
+                                    $isPlatinum = str_contains($cNameLower, 'platinum');
                                     $isGold = str_contains($cNameLower, 'gold') || str_contains($cNameLower, 'tier 1');
                                     $isSilver = str_contains($cNameLower, 'silver') || str_contains($cNameLower, 'tier 2');
                                 @endphp
-                                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold {{ $isGold ? 'bg-amber-500/10 border-amber-500/30 text-amber-400' : ($isSilver ? 'bg-slate-700/40 border-slate-500/40 text-slate-200' : 'bg-amber-900/20 border-amber-700/40 text-amber-300') }}">
-                                    <span>{{ $item->category->name }}</span>
-                                    <span class="text-slate-500">&bull;</span>
-                                    <span>{{ $item->quantity }} {{ $item->quantity === 1 ? 'Seat' : 'Seats' }}</span>
+                                <div class="space-y-1 mb-1 last:mb-0">
+                                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold {{ $isPlatinum ? 'bg-slate-200/15 border-slate-300/40 text-slate-100' : ($isGold ? 'bg-amber-500/10 border-amber-500/30 text-amber-400' : ($isSilver ? 'bg-slate-700/40 border-slate-500/40 text-slate-200' : 'bg-amber-900/20 border-amber-700/40 text-amber-300')) }}">
+                                        <span>{{ $item->category->name }}</span>
+                                        <span class="text-slate-500">&bull;</span>
+                                        <span>{{ $item->quantity }} {{ $item->quantity === 1 ? 'Seat' : 'Seats' }}</span>
+                                    </div>
+                                    @if (is_array($item->seat_codes) && !empty($item->seat_codes))
+                                        <div class="font-mono text-[10px] text-amber-300 font-semibold">
+                                            Seats: {{ implode(', ', $item->seat_codes) }}
+                                        </div>
+                                    @endif
                                 </div>
                             @endforeach
                         </td>
@@ -505,60 +514,7 @@
     </div>
 
     <!-- Standalone Support-the-Cause Donations Ledger -->
-    <div class="p-6 rounded-2xl bg-[#0e1424] border border-slate-800/80 space-y-4 overflow-x-auto">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-800/60">
-            <div>
-                <h2 class="text-base font-bold text-slate-100 font-serif-display">Standalone Cause Donations (Zero Seats Deducted)</h2>
-                <p class="text-xs text-slate-400">Direct contributions submitted through "Support the Cause". Acknowledge once UPI payment is verified.</p>
-            </div>
-        </div>
-        <table class="w-full text-xs text-left">
-            <thead>
-                <tr class="border-b border-slate-800 text-slate-400 uppercase tracking-wider text-[10px] bg-slate-950/40">
-                    <th class="py-2.5 px-3">Donation Ref</th>
-                    <th class="py-2.5 px-3">Donor</th>
-                    <th class="py-2.5 px-3">Amount</th>
-                    <th class="py-2.5 px-3">UTR Ref</th>
-                    <th class="py-2.5 px-3">Status</th>
-                    <th class="py-2.5 px-3 text-right">Action</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-800/60">
-                @forelse ($recentDonations as $don)
-                    <tr>
-                        <td class="py-3 px-3 font-mono font-bold text-amber-400">{{ $don->donation_reference }}</td>
-                        <td class="py-3 px-3">
-                            <div class="font-bold text-slate-200">{{ $don->contact?->full_name }}</div>
-                            <div class="text-[11px] text-slate-400">{{ $don->contact?->phone }} &bull; {{ $don->contact?->email }}</div>
-                        </td>
-                        <td class="py-3 px-3 font-mono font-bold text-emerald-400">{{ $don->formatted_amount }}</td>
-                        <td class="py-3 px-3 font-mono text-sky-300">{{ $don->utr_reference ?? '—' }}</td>
-                        <td class="py-3 px-3">
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ $don->status === 'ACKNOWLEDGED' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-300' }}">
-                                {{ $don->status }}
-                            </span>
-                        </td>
-                        <td class="py-3 px-3 text-right">
-                            @if ($don->status !== 'ACKNOWLEDGED')
-                                <form action="{{ route('admin.donations.acknowledge', $don->id) }}" method="POST" class="inline-flex items-center gap-1.5">
-                                    @csrf
-                                    <input type="text" name="utr_reference" value="{{ $don->utr_reference }}" placeholder="UTR #"
-                                        class="w-28 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-slate-200 font-mono text-[11px]">
-                                    <button type="submit" class="px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px]">
-                                        Acknowledge
-                                    </button>
-                                </form>
-                            @else
-                                <span class="text-[11px] text-emerald-400 font-semibold">Acknowledged ✓</span>
-                            @endif
-                        </td>
-                    </tr>
-                @empty
-                    <tr><td colspan="6" class="py-6 text-center text-slate-500">No standalone cause donations recorded yet.</td></tr>
-                @endforelse
-            </tbody>
-        </table>
-    </div>
+    @include('admin.partials.donations-table', ['donations' => $recentDonations])
 </div>
 
 {{-- Embedded Meta & QR SVGs for Confirmed Bookings --}}
@@ -639,7 +595,7 @@
                 Scan at Chavara Hall gate entrance for instant check-in
             </div>
             <div class="text-[10px] text-amber-800 font-bold italic">
-                100% Proceeds Dedicated to Girl Education
+                100% Proceeds Dedicated to Supporting Education
             </div>
         </div>
 
@@ -791,7 +747,7 @@ function renderTicketCanvas(svgEl, attendeeName, ref, categoryName, ticketNum) {
 
                 ctx.fillStyle = '#94a3b8';
                 ctx.font = 'italic 10px sans-serif';
-                ctx.fillText('100% Proceeds Dedicated to Girl Education & Welfare', canvas.width / 2, 696);
+                ctx.fillText('100% Proceeds Dedicated to Supporting Education', canvas.width / 2, 696);
 
                 ctx.textAlign = 'left';
                 resolve(canvas);

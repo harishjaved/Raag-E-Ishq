@@ -13,6 +13,7 @@ class BookingItem extends Model
         'quantity',
         'unit_price_paise',
         'subtotal_paise',
+        'seat_codes',
     ];
 
     protected function casts(): array
@@ -21,6 +22,7 @@ class BookingItem extends Model
             'quantity' => 'integer',
             'unit_price_paise' => 'integer',
             'subtotal_paise' => 'integer',
+            'seat_codes' => 'array',
         ];
     }
 

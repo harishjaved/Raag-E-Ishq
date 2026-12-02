@@ -1,22 +1,27 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Joygivers — Empowering Her Future Through Education | Kerala</title>
-  <meta name="description" content="Joygivers is a grassroots NGO and social initiative in Kerala dedicated to empowering underprivileged girls through scholarships, books, digital learning kits, and cultural fundraising events like Raag-E-Ishq." />
-  <meta property="og:title" content="Joygivers — Empowering Girl Education in Kerala" />
-  <meta property="og:description" content="Funding scholarships, books, and digital learning access for girls across Kerala. Explore our mission and book Raag-E-Ishq concert passes." />
-  <meta property="og:image" content="./images/girl-education-hero.jpg" />
+  <title>Joygivers Presents: Raag-E-Ishq Featuring Kuldeep Sagar | Supporting Education</title>
+  <meta name="description"
+    content="JoyGivers is a community collective dedicated to supporting education, animal welfare, and environmental sustainability — presenting Raag-E-Ishq Featuring Kuldeep Sagar on 17th January 2027 at Chavara Hall, Kochi." />
+  <meta property="og:title" content="Joygivers Presents: Raag-E-Ishq Featuring Kuldeep Sagar" />
+  <meta property="og:description"
+    content="An evening of timeless Hindi melodies in aid of supporting education. 17th January 2027 • 7:00 PM IST at Chavara Hall, Kochi." />
+  <meta property="og:image" content="./images/programme-instruments.jpg" />
   <meta property="og:type" content="website" />
 
   <link rel="icon" type="image/jpeg" href="./images/joygivers-icon.jpg" />
   <link rel="apple-touch-icon" href="./images/joygivers-icon.jpg" />
 
-  <!-- Fonts: Playfair Display & Plus Jakarta Sans -->
+  <!-- Fonts: Cormorant Garamond, Playfair Display, Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet" />
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -25,27 +30,33 @@
       theme: {
         extend: {
           colors: {
-            obsidian: {
-              950: '#050608',
-              900: '#0B0E14',
-              800: '#121722',
-              700: '#1E2536',
+            burgundy: {
+              950: '#24050B',
+              900: '#2C060E',
+              800: '#3B0A14',
+              700: '#4A0E1B',
+              600: '#641728',
             },
-            joy: {
-              400: '#7AF038',
-              500: '#64E818',
-              600: '#16A34A',
-              700: '#15803D',
-              800: '#166534',
+            gold: {
+              300: '#F5E1A4',
+              400: '#E5C158',
+              500: '#D4AF37',
+              600: '#C59B27',
+              700: '#7A5C2E',
             },
-            mintbg: {
-              50: '#F9FCF7',
-              100: '#F2F7EF',
-              200: '#E2ECDC',
+            ivory: {
+              50: '#FAF6F0',
+              100: '#F5EFE6',
+              200: '#E3D8C8',
+            },
+            espresso: {
+              950: '#231715',
+              800: '#42322D',
+              700: '#5A4640',
             }
           },
           fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           }
@@ -55,20 +66,93 @@
   </script>
 
   <style>
+    @property --spot-inner {
+      syntax: "<length-percentage>";
+      inherits: true;
+      initial-value: 140px;
+    }
+
+    @property --spot-outer {
+      syntax: "<length-percentage>";
+      inherits: true;
+      initial-value: 340px;
+    }
+
+    html,
+    body {
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background-color: #050608;
-      color: #F8FAFC;
+      background-color: #FAF6F0;
+      color: #231715;
     }
 
-    h1, h2, h3, .font-serif-editorial {
-      font-family: 'Playfair Display', Georgia, serif;
+    h1,
+    h2,
+    h3,
+    .font-serif-display {
+      font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
     }
 
-    /* CSS Grid Stacked Carousel */
+    .btn-antique-gold {
+      background: linear-gradient(135deg, #E5C158 0%, #D4AF37 52%, #C59B27 100%);
+      color: #2C060E;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-antique-gold:hover {
+      background: linear-gradient(135deg, #F0D278 0%, #DFBC46 52%, #C59B27 100%);
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.24);
+    }
+
+    .btn-antique-gold:active {
+      transform: scale(0.97);
+    }
+
+    .btn-antique-gold::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-120%) skewX(-18deg);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .btn-antique-gold:hover::after {
+      transform: translateX(120%) skewX(-18deg);
+    }
+
+    /* Interactive Radial Concert Spotlight Overlay (pointer-events: none) */
+    .hero-spotlight-host {
+      --mouse-x: 72%;
+      --mouse-y: 38%;
+    }
+
+    .hero-spotlight-layer {
+      background: radial-gradient(circle var(--spot-outer, 340px) at var(--mouse-x, 72%) var(--mouse-y, 38%),
+          rgba(229, 193, 88, 0.16) 0%,
+          rgba(212, 175, 55, 0.06) 45%,
+          transparent 75%);
+      pointer-events: none;
+      transition: --spot-inner 0.25s ease-out, --spot-outer 0.25s ease-out;
+    }
+
+    .hero-spotlight-host:hover {
+      --spot-outer: 420px;
+    }
+
+    /* 3D Stacked Hero Carousel (Clean Sequenced Transition — Zero Text Ghosting) */
     .hero-track {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
+      overflow: hidden;
+      background-color: #28050C;
     }
 
     .hero-slide {
@@ -76,19 +160,24 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s;
+      background-color: #28050C;
+      transform: translate3d(28px, 0, 0);
+      transition: opacity 0.16s ease-in, transform 0.2s ease-in, visibility 0s linear 0.16s;
       z-index: 1;
+      will-change: transform, opacity;
     }
 
     .hero-slide.is-active {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 0.36s ease-out 0.18s, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, visibility 0s;
       z-index: 2;
     }
 
     .hero-slide .hero-bg-img {
-      transform: scale(1.04);
+      transform: scale(1.05);
       transition: transform 6.5s ease-out;
     }
 
@@ -96,7 +185,63 @@
       transform: scale(1);
     }
 
-    /* Animated 6-Second Timer Progress Bar */
+    /* 3D Perspective Tilt Cards */
+    .card-3d {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.45s ease-out, box-shadow 0.35s ease, border-color 0.3s ease;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-float-3d {
+        animation: gentleFloat3D 6.5s ease-in-out infinite;
+      }
+
+      @keyframes gentleFloat3D {
+
+        0%,
+        100% {
+          transform: perspective(1000px) translate3d(0, 0, 0) rotateY(-4deg) rotateX(2deg);
+        }
+
+        50% {
+          transform: perspective(1000px) translate3d(0, -8px, 14px) rotateY(3deg) rotateX(-1.5deg);
+        }
+      }
+    }
+
+    /* 3D Coverflow Pillar Deck */
+    .coverflow-stage {
+      perspective: 1300px;
+      transform-style: preserve-3d;
+      touch-action: pan-y;
+    }
+
+    .coverflow-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 224px;
+      height: 324px;
+      margin-left: -112px;
+      margin-top: -162px;
+      border-radius: 16px;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, border-color 0.35s ease;
+      will-change: transform, opacity;
+      user-select: none;
+    }
+
+    @media (min-width: 640px) {
+      .coverflow-card {
+        width: 268px;
+        height: 360px;
+        margin-left: -134px;
+        margin-top: -180px;
+      }
+    }
+
+    /* Animated Auto-Sliding Timer Progress Bar */
     .slide-progress-fill {
       width: 0%;
       transition: none;
@@ -104,25 +249,46 @@
 
     .slide-progress-fill.is-running {
       width: 100%;
-      transition: width 6000ms linear;
+      transition: width 8000ms linear;
+    }
+
+    /* Compositor-only Scroll Reveal (Desktop staggered entrance; mobile stays visible so scrolling never shows empty gaps) */
+    @media (min-width: 768px) {
+      .js-motion-armed .scroll-reveal {
+        opacity: 0;
+        transform: translate3d(0, 22px, -24px) rotateX(4deg);
+        transition: opacity 0.68s ease-out, transform 0.68s ease-out;
+        transition-delay: var(--reveal-delay, 0ms);
+      }
+
+      .js-motion-armed .scroll-reveal.is-revealed {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotateX(0deg);
+      }
     }
 
     @keyframes modalStepIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translate3d(0, 8px, 0);
+      }
+
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
     }
 
     .step-animate {
       animation: modalStepIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Native Dialog Best Practices: Zero Background Scroll Chaining */
     dialog:modal {
       overscroll-behavior: contain;
     }
 
     dialog::backdrop {
-      background: rgba(5, 6, 8, 0.84);
+      background: rgba(36, 5, 11, 0.84);
       backdrop-filter: blur(8px);
       overflow: hidden;
       overscroll-behavior: contain;
@@ -134,69 +300,82 @@
       max-height: 100svh;
     }
 
-    :focus-visible {
-      outline: 2px solid #64E818;
+    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+      outline: 2px solid #E5C158;
       outline-offset: 2px;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-slide,
-      .hero-slide .hero-bg-img,
-      .slide-progress-fill,
+
+      .hero-bg-img,
+      .hero-spotlight-layer,
+      .hero-float-3d,
+      .card-3d,
+      .scroll-reveal,
       .step-animate {
         transition: none !important;
         animation: none !important;
         transform: none !important;
       }
+
+      .hero-slide.is-active {
+        opacity: 1;
+        visibility: visible;
+      }
     }
   </style>
 </head>
 
-<body id="top" class="bg-obsidian-950 text-slate-100 antialiased selection:bg-joy-500 selection:text-obsidian-950">
+<body id="top" class="bg-ivory-50 text-espresso-950 antialiased selection:bg-gold-500/30 selection:text-burgundy-800">
 
-  <!-- Sticky Navigation Bar -->
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian-950/95 backdrop-blur-md">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-      <!-- Brand Logo -->
-      <a href="#top" class="flex items-center gap-3.5 group flex-shrink-0" aria-label="Joygivers Home">
-        <img src="./images/joygivers-logo.jpg"
-             alt="Joygivers"
-             width="955"
-             height="248"
-             class="h-8 w-auto sm:h-9 object-contain mix-blend-screen transition-transform group-hover:scale-[1.02]" />
-        <span class="hidden lg:inline-block border-l border-white/15 pl-3.5 text-xs font-bold uppercase tracking-[0.14em] text-joy-500">
-          For Girl Education &bull; Kerala
+  <!-- Sticky Deep Burgundy Navigation Bar (Matches Raag-E-Ishq Palette) -->
+  <header class="sticky top-0 z-40 border-b border-gold-500/30 bg-burgundy-900/95 text-ivory-50 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8 md:px-10 lg:px-12 xl:px-16">
+      <!-- Brand Logo: Official Joygivers Transparent Logo -->
+      <a href="#top" class="flex items-center gap-3 group flex-shrink-0" aria-label="Joygivers Home">
+        <img src="./images/joygivers-brand-logo.png" alt="Joygivers" width="930" height="216"
+          class="h-6 sm:h-7 w-auto object-contain transition-transform group-hover:scale-[1.03]" />
+        <span
+          class="hidden lg:inline-block border-l border-gold-500/30 pl-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-400">
+          Supporting Education &bull; Kerala
         </span>
       </a>
 
       <!-- Desktop Navigation -->
-      <nav aria-label="Main navigation" class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-semibold text-slate-300">
-        <a href="#top" class="hover:text-joy-400 transition-colors whitespace-nowrap">Home</a>
-        <a href="#mission" class="hover:text-joy-400 transition-colors whitespace-nowrap">Our Mission</a>
-        <a href="#event-spotlight" class="hover:text-joy-400 transition-colors whitespace-nowrap">Raag-E-Ishq Event</a>
-        <a href="#impact" class="hover:text-joy-400 transition-colors whitespace-nowrap">Impact</a>
-        <a href="#contact" class="hover:text-joy-400 transition-colors whitespace-nowrap">Contact</a>
+      <nav aria-label="Main navigation"
+        class="hidden md:flex items-center gap-6 lg:gap-7 text-[13px] font-medium text-[#E8DFD3]">
+        <a href="#top" class="hover:text-gold-400 transition-colors whitespace-nowrap">Home</a>
+        <a href="#mission" class="hover:text-gold-400 transition-colors whitespace-nowrap">About</a>
+        <a href="/event" data-event-page-link
+          class="hover:text-gold-400 transition-colors whitespace-nowrap">Raag-E-Ishq Event</a>
+        <a href="#contact" class="hover:text-gold-400 transition-colors whitespace-nowrap">Contact</a>
       </nav>
 
-      <!-- Desktop Primary Action: Opens In-Page Booking Modal -->
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <button type="button"
-                onclick="openBookingModal()"
-                class="hidden sm:inline-flex items-center gap-2 rounded-full bg-joy-500 px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-obsidian-950 shadow-lg shadow-joy-500/20 transition hover:bg-joy-400 active:scale-[0.98] whitespace-nowrap">
-          <span>Book Event Tickets</span>
-          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+      <!-- Desktop Primary Actions: Instagram + Gold CTA + Mobile Drawer Trigger -->
+      <div class="flex items-center gap-2.5 flex-shrink-0">
+        <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer"
+          aria-label="Joygivers on Instagram (@joy_givers2022)" title="Follow @joy_givers2022 on Instagram"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gold-500/40 bg-burgundy-800/80 text-gold-400 hover:bg-burgundy-700 transition">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
           </svg>
+        </a>
+
+        <button type="button" onclick="openBookingModal()"
+          class="btn-antique-gold hidden sm:inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold tracking-wide whitespace-nowrap">
+          <span>Book Event Tickets</span>
+          <span aria-hidden="true">&rarr;</span>
         </button>
 
-        <button type="button"
-                id="mobile-menu-open"
-                aria-label="Open navigation menu"
-                aria-controls="mobile-nav-dialog"
-                aria-expanded="false"
-                class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-obsidian-900 text-white hover:border-joy-500/60 md:hidden">
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        <button type="button" id="mobile-menu-open" aria-label="Open navigation menu" aria-controls="mobile-nav-dialog"
+          aria-expanded="false"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gold-500/40 bg-burgundy-800 text-gold-400 hover:bg-burgundy-700 md:hidden">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
       </div>
@@ -206,392 +385,560 @@
   <!-- Main Content -->
   <main>
 
-    <!-- Auto-Sliding Hero Banner Carousel -->
-    <section id="hero-carousel"
-             aria-roledescription="carousel"
-             aria-label="Featured Initiatives and Charity Concert"
-             class="relative w-full overflow-hidden bg-obsidian-950 text-white">
+    <!-- 3D Auto-Sliding Hero Showcase (Deep Burgundy & Antique Gold Theme) -->
+    <section id="hero-carousel" aria-roledescription="carousel" aria-label="Featured Initiatives and Concert Highlights"
+      class="hero-spotlight-host relative w-full overflow-hidden bg-[#3B0A14] text-[#FAF6F0] border-b border-gold-500/35">
+
+      <!-- Pointer Spotlight Aura (pointer-events: none) -->
+      <div class="hero-spotlight-layer hidden md:block absolute inset-0 z-[5]" aria-hidden="true"></div>
+      <!-- Subtle Ornamental Gold Frame -->
+      <div
+        class="hidden sm:block pointer-events-none absolute inset-3 md:inset-5 rounded-xl border border-gold-500/20 z-[6]">
+      </div>
 
       <div class="hero-track">
 
-        <!-- SLIDE 1: Joygivers Girl Education Mission (Default Active Slide) -->
-        <article id="slide-0"
-                 role="group"
-                 aria-roledescription="slide"
-                 aria-label="Slide 1 of 2: Joygivers Girl Education Mission"
-                 aria-hidden="false"
-                 class="hero-slide is-active relative flex min-h-[85vh] items-center">
+        <!-- SLIDE 1: Supporting Education Charity Initiative (Default Active) -->
+        <article id="slide-0" role="group" aria-roledescription="slide"
+          aria-label="Slide 1 of 3: Supporting Education with JoyGivers" aria-hidden="false"
+          class="hero-slide is-active relative flex min-h-0 md:min-h-[76vh] items-start md:items-center">
           <img src="./images/girl-education-hero.jpg"
-               alt="Smiling young schoolgirls in Kerala studying and reading books together in a sunlit community classroom"
-               fetchpriority="high"
-               width="1920"
-               height="1080"
-               class="hero-bg-img absolute inset-0 h-full w-full object-cover object-center sm:object-right" />
+            alt="Students studying and reading books together in a sunlit community classroom in Kerala"
+            fetchpriority="high" width="1920" height="1080"
+            class="hero-bg-img absolute inset-0 h-full w-full object-cover object-center sm:object-right opacity-65" />
 
-          <div class="absolute inset-0 bg-gradient-to-r from-obsidian-950/95 via-obsidian-950/78 to-obsidian-950/20"></div>
-          <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-obsidian-950/35"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#28050C] via-[#3B0A14]/[0.88] to-[#4A0E1B]/40"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#2C060E] via-transparent to-[#2C060E]/45"></div>
 
-          <div class="relative z-10 mx-auto w-full max-w-7xl px-5 pt-14 pb-32 sm:px-8 sm:pt-16 sm:pb-36 lg:px-10">
-            <div class="max-w-2xl space-y-5">
-              <div class="inline-flex items-center gap-2 rounded-full border border-joy-500/40 bg-obsidian-950/80 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-joy-400 backdrop-blur-sm">
-                <span class="h-2 w-2 rounded-full bg-joy-500"></span>
-                <span>Joygivers Foundation &bull; Kerala Initiative</span>
+          <div class="relative z-10 mx-auto w-full max-w-7xl px-5 pt-10 pb-6 sm:px-8 sm:pt-14 sm:pb-32 md:px-10 lg:px-12 xl:px-16">
+            <div class="grid gap-8 lg:gap-10 lg:grid-cols-12 items-center">
+              <div class="lg:col-span-7 space-y-4 sm:space-y-5">
+                <div
+                  class="inline-flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37]">
+                  <span class="h-px w-6 bg-[#D4AF37]/60"></span>
+                  <span>JoyGivers Collective &bull; Supporting Education</span>
+                </div>
+
+                <h1
+                  class="font-serif-display text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.04] tracking-tight text-[#FAF6F0]">
+                  Supporting Education
+                  <span class="block italic text-[#D4AF37]">Empowering Brighter Futures</span>
+                </h1>
+
+                <p class="max-w-xl text-sm sm:text-base leading-relaxed text-[#E8DFD3]">
+                  Through benefit concerts like <em>Raag-E-Ishq</em> and grassroots community initiatives across Kerala,
+                  JoyGivers channels collective kindness into supporting education, learning resources, and meaningful social impact.
+                </p>
+
+                <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
+                  <button type="button" onclick="openBookingModal()"
+                    class="btn-antique-gold inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg px-7 py-3 text-sm font-semibold tracking-wide">
+                    <span>Reserve Your Seats</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </button>
+
+                  <button type="button" onclick="goToSlide(1)"
+                    class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-[#D4AF37]/55 bg-[#24050B]/80 px-6 py-3 text-sm font-medium text-[#FAF6F0] backdrop-blur-sm transition hover:bg-[#4A0E1B]">
+                    <span>Meet Kuldeep Sagar</span>
+                    <span aria-hidden="true" class="text-[#D4AF37]">&rarr;</span>
+                  </button>
+                </div>
               </div>
 
-              <h1 class="font-serif text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
-                Empowering Her Future
-                <span class="block text-joy-400">Through Education</span>
-              </h1>
-
-              <p class="max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
-                Across Kerala's rural and underserved communities, Joygivers funds annual school scholarships, learning kits, books, and digital literacy access — helping bright young girls stay in school and dream without limits.
-              </p>
-
-              <div class="flex flex-wrap items-center gap-3.5 pt-2">
-                <a href="#mission"
-                   class="inline-flex items-center justify-center gap-2 rounded-full bg-joy-500 px-7 py-3.5 text-sm font-extrabold text-obsidian-950 shadow-lg shadow-joy-500/25 transition hover:bg-joy-400 active:scale-[0.98]">
-                  <span>Support Our Mission</span>
-                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                  </svg>
-                </a>
-
-                <button type="button"
-                        onclick="goToSlide(1)"
-                        class="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-obsidian-900/70 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:border-joy-400 hover:bg-obsidian-800 active:scale-[0.98]">
-                  <span>Upcoming Charity Concert</span>
-                  <svg class="h-4 w-4 text-joy-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                  </svg>
-                </button>
+              <!-- 3D Floating Cause Highlight Card -->
+              <div class="hidden lg:flex lg:col-span-5 justify-end">
+                <div data-tilt-3d
+                  class="card-3d hero-float-3d w-full max-w-sm rounded-2xl border border-[#D4AF37]/45 bg-[#24050B]/85 backdrop-blur-md p-6 shadow-2xl space-y-4">
+                  <div class="flex items-center justify-between border-b border-[#D4AF37]/20 pb-3">
+                    <span class="text-[11px] uppercase tracking-[0.18em] text-[#D4AF37] font-semibold">Supporting
+                      Education</span>
+                    <span
+                      class="rounded-md border border-[#D4AF37]/40 bg-[#3B0A14] px-2.5 py-0.5 text-[10px] font-mono text-[#E5C158]">KERALA</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-3 text-center">
+                    <div class="rounded-xl border border-[#D4AF37]/25 bg-[#3B0A14]/70 p-3.5">
+                      <div class="font-serif-display text-2xl font-semibold text-[#D4AF37]">Est. 2020</div>
+                      <div class="text-[11px] text-[#E8DFD3]">Ten Women Collective</div>
+                    </div>
+                    <div class="rounded-xl border border-[#D4AF37]/25 bg-[#3B0A14]/70 p-3.5">
+                      <div class="font-serif-display text-2xl font-semibold text-[#D4AF37]">Est. 2022</div>
+                      <div class="text-[11px] text-[#E8DFD3]">JoyMakers Youth</div>
+                    </div>
+                  </div>
+                  <p class="text-xs text-[#D8CBB8] leading-relaxed">
+                    Every concert seat and contribution goes towards supporting education, community service, and lasting impact.
+                  </p>
+                  <div
+                    class="flex items-center justify-between pt-1 text-[11px] text-[#E5C158] border-t border-[#D4AF37]/20">
+                    <span>@joy_givers2022</span>
+                    <span>100% Net Proceeds</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </article>
 
-        <!-- SLIDE 2: Featured Event "Joygivers Presents: Raag-E-Ishq" -->
-        <article id="slide-1"
-                 role="group"
-                 aria-roledescription="slide"
-                 aria-label="Slide 2 of 2: Featured Event Raag-E-Ishq"
-                 aria-hidden="true"
-                 class="hero-slide relative flex min-h-[85vh] items-center">
-          <img src="./images/raag-e-ishq-hero.jpg"
-               alt="Warm golden stage lighting and musical notes for the Raag-E-Ishq live Sufi and classical charity concert"
-               fetchpriority="low"
-               loading="lazy"
-               width="1920"
-               height="1080"
-               class="hero-bg-img absolute inset-0 h-full w-full object-cover object-center" />
+        <!-- SLIDE 2: Featured Artist — About Kuldeep Sagar -->
+        <article id="slide-1" role="group" aria-roledescription="slide"
+          aria-label="Slide 2 of 3: About Featured Artist Kuldeep Sagar" aria-hidden="true"
+          class="hero-slide relative flex min-h-0 md:min-h-[76vh] items-start md:items-center">
+          <img src="./images/kuldeep-sagar-stage.jpg"
+            alt="Featured vocalist Kuldeep Sagar performing classic Hindi melodies with a live orchestra under warm stage lights"
+            fetchpriority="low" loading="lazy" width="1920" height="1080"
+            class="hero-bg-img absolute inset-0 h-full w-full object-cover object-right opacity-75" />
 
-          <div class="absolute inset-0 bg-gradient-to-r from-obsidian-950/95 via-obsidian-950/82 to-obsidian-950/45"></div>
-          <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-obsidian-950/40"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#28050C] via-[#3B0A14]/[0.88] to-[#4A0E1B]/35"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#2C060E] via-transparent to-[#2C060E]/45"></div>
 
-          <div class="relative z-10 mx-auto w-full max-w-7xl px-5 pt-14 pb-32 sm:px-8 sm:pt-16 sm:pb-36 lg:px-10">
-            <div class="max-w-2xl space-y-5">
-              <div class="inline-flex items-center gap-2 rounded-full border border-amber-400/45 bg-obsidian-950/80 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.13em] text-amber-300 backdrop-blur-sm">
-                <span class="h-2 w-2 rounded-full bg-joy-500 animate-pulse"></span>
-                <span>CHARITY CONCERT &bull; 17TH JANUARY &bull; 7:00 PM IST &bull; CHAVARA HALL, KOCHI</span>
+          <div class="relative z-10 mx-auto w-full max-w-7xl px-5 pt-10 pb-6 sm:px-8 sm:pt-14 sm:pb-32 md:px-10 lg:px-12 xl:px-16">
+            <div class="grid gap-8 lg:gap-10 lg:grid-cols-12 items-center">
+              <div class="lg:col-span-7 space-y-4 sm:space-y-5">
+                <div
+                  class="inline-flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37]">
+                  <span class="h-px w-6 bg-[#D4AF37]/60"></span>
+                  <span>Featured Artist &bull; Live Orchestra &amp; Ghazal Ensemble</span>
+                </div>
+
+                <h2
+                  class="font-serif-display text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.04] tracking-tight text-[#FAF6F0]">
+                  About the Artist:
+                  <span class="block italic text-[#D4AF37]">Kuldeep Sagar</span>
+                </h2>
+
+                <p class="max-w-xl text-sm sm:text-base leading-relaxed text-[#E8DFD3]">
+                  Renowned Hindi vocalist <strong>Kuldeep Sagar</strong> brings expressive phrasing and deep fidelity to
+                  golden-era film melodies, ghazals, and heartfelt duets &mdash; accompanied live by a full acoustic and
+                  orchestral ensemble in aid of supporting education.
+                </p>
+
+                <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
+                  <a href="/event#artist" data-event-artist-link
+                    class="btn-antique-gold inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg px-7 py-3 text-sm font-semibold tracking-wide">
+                    <span>Artist &amp; Repertoire Details</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+
+                  <button type="button" onclick="goToSlide(2)"
+                    class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-[#D4AF37]/55 bg-[#24050B]/80 px-6 py-3 text-sm font-medium text-[#FAF6F0] backdrop-blur-sm transition hover:bg-[#4A0E1B]">
+                    <span>Explore Programme</span>
+                    <span aria-hidden="true" class="text-[#D4AF37]">&rarr;</span>
+                  </button>
+                </div>
               </div>
 
-              <h2 class="font-serif text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
-                Joygivers Presents:
-                <span class="block italic text-amber-400">Raag-E-Ishq</span>
-              </h2>
+              <!-- 3D Floating Vocalist Card -->
+              <div class="hidden lg:flex lg:col-span-5 justify-end">
+                <div data-tilt-3d
+                  class="card-3d hero-float-3d w-full max-w-sm rounded-2xl border border-[#D4AF37]/45 bg-[#24050B]/85 backdrop-blur-md p-6 text-center shadow-2xl space-y-3.5">
+                  <div
+                    class="w-16 h-16 mx-auto rounded-full border border-[#D4AF37]/60 bg-[#3B0A14] flex items-center justify-center text-[#D4AF37]">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"
+                      aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+                    </svg>
+                  </div>
+                  <div class="text-[10px] uppercase tracking-[0.2em] text-[#D4AF37]">Featured Vocalist</div>
+                  <div class="font-serif-display italic text-3xl font-medium text-[#D4AF37]">Kuldeep Sagar</div>
+                  <p class="text-xs text-[#D8CBB8] leading-relaxed">
+                    2.5&ndash;3 Hours Live &bull; Tabla, Harmonium, Bansuri, Strings &amp; Acoustic Ensemble.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
 
-              <p class="max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
-                An unforgettable evening of soulful music dedicated to funding girl child education. Limited to 450 seats — 100% of proceeds directly educate young girls across Kerala.
-              </p>
+        <!-- SLIDE 3: Programme Spotlight — Raag-E-Ishq -->
+        <article id="slide-2" role="group" aria-roledescription="slide"
+          aria-label="Slide 3 of 3: Joygivers Presents Raag-E-Ishq" aria-hidden="true"
+          class="hero-slide relative flex min-h-0 md:min-h-[76vh] items-start md:items-center">
+          <img src="./images/programme-instruments.jpg"
+            alt="Classical tabla and harmonium illuminated under warm stage spotlights on deep velvet crimson cloth"
+            fetchpriority="low" loading="lazy" width="1920" height="1080"
+            class="hero-bg-img absolute inset-0 h-full w-full object-cover object-center opacity-70" />
 
-              <!-- More Details -> Goes to Raag-E-Ishq Event Page | Book Now -> Opens Booking Ticket Dialog -->
-              <div class="flex flex-wrap items-center gap-3.5 pt-2">
-                <a href="https://raag-e-ishq.vercel.app/event"
-                   data-event-page-link
-                   class="inline-flex items-center justify-center gap-2 rounded-full border border-white/35 bg-obsidian-900/75 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:border-joy-400 hover:bg-obsidian-800 active:scale-[0.98]">
-                  <svg class="h-4 w-4 text-joy-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
-                  </svg>
-                  <span>More Details</span>
-                </a>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#28050C] via-[#3B0A14]/[0.88] to-[#4A0E1B]/40"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#2C060E] via-transparent to-[#2C060E]/45"></div>
 
-                <button type="button"
-                        onclick="openBookingModal()"
-                        class="inline-flex items-center justify-center gap-2 rounded-full bg-joy-500 px-8 py-3.5 text-sm font-extrabold text-obsidian-950 shadow-xl shadow-joy-500/25 transition hover:bg-joy-400 active:scale-[0.98]">
-                  <span>Book Now</span>
-                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                  </svg>
-                </button>
+          <div class="relative z-10 mx-auto w-full max-w-7xl px-5 pt-10 pb-6 sm:px-8 sm:pt-14 sm:pb-32 md:px-10 lg:px-12 xl:px-16">
+            <div class="grid gap-8 lg:gap-10 lg:grid-cols-12 items-center">
+              <div class="lg:col-span-7 space-y-4 sm:space-y-5">
+                <div
+                  class="inline-flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#D4AF37]">
+                  <span class="h-px w-6 bg-[#D4AF37]/60"></span>
+                  <span>17th January 2027 &bull; 7:00 PM IST &bull; Chavara Hall, Kochi</span>
+                </div>
+
+                <h2
+                  class="font-serif-display text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.04] tracking-tight text-[#FAF6F0]">
+                  Joygivers Presents:
+                  <span class="block italic text-[#D4AF37]">Raag-E-Ishq</span>
+                </h2>
+
+                <p class="max-w-xl text-sm sm:text-base leading-relaxed text-[#E8DFD3]">
+                  Timeless melodies. Brighter tomorrows. Featuring <strong>Kuldeep Sagar</strong> with a live orchestra at
+                  Chavara Hall, Kochi where 100% of net proceeds go towards supporting education.
+                </p>
+
+                <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
+                  <button type="button" onclick="openBookingModal()"
+                    class="btn-antique-gold inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg px-7 py-3 text-sm font-semibold tracking-wide">
+                    <span>Reserve Your Seats</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </button>
+
+                  <button type="button" onclick="openBookingModal(0, 'no')"
+                    class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-[#D4AF37]/60 bg-[#24050B]/80 px-6 py-3 text-sm font-medium text-[#FAF6F0] backdrop-blur-sm transition hover:bg-[#4A0E1B]">
+                    <span>Support the Cause</span>
+                    <span aria-hidden="true" class="text-[#D4AF37]">&hearts;</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 3D Floating Programme Tiers Preview -->
+              <div class="hidden lg:flex lg:col-span-5 justify-end">
+                <div data-tilt-3d
+                  class="card-3d hero-float-3d w-full max-w-sm rounded-2xl border border-[#D4AF37]/45 bg-[#24050B]/[0.88] backdrop-blur-md p-6 shadow-2xl space-y-3">
+                  <div
+                    class="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-[#D4AF37] font-semibold border-b border-[#D4AF37]/20 pb-2.5">
+                    <span>Seating Categories</span>
+                    <span>QR Entry Pass</span>
+                  </div>
+                  <button type="button" onclick="openBookingModal(0)"
+                    class="w-full text-left flex items-center justify-between rounded-xl border border-[#D4AF37]/40 bg-[#3B0A14]/85 px-4 py-2.5 hover:border-[#D4AF37] transition cursor-pointer">
+                    <div>
+                      <div class="font-serif-display text-lg font-semibold text-[#D4AF37]">Gold</div>
+                      <div class="text-[11px] text-[#D8CBB8]">Premium front seating</div>
+                    </div>
+                    <div class="font-serif-display text-xl font-semibold text-[#FAF6F0]">&#8377;2,500</div>
+                  </button>
+                  <button type="button" onclick="openBookingModal(1)"
+                    class="w-full text-left flex items-center justify-between rounded-xl border border-[#D4AF37]/25 bg-[#4A0E1B]/55 px-4 py-2 hover:border-[#D4AF37] transition cursor-pointer">
+                    <div>
+                      <div class="font-serif-display text-lg font-semibold text-[#FAF6F0]">Silver</div>
+                      <div class="text-[11px] text-[#D8CBB8]">Prime central seating</div>
+                    </div>
+                    <div class="font-serif-display text-xl font-semibold text-[#E5C158]">&#8377;1,500</div>
+                  </button>
+                  <button type="button" onclick="openBookingModal(2)"
+                    class="w-full text-left flex items-center justify-between rounded-xl border border-[#D4AF37]/25 bg-[#4A0E1B]/55 px-4 py-2 hover:border-[#D4AF37] transition cursor-pointer">
+                    <div>
+                      <div class="font-serif-display text-lg font-semibold text-[#FAF6F0]">Bronze</div>
+                      <div class="text-[11px] text-[#D8CBB8]">General auditorium seating</div>
+                    </div>
+                    <div class="font-serif-display text-xl font-semibold text-[#E5C158]">&#8377;1,000</div>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
         </article>
       </div>
 
-      <!-- Bottom Slider Control Deck -->
-      <div class="absolute bottom-5 left-0 right-0 z-20 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div class="flex flex-col gap-3 rounded-2xl border border-white/10 bg-obsidian-950/75 p-3.5 backdrop-blur-md">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Select hero slide">
-              <button type="button"
-                      role="tab"
-                      id="dot-0"
-                      aria-selected="true"
-                      aria-controls="slide-0"
-                      onclick="goToSlide(0)"
-                      class="flex items-center gap-2 rounded-full border border-joy-500/60 bg-obsidian-900 px-3.5 py-1.5 text-xs font-bold text-joy-400 transition">
-                <span class="h-2 w-2 rounded-full bg-joy-500"></span>
-                <span>01. Girl Education</span>
+      <!-- Bottom Slider Control Deck (Flow below content on mobile so zero overlap; overlaid on desktop) -->
+      <div
+        class="relative md:absolute md:bottom-4 left-0 right-0 z-20 mx-auto max-w-7xl px-5 pb-6 pt-2 md:py-0 sm:px-8 md:px-10 lg:px-12 xl:px-16">
+        <div
+          class="flex flex-col gap-2.5 rounded-xl border border-[#D4AF37]/30 bg-[#24050B]/90 p-2.5 sm:p-3 backdrop-blur-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" role="tablist"
+              aria-label="Select hero slide">
+              <button type="button" role="tab" id="dot-0" aria-selected="true" aria-controls="slide-0"
+                onclick="goToSlide(0)"
+                class="flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg border border-[#D4AF37]/60 bg-[#3B0A14] px-2.5 py-1.5 sm:px-3.5 text-[11px] sm:text-xs font-semibold text-[#D4AF37] transition">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#D4AF37] flex-shrink-0"></span>
+                <span>01. Supporting Education</span>
               </button>
 
-              <button type="button"
-                      role="tab"
-                      id="dot-1"
-                      aria-selected="false"
-                      aria-controls="slide-1"
-                      onclick="goToSlide(1)"
-                      class="flex items-center gap-2 rounded-full border border-white/20 bg-obsidian-900/60 px-3.5 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-white/40">
-                <span class="h-2 w-2 rounded-full bg-slate-500"></span>
-                <span>02. Raag-E-Ishq Concert</span>
+              <button type="button" role="tab" id="dot-1" aria-selected="false" aria-controls="slide-1"
+                onclick="goToSlide(1)"
+                class="flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg border border-[#D4AF37]/25 bg-[#24050B]/70 px-2.5 py-1.5 sm:px-3.5 text-[11px] sm:text-xs font-medium text-[#E8DFD3] transition hover:border-[#D4AF37]/50">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#D4AF37]/50 flex-shrink-0"></span>
+                <span>02. Kuldeep Sagar</span>
+              </button>
+
+              <button type="button" role="tab" id="dot-2" aria-selected="false" aria-controls="slide-2"
+                onclick="goToSlide(2)"
+                class="flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg border border-[#D4AF37]/25 bg-[#24050B]/70 px-2.5 py-1.5 sm:px-3.5 text-[11px] sm:text-xs font-medium text-[#E8DFD3] transition hover:border-[#D4AF37]/50">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#D4AF37]/50 flex-shrink-0"></span>
+                <span>03. Raag-E-Ishq</span>
               </button>
             </div>
 
-            <div class="flex items-center gap-2.5 ml-auto">
-              <span id="carousel-status" class="hidden sm:inline-block text-xs font-medium text-slate-400">Auto-sliding (6s)</span>
+            <div class="flex items-center justify-between sm:justify-end gap-2 sm:ml-auto">
+              <span id="carousel-status"
+                class="sm:inline-block text-[11px] font-medium text-[#D8CBB8]">Auto-sliding</span>
               <div class="flex items-center gap-1.5">
-                <button type="button"
-                        id="hero-prev"
-                        aria-label="Previous slide"
-                        class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-obsidian-900 text-white transition hover:border-joy-400 hover:text-joy-400">
-                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
-                  </svg>
+                <button type="button" id="hero-prev" aria-label="Previous slide"
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#D4AF37]/35 bg-[#3B0A14] text-[#FAF6F0] transition hover:border-[#D4AF37] hover:text-[#D4AF37]">
+                  &lsaquo;
                 </button>
-                <button type="button"
-                        id="hero-next"
-                        aria-label="Next slide"
-                        class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-obsidian-900 text-white transition hover:border-joy-400 hover:text-joy-400">
-                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
-                  </svg>
+                <button type="button" id="hero-next" aria-label="Next slide"
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#D4AF37]/35 bg-[#3B0A14] text-[#FAF6F0] transition hover:border-[#D4AF37] hover:text-[#D4AF37]">
+                  &rsaquo;
                 </button>
               </div>
             </div>
           </div>
 
-          <div class="h-1 w-full overflow-hidden rounded-full bg-white/10" aria-hidden="true">
-            <div id="slide-progress" class="slide-progress-fill h-full rounded-full bg-joy-500"></div>
+          <div class="h-0.5 w-full overflow-hidden rounded-full bg-[#D4AF37]/15" aria-hidden="true">
+            <div id="slide-progress" class="slide-progress-fill h-full rounded-full bg-[#D4AF37]"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Impact Stats Strip -->
-    <section id="impact" class="scroll-mt-20 bg-obsidian-900 py-12 text-white border-y border-white/10">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-          <div class="rounded-2xl border border-white/10 bg-obsidian-950/70 p-5 sm:p-6">
-            <div class="font-serif text-3xl font-extrabold text-joy-500 sm:text-4xl">1,200+</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Girls Educated</div>
-            <p class="mt-1 text-xs leading-relaxed text-slate-400">Supported with tuition, books &amp; exam fees across Kerala.</p>
+    <!-- Interactive 3D Coverflow Moving Card Showcase (Warm Ivory Surface) -->
+    <section id="pillars-3d"
+      class="scroll-mt-20 py-16 sm:py-20 lg:py-24 bg-ivory-100 text-espresso-950 border-b border-ivory-200 overflow-hidden">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 space-y-8">
+        <div class="scroll-reveal flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-700">Interactive 3D Story Deck</div>
+            <h2 class="font-serif-display text-3xl sm:text-5xl font-semibold text-burgundy-800 leading-[1.2]">
+              Music, Compassion &amp; Supporting Education in Motion
+            </h2>
           </div>
-
-          <div class="rounded-2xl border border-white/10 bg-obsidian-950/70 p-5 sm:p-6">
-            <div class="font-serif text-3xl font-extrabold text-joy-500 sm:text-4xl">45+</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Partner Schools</div>
-            <p class="mt-1 text-xs leading-relaxed text-slate-400">Collaborating with rural &amp; community schools statewide.</p>
-          </div>
-
-          <div class="rounded-2xl border border-white/10 bg-obsidian-950/70 p-5 sm:p-6">
-            <div class="font-serif text-3xl font-extrabold text-joy-500 sm:text-4xl">100%</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Proceeds to Cause</div>
-            <p class="mt-1 text-xs leading-relaxed text-slate-400">Every rupee from charity concerts funds education programmes.</p>
-          </div>
-
-          <div class="rounded-2xl border border-amber-400/25 bg-obsidian-950/70 p-5 sm:p-6">
-            <div class="font-serif text-3xl font-extrabold text-amber-400 sm:text-4xl">450</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Concert Seats</div>
-            <p class="mt-1 text-xs leading-relaxed text-slate-400">Intimate charity gathering at Chavara Hall, Kochi.</p>
+          <div class="flex items-center gap-2">
+            <button type="button" id="coverflow-prev" aria-label="Previous 3D card"
+              class="w-9 h-9 rounded-lg border border-gold-500/50 bg-white text-burgundy-800 flex items-center justify-center hover:bg-burgundy-800 hover:text-ivory-50 transition">
+              &lsaquo;
+            </button>
+            <button type="button" id="coverflow-next" aria-label="Next 3D card"
+              class="w-9 h-9 rounded-lg border border-gold-500/50 bg-white text-burgundy-800 flex items-center justify-center hover:bg-burgundy-800 hover:text-ivory-50 transition">
+              &rsaquo;
+            </button>
           </div>
         </div>
+
+        <div id="joygivers-3d-stage"
+          class="coverflow-stage relative h-[375px] sm:h-[420px] rounded-2xl border border-gold-500/35 bg-gradient-to-b from-burgundy-800 via-burgundy-900 to-burgundy-950 overflow-hidden shadow-xl">
+
+          <div
+            class="coverflow-card cursor-pointer overflow-hidden border border-gold-500/50 bg-burgundy-900 shadow-2xl"
+            data-cf-idx="0" onclick="cfGoTo(0)">
+            <img src="./images/girl-education-hero.jpg" alt="Supporting Education Initiatives"
+              class="h-36 sm:h-48 w-full object-cover" />
+          <div class="p-4 space-y-2 text-ivory-50">
+              <div class="text-[10px] uppercase tracking-[0.18em] text-gold-400">01 &bull; Supporting Education</div>
+              <div class="font-serif-display text-xl font-semibold">Education Support</div>
+              <p class="text-[11px] text-[#D8CBB8] leading-relaxed">Tuition stipends, uniforms &amp; learning resources
+                supporting education across communities.</p>
+            </div>
+          </div>
+
+          <div
+            class="coverflow-card cursor-pointer overflow-hidden border border-gold-500/50 bg-burgundy-900 shadow-2xl"
+            data-cf-idx="1" onclick="cfGoTo(1)">
+            <img src="./images/kuldeep-sagar-stage.jpg" alt="Kuldeep Sagar performing live"
+              class="h-36 sm:h-48 w-full object-cover" />
+          <div class="p-4 space-y-2 text-ivory-50">
+              <div class="text-[10px] uppercase tracking-[0.18em] text-gold-400">02 &bull; Featured Artist</div>
+              <div class="font-serif-display text-xl font-semibold">Kuldeep Sagar</div>
+              <p class="text-[11px] text-[#D8CBB8] leading-relaxed">Evergreen Hindi melodies, poetic ghazals &amp;
+                expressive classical phrasing.</p>
+            </div>
+          </div>
+
+          <div
+            class="coverflow-card cursor-pointer overflow-hidden border border-gold-500/50 bg-burgundy-900 shadow-2xl"
+            data-cf-idx="2" onclick="cfGoTo(2)">
+            <img src="./images/programme-instruments.jpg" alt="Live Classical Orchestra Instruments"
+              class="h-36 sm:h-48 w-full object-cover" />
+          <div class="p-4 space-y-2 text-ivory-50">
+              <div class="text-[10px] uppercase tracking-[0.18em] text-gold-400">03 &bull; Live Orchestra</div>
+              <div class="font-serif-display text-xl font-semibold">Acoustic Ensemble</div>
+              <p class="text-[11px] text-[#D8CBB8] leading-relaxed">Tabla, harmonium, bansuri, keys &amp; strings
+                arranged for a warm 2.5&ndash;3 hr evening.</p>
+            </div>
+          </div>
+
+          <div
+            class="coverflow-card cursor-pointer overflow-hidden border border-gold-500/50 bg-burgundy-900 shadow-2xl"
+            data-cf-idx="3" onclick="cfGoTo(3)">
+            <img src="./images/cause-education.jpg" alt="Students learning with books and kits"
+              class="h-36 sm:h-48 w-full object-cover" />
+          <div class="p-4 space-y-2 text-ivory-50">
+              <div class="text-[10px] uppercase tracking-[0.18em] text-gold-400">04 &bull; Digital Literacy</div>
+              <div class="font-serif-display text-xl font-semibold">Learning Kits &amp; Care</div>
+              <p class="text-[11px] text-[#D8CBB8] leading-relaxed">Supporting education for learners with study kits,
+                books &amp; mentoring.</p>
+            </div>
+          </div>
+
+          <div
+            class="coverflow-card cursor-pointer overflow-hidden border border-gold-500/50 bg-burgundy-900 shadow-2xl"
+            data-cf-idx="4" onclick="cfGoTo(4)">
+            <img src="./images/raag-e-ishq-hero.jpg" alt="Raag-E-Ishq Chavara Hall Kochi"
+              class="h-36 sm:h-48 w-full object-cover" />
+          <div class="p-4 space-y-2 text-ivory-50">
+              <div class="text-[10px] uppercase tracking-[0.18em] text-gold-400">05 &bull; The Programme</div>
+              <div class="font-serif-display text-xl font-semibold">Raag-E-Ishq Kochi</div>
+              <p class="text-[11px] text-[#D8CBB8] leading-relaxed">17th January 2027 &bull; 7:00 PM IST &bull; Chavara
+                Hall, Kochi.</p>
+            </div>
+          </div>
+        </div>
+
+        <p id="coverflow-status" class="text-center text-xs text-espresso-700" aria-live="polite">
+          Interactive 3D Story Deck &bull; Click any card, drag, or use arrows
+        </p>
       </div>
     </section>
 
-    <!-- About Joygivers & Girl Education Initiatives -->
-    <section id="mission" class="scroll-mt-20 py-16 sm:py-24 bg-mintbg-50 text-obsidian-900">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
+    <!-- About JoyGivers -->
+    <section id="mission" class="scroll-mt-20 py-16 sm:py-20 lg:py-24 bg-[#FAF6F0] text-espresso-950 border-b border-ivory-200">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16">
 
         <!-- 2-Column Editorial Story -->
         <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div class="lg:col-span-7 space-y-5">
-            <div class="inline-flex items-center gap-2 rounded-full border border-joy-700/25 bg-joy-500/15 px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.14em] text-joy-800">
-              <span class="h-1.5 w-1.5 rounded-full bg-joy-700"></span>
-              <span>Our Story &amp; Vision</span>
+          <div class="scroll-reveal lg:col-span-7 space-y-5">
+            <div
+              class="inline-flex items-center gap-2 rounded-lg border border-gold-500/40 bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-burgundy-800">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold-600"></span>
+              <span>Community Collective &bull; Est. 2020</span>
             </div>
-            <h2 class="font-serif text-3xl font-extrabold tracking-tight text-obsidian-950 sm:text-4xl lg:text-5xl">
-              When One Girl Learns, an Entire Community Rises.
+            <h2
+              class="font-serif-display text-3xl sm:text-5xl font-semibold tracking-tight text-burgundy-800 leading-[1.08]">
+              About JoyGivers
             </h2>
-            <p class="text-base leading-relaxed text-slate-700 sm:text-lg">
-              Founded in Kerala, <strong>Joygivers</strong> is a volunteer-driven social initiative bridging financial and digital barriers for girls from underserved households. Too many capable young students leave classrooms early due to textbook costs, commute hurdles, or lack of mentorship.
+            <p class="text-base leading-relaxed text-espresso-800 sm:text-lg">
+              Founded in 2020, JoyGivers is a collective of ten women united by a shared passion for giving back to society and creating meaningful change. Through initiatives in education, animal welfare, environmental sustainability and other community-focused causes, we strive to make a positive and lasting impact.
             </p>
-            <p class="text-base leading-relaxed text-slate-700">
-              By uniting compassionate citizens, educators, and cultural patrons through soulful community events like <em>Raag-E-Ishq</em>, we turn every seat and contribution into sustained academic support from primary school through college.
+            <p class="text-base leading-relaxed text-espresso-800">
+              In 2022, we took our mission a step further by establishing JoyMakers, a youth initiative designed to introduce young minds to community service, social responsibility and the joy of giving. By encouraging children to participate in hands-on social initiatives, we hope to nurture a generation that is compassionate, responsible and committed to making a difference.
+            </p>
+            <p class="text-base leading-relaxed text-espresso-800 font-medium">
+              At JoyGivers, we believe that even small acts of kindness, when driven by collective purpose, can create a lasting impact.
             </p>
           </div>
 
-          <!-- Editorial Highlight Card -->
-          <div class="lg:col-span-5">
-            <div class="rounded-3xl bg-obsidian-950 p-7 sm:p-9 text-white shadow-2xl space-y-6 border border-obsidian-800">
-              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-joy-500/15 text-joy-400 border border-joy-500/30">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+          <!-- Editorial Highlight Card (3D Tilt) -->
+          <div class="scroll-reveal lg:col-span-5" style="--reveal-delay: 120ms;">
+            <div data-tilt-3d
+              class="card-3d rounded-2xl bg-[#3B0A14] p-7 sm:p-9 text-[#FAF6F0] shadow-2xl space-y-6 border border-[#D4AF37]/40">
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#24050B] text-[#D4AF37] border border-[#D4AF37]/35">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+                  aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
                 </svg>
               </div>
-              <blockquote class="font-serif text-xl font-semibold italic leading-relaxed text-white sm:text-2xl">
-                "Education is not charity — it is a girl's rightful foundation for dignity, confidence, and independence."
+              <blockquote
+                class="font-serif-display text-2xl font-medium italic leading-relaxed text-[#FAF6F0] sm:text-[1.75rem]">
+                &ldquo;Even small acts of kindness, when driven by collective purpose, can create a lasting
+                impact.&rdquo;
               </blockquote>
-              <div class="border-t border-white/10 pt-4 flex items-center justify-between text-xs font-bold text-slate-300">
-                <span>Joygivers Grassroots Trust</span>
-                <span class="text-joy-500">Kochi, Kerala</span>
+              <div
+                class="border-t border-[#D4AF37]/25 pt-4 flex items-center justify-between text-xs font-semibold text-[#E8DFD3]">
+                <span>JoyGivers &bull; Est. 2020</span>
+                <span class="text-[#D4AF37]">JoyMakers Youth &bull; Est. 2022</span>
               </div>
             </div>
-          </div>
-        </div>
-
-        <!-- 3 Initiative Cards -->
-        <div class="grid gap-6 md:grid-cols-3">
-          <div class="group rounded-3xl border border-mintbg-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-joy-600/40 hover:shadow-xl space-y-4">
-            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-obsidian-950 text-joy-500">
-              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5" />
-              </svg>
-            </div>
-            <h3 class="font-serif text-xl font-bold text-obsidian-950">School Scholarships</h3>
-            <p class="text-sm leading-relaxed text-slate-600">
-              Direct annual tuition stipends, exam fee coverage, and uniform grants so financial hardship never forces a girl out of high school or college.
-            </p>
-            <div class="pt-2 text-xs font-extrabold uppercase tracking-wider text-joy-700">&#8377;2,500 covers 1 term kit</div>
-          </div>
-
-          <div class="group rounded-3xl border border-mintbg-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-joy-600/40 hover:shadow-xl space-y-4">
-            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-obsidian-950 text-joy-500">
-              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" />
-              </svg>
-            </div>
-            <h3 class="font-serif text-xl font-bold text-obsidian-950">Digital Literacy Kits</h3>
-            <p class="text-sm leading-relaxed text-slate-600">
-              Equipping partner learning centres with shared study tablets, curated coding &amp; science modules, and solar study lamps for evening study.
-            </p>
-            <div class="pt-2 text-xs font-extrabold uppercase tracking-wider text-joy-700">Bridging the STEM divide</div>
-          </div>
-
-          <div class="group rounded-3xl border border-mintbg-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-joy-600/40 hover:shadow-xl space-y-4">
-            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-obsidian-950 text-joy-500">
-              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
-              </svg>
-            </div>
-            <h3 class="font-serif text-xl font-bold text-obsidian-950">Mentorship &amp; Books</h3>
-            <p class="text-sm leading-relaxed text-slate-600">
-              Stocking bilingual school libraries with textbooks and literature alongside monthly women-in-leadership guidance circles for senior students.
-            </p>
-            <div class="pt-2 text-xs font-extrabold uppercase tracking-wider text-joy-700">Holistic community care</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Featured Event Spotlight Section -->
-    <section id="event-spotlight" class="scroll-mt-20 py-16 sm:py-24 bg-obsidian-950 text-white relative overflow-hidden">
-      <div class="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-joy-500/10 blur-3xl"></div>
-      <div class="pointer-events-none absolute -bottom-24 left-0 h-80 w-80 rounded-full bg-amber-500/10 blur-3xl"></div>
+    <!-- Featured Event Spotlight Section (Burgundy & Antique Gold) -->
+    <section id="event-spotlight"
+      class="scroll-mt-20 py-16 sm:py-20 lg:py-24 bg-burgundy-800 text-ivory-50 relative overflow-hidden">
+      <div class="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-gold-500/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 left-0 h-80 w-80 rounded-full bg-gold-400/10 blur-3xl"></div>
 
-      <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="overflow-hidden rounded-3xl border border-white/10 bg-obsidian-900 shadow-2xl">
+      <div class="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16">
+        <div class="overflow-hidden rounded-2xl border border-gold-500/40 bg-burgundy-900 shadow-2xl">
           <div class="grid lg:grid-cols-12">
             <!-- Left Visual Banner -->
             <div class="relative min-h-[260px] lg:col-span-5">
-              <img src="./images/raag-e-ishq-hero.jpg"
-                   alt="Raag-E-Ishq musical evening concert stage"
-                   loading="lazy"
-                   width="1200"
-                   height="800"
-                   class="h-full w-full object-cover object-center" />
-              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-900 via-obsidian-900/40 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-obsidian-900"></div>
+              <img src="./images/raag-e-ishq-hero.jpg" alt="Raag-E-Ishq musical evening concert stage" loading="lazy"
+                width="1200" height="800" class="h-full w-full object-cover object-center" />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-burgundy-900 via-burgundy-900/40 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-burgundy-900">
+              </div>
               <div class="absolute bottom-5 left-5 right-5 flex flex-wrap gap-2">
-                <span class="rounded-full bg-obsidian-950/90 border border-joy-500/40 px-3.5 py-1 text-xs font-bold text-joy-400 backdrop-blur-sm">
-                  17th January &bull; 7:00 PM IST
+                <span
+                  class="rounded-lg bg-burgundy-950/90 border border-gold-500/40 px-3.5 py-1 text-xs font-semibold text-gold-400 backdrop-blur-sm">
+                  17th January 2027 &bull; 7:00 PM IST
                 </span>
-                <span class="rounded-full bg-obsidian-950/90 border border-white/20 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                <span
+                  class="rounded-lg bg-burgundy-950/90 border border-gold-500/25 px-3.5 py-1 text-xs font-medium text-ivory-50 backdrop-blur-sm">
                   Chavara Hall, Kochi
                 </span>
               </div>
             </div>
 
             <!-- Right Details & Quick Tier Selection -->
-            <div class="p-7 sm:p-10 lg:col-span-7 space-y-6">
-              <div class="space-y-2">
-                <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-joy-400">
-                  Upcoming Fundraising Concert
+            <div id="register" class="p-7 sm:p-10 lg:col-span-7 space-y-6">
+              <div class="space-y-3">
+                <div class="text-xs font-semibold uppercase tracking-[0.18em] text-gold-400">
+                  Upcoming Fundraising Concert &bull; Featuring Kuldeep Sagar
                 </div>
-                <h2 class="font-serif text-3xl font-extrabold text-white sm:text-4xl">
-                  Joygivers Presents: <span class="text-amber-400">Raag-E-Ishq</span>
+                <h2 class="font-serif-display text-3xl sm:text-5xl font-semibold text-ivory-50 leading-[1.16]">
+                  Joygivers Presents: <span class="italic text-gold-400">Raag-E-Ishq</span>
                 </h2>
-                <p class="text-sm leading-relaxed text-slate-300 sm:text-base">
-                  Join music lovers across Kochi for a soulful live evening of timeless Hindi &amp; Sufi melodies at <strong>Chavara Hall, Near South Railway Station</strong>. Only <strong>450 seats</strong> available across 3 tiers — click any tier below or tap <strong>Book Now</strong> to reserve right here.
+                <p class="text-sm leading-relaxed text-[#E8DFD3] sm:text-base pt-1">
+                  Join music lovers across Kochi for a soulful live evening featuring <strong>Kuldeep Sagar</strong> and
+                  a live orchestra at <strong>Chavara Hall, Near South Railway Station</strong>. Click any category
+                  below to reserve right here, or open the dedicated Raag-E-Ishq event page for programme &amp; hall
+                  layout.
                 </p>
               </div>
 
-              <!-- 3 Clickable Ticket Tiers (Clicking opens Booking Modal directly on that Tier!) -->
+              <!-- 3 Interactive 3D Ticket Categories (Gold / Silver / Bronze — zero .00 decimals) -->
               <div class="grid gap-3 sm:grid-cols-3">
-                <button type="button" onclick="openBookingModal(0)"
-                        class="text-left rounded-2xl border border-amber-400/35 bg-obsidian-950/80 p-4 transition hover:border-amber-400 hover:-translate-y-0.5 cursor-pointer">
-                  <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Tier 1</div>
-                  <div class="mt-1 font-serif text-2xl font-extrabold text-white">&#8377;2,500</div>
-                  <div class="mt-1 text-xs text-slate-400">Front VIP Priority</div>
+                <button type="button" onclick="openBookingModal(0)" data-tilt-3d
+                  class="card-3d text-left rounded-xl border border-gold-500/50 bg-burgundy-950/85 p-4 hover:border-gold-400 cursor-pointer">
+                  <div class="text-xs font-semibold uppercase tracking-wider text-gold-400">Gold</div>
+                  <div class="mt-1 font-serif-display text-3xl font-semibold text-ivory-50">&#8377;2,500</div>
+                  <div class="mt-1 text-xs text-[#D8CBB8]">Premium front seating</div>
                 </button>
 
-                <button type="button" onclick="openBookingModal(1)"
-                        class="text-left rounded-2xl border border-white/15 bg-obsidian-950/80 p-4 transition hover:border-joy-400 hover:-translate-y-0.5 cursor-pointer">
-                  <div class="text-xs font-bold uppercase tracking-wider text-slate-300">Tier 2</div>
-                  <div class="mt-1 font-serif text-2xl font-extrabold text-white">&#8377;1,500</div>
-                  <div class="mt-1 text-xs text-slate-400">Prime Auditorium</div>
+                <button type="button" onclick="openBookingModal(1)" data-tilt-3d
+                  class="card-3d text-left rounded-xl border border-gold-500/30 bg-burgundy-950/85 p-4 hover:border-gold-400 cursor-pointer">
+                  <div class="text-xs font-semibold uppercase tracking-wider text-ivory-100">Silver</div>
+                  <div class="mt-1 font-serif-display text-3xl font-semibold text-ivory-50">&#8377;1,500</div>
+                  <div class="mt-1 text-xs text-[#D8CBB8]">Prime central seating</div>
                 </button>
 
-                <button type="button" onclick="openBookingModal(2)"
-                        class="text-left rounded-2xl border border-joy-500/30 bg-obsidian-950/80 p-4 transition hover:border-joy-400 hover:-translate-y-0.5 cursor-pointer">
-                  <div class="text-xs font-bold uppercase tracking-wider text-joy-400">Tier 3</div>
-                  <div class="mt-1 font-serif text-2xl font-extrabold text-white">&#8377;1,000</div>
-                  <div class="mt-1 text-xs text-slate-400">Classic Hall Seat</div>
+                <button type="button" onclick="openBookingModal(2)" data-tilt-3d
+                  class="card-3d text-left rounded-xl border border-gold-500/30 bg-burgundy-950/85 p-4 hover:border-gold-400 cursor-pointer">
+                  <div class="text-xs font-semibold uppercase tracking-wider text-gold-300">Bronze</div>
+                  <div class="mt-1 font-serif-display text-3xl font-semibold text-ivory-50">&#8377;1,000</div>
+                  <div class="mt-1 text-xs text-[#D8CBB8]">General auditorium seating</div>
                 </button>
               </div>
 
               <!-- Supporter Note -->
-              <div class="flex items-start gap-2.5 rounded-2xl border border-joy-500/25 bg-joy-500/10 px-4 py-3 text-xs text-slate-200">
-                <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-joy-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+              <div
+                class="flex items-start gap-2.5 rounded-xl border border-gold-500/30 bg-burgundy-950/75 px-4 py-3 text-xs text-[#E8DFD3]">
+                <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-gold-400" fill="none" stroke="currentColor"
+                  stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
                 </svg>
                 <span>
-                  <strong>Can't attend in person?</strong> Choose <em>Charitable Supporter</em> inside Book Now — 100% of your contribution directly supports girl education and earns an Official Supporter Receipt.
+                  <strong>Can&rsquo;t attend in person?</strong> Choose <em>Charitable Supporter</em> inside Book Now
+                  &mdash; 100% of your net contribution goes towards supporting education and earns an Official
+                  Supporter Receipt.
                 </span>
               </div>
 
               <!-- Buttons: More Details -> Goes to Raag-E-Ishq Event Page | Book Now -> Opens Booking Modal -->
-              <div class="flex flex-wrap items-center gap-3.5 pt-1">
-                <a href="https://raag-e-ishq.vercel.app/event"
-                   data-event-page-link
-                   class="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-obsidian-800 px-6 py-3 text-sm font-bold text-white transition hover:border-joy-400 hover:bg-obsidian-700 active:scale-[0.98]">
-                  <span>More Details</span>
+              <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
+                <a href="/event" data-event-page-link
+                  class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-gold-500/50 bg-burgundy-800 px-6 py-3 text-sm font-medium text-ivory-50 transition hover:bg-burgundy-700">
+                  <span>More Details (Event Page)</span>
+                  <span aria-hidden="true" class="text-gold-400">&rarr;</span>
                 </a>
 
-                <button type="button"
-                        onclick="openBookingModal()"
-                        class="inline-flex items-center justify-center gap-2 rounded-full bg-joy-500 px-8 py-3 text-sm font-extrabold text-obsidian-950 shadow-lg shadow-joy-500/20 transition hover:bg-joy-400 active:scale-[0.98]">
+                <button type="button" onclick="openBookingModal()"
+                  class="btn-antique-gold inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg px-8 py-3 text-sm font-semibold tracking-wide">
                   <span>Book Now</span>
-                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                  </svg>
+                  <span aria-hidden="true">&rarr;</span>
                 </button>
               </div>
             </div>
@@ -603,58 +950,63 @@
   </main>
 
   <!-- Footer -->
-  <footer id="contact" class="scroll-mt-20 border-t border-white/10 bg-obsidian-950 py-14 text-slate-300">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  <footer id="contact" class="scroll-mt-20 border-t border-gold-500/30 bg-burgundy-950 py-14 sm:py-16 lg:py-20 text-[#E8DFD3]">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16">
       <div class="grid gap-10 md:grid-cols-3">
         <!-- Column 1: Brand -->
         <div class="space-y-4">
-          <a href="#top" class="inline-block" aria-label="Joygivers Home">
-            <img src="./images/joygivers-logo.jpg"
-                 alt="Joygivers"
-                 loading="lazy"
-                 width="955"
-                 height="248"
-                 class="h-8 w-auto object-contain mix-blend-screen" />
+          <a href="#top" class="inline-flex items-center" aria-label="Joygivers Home">
+            <img src="./images/joygivers-brand-logo.png" alt="Joygivers" loading="lazy" width="930" height="216"
+              class="h-7 w-auto object-contain" />
           </a>
-          <p class="max-w-xs text-sm leading-relaxed text-slate-400">
-            A Kerala-based social initiative committed to empowering young girls through sustained schooling, scholarships, and community culture.
+          <p class="max-w-xs text-sm leading-relaxed text-[#D8CBB8]">
+            Founded in 2020 by ten women dedicated to supporting education, animal welfare, environmental sustainability,
+            and lasting community impact.
           </p>
         </div>
 
         <!-- Column 2: Kochi Details & Concierge -->
         <div class="space-y-3">
-          <h3 class="font-serif text-base font-bold text-white">Location &amp; WhatsApp Concierge</h3>
-          <ul class="space-y-2 text-sm text-slate-400">
+          <h3 class="font-serif-display text-lg font-semibold text-gold-400">Location &amp; WhatsApp Concierge</h3>
+          <ul class="space-y-2 text-sm text-[#D8CBB8]">
             <li>Kochi, Ernakulam District, Kerala, India</li>
             <li>Event Venue: Chavara Hall, Near South Railway Station</li>
             <li>
               WhatsApp Desk:
-              <a href="https://wa.me/917736606506" target="_blank" rel="noopener noreferrer" class="font-bold text-joy-400 hover:underline">
+              <a href="https://wa.me/917736606506" target="_blank" rel="noopener noreferrer"
+                class="font-semibold text-gold-400 hover:underline">
                 +91 77366 06506
               </a>
             </li>
             <li>
               Email:
-              <a href="mailto:events@joygivers.org" class="font-semibold text-slate-200 hover:text-joy-400">events@joygivers.org</a>
+              <a href="mailto:events@joygivers.org"
+                class="font-semibold text-ivory-50 hover:text-gold-400">events@joygivers.org</a>
+            </li>
+            <li>
+              Instagram:
+              <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer"
+                class="font-semibold text-gold-400 hover:underline">@joy_givers2022</a>
             </li>
           </ul>
         </div>
 
         <!-- Column 3: Quick Links -->
         <div class="space-y-3">
-          <h3 class="font-serif text-base font-bold text-white">Quick Links</h3>
-          <ul class="space-y-2 text-sm font-medium text-slate-400">
-            <li><a href="#top" class="hover:text-joy-400 transition-colors">Home</a></li>
-            <li><a href="#mission" class="hover:text-joy-400 transition-colors">Girl Education Mission</a></li>
-            <li><a href="#impact" class="hover:text-joy-400 transition-colors">Community Impact</a></li>
+          <h3 class="font-serif-display text-lg font-semibold text-gold-400">Quick Links</h3>
+          <ul class="space-y-2 text-sm font-medium text-[#D8CBB8]">
+            <li><a href="#top" class="hover:text-gold-400 transition-colors">Home</a></li>
+            <li><a href="#mission" class="hover:text-gold-400 transition-colors">About</a></li>
             <li>
-              <a href="https://raag-e-ishq.vercel.app/event" data-event-page-link class="inline-flex items-center gap-1.5 font-semibold text-slate-300 hover:text-joy-400 transition-colors">
+              <a href="/event" data-event-page-link
+                class="inline-flex items-center gap-1.5 font-semibold text-ivory-50 hover:text-gold-400 transition-colors">
                 <span>Raag-E-Ishq Event Page</span>
                 <span aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li>
-              <button type="button" onclick="openBookingModal()" class="inline-flex items-center gap-1.5 font-bold text-joy-400 hover:underline">
+              <button type="button" onclick="openBookingModal()"
+                class="inline-flex items-center gap-1.5 font-semibold text-gold-400 hover:underline">
                 <span>Book Event Tickets</span>
                 <span aria-hidden="true">&rarr;</span>
               </button>
@@ -663,33 +1015,33 @@
         </div>
       </div>
 
-      <div class="mt-10 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-        <p>&copy; 2026&ndash;2027 Joygivers Initiative. 100% Concert Proceeds Dedicated to Girl Education.</p>
+      <div
+        class="mt-10 border-t border-gold-500/20 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#BFA89A]">
+        <p>&copy; 2026&ndash;2027 JoyGivers Collective. 100% Net Proceeds Dedicated to Supporting Education.</p>
         <p>Kochi, Kerala</p>
       </div>
     </div>
   </footer>
 
-  <!-- BOOK NOW INTERACTIVE MODAL (Appears on Book Now click — stays all in one interface!) -->
-  <dialog id="booking-modal"
-          closedby="any"
-          aria-labelledby="booking-modal-title"
-          class="m-auto w-[min(94vw,42rem)] max-h-[90svh] overflow-y-auto rounded-3xl border border-white/15 bg-obsidian-900 p-0 text-white shadow-2xl">
+  <!-- BOOK NOW INTERACTIVE MODAL (Deep Burgundy & Antique Gold Theme) -->
+  <dialog id="booking-modal" closedby="any" aria-labelledby="booking-modal-title"
+    class="m-auto w-[min(94vw,42rem)] max-h-[90svh] overflow-y-auto rounded-2xl border border-gold-500/45 bg-burgundy-900 p-0 text-ivory-50 shadow-2xl">
 
     <!-- Compact Modal Header -->
-    <div class="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-white/10 bg-obsidian-900/95 px-5 py-4 sm:px-6 backdrop-blur-md">
-      <div>
-        <div class="text-xs font-extrabold uppercase tracking-[0.14em] text-joy-400">Official Event Ticket Desk</div>
-        <h1 id="booking-modal-title" class="font-serif text-xl sm:text-2xl font-extrabold text-white">
-          Joygivers Presents: <span class="text-amber-400">Raag-E-Ishq</span>
-        </h1>
+    <div
+      class="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-gold-500/30 bg-burgundy-900/95 px-5 py-4 sm:px-6 backdrop-blur-md">
+      <div class="space-y-1.5">
+        <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-400">Official Event Ticket Desk
+        </div>
+        <h2 id="booking-modal-title" class="font-serif-display text-2xl font-semibold text-ivory-50 leading-[1.2]">
+          Joygivers Presents: <span class="italic text-gold-400">Raag-E-Ishq</span>
+        </h2>
       </div>
       <form method="dialog">
-        <button type="submit"
-                aria-label="Close booking dialog"
-                autofocus
-                class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-obsidian-800 text-slate-200 transition hover:border-joy-400 hover:text-white">
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+        <button type="submit" aria-label="Close booking dialog" autofocus
+          class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold-500/40 bg-burgundy-800 text-ivory-50 transition hover:bg-gold-500 hover:text-burgundy-950">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+            aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
           </svg>
         </button>
@@ -698,197 +1050,208 @@
 
     <div class="p-5 sm:p-6">
 
-      <!-- MODAL STEP 1: Select Ticket Category & Quantity (Matches Screenshot 1 Cleanly Without Clipping!) -->
+      <!-- MODAL STEP 1: Select Ticket Category & Quantity -->
       <div id="modal-step-1" class="step-animate space-y-4">
-        <!-- Date & Venue Strip -->
-        <div class="grid grid-cols-2 gap-3">
-          <div class="rounded-2xl border border-white/10 bg-obsidian-950/80 px-4 py-3">
-            <div class="text-xs font-bold uppercase tracking-wider text-joy-400">Date &amp; Time</div>
-            <div class="mt-0.5 text-sm font-bold text-white">17th January, 7:00 PM IST</div>
-            <div class="text-xs text-slate-400">Gates open 6:15 PM for QR check-in</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-xl border border-gold-500/25 bg-burgundy-950/80 px-4 py-3">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-gold-400">Date &amp; Time</div>
+            <div class="mt-0.5 text-sm font-semibold text-ivory-50">17th January 2027, 7:00 PM</div>
+            <div class="text-xs text-[#D8CBB8]">Gates open 6:15 PM for QR check-in</div>
           </div>
-          <div class="rounded-2xl border border-white/10 bg-obsidian-950/80 px-4 py-3">
-            <div class="text-xs font-bold uppercase tracking-wider text-joy-400">Venue</div>
-            <div class="mt-0.5 text-sm font-bold text-white">Chavara Hall, Kochi</div>
-            <div class="text-xs text-slate-400">Near South Rly Stn (450 seats)</div>
+          <div class="rounded-xl border border-gold-500/25 bg-burgundy-950/80 px-4 py-3">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-gold-400">Venue</div>
+            <div class="mt-0.5 text-sm font-semibold text-ivory-50">Chavara Hall, Kochi</div>
+            <div class="text-xs text-[#D8CBB8]">Near South Railway Station</div>
           </div>
         </div>
 
-        <!-- Interactive Ticket Categories & Supporter Pass List -->
         <div class="space-y-2">
-          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-300">
-            <span>Select Ticket Category &amp; Supporter Pass</span>
-            <span class="text-joy-400">Click to Choose</span>
+          <div
+            class="flex flex-wrap items-center justify-between gap-1 text-xs font-semibold uppercase tracking-wider text-[#E8DFD3]">
+            <span>Select Ticket Categories &amp; Supporter Pass</span>
+            <span class="text-gold-400">Add Multiple Categories</span>
           </div>
 
-          <div id="modal-tier-list" class="divide-y divide-white/10 rounded-2xl border border-white/15 bg-obsidian-950/85 overflow-hidden">
-            <!-- Dynamically populated by JS for crisp selection & live counts -->
+          <div id="modal-tier-list"
+            class="divide-y divide-gold-500/20 rounded-xl border border-gold-500/30 bg-burgundy-950/85 overflow-hidden">
           </div>
         </div>
 
-        <!-- Compact Quantity & Total Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-obsidian-950/85 px-4 py-3">
-          <div class="flex items-center gap-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Seats:</span>
-            <div class="inline-flex items-center rounded-xl border border-white/15 bg-obsidian-900 p-0.5">
-              <button type="button" onclick="adjustModalQty(-1)" aria-label="Decrease seats"
-                      class="h-7 w-7 rounded-lg text-white font-bold hover:bg-white/10 transition">&minus;</button>
-              <span id="modal-qty-display" class="w-8 text-center font-mono text-sm font-extrabold text-white">1</span>
-              <button type="button" onclick="adjustModalQty(1)" aria-label="Increase seats"
-                      class="h-7 w-7 rounded-lg text-white font-bold hover:bg-white/10 transition">+</button>
+        <div
+          class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gold-500/25 bg-burgundy-950/85 px-4 py-3">
+          <div id="modal-supporter-qty-wrap" class="hidden flex items-center gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#E8DFD3]">Supporter Units:</span>
+            <div class="inline-flex items-center rounded-lg border border-gold-500/35 bg-burgundy-900 p-0.5">
+              <button type="button" onclick="adjustModalQty(-1)" aria-label="Decrease supporter units"
+                class="h-7 w-7 rounded-md text-ivory-50 font-bold hover:bg-burgundy-700 transition">&minus;</button>
+              <span id="modal-qty-display"
+                class="w-8 text-center font-mono text-sm font-semibold text-ivory-50">1</span>
+              <button type="button" onclick="adjustModalQty(1)" aria-label="Increase supporter units"
+                class="h-7 w-7 rounded-md text-ivory-50 font-bold hover:bg-burgundy-700 transition">+</button>
             </div>
           </div>
-          <div class="text-right">
-            <span class="text-xs text-slate-400 mr-2" id="modal-summary-label">Tier 1 &times; 1</span>
-            <span id="modal-total-display" class="font-serif text-xl font-extrabold text-joy-400">&#8377;2,500</span>
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between w-full gap-1">
+            <span class="text-xs text-[#D8CBB8]" id="modal-summary-label">Gold &times; 1</span>
+            <span id="modal-total-display"
+              class="font-serif-display text-2xl font-semibold text-gold-400">&#8377;2,500</span>
           </div>
         </div>
 
-        <!-- Commitment Banner -->
-        <div class="rounded-2xl border border-joy-500/30 bg-joy-500/10 px-4 py-3 text-xs leading-relaxed text-slate-100">
-          <strong>100% Girl Education Commitment:</strong> Every ticket booked directly funds Joygivers school scholarships and learning kits in Kerala. Confirmed bookings are non-refundable.
+        <div
+          class="rounded-xl border border-gold-500/30 bg-burgundy-950/70 px-4 py-3 text-xs leading-relaxed text-[#E8DFD3]">
+          <strong>100% Net Proceeds for Supporting Education:</strong> As this is a charitable fundraising event, all
+          confirmed and paid bookings are non-refundable.
         </div>
 
-        <!-- Step 1 Footer Buttons -->
         <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <a href="https://raag-e-ishq.vercel.app/event"
-             data-event-page-link
-             class="text-xs font-bold text-slate-400 hover:text-joy-400 underline underline-offset-4 transition">
+          <a href="/event" data-event-page-link
+            class="text-xs font-semibold text-gold-400 hover:text-gold-300 underline underline-offset-4 transition">
             Open Full Raag-E-Ishq Event Page &rarr;
           </a>
           <div class="flex items-center gap-2.5 ml-auto">
             <form method="dialog">
-              <button type="submit" class="rounded-full border border-white/20 px-5 py-2.5 text-xs font-bold text-slate-200 transition hover:bg-obsidian-800">
+              <button type="submit"
+                class="rounded-lg border border-gold-500/35 px-4 py-2 text-xs font-medium text-[#E8DFD3] transition hover:bg-burgundy-800">
                 Close
               </button>
             </form>
-            <button type="button"
-                    onclick="goToModalStep(2)"
-                    class="inline-flex items-center gap-2 rounded-full bg-joy-500 px-6 py-2.5 text-sm font-extrabold text-obsidian-950 shadow-lg shadow-joy-500/20 transition hover:bg-joy-400">
+            <button type="button" onclick="goToModalStep(2)"
+              class="btn-antique-gold inline-flex items-center gap-2 rounded-lg px-6 py-2.5 text-sm font-semibold">
               <span>Continue to Book</span>
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-              </svg>
+              <span aria-hidden="true">&rarr;</span>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- MODAL STEP 2: Attendee Details Form (Stays inside same modal!) -->
+      <!-- MODAL STEP 2: Guest Details Form -->
       <div id="modal-step-2" class="hidden step-animate space-y-4">
-        <div class="flex items-center justify-between gap-3 rounded-2xl border border-joy-500/30 bg-joy-500/10 px-4 py-3 text-xs">
+        <div
+          class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-gold-500/35 bg-burgundy-950/80 px-4 py-3 text-xs">
           <div>
-            <span class="font-bold text-joy-400 uppercase tracking-wider">Selected:</span>
-            <span id="step2-selection-badge" class="ml-1 font-extrabold text-white">Tier 1 &bull; 1 Seat &bull; &#8377;2,500</span>
+            <span class="font-semibold text-gold-400 uppercase tracking-wider">Selected:</span>
+            <span id="step2-selection-badge" class="ml-1 font-semibold text-ivory-50">Gold &bull; 1 Seat &bull;
+              &#8377;2,500</span>
           </div>
-          <button type="button" onclick="goToModalStep(1)" class="font-bold text-joy-400 hover:underline">
+          <button type="button" onclick="goToModalStep(1)" class="font-semibold text-gold-400 hover:underline">
             &larr; Change Option
           </button>
         </div>
 
-        <div id="modal-error-box" class="hidden rounded-2xl border border-rose-500/40 bg-rose-950/40 px-4 py-3 text-xs font-medium text-rose-200"></div>
+        <div id="modal-error-box"
+          class="hidden rounded-xl border border-rose-400/50 bg-rose-950/50 px-4 py-3 text-xs font-medium text-rose-200">
+        </div>
 
         <form id="modal-booking-form" class="space-y-3.5" novalidate>
           <div class="grid gap-3.5 sm:grid-cols-2">
             <div class="space-y-1 sm:col-span-2">
-              <label for="m_full_name" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
-                Full Name <span class="text-joy-400">*</span>
+              <label for="m_full_name" class="block text-xs font-semibold uppercase tracking-wider text-[#E8DFD3]">
+                Full Name <span class="text-gold-400">*</span>
               </label>
               <input type="text" id="m_full_name" required placeholder="e.g. Aarav Sharma"
-                     class="w-full rounded-xl border border-white/15 bg-obsidian-950 px-3.5 py-2.5 text-sm font-semibold text-white placeholder-slate-500 focus:border-joy-500 focus:outline-none" />
+                class="w-full rounded-lg border border-gold-500/35 bg-burgundy-950 px-3.5 py-2.5 text-sm text-ivory-50 placeholder-[#BFA89A] focus:border-gold-400 focus:outline-none" />
             </div>
 
             <div class="space-y-1">
-              <label for="m_email" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
-                Email Address <span class="text-joy-400">*</span>
+              <label for="m_email" class="block text-xs font-semibold uppercase tracking-wider text-[#E8DFD3]">
+                Email Address <span class="text-gold-400">*</span>
               </label>
               <input type="email" id="m_email" required placeholder="aarav@example.com"
-                     class="w-full rounded-xl border border-white/15 bg-obsidian-950 px-3.5 py-2.5 text-sm font-semibold text-white placeholder-slate-500 focus:border-joy-500 focus:outline-none" />
+                class="w-full rounded-lg border border-gold-500/35 bg-burgundy-950 px-3.5 py-2.5 text-sm text-ivory-50 placeholder-[#BFA89A] focus:border-gold-400 focus:outline-none" />
             </div>
 
             <div class="space-y-1">
-              <label for="m_phone" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
-                WhatsApp Mobile <span class="text-joy-400">*</span>
+              <label for="m_phone" class="block text-xs font-semibold uppercase tracking-wider text-[#E8DFD3]">
+                WhatsApp Mobile <span class="text-gold-400">*</span>
               </label>
               <div class="flex gap-2">
-                <span class="inline-flex items-center rounded-xl border border-white/15 bg-obsidian-950 px-3 text-xs font-bold text-slate-300">+91</span>
-                <input type="tel" id="m_phone" required maxlength="10" pattern="[0-9]{10}" placeholder="10-digit number"
-                       class="w-full rounded-xl border border-white/15 bg-obsidian-950 px-3.5 py-2.5 text-sm font-mono font-semibold text-white placeholder-slate-500 focus:border-joy-500 focus:outline-none" />
+                <span
+                  class="inline-flex items-center rounded-lg border border-gold-500/35 bg-burgundy-950 px-3 text-xs font-semibold text-gold-400">+91</span>
+                <input type="tel" id="m_phone" required maxlength="10" pattern="[0-9]{10}" inputmode="numeric" autocomplete="tel-national" data-numeric-phone placeholder="10-digit number"
+                  class="min-w-0 flex-1 rounded-lg border border-gold-500/35 bg-burgundy-950 px-3.5 py-2.5 text-sm font-mono text-ivory-50 placeholder-[#BFA89A] focus:border-gold-400 focus:outline-none" />
               </div>
             </div>
           </div>
 
-          <label class="flex items-start gap-2.5 rounded-2xl border border-white/10 bg-obsidian-950/70 p-3.5 cursor-pointer">
-            <input type="checkbox" id="m_consent" required class="mt-0.5 h-4 w-4 rounded accent-[#64E818]" />
-            <span class="text-xs leading-relaxed text-slate-300">
-              I agree to the <strong>Strict No-Cancellation &amp; Non-Refundable Policy</strong> (100% proceeds dedicated to girl education) and understand the Joygivers team will confirm UPI payment via WhatsApp.
+          <label
+            class="flex items-start gap-2.5 rounded-xl border border-gold-500/25 bg-burgundy-950/70 p-3.5 cursor-pointer">
+            <input type="checkbox" id="m_consent" required class="mt-0.5 h-4 w-4 rounded accent-[#D4AF37]" />
+            <span class="text-xs leading-relaxed text-[#E8DFD3]">
+              As this is a charitable fundraising event, all confirmed and paid bookings are non-refundable. We
+              appreciate your understanding and support for the cause.
             </span>
           </label>
 
           <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <button type="button" onclick="goToModalStep(1)" class="rounded-full border border-white/20 px-5 py-2.5 text-xs font-bold text-slate-200 hover:bg-obsidian-800 transition">
+            <button type="button" onclick="goToModalStep(1)"
+              class="rounded-lg border border-gold-500/35 px-4 py-2 text-xs font-medium text-[#E8DFD3] hover:bg-burgundy-800 transition">
               &larr; Back
             </button>
             <button type="submit" id="m_submit_btn"
-                    class="inline-flex items-center gap-2 rounded-full bg-joy-500 px-7 py-3 text-sm font-extrabold text-obsidian-950 shadow-lg shadow-joy-500/20 transition hover:bg-joy-400">
-              <span id="m_submit_label">Confirm &amp; Reserve Seats</span>
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-              </svg>
+              class="btn-antique-gold inline-flex items-center gap-2 rounded-lg px-7 py-2.5 text-sm font-semibold">
+              <span id="m_submit_label">Request Reservation</span>
+              <span aria-hidden="true">&rarr;</span>
             </button>
           </div>
         </form>
       </div>
 
-      <!-- MODAL STEP 3: Instant Booking Confirmation + Sample QR Pass Preview -->
+      <!-- MODAL STEP 3: Reservation Confirmation + Sample QR Entry Pass Preview -->
       <div id="modal-step-3" class="hidden step-animate space-y-4">
-        <div class="flex items-center gap-3 rounded-2xl border border-joy-500/35 bg-joy-500/10 px-4 py-3.5">
-          <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-joy-500 text-obsidian-950 font-extrabold text-base">&#10003;</div>
+        <div class="flex items-center gap-3 rounded-xl border border-gold-500/40 bg-burgundy-950/80 px-4 py-3.5">
+          <div
+            class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-gold-400 text-burgundy-950 font-bold text-base">
+            &#10003;</div>
           <div>
-            <div class="text-xs font-extrabold uppercase tracking-wider text-joy-400">Seats Reserved Successfully</div>
-            <div class="text-sm font-bold text-white">Ref: <span id="m_conf_ref" class="font-mono text-amber-400">SK-2027</span> &bull; <span id="m_conf_summary">Tier 1</span></div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-gold-400">Seats Held Successfully</div>
+            <div class="text-sm font-semibold text-ivory-50">Ref: <span id="m_conf_ref"
+                class="font-mono text-gold-400">REI-2027</span> &bull; <span id="m_conf_summary">Gold</span></div>
           </div>
         </div>
 
         <div class="grid gap-4 sm:grid-cols-12 items-center">
-          <div class="sm:col-span-7 space-y-3 text-xs text-slate-300">
-            <div class="rounded-2xl border border-white/10 bg-obsidian-950/80 p-4 space-y-2">
-              <div class="font-bold text-white">Next Steps to Receive Your Gate QR:</div>
-              <p>1. Pay via UPI: <strong class="font-mono text-amber-300">mujammilibrahim007@okhdfcbank</strong></p>
-              <p>2. Message your reference to our WhatsApp Payment Desk.</p>
-              <p>3. Official signed QR passes dispatch directly to <span id="m_conf_phone" class="font-mono text-white">+91 ...</span>.</p>
+          <div class="sm:col-span-7 space-y-3 text-xs text-[#E8DFD3]">
+            <div class="rounded-xl border border-gold-500/25 bg-burgundy-950/80 p-4 space-y-2">
+              <div class="font-semibold text-ivory-50">Next Steps to Receive Your QR Entry Pass:</div>
+              <p>1. Pay via UPI: <strong class="font-mono text-gold-400">mujammilibrahim007@okhdfcbank</strong></p>
+              <p>2. Submit your UTR in Payment Tracker or message WhatsApp Desk.</p>
+              <p>3. Official passes dispatch directly to <span id="m_conf_phone" class="font-mono text-ivory-50">+91
+                  ...</span>.</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <a id="m_conf_wa" href="https://wa.me/917736606506" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1.5 rounded-full bg-joy-500 px-5 py-2.5 text-xs font-extrabold text-obsidian-950 shadow hover:bg-joy-400">
-                <span>Message Payment Desk on WhatsApp</span>
+              <a id="m_conf_tracker" href="#"
+                class="hidden btn-antique-gold inline-flex items-center gap-1.5 rounded-lg px-5 py-2.5 text-xs font-semibold">
+                <span>Open Payment &amp; UTR Tracker</span>
                 <span>&rarr;</span>
               </a>
-              <a id="m_conf_tracker" href="#"
-                 class="hidden inline-flex items-center gap-1.5 rounded-full border border-white/25 px-4 py-2.5 text-xs font-bold text-white hover:border-joy-400">
-                <span>Payment Tracker</span>
+              <a id="m_conf_wa" href="https://wa.me/917736606506" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-gold-500/45 bg-burgundy-800 px-4 py-2.5 text-xs font-medium text-ivory-50 hover:bg-burgundy-700">
+                <span>WhatsApp Payment Desk</span>
               </a>
             </div>
           </div>
 
-          <!-- Sample Pass Preview Card -->
-          <div class="sm:col-span-5 rounded-2xl bg-white p-4 text-obsidian-950 text-center space-y-2 shadow-xl">
-            <div class="flex items-center justify-between text-xs border-b border-slate-200 pb-1.5">
-              <span class="font-extrabold text-joy-700">Raag-E-Ishq</span>
-              <span id="m_pass_tier" class="rounded-full bg-obsidian-950 px-2 py-0.5 text-xs font-bold text-joy-400">Tier 1</span>
+          <div
+            class="sm:col-span-5 rounded-xl bg-ivory-50 p-4 text-espresso-950 text-center space-y-2 shadow-xl border border-gold-500/40">
+            <div class="flex items-center justify-between text-xs border-b border-ivory-200 pb-1.5">
+              <span class="font-serif-display text-base font-semibold text-burgundy-800">Raag-E-Ishq</span>
+              <span id="m_pass_tier"
+                class="rounded-md bg-burgundy-800 px-2 py-0.5 text-[10px] font-semibold text-gold-400">Gold</span>
             </div>
-            <div id="m_pass_holder" class="text-xs font-extrabold text-obsidian-950 truncate">Attendee</div>
-            <div id="m_qr_matrix" class="inline-flex rounded-xl border border-slate-200 p-1.5 bg-white"></div>
-            <div class="text-xs font-medium text-slate-500">Sample QR Entry Pass</div>
+            <div id="m_pass_holder" class="text-xs font-semibold text-espresso-950 truncate">Guest</div>
+            <div id="m_qr_matrix" class="inline-flex rounded-lg border border-ivory-200 p-1.5 bg-white"></div>
+            <div class="text-[11px] font-medium text-espresso-700">Sample QR Entry Pass</div>
           </div>
         </div>
 
-        <div class="flex items-center justify-between pt-1 border-t border-white/10">
-          <button type="button" onclick="resetModalBooking()" class="text-xs font-bold text-joy-400 hover:underline">
+        <div class="flex items-center justify-between pt-2 border-t border-gold-500/20">
+          <button type="button" onclick="resetModalBooking()"
+            class="text-xs font-semibold text-gold-400 hover:underline">
             + Book Another Ticket
           </button>
           <form method="dialog">
-            <button type="submit" class="rounded-full border border-white/20 px-5 py-2 text-xs font-bold text-slate-200 hover:bg-obsidian-800">
+            <button type="submit"
+              class="rounded-lg border border-gold-500/35 px-4 py-2 text-xs font-medium text-[#E8DFD3] hover:bg-burgundy-800">
               Done
             </button>
           </form>
@@ -899,35 +1262,37 @@
   </dialog>
 
   <!-- Accessible Mobile Navigation Modal -->
-  <dialog id="mobile-nav-dialog"
-          closedby="any"
-          aria-label="Mobile Navigation Menu"
-          class="ml-auto mr-0 my-0 h-full max-h-none w-[min(82vw,20rem)] border-l border-white/15 bg-obsidian-950 p-6 text-white shadow-2xl">
+  <dialog id="mobile-nav-dialog" closedby="any" aria-label="Mobile Navigation Menu"
+    class="ml-auto mr-0 my-0 h-full max-h-none w-[min(82vw,20rem)] border-l border-gold-500/35 bg-burgundy-900 p-6 text-ivory-50 shadow-2xl">
     <div class="flex flex-col h-full justify-between">
       <div class="space-y-6">
-        <div class="flex items-center justify-between border-b border-white/10 pb-4">
-          <img src="./images/joygivers-logo.jpg"
-               alt="Joygivers"
-               width="955"
-               height="248"
-               class="h-7 w-auto object-contain mix-blend-screen" />
+        <div class="flex items-center justify-between border-b border-gold-500/25 pb-4">
+          <img src="./images/joygivers-brand-logo.png" alt="Joygivers" width="930" height="216"
+            class="h-6 w-auto object-contain" />
           <form method="dialog">
-            <button type="submit" aria-label="Close navigation menu" autofocus class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-obsidian-900 text-white">
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
+            <button type="submit" aria-label="Close navigation menu" autofocus
+              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gold-500/35 bg-burgundy-800 text-ivory-50">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+              </svg>
             </button>
           </form>
         </div>
-        <nav class="flex flex-col gap-2 text-base font-semibold text-slate-200">
-          <a href="#top" data-mobile-nav-link class="rounded-xl px-3 py-2.5 hover:bg-white/5 hover:text-joy-400">Home</a>
-          <a href="#mission" data-mobile-nav-link class="rounded-xl px-3 py-2.5 hover:bg-white/5 hover:text-joy-400">Our Mission</a>
-          <a href="#event-spotlight" data-mobile-nav-link class="rounded-xl px-3 py-2.5 hover:bg-white/5 hover:text-joy-400">Raag-E-Ishq Event</a>
-          <a href="#impact" data-mobile-nav-link class="rounded-xl px-3 py-2.5 hover:bg-white/5 hover:text-joy-400">Impact</a>
-          <a href="#contact" data-mobile-nav-link class="rounded-xl px-3 py-2.5 hover:bg-white/5 hover:text-joy-400">Contact</a>
+        <nav class="flex flex-col gap-1.5 text-sm font-medium text-[#E8DFD3]">
+          <a href="#top" data-mobile-nav-link
+            class="rounded-lg px-3 py-2.5 hover:bg-burgundy-800 hover:text-gold-400">Home</a>
+          <a href="#mission" data-mobile-nav-link
+            class="rounded-lg px-3 py-2.5 hover:bg-burgundy-800 hover:text-gold-400">About</a>
+          <a href="/event" data-event-page-link
+            class="rounded-lg px-3 py-2.5 bg-burgundy-800/70 text-gold-400 font-semibold">Raag-E-Ishq Event &rarr;</a>
+          <a href="#contact" data-mobile-nav-link
+            class="rounded-lg px-3 py-2.5 hover:bg-burgundy-800 hover:text-gold-400">Contact</a>
+          <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer"
+            class="rounded-lg px-3 py-2.5 text-gold-400 hover:bg-burgundy-800">Instagram (@joy_givers2022)</a>
         </nav>
       </div>
-      <button type="button"
-              onclick="mobileNavBookClick()"
-              class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-joy-500 px-5 py-3 text-sm font-extrabold text-obsidian-950 shadow">
+      <button type="button" onclick="mobileNavBookClick()"
+        class="btn-antique-gold inline-flex w-full items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold">
         <span>Book Event Tickets</span>
         <span aria-hidden="true">&rarr;</span>
       </button>
@@ -936,13 +1301,77 @@
 
   <script>
     (function () {
+      const prefersReducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
       // ============================================================
-      // 1. HERO AUTO-SLIDING CAROUSEL
+      // 1. POINTER CONCERT SPOTLIGHT & 3D CARD TILT DEPTH ENGINE
       // ============================================================
-      const SLIDE_INTERVAL_MS = 6000;
+      if (!prefersReducedMotion) {
+        document.querySelectorAll('.hero-spotlight-host').forEach((host) => {
+          let rect = host.getBoundingClientRect();
+          if ('ResizeObserver' in window) {
+            new ResizeObserver(() => { rect = host.getBoundingClientRect(); }).observe(host);
+          }
+          host.addEventListener('pointermove', (e) => {
+            rect = host.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+            const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+            host.style.setProperty('--mouse-x', `${x.toFixed(1)}%`);
+            host.style.setProperty('--mouse-y', `${y.toFixed(1)}%`);
+          }, { passive: true });
+        });
+
+        const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+        if (isFinePointer) {
+          document.querySelectorAll('[data-tilt-3d]').forEach((card) => {
+            card.addEventListener('pointermove', (e) => {
+              const r = card.getBoundingClientRect();
+              const px = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
+              const py = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
+              const rotY = px * 8;
+              const rotX = -py * 8;
+              card.style.transform = `perspective(1000px) translate3d(0, -4px, 8px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+            }, { passive: true });
+            card.addEventListener('pointerleave', () => {
+              card.style.transform = '';
+            }, { passive: true });
+          });
+        }
+
+        // Scroll Reveal via IntersectionObserver (failsafe: mobile immediately visible; desktop animated)
+        const revealEls = document.querySelectorAll('.scroll-reveal');
+        const revealAll = () => revealEls.forEach((el) => el.classList.add('is-revealed'));
+        if (window.innerWidth < 768) {
+          revealAll();
+        } else if ('IntersectionObserver' in window && revealEls.length > 0) {
+          document.documentElement.classList.add('js-motion-armed');
+          const io = new IntersectionObserver((entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                obs.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.01, rootMargin: '120px 0px 120px 0px' });
+
+          revealEls.forEach((el) => {
+            if (el.getBoundingClientRect().top < window.innerHeight * 0.96) {
+              el.classList.add('is-revealed');
+            } else {
+              io.observe(el);
+            }
+          });
+          window.addEventListener('hashchange', revealAll, { passive: true });
+        }
+      }
+
+      // ============================================================
+      // 2. 3D HERO AUTO-SLIDING CAROUSEL (3 SLIDES - 8 SEC AUTO CYCLING)
+      // ============================================================
+      const SLIDE_INTERVAL_MS = 8000;
       const carousel = document.getElementById('hero-carousel');
-      const slides = [document.getElementById('slide-0'), document.getElementById('slide-1')];
-      const dots = [document.getElementById('dot-0'), document.getElementById('dot-1')];
+      const slides = [document.getElementById('slide-0'), document.getElementById('slide-1'), document.getElementById('slide-2')].filter(Boolean);
+      const dots = [document.getElementById('dot-0'), document.getElementById('dot-1'), document.getElementById('dot-2')].filter(Boolean);
       const progressEl = document.getElementById('slide-progress');
       const statusEl = document.getElementById('carousel-status');
       const bookingDialog = document.getElementById('booking-modal');
@@ -973,11 +1402,11 @@
           const active = idx === currentIndex;
           dot.setAttribute('aria-selected', String(active));
           if (active) {
-            dot.className = 'flex items-center gap-2 rounded-full border border-joy-500/60 bg-obsidian-900 px-3.5 py-1.5 text-xs font-bold text-joy-400 transition';
-            dot.querySelector('span').className = 'h-2 w-2 rounded-full bg-joy-500';
+            dot.className = 'flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg border border-[#D4AF37]/60 bg-[#3B0A14] px-2.5 py-1.5 sm:px-3.5 text-[11px] sm:text-xs font-semibold text-[#D4AF37] transition';
+            dot.querySelector('span').className = 'h-1.5 w-1.5 rounded-full bg-[#D4AF37] flex-shrink-0';
           } else {
-            dot.className = 'flex items-center gap-2 rounded-full border border-white/20 bg-obsidian-900/60 px-3.5 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-white/40';
-            dot.querySelector('span').className = 'h-2 w-2 rounded-full bg-slate-500';
+            dot.className = 'flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg border border-[#D4AF37]/25 bg-[#24050B]/70 px-2.5 py-1.5 sm:px-3.5 text-[11px] sm:text-xs font-medium text-[#E8DFD3] transition hover:border-[#D4AF37]/50';
+            dot.querySelector('span').className = 'h-1.5 w-1.5 rounded-full bg-[#D4AF37]/50 flex-shrink-0';
           }
         });
 
@@ -986,7 +1415,7 @@
 
       function startTimer() {
         clearInterval(autoTimer);
-        if (isPaused) return;
+        if (isPaused || !slides.length) return;
         autoTimer = setInterval(() => {
           currentIndex = (currentIndex + 1) % slides.length;
           renderSlideState();
@@ -1003,11 +1432,13 @@
       function resumeCarousel() {
         if (bookingDialog && bookingDialog.open) return;
         isPaused = false;
-        if (statusEl) statusEl.textContent = 'Auto-sliding (6s)';
+        if (statusEl) statusEl.textContent = 'Auto-sliding';
         startTimer();
       }
 
       window.goToSlide = function (index) {
+        isPaused = false;
+        if (!slides.length) return;
         currentIndex = ((index % slides.length) + slides.length) % slides.length;
         renderSlideState();
         startTimer();
@@ -1040,89 +1471,217 @@
       startTimer();
 
       // ============================================================
-      // 2. LIVE EVENT PAGE LINK + INTERACTIVE BOOK NOW MODAL
+      // 3. INTERACTIVE 3D COVERFLOW PERSPECTIVE DECK (AUTO CYCLING)
+      // ============================================================
+      const cfStage = document.getElementById('joygivers-3d-stage');
+      const cfCards = Array.from(document.querySelectorAll('.coverflow-card'));
+      const cfStatus = document.getElementById('coverflow-status');
+      const cfLabels = ['Education Support', 'Kuldeep Sagar Live', 'Live Orchestra', 'Learning Kits & Care', 'Raag-E-Ishq Kochi'];
+      let cfIdx = 2;
+      let cfTimer = null;
+
+      function layoutCoverflow() {
+        const spreadX = window.innerWidth < 640 ? 115 : 175;
+        const total = cfCards.length;
+        cfCards.forEach((card, i) => {
+          let offset = i - cfIdx;
+          if (offset > total / 2) offset -= total;
+          if (offset < -total / 2) offset += total;
+
+          const abs = Math.abs(offset);
+          const rotateY = -offset * 22;
+          const translateX = offset * spreadX;
+          const translateZ = -abs * 115;
+          const scale = Math.max(0.72, 1 - abs * 0.11);
+          const zIndex = 30 - abs * 5;
+          const opacity = abs > 2 ? 0 : Math.max(0.45, 1 - abs * 0.22);
+
+          card.style.zIndex = String(zIndex);
+          card.style.opacity = String(opacity);
+          card.style.transform = `translate3d(${translateX}px, 0px, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
+          card.style.filter = abs === 0 ? 'brightness(1.03)' : `brightness(${Math.max(0.68, 1 - abs * 0.14)})`;
+          card.setAttribute('aria-hidden', abs === 0 ? 'false' : 'true');
+        });
+        if (cfStatus) {
+          cfStatus.textContent = `Card ${cfIdx + 1} of ${cfCards.length} • ${cfLabels[cfIdx] || ''}`;
+        }
+      }
+
+      window.cfGoTo = function (next) {
+        if (!cfCards.length) return;
+        cfIdx = ((next % cfCards.length) + cfCards.length) % cfCards.length;
+        layoutCoverflow();
+      };
+
+      function startCfTimer() {
+        clearInterval(cfTimer);
+        if (cfCards.length) {
+          cfTimer = setInterval(() => window.cfGoTo(cfIdx + 1), 2400);
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          if (!bookingDialog || !bookingDialog.open) {
+            isPaused = false;
+            startTimer();
+          }
+          startCfTimer();
+        }
+      });
+
+      document.getElementById('coverflow-prev')?.addEventListener('click', () => { window.cfGoTo(cfIdx - 1); startCfTimer(); });
+      document.getElementById('coverflow-next')?.addEventListener('click', () => { window.cfGoTo(cfIdx + 1); startCfTimer(); });
+
+      let cfTouchX = null;
+      cfStage?.addEventListener('touchstart', (e) => { cfTouchX = e.changedTouches[0]?.clientX ?? null; }, { passive: true });
+      cfStage?.addEventListener('touchend', (e) => {
+        if (cfTouchX === null) return;
+        const diff = (e.changedTouches[0]?.clientX ?? cfTouchX) - cfTouchX;
+        if (Math.abs(diff) > 36) window.cfGoTo(cfIdx + (diff < 0 ? 1 : -1));
+        cfTouchX = null;
+        startCfTimer();
+      }, { passive: true });
+
+      window.addEventListener('resize', layoutCoverflow, { passive: true });
+      layoutCoverflow();
+      startCfTimer();
+
+      // ============================================================
+      // 4. LIVE EVENT PAGE LINK + INTERACTIVE BOOK NOW MODAL
       // ============================================================
       const liveConfig = window.JOYGIVERS_LIVE || {
         enabled: false,
         registerUrl: '',
-        eventPageUrl: 'https://raag-e-ishq.vercel.app/event',
+        eventPageUrl: '/event',
         categories: []
       };
 
-      // Ensure "More Details" points cleanly to Raag-E-Ishq event page (local '/' or production vercel)
       if (liveConfig.eventPageUrl) {
         document.querySelectorAll('[data-event-page-link]').forEach((el) => {
           el.setAttribute('href', liveConfig.eventPageUrl);
         });
+        document.querySelectorAll('[data-event-artist-link]').forEach((el) => {
+          el.setAttribute('href', liveConfig.eventPageUrl + '#artist');
+        });
       }
 
       const defaultCategories = [
-        { id: 1, name: 'Tier 1', price_paise: 250000, available: 100, tag: 'Front Priority Seating' },
-        { id: 2, name: 'Tier 2', price_paise: 150000, available: 100, tag: 'Prime Auditorium Seating' },
-        { id: 3, name: 'Tier 3', price_paise: 100000, available: 250, tag: 'Classic Hall Seating' },
+        { id: 1, name: 'Gold', price_paise: 250000, available: 100, tag: 'Premium front seating' },
+        { id: 2, name: 'Silver', price_paise: 150000, available: 100, tag: 'Prime central seating' },
+        { id: 3, name: 'Bronze', price_paise: 100000, available: 250, tag: 'General auditorium seating' },
       ];
 
       const categories = (Array.isArray(liveConfig.categories) && liveConfig.categories.length > 0)
         ? liveConfig.categories.map((c, i) => ({
-            ...c,
-            tag: (defaultCategories[i] && defaultCategories[i].tag) || 'Admission Seating',
-          }))
+          ...c,
+          tag: (defaultCategories[i] && defaultCategories[i].tag) || 'Auditorium seating',
+        }))
         : defaultCategories;
 
-      // Options include the 3 seat tiers plus the Charitable Supporter option (mode 'no')
+      let modalCounts = { 0: 1 };
       let selectedCatIdx = 0;
-      let selectedMode = 'yes'; // 'yes' = Attending, 'no' = Charitable Supporter
-      let selectedQty = 1;
+      let selectedMode = 'yes';
+      let selectedSupporterQty = 1;
 
       function formatRupees(paise) {
         return '₹' + Number(paise / 100).toLocaleString('en-IN', { maximumFractionDigits: 0 });
       }
 
+      function getModalSelectedItems() {
+        const items = [];
+        categories.forEach((cat, idx) => {
+          const qty = Math.max(0, Math.min(10, parseInt(modalCounts[idx] || 0, 10)));
+          if (qty > 0) {
+            items.push({ idx, cat, qty });
+          }
+        });
+        return items;
+      }
+
       function renderModalSelection() {
         const listEl = document.getElementById('modal-tier-list');
+        const supQtyWrap = document.getElementById('modal-supporter-qty-wrap');
         if (!listEl) return;
         listEl.innerHTML = '';
 
         categories.forEach((cat, idx) => {
-          const isSelected = selectedMode === 'yes' && selectedCatIdx === idx;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.onclick = () => {
-            selectedMode = 'yes';
-            selectedCatIdx = idx;
-            renderModalSelection();
-          };
-          btn.className = isSelected
-            ? 'w-full flex items-center justify-between gap-3 px-4 py-3 text-left bg-joy-500/15 transition'
-            : 'w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-white/5 transition';
+          const qty = selectedMode === 'yes' ? Math.max(0, parseInt(modalCounts[idx] || 0, 10)) : 0;
+          const isSelected = selectedMode === 'yes' && qty > 0;
+
+          const row = document.createElement('div');
+          row.className = isSelected
+            ? 'w-full flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-left bg-burgundy-800/80 transition'
+            : 'w-full flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-left hover:bg-burgundy-800/40 transition';
 
           const left = document.createElement('div');
-          left.className = 'flex items-center gap-2.5 flex-wrap';
+          left.className = 'flex items-center gap-2.5 flex-wrap min-w-0';
 
           const dot = document.createElement('span');
           dot.className = isSelected
-            ? 'h-2.5 w-2.5 rounded-full bg-joy-500 ring-2 ring-joy-500/30 flex-shrink-0'
-            : 'h-2.5 w-2.5 rounded-full border border-white/35 flex-shrink-0';
+            ? 'h-2.5 w-2.5 rounded-full bg-gold-400 ring-2 ring-gold-400/30 flex-shrink-0'
+            : 'h-2.5 w-2.5 rounded-full border border-gold-500/45 flex-shrink-0';
 
           const nameSpan = document.createElement('span');
-          nameSpan.className = `text-sm font-extrabold ${idx === 0 ? 'text-amber-400' : (isSelected ? 'text-joy-400' : 'text-white')}`;
+          nameSpan.className = `text-sm font-semibold ${isSelected ? 'text-gold-400' : 'text-ivory-50'}`;
           nameSpan.textContent = String(cat.name || '');
 
+          const priceTag = document.createElement('span');
+          priceTag.className = 'text-xs font-semibold text-gold-300';
+          priceTag.textContent = formatRupees(cat.price_paise);
+
           const tagSpan = document.createElement('span');
-          tagSpan.className = 'text-xs text-slate-400';
-          tagSpan.textContent = `${cat.tag} (${cat.available ?? 0} left)`;
+          tagSpan.className = 'text-xs text-[#D8CBB8]';
+          tagSpan.textContent = cat.available !== undefined && Number(cat.available) > 0 && Number(cat.available) < 20
+            ? `${cat.tag} (Only ${cat.available} left)`
+            : `${cat.tag}`;
 
-          left.append(dot, nameSpan, tagSpan);
+          left.append(dot, nameSpan, priceTag, tagSpan);
 
-          const priceSpan = document.createElement('span');
-          priceSpan.className = `text-sm font-extrabold ${isSelected ? 'text-joy-400' : 'text-white'}`;
-          priceSpan.textContent = formatRupees(cat.price_paise);
+          const controls = document.createElement('div');
+          controls.className = 'flex items-center gap-1.5 ml-auto';
 
-          btn.append(left, priceSpan);
-          listEl.appendChild(btn);
+          if (qty === 0) {
+            const addBtn = document.createElement('button');
+            addBtn.type = 'button';
+            addBtn.className = 'px-3 py-1.5 rounded-lg border border-gold-500/45 bg-burgundy-900 hover:bg-gold-500 hover:text-burgundy-950 text-xs font-semibold text-gold-400 transition';
+            addBtn.textContent = '+ Add';
+            addBtn.onclick = () => {
+              selectedMode = 'yes';
+              selectedCatIdx = idx;
+              window.adjustModalCategoryQty(idx, 1);
+            };
+            controls.appendChild(addBtn);
+          } else {
+            const stepper = document.createElement('div');
+            stepper.className = 'inline-flex items-center rounded-lg border border-gold-500/45 bg-burgundy-900 p-0.5';
+
+            const minusBtn = document.createElement('button');
+            minusBtn.type = 'button';
+            minusBtn.setAttribute('aria-label', `Decrease ${cat.name} quantity`);
+            minusBtn.className = 'h-7 w-7 rounded-md text-ivory-50 font-bold hover:bg-burgundy-700 transition';
+            minusBtn.textContent = '−';
+            minusBtn.onclick = () => window.adjustModalCategoryQty(idx, -1);
+
+            const qtySpan = document.createElement('span');
+            qtySpan.className = 'w-7 text-center font-mono text-xs font-semibold text-gold-400';
+            qtySpan.textContent = String(qty);
+
+            const plusBtn = document.createElement('button');
+            plusBtn.type = 'button';
+            plusBtn.setAttribute('aria-label', `Increase ${cat.name} quantity`);
+            plusBtn.className = 'h-7 w-7 rounded-md text-ivory-50 font-bold hover:bg-burgundy-700 transition';
+            plusBtn.textContent = '+';
+            plusBtn.onclick = () => window.adjustModalCategoryQty(idx, 1);
+
+            stepper.append(minusBtn, qtySpan, plusBtn);
+            controls.appendChild(stepper);
+          }
+
+          row.append(left, controls);
+          listEl.appendChild(row);
         });
 
-        // Charitable Supporter Row (matches Screenshot 1 + directly clickable!)
         const isSupporter = selectedMode === 'no';
         const supBtn = document.createElement('button');
         supBtn.type = 'button';
@@ -1131,53 +1690,84 @@
           renderModalSelection();
         };
         supBtn.className = isSupporter
-          ? 'w-full flex items-center justify-between gap-3 px-4 py-3 text-left bg-joy-500/15 transition'
-          : 'w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-white/5 transition';
+          ? 'w-full flex items-center justify-between gap-3 px-4 py-3 text-left bg-burgundy-800/80 transition'
+          : 'w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-burgundy-800/40 transition';
 
         const supLeft = document.createElement('div');
         supLeft.className = 'flex items-center gap-2.5 flex-wrap';
 
         const supDot = document.createElement('span');
         supDot.className = isSupporter
-          ? 'h-2.5 w-2.5 rounded-full bg-joy-500 ring-2 ring-joy-500/30 flex-shrink-0'
-          : 'h-2.5 w-2.5 rounded-full border border-white/35 flex-shrink-0';
+          ? 'h-2.5 w-2.5 rounded-full bg-gold-400 ring-2 ring-gold-400/30 flex-shrink-0'
+          : 'h-2.5 w-2.5 rounded-full border border-gold-500/45 flex-shrink-0';
 
         const supTitle = document.createElement('span');
-        supTitle.className = 'text-sm font-extrabold text-joy-400';
+        supTitle.className = 'text-sm font-semibold text-gold-400';
         supTitle.textContent = 'Charitable Supporter';
 
         const supSub = document.createElement('span');
-        supSub.className = 'text-xs text-slate-400';
+        supSub.className = 'text-xs text-[#D8CBB8]';
         supSub.textContent = 'Non-attending contribution (No seat used)';
 
         supLeft.append(supDot, supTitle, supSub);
 
         const supBadge = document.createElement('span');
-        supBadge.className = 'text-xs font-bold text-joy-400';
+        supBadge.className = 'text-xs font-semibold text-gold-300';
         supBadge.textContent = 'Official Receipt';
 
         supBtn.append(supLeft, supBadge);
         listEl.appendChild(supBtn);
 
-        const activeCat = categories[selectedCatIdx] || categories[0];
-        const totalPaise = activeCat.price_paise * selectedQty;
-        const unitLabel = selectedQty === 1 ? 'Seat' : 'Seats';
-        const label = selectedMode === 'no'
-          ? `Supporter (${activeCat.name}) × ${selectedQty}`
-          : `${activeCat.name} × ${selectedQty} ${unitLabel}`;
+        if (supQtyWrap) {
+          supQtyWrap.classList.toggle('hidden', !isSupporter);
+        }
 
-        document.getElementById('modal-qty-display').textContent = selectedQty;
-        document.getElementById('modal-summary-label').textContent = label;
-        document.getElementById('modal-total-display').textContent = formatRupees(totalPaise);
-        document.getElementById('step2-selection-badge').textContent = `${label} • ${formatRupees(totalPaise)}`;
+        if (isSupporter) {
+          const activeCat = categories[selectedCatIdx] || categories[0];
+          const totalPaise = activeCat.price_paise * selectedSupporterQty;
+          const label = `Supporter (${activeCat.name}) × ${selectedSupporterQty}`;
+          document.getElementById('modal-qty-display').textContent = selectedSupporterQty;
+          document.getElementById('modal-summary-label').textContent = label;
+          document.getElementById('modal-total-display').textContent = formatRupees(totalPaise);
+          document.getElementById('step2-selection-badge').textContent = `${label} • ${formatRupees(totalPaise)}`;
+        } else {
+          const picked = getModalSelectedItems();
+          const totalSeats = picked.reduce((s, r) => s + r.qty, 0);
+          const totalPaise = picked.reduce((s, r) => s + r.cat.price_paise * r.qty, 0);
+          const summaryParts = picked.map((r) => `${r.cat.name} × ${r.qty}`);
+          const label = picked.length > 0
+            ? `${summaryParts.join(', ')} (${totalSeats} ${totalSeats === 1 ? 'Seat' : 'Seats'})`
+            : 'Tap + Add on Gold, Silver, or Bronze';
+          document.getElementById('modal-summary-label').textContent = label;
+          document.getElementById('modal-total-display').textContent = totalSeats > 0 ? formatRupees(totalPaise) : '₹0';
+          document.getElementById('step2-selection-badge').textContent = totalSeats > 0
+            ? `${label} • ${formatRupees(totalPaise)}`
+            : 'No tickets selected';
+        }
       }
 
+      window.adjustModalCategoryQty = function (idx, delta) {
+        selectedMode = 'yes';
+        selectedCatIdx = idx;
+        const current = Math.max(0, parseInt(modalCounts[idx] || 0, 10));
+        const totalCurrent = Object.values(modalCounts).reduce((s, v) => s + (parseInt(v || 0, 10) || 0), 0);
+        const nextVal = current + delta;
+        if (nextVal < 0 || nextVal > 10) return;
+        if (delta > 0 && totalCurrent + delta > 20) return;
+        modalCounts[idx] = nextVal;
+        renderModalSelection();
+      };
+
       window.adjustModalQty = function (delta) {
-        selectedQty = Math.max(1, Math.min(10, selectedQty + delta));
+        selectedSupporterQty = Math.max(1, Math.min(10, selectedSupporterQty + delta));
         renderModalSelection();
       };
 
       window.goToModalStep = function (stepNum) {
+        if (stepNum === 2 && selectedMode === 'yes' && getModalSelectedItems().length === 0) {
+          modalCounts[selectedCatIdx] = 1;
+          renderModalSelection();
+        }
         const s1 = document.getElementById('modal-step-1');
         const s2 = document.getElementById('modal-step-2');
         const s3 = document.getElementById('modal-step-3');
@@ -1186,9 +1776,14 @@
         s3.classList.toggle('hidden', stepNum !== 3);
       };
 
-      window.openBookingModal = function (preselectTierIdx) {
-        if (typeof preselectTierIdx === 'number' && categories[preselectTierIdx]) {
+      window.openBookingModal = function (preselectTierIdx, preselectMode) {
+        if (preselectMode === 'no') {
+          selectedMode = 'no';
+        } else if (typeof preselectTierIdx === 'number' && categories[preselectTierIdx]) {
           selectedCatIdx = preselectTierIdx;
+          selectedMode = 'yes';
+          modalCounts = { [preselectTierIdx]: Math.max(1, modalCounts[preselectTierIdx] || 1) };
+        } else {
           selectedMode = 'yes';
         }
         renderModalSelection();
@@ -1202,7 +1797,9 @@
       window.resetModalBooking = function () {
         document.getElementById('modal-booking-form')?.reset();
         document.getElementById('modal-error-box')?.classList.add('hidden');
-        selectedQty = 1;
+        modalCounts = { 0: 1 };
+        selectedCatIdx = 0;
+        selectedSupporterQty = 1;
         selectedMode = 'yes';
         renderModalSelection();
         window.goToModalStep(1);
@@ -1210,7 +1807,7 @@
 
       bookingDialog?.addEventListener('close', () => {
         bookingDialog.returnValue = '';
-        resumeCarousel();
+        if (!prefersReducedMotion) resumeCarousel();
       });
 
       function renderSampleQrSvg(seedText) {
@@ -1236,7 +1833,7 @@
               hash = Math.imul(hash, 16777619);
               filled = (hash >>> 0) % 2 === 0;
             }
-            if (filled) rects += `<rect x="${c * 5}" y="${r * 5}" width="5" height="5" fill="#050608"/>`;
+            if (filled) rects += `<rect x="${c * 5}" y="${r * 5}" width="5" height="5" fill="#3B0A14"/>`;
           }
         }
         return `<svg width="105" height="105" viewBox="0 0 ${size * 5} ${size * 5}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sample Admission QR">${rects}</svg>`;
@@ -1265,10 +1862,37 @@
         submitLabel.textContent = 'Reserving...';
 
         const activeCat = categories[selectedCatIdx] || categories[0];
+        const picked = selectedMode === 'no' ? [] : getModalSelectedItems();
+        if (selectedMode === 'yes' && picked.length === 0) {
+          errBox.textContent = 'Please add at least one ticket category before continuing.';
+          errBox.classList.remove('hidden');
+          submitBtn.disabled = false;
+          submitLabel.textContent = 'Request Reservation';
+          return;
+        }
 
         let reference = '';
-        let totalPaise = activeCat.price_paise * selectedQty;
+        let totalPaise = selectedMode === 'no'
+          ? activeCat.price_paise * selectedSupporterQty
+          : picked.reduce((sum, r) => sum + r.cat.price_paise * r.qty, 0);
         let paymentUrl = '';
+
+        const requestPayload = {
+          full_name: fullName,
+          email: email,
+          phone: phone,
+          attending: selectedMode,
+          privacy_consent: 1,
+        };
+        if (selectedMode === 'no') {
+          requestPayload.ticket_category_id = activeCat.id;
+          requestPayload.quantity = selectedSupporterQty;
+        } else {
+          requestPayload.items = picked.map((r) => ({
+            ticket_category_id: r.cat.id,
+            quantity: r.qty,
+          }));
+        }
 
         if (liveConfig.enabled && liveConfig.registerUrl) {
           try {
@@ -1280,15 +1904,7 @@
                 'Accept': 'application/json',
                 'X-CSRF-TOKEN': csrfToken,
               },
-              body: JSON.stringify({
-                full_name: fullName,
-                email: email,
-                phone: phone,
-                ticket_category_id: activeCat.id,
-                quantity: selectedQty,
-                attending: selectedMode,
-                privacy_consent: 1,
-              }),
+              body: JSON.stringify(requestPayload),
             });
 
             const data = await res.json();
@@ -1297,7 +1913,7 @@
               errBox.textContent = firstErr;
               errBox.classList.remove('hidden');
               submitBtn.disabled = false;
-              submitLabel.textContent = 'Confirm & Reserve Seats';
+              submitLabel.textContent = 'Request Reservation';
               return;
             }
 
@@ -1308,24 +1924,34 @@
             errBox.textContent = 'Network error while reserving seats. Please try again.';
             errBox.classList.remove('hidden');
             submitBtn.disabled = false;
-            submitLabel.textContent = 'Confirm & Reserve Seats';
+            submitLabel.textContent = 'Request Reservation';
             return;
           }
         } else {
-          reference = 'SK-20270117-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+          reference = 'REI-20270117-' + Math.random().toString(36).substring(2, 7).toUpperCase();
         }
 
         submitBtn.disabled = false;
-        submitLabel.textContent = 'Confirm & Reserve Seats';
+        submitLabel.textContent = 'Request Reservation';
+
+        const totalSeatsCount = selectedMode === 'no'
+          ? selectedSupporterQty
+          : picked.reduce((sum, r) => sum + r.qty, 0);
+        const summaryText = selectedMode === 'no'
+          ? `Supporter (${activeCat.name}) • ${selectedSupporterQty} • ${formatRupees(totalPaise)}`
+          : `${picked.map((r) => `${r.cat.name} × ${r.qty}`).join(', ')} (${totalSeatsCount} ${totalSeatsCount === 1 ? 'Seat' : 'Seats'}) • ${formatRupees(totalPaise)}`;
+        const passTierText = selectedMode === 'no'
+          ? 'Supporter'
+          : (picked.length > 1 ? 'Mixed Passes' : (picked[0]?.cat.name || activeCat.name));
 
         document.getElementById('m_conf_ref').textContent = reference;
-        document.getElementById('m_conf_summary').textContent = `${activeCat.name} • ${selectedQty} ${selectedQty === 1 ? 'Seat' : 'Seats'} • ${formatRupees(totalPaise)}`;
+        document.getElementById('m_conf_summary').textContent = summaryText;
         document.getElementById('m_conf_phone').textContent = '+91 ' + phone;
-        document.getElementById('m_pass_tier').textContent = selectedMode === 'no' ? 'Supporter' : activeCat.name;
+        document.getElementById('m_pass_tier').textContent = passTierText;
         document.getElementById('m_pass_holder').textContent = fullName;
         document.getElementById('m_qr_matrix').innerHTML = renderSampleQrSvg(reference + phone);
 
-        const waMsg = `Hi Joygivers Team, I have submitted booking enquiry ${reference} for ${fullName} (${formatRupees(totalPaise)}). Please share payment options for Raag-E-Ishq.`;
+        const waMsg = `Hi Joygivers Team, I have submitted reservation request ${reference} for ${fullName} (${formatRupees(totalPaise)}). Please share payment options for Raag-E-Ishq.`;
         document.getElementById('m_conf_wa').href = `https://wa.me/917736606506?text=${encodeURIComponent(waMsg)}`;
 
         const trackerLink = document.getElementById('m_conf_tracker');
@@ -1341,8 +1967,22 @@
 
       renderModalSelection();
 
+      document.querySelectorAll('input[data-numeric-phone]').forEach((input) => {
+        input.addEventListener('beforeinput', (e) => {
+          if (e.inputType === 'insertText' && e.data && /[^0-9]/.test(e.data)) {
+            e.preventDefault();
+          }
+        });
+        input.addEventListener('input', () => {
+          let digits = input.value.replace(/[^0-9]/g, '');
+          if (digits.length > 10 && digits.startsWith('91')) digits = digits.slice(-10);
+          digits = digits.slice(0, 10);
+          if (input.value !== digits) input.value = digits;
+        });
+      });
+
       // ============================================================
-      // 3. MOBILE NAVIGATION DRAWER
+      // 5. MOBILE NAVIGATION DRAWER
       // ============================================================
       window.mobileNavBookClick = function () {
         mobileNavDialog?.close();
@@ -1385,4 +2025,5 @@
     })();
   </script>
 </body>
+
 </html>

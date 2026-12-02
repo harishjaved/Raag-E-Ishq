@@ -1,270 +1,215 @@
 @extends('layouts.app')
 
-@section('title', 'Raag-E-Ishq Featuring Kuldeep Sagar | Joygivers')
+@section('title', 'Raag-E-Ishq Live Concert | Joygivers')
 
 @section('content')
 
 {{-- =======================================================================
-     SECTION 1: OPENING HERO SECTION (Deep Burgundy & Antique Gold)
+     SECTION 1: FULL-BLEED ROYAL STAGE HERO + UNBOXED EDITORIAL STATEMENT
      ======================================================================= --}}
-<section aria-label="Raag-E-Ishq Event Introduction" class="relative bg-[#3B0A14] text-[#FAF6F0] overflow-hidden border-b border-[#D4AF37]/35">
-    <!-- Subtle Stage Photography (Mobile Ensemble / Desktop Concert Silhouette) -->
-    <div class="relative md:hidden h-64 sm:h-72 w-full overflow-hidden">
-        <img src="{{ asset('images/hero-stage-mobile.jpg') }}"
-             alt="Illustrative stage scene featuring Indian classical musicians under warm golden spotlights"
-             class="w-full h-full object-cover object-center" />
-        <div class="absolute inset-0 bg-gradient-to-b from-[#24050B]/70 via-transparent to-[#3B0A14]"></div>
-        <div class="absolute top-3 left-0 right-0 flex items-center justify-center gap-3 px-4">
-            <span class="h-px w-10 bg-[#D4AF37]/50"></span>
-            <div class="flex items-center gap-1.5 text-xs font-serif-display tracking-[0.16em] uppercase text-[#FAF6F0]">
-                <svg class="w-4 h-4 text-[#E5C158]" viewBox="0 0 48 36" fill="none" aria-hidden="true">
-                    <path d="M24 4C21.5 10.5 19.5 16.5 24 24C28.5 16.5 26.5 10.5 24 4Z" stroke="currentColor" stroke-width="1.8"/>
-                    <path d="M24 24C16.5 20.5 12.5 15 11.5 9.5C16.5 11 20.5 15.5 24 24Z" stroke="currentColor" stroke-width="1.6"/>
-                    <path d="M24 24C31.5 20.5 35.5 15 36.5 9.5C31.5 11 27.5 15.5 24 24Z" stroke="currentColor" stroke-width="1.6"/>
-                </svg>
-                <span>Joygivers Presents</span>
-            </div>
-            <span class="h-px w-10 bg-[#D4AF37]/50"></span>
-        </div>
+<section id="event_hero_section"
+         aria-label="Joygivers Presents: Raag-E-Ishq Live Concert"
+         class="silk-wave-wrapper hero-spotlight-host relative text-[#F5F3EE] bg-[#0D141F] overflow-hidden min-h-[600px] sm:min-h-[680px] lg:min-h-[720px] flex flex-col justify-between">
+    <!-- Full-Bleed Hero Stage Background Image -->
+    <img id="hero_stage_image"
+         src="{{ asset('images/hero-stage-royal.jpg') }}"
+         alt="Live Indian music ensemble performing on a glowing royal blue stage with arched backdrop and concert lighting"
+         class="hero-card-breathe pointer-events-none absolute inset-0 w-full h-full object-cover object-center z-0 opacity-90" />
+
+    <!-- Soft Subtle Shader & Contrast Gradient Overlay Integrating Full Stage Backdrop Into #0D141F -->
+    <canvas class="silk-wave-canvas opacity-20" aria-hidden="true"></canvas>
+    <div class="silk-wave-grain" aria-hidden="true"></div>
+
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-[1] overflow-hidden">
+        <div class="hero-spotlight-layer absolute inset-0"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#070E1A]/90 via-[#0A1527]/65 to-[#08101E]/30"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#070E1A]/60 via-transparent to-[#0D141F]"></div>
     </div>
 
-    <div class="hidden md:block absolute inset-0 pointer-events-none">
-        <img src="{{ asset('images/hero-stage-desktop.jpg') }}"
-             alt="Warm concert stage lighting and live orchestra ambience for Raag-E-Ishq"
-             class="w-full h-full object-cover object-right" />
-        <div class="absolute inset-0 bg-gradient-to-r from-[#28050C] via-[#3B0A14]/88 to-[#3B0A14]/30"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-[#2C060E] via-transparent to-[#2C060E]/45"></div>
-    </div>
-
-    <!-- Subtle 1px Antique Gold Inner Ornamental Frame -->
-    <div class="hidden sm:block pointer-events-none absolute inset-3 md:inset-5 border border-[#D4AF37]/20 rounded-xl"></div>
-
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-12 sm:py-16 md:py-20">
-        <div class="grid md:grid-cols-12 gap-8 items-center">
-            <!-- Left Hero Copy -->
-            <div class="md:col-span-7 text-center md:text-left space-y-5">
-                <!-- Eyebrow Header (Desktop) -->
-                <div class="hidden md:inline-flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-[#E5C158] font-medium">
-                    <svg class="w-5 h-5 text-[#E5C158]" viewBox="0 0 48 36" fill="none" aria-hidden="true">
-                        <path d="M24 4C21.5 10.5 19.5 16.5 24 24C28.5 16.5 26.5 10.5 24 4Z" stroke="currentColor" stroke-width="1.7"/>
-                        <path d="M24 24C16.5 20.5 12.5 15 11.5 9.5C16.5 11 20.5 15.5 24 24Z" stroke="currentColor" stroke-width="1.5"/>
-                        <path d="M24 24C31.5 20.5 35.5 15 36.5 9.5C31.5 11 27.5 15.5 24 24Z" stroke="currentColor" stroke-width="1.5"/>
-                    </svg>
-                    <span class="h-px w-8 bg-[#D4AF37]/50"></span>
-                    <span>Joygivers Presents</span>
-                    <span class="h-px w-8 bg-[#D4AF37]/50"></span>
+    <div class="silk-wave-content flex-1 flex flex-col justify-between">
+        <div class="max-w-7xl w-full mx-auto px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 pt-16 sm:pt-20 lg:pt-28 pb-8 sm:pb-12">
+            <div class="max-w-2xl space-y-6 text-left">
+                <div class="flex flex-wrap items-center gap-4">
+                    <div class="inline-flex flex-col items-start leading-none">
+                        <img src="{{ asset('images/joygivers-brand-logo.png') }}" alt="Joygivers" width="930" height="216" class="h-6 sm:h-7 w-auto object-contain" />
+                        <span class="text-xs text-[#C7D0DC] mt-1 font-medium">Presents</span>
+                    </div>
+                    <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] font-semibold text-[#E2B96F]">
+                        An Evening of Music &bull; Supporting Education
+                    </span>
                 </div>
 
-                <!-- Event Name, Featured Artist & Tagline -->
-                <div class="space-y-2">
-                    <div class="text-[11px] uppercase tracking-[0.2em] text-[#E5C158] font-medium md:hidden">An Evening of Music With a Purpose</div>
-                    <h1 class="font-serif-display text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-[#E5C158] leading-[1.03]">
-                        Raag-E-Ishq
+                <div>
+                    <h1 class="font-serif-display font-medium text-5xl sm:text-6xl lg:text-[4.25rem] xl:text-[4.75rem] tracking-tight text-[#D4AF37] leading-[1.18] pt-1 pb-2 drop-shadow-[0_6px_24px_rgba(0,0,0,0.65)]">
+                        Raag-e-ishq
                     </h1>
-                    <p class="font-serif-display text-xl sm:text-2xl font-medium text-[#FAF6F0]">
-                        Featuring <span class="text-[#E5C158]">Kuldeep Sagar</span>
-                    </p>
-                    <p class="font-serif-display italic text-lg sm:text-xl text-[#EBD383]">
-                        Timeless melodies. Brighter tomorrows.
-                    </p>
                 </div>
 
-                <p class="text-sm sm:text-base text-[#E8DFD3] max-w-xl mx-auto md:mx-0 leading-relaxed">
-                    An evening celebrating timeless Hindi melodies with a live orchestra, in support of girls’ education.
-                </p>
-
-                <!-- Date, Time & Venue Strip -->
-                <div class="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-2.5 text-xs sm:text-sm text-[#FAF6F0] border-y border-[#D4AF37]/25 py-3.5 max-w-xl mx-auto md:mx-0">
+                <div class="pt-1 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs sm:text-sm font-medium text-[#F5F3EE]">
                     <div class="flex items-center gap-2">
-                        <svg class="w-4 h-4 text-[#E5C158] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+                        <svg class="w-4 h-4 text-[#D4AF37] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                             <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
                         </svg>
-                        <span>17 January 2027 (Sunday)</span>
+                        <span>17th January 2027 &bull; 7:00 PM IST</span>
                     </div>
-                    <span class="hidden sm:inline text-[#D4AF37]/50">|</span>
                     <div class="flex items-center gap-2">
-                        <svg class="w-4 h-4 text-[#E5C158] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
-                            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
-                        </svg>
-                        <span>7:00 PM Onwards</span>
-                    </div>
-                    <span class="hidden sm:inline text-[#D4AF37]/50">|</span>
-                    <div class="flex items-center gap-2">
-                        <svg class="w-4 h-4 text-[#E5C158] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+                        <svg class="w-4 h-4 text-[#D4AF37] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M12 21s-6-5.3-6-10.5A6 6 0 1118 10.5C18 15.7 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/>
                         </svg>
                         <span>Chavara Hall, Kochi</span>
                     </div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D141F]/75 border border-[#D4AF37]/40 text-[#E2B96F] text-xs font-semibold backdrop-blur-sm">
+                        <svg class="w-3.5 h-3.5 text-[#D4AF37] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+                        </svg>
+                        <span>Booking Time: 9:00 AM &ndash; 9:00 PM IST</span>
+                    </div>
                 </div>
 
-                <!-- Primary & Secondary CTAs -->
-                <div class="pt-1 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3">
-                    <a href="#register"
-                        class="btn-antique-gold w-full sm:w-auto px-7 py-3 rounded-lg text-sm font-semibold tracking-wide inline-flex items-center justify-center gap-2 transition">
+                <div class="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+                    <a href="#tickets"
+                        class="btn-ivory-primary w-full sm:w-auto sm:min-w-[195px] px-6 py-3 rounded-lg text-xs sm:text-sm font-semibold tracking-wide inline-flex items-center justify-center gap-2 transition shadow-lg">
                         <span>Reserve Your Seats &rarr;</span>
                     </a>
                     <a href="#donate"
-                        class="w-full sm:w-auto px-6 py-3 rounded-lg border border-[#D4AF37]/60 bg-[#24050B]/70 hover:bg-[#4A0E1B] text-[#FAF6F0] text-sm font-medium inline-flex items-center justify-center gap-2 transition">
+                        class="btn-obsidian-outline w-full sm:w-auto sm:min-w-[175px] px-5 py-3 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition">
                         <span>Support the Cause</span>
-                        <span aria-hidden="true" class="text-[#E5C158]">&hearts;</span>
-                    </a>
-                </div>
-                <div class="md:hidden pt-1">
-                    <a href="#donate" class="text-xs text-[#EBD383] underline underline-offset-4 hover:text-white">
-                        Unable to attend? Support the cause
+                        <span aria-hidden="true" class="text-[#E05D5D]">&hearts;</span>
                     </a>
                 </div>
             </div>
+        </div>
 
-            <!-- Right Slot: Featured Artist Portrait Card / Photo Slot -->
-            <div class="hidden md:flex md:col-span-5 justify-end">
-                <div class="w-full max-w-xs rounded-xl border border-[#D4AF37]/40 bg-[#24050B]/75 backdrop-blur-sm p-5 text-center space-y-2.5">
-                    <div class="w-20 h-20 mx-auto rounded-full border border-[#D4AF37]/60 bg-[#3B0A14] flex items-center justify-center text-[#E5C158]">
-                        <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/>
-                        </svg>
-                    </div>
-                    <div class="text-[10px] uppercase tracking-[0.2em] text-[#D4AF37]">Featured Vocalist</div>
-                    <div class="font-serif-display italic text-3xl font-medium text-[#E5C158]">Kuldeep Sagar</div>
-                    <p class="text-xs text-[#D8CBB8] leading-relaxed">
-                        Accompanied by a full acoustic &amp; orchestral ensemble performing evergreen Hindi classics.
-                    </p>
-                    <div class="text-[10px] text-[#BFA89A] border-t border-[#D4AF37]/20 pt-2">
-                        Stage backdrop illustrative; official artist portrait slot ready
-                    </div>
-                </div>
-            </div>
+        <!-- Clean Unboxed Editorial Statement Open on Full Hero Background -->
+        <div class="max-w-4xl mx-auto px-5 sm:px-8 md:px-10 lg:px-12 pt-4 pb-12 sm:pb-16 text-center">
+            <p class="font-serif-display text-lg sm:text-2xl lg:text-[1.7rem] font-medium text-[#F5F3EE] leading-[1.75] sm:leading-[1.7] tracking-normal drop-shadow-[0_2px_16px_rgba(0,0,0,0.8)]">
+                <span class="block">An evening celebrating timeless Hindi melodies with</span>
+                <span class="block mt-1 sm:mt-1.5">a live orchestra, in aid of supporting education.</span>
+            </p>
         </div>
     </div>
 </section>
 
 
 {{-- =======================================================================
-     SECTION 2: MUSICAL EXPERIENCE STRIP (Warm Ivory, 4 Columns)
+     SECTION 2: VERTICAL 4-PILLAR STACK + PROGRAMME & ENSEMBLE TRIPTYCH
      ======================================================================= --}}
-<section id="the-event" class="scroll-mt-16 bg-[#FAF6F0] text-[#231715] border-b border-[#E3D8C8]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 text-center">
-            <div class="space-y-2 px-3">
-                <div class="w-10 h-10 mx-auto rounded-lg border border-[#D4AF37]/45 bg-white flex items-center justify-center text-[#7A5C2E]">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+<section id="the-event" class="scroll-mt-16 bg-[#111927] text-[#F5F3EE] py-16 sm:py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 grid lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-stretch">
+        <!-- Left 4 cols: Vertical Highlight Cards -->
+        <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+            <div class="scroll-reveal motion-card-lift p-5 sm:p-6 rounded-xl bg-[#162030] border border-white/[0.08] flex flex-col justify-between gap-4" style="--reveal-delay: 0ms;">
+                <div class="w-9 h-9 rounded-lg border border-white/[0.12] bg-[#1C283B] flex items-center justify-center text-[#E2B96F]">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-2v13M9 19a2 2 0 11-4 0 2 2 0 014 0zm12-2a2 2 0 11-4 0 2 2 0 014 0z"/>
                     </svg>
                 </div>
-                <h2 class="font-serif-display text-xl font-semibold text-[#3B0A14]">Live Orchestra</h2>
-                <p class="text-xs text-[#5A4640]">A rich, immersive musical experience</p>
+                <div class="space-y-2.5">
+                    <h2 class="font-serif-display text-xl font-medium text-[#F5F3EE] leading-[1.35]">Live Orchestra</h2>
+                    <p class="text-xs text-[#9BA3B0] leading-relaxed">A rich, immersive musical experience with acoustic &amp; contemporary strings.</p>
+                </div>
             </div>
 
-            <div class="space-y-2 px-3">
-                <div class="w-10 h-10 mx-auto rounded-lg border border-[#D4AF37]/45 bg-white flex items-center justify-center text-[#7A5C2E]">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+            <div class="scroll-reveal motion-card-lift p-5 sm:p-6 rounded-xl bg-[#162030] border border-white/[0.08] flex flex-col justify-between gap-4" style="--reveal-delay: 70ms;">
+                <div class="w-9 h-9 rounded-lg border border-white/[0.12] bg-[#1C283B] flex items-center justify-center text-[#E2B96F]">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>
                     </svg>
                 </div>
-                <h2 class="font-serif-display text-xl font-semibold text-[#3B0A14]">Timeless Classics</h2>
-                <p class="text-xs text-[#5A4640]">Beloved Hindi melodies across generations</p>
+                <div class="space-y-2.5">
+                    <h2 class="font-serif-display text-xl font-medium text-[#F5F3EE] leading-[1.35]">Timeless Classics</h2>
+                    <p class="text-xs text-[#9BA3B0] leading-relaxed">Beloved Hindi melodies across generations curated for live listening.</p>
+                </div>
             </div>
 
-            <div class="space-y-2 px-3">
-                <div class="w-10 h-10 mx-auto rounded-lg border border-[#D4AF37]/45 bg-white flex items-center justify-center text-[#3B0A14]">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+            <div class="scroll-reveal motion-card-lift p-5 sm:p-6 rounded-xl bg-[#162030] border border-white/[0.08] flex flex-col justify-between gap-4" style="--reveal-delay: 140ms;">
+                <div class="w-9 h-9 rounded-lg border border-white/[0.12] bg-[#1C283B] flex items-center justify-center text-[#E2B96F]">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
                     </svg>
                 </div>
-                <h2 class="font-serif-display text-xl font-semibold text-[#3B0A14]">A Meaningful Cause</h2>
-                <p class="text-xs text-[#5A4640]">To empower girls through education</p>
+                <div class="space-y-2.5">
+                    <h2 class="font-serif-display text-xl font-medium text-[#F5F3EE] leading-[1.35]">A Meaningful Cause</h2>
+                    <p class="text-xs text-[#9BA3B0] leading-relaxed">Proceeds dedicated to supporting education and student science facilities.</p>
+                </div>
             </div>
 
-            <div class="space-y-2 px-3">
-                <div class="w-10 h-10 mx-auto rounded-lg border border-[#D4AF37]/45 bg-white flex items-center justify-center text-[#7A5C2E]">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+            <div class="scroll-reveal motion-card-lift p-5 sm:p-6 rounded-xl bg-[#162030] border border-white/[0.08] flex flex-col justify-between gap-4" style="--reveal-delay: 210ms;">
+                <div class="w-9 h-9 rounded-lg border border-white/[0.12] bg-[#1C283B] flex items-center justify-center text-[#E2B96F]">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
                     </svg>
                 </div>
-                <h2 class="font-serif-display text-xl font-semibold text-[#3B0A14]">An Evening Together</h2>
-                <p class="text-xs text-[#5A4640]">Music, purpose and community</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-
-{{-- =======================================================================
-     SECTION 3: THE PROGRAMME, ARTIST & ORCHESTRA
-     ======================================================================= --}}
-<section id="artist" class="scroll-mt-16 bg-[#F5EFE6] text-[#231715] py-14 sm:py-18 border-b border-[#E3D8C8]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        <!-- Left Column: Instruments Photo & Teaser Video Slot -->
-        <div class="lg:col-span-5 space-y-5">
-            <div class="rounded-xl overflow-hidden border border-[#D4AF37]/45 bg-white p-2">
-                <img src="{{ asset('images/programme-instruments.jpg') }}"
-                     alt="Tabla and harmonium arranged on deep burgundy velvet in warm concert lighting"
-                     class="w-full h-64 sm:h-72 object-cover rounded-lg" />
-            </div>
-
-            <!-- Teaser Video Placeholder Slot -->
-            <div class="rounded-xl border border-[#D4AF37]/40 bg-white p-5 space-y-2">
-                <div class="flex items-center justify-between text-[11px] uppercase tracking-wider font-semibold text-[#7A5C2E]">
-                    <span>Programme Preview</span>
-                    <span>Teaser Video Slot</span>
-                </div>
-                <div class="aspect-video rounded-lg bg-[#3B0A14] border border-[#D4AF37]/30 flex flex-col items-center justify-center text-center p-5 space-y-2 text-[#FAF6F0]">
-                    <div class="w-11 h-11 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/60 flex items-center justify-center text-[#E5C158]">
-                        <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                    </div>
-                    <div class="font-serif-display text-lg font-medium text-[#E5C158]">Raag-E-Ishq Rehearsal &amp; Concert Teaser</div>
-                    <p class="text-[11px] text-[#E8DFD3] max-w-xs">
-                        YouTube teaser video embed ready — will go live here once the official rehearsal reel is published.
-                    </p>
+                <div class="space-y-2.5">
+                    <h2 class="font-serif-display text-xl font-medium text-[#F5F3EE] leading-[1.35]">An Evening Together</h2>
+                    <p class="text-xs text-[#9BA3B0] leading-relaxed">Music, purpose and community gathered under one roof at Chavara Hall.</p>
                 </div>
             </div>
         </div>
 
-        <!-- Right Column: Programme Narrative, Kuldeep Sagar Bio & Repertoire -->
-        <div class="lg:col-span-7 space-y-6">
-            <div class="space-y-2">
-                <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#7A5C2E]">The Programme</div>
-                <h2 class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#3B0A14] leading-tight">
+        <!-- Right 8 cols: The Programme & Ensemble 3-Column Triptych + Balanced Summary Bar -->
+        <div id="artist" class="lg:col-span-8 scroll-mt-16 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+                <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">The Programme &amp; Ensemble</div>
+                <h2 class="font-serif-display text-3xl sm:text-4xl font-medium text-[#F5F3EE] leading-[1.48] sm:leading-[1.5]">
                     A Musical Journey Through Timeless Hindi Melodies
                 </h2>
-                <p class="text-sm text-[#4A3B36] leading-relaxed">
-                    Experience an intimate concert curated around warmth, acoustic authenticity, and nostalgia — uniting families and music patrons across Kochi for an evening where melody serves a lasting mission.
+                <p class="text-xs sm:text-sm text-[#9BA3B0] leading-relaxed max-w-2xl pt-0.5">
+                    An eight-piece concert ensemble uniting lead vocalists, acoustic percussion, strings, and brass in celebration of evergreen Hindi classics.
                 </p>
             </div>
 
-            <!-- Bio Cards: Artist + Live Orchestra -->
-            <div class="grid sm:grid-cols-2 gap-4">
-                <div class="p-5 rounded-xl bg-white border border-[#D4AF37]/40 space-y-2">
-                    <div class="text-[10px] uppercase tracking-widest font-semibold text-[#7A5C2E]">Lead Vocalist</div>
-                    <h3 class="font-serif-display text-2xl font-semibold text-[#3B0A14]">Kuldeep Sagar</h3>
-                    <p class="text-xs text-[#4A3B36] leading-relaxed">
-                        Celebrated for evocative phrasing and expressive stage presence, Kuldeep Sagar brings timeless Hindi film classics, ghazal-inspired ballads, and heartfelt romantic melodies to life with warmth and nuance.
-                    </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 flex-1">
+                <!-- Card 1: The Frontline -->
+                <div class="scroll-reveal motion-card-lift relative h-72 sm:h-80 lg:h-full min-h-[18rem] rounded-xl overflow-hidden border border-white/[0.1] bg-[#162030] shadow-lg">
+                    <img src="{{ asset('images/band-card-frontline.jpg') }}"
+                         alt="Lead vocalist and acoustic guitarist performing under warm concert stage lights"
+                         class="w-full h-full object-cover object-[center_20%]" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0D141F]/95 via-[#0D141F]/35 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 text-[#F5F3EE] space-y-2.5">
+                        <div class="text-[10px] uppercase tracking-[0.18em] text-[#E2B96F] font-semibold">The Frontline</div>
+                        <div class="font-serif-display text-xl font-medium leading-[1.35]">Lead Vocals &amp; Guitar</div>
+                    </div>
                 </div>
 
-                <div class="p-5 rounded-xl bg-white border border-[#D4AF37]/40 space-y-2">
-                    <div class="text-[10px] uppercase tracking-widest font-semibold text-[#7A5C2E]">Acoustic Ensemble</div>
-                    <h3 class="font-serif-display text-2xl font-semibold text-[#3B0A14]">The Live Orchestra</h3>
-                    <p class="text-xs text-[#4A3B36] leading-relaxed">
-                        A seasoned ensemble of live strings, flute, harmonium, acoustic guitar, tabla, and percussion recreating authentic golden-era concert arrangements in Chavara Hall’s intimate acoustics.
-                    </p>
+                <!-- Card 2: The Rhythm Section -->
+                <div class="scroll-reveal motion-card-lift relative h-72 sm:h-80 lg:h-full min-h-[18rem] rounded-xl overflow-hidden border border-white/[0.1] bg-[#162030] shadow-lg" style="--reveal-delay: 80ms;">
+                    <img src="{{ asset('images/band-card-rhythm.jpg') }}"
+                         alt="Live fusion tabla and drum kit percussionists driving the concert groove"
+                         class="w-full h-full object-cover object-[center_20%]" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0D141F]/95 via-[#0D141F]/35 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 text-[#F5F3EE] space-y-2.5">
+                        <div class="text-[10px] uppercase tracking-[0.18em] text-[#E2B96F] font-semibold">The Rhythm Section</div>
+                        <div class="font-serif-display text-xl font-medium leading-[1.35]">Tabla, Drums &amp; Groove</div>
+                    </div>
+                </div>
+
+                <!-- Card 3: The Live Band -->
+                <div class="scroll-reveal motion-card-lift relative h-72 sm:h-80 lg:h-full min-h-[18rem] rounded-xl overflow-hidden border border-white/[0.1] bg-[#162030] shadow-lg" style="--reveal-delay: 160ms;">
+                    <img src="{{ asset('images/band-card-ensemble.jpg') }}"
+                         alt="Full live Indian concert band with violins, cello, bansuri flute, guitar, and keys"
+                         class="w-full h-full object-cover object-[center_25%]" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0D141F]/95 via-[#0D141F]/35 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 text-[#F5F3EE] space-y-2.5">
+                        <div class="text-[10px] uppercase tracking-[0.18em] text-[#E2B96F] font-semibold">The Live Band</div>
+                        <div class="font-serif-display text-xl font-medium leading-[1.35]">Strings, Keys &amp; Ensemble</div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Repertoire & Duration -->
-            <div class="p-5 rounded-xl bg-[#FAF6F0] border border-[#D4AF37]/40 grid sm:grid-cols-2 gap-4 text-xs">
-                <div class="space-y-1">
-                    <div class="font-semibold text-[#3B0A14] uppercase tracking-wider text-[11px]">Expected Repertoire</div>
-                    <p class="text-[#4A3B36] leading-relaxed">
-                        Evergreen golden-era duets &amp; solos, romantic Hindi film classics, and soulful melodic favourites curated for all generations.
-                    </p>
+            <!-- Structured Programme Highlights Bar Eliminating Blank Void -->
+            <div class="rounded-xl bg-[#162030] border border-white/[0.08] p-4 sm:p-5 grid sm:grid-cols-3 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08] text-xs">
+                <div class="sm:pr-4 space-y-1">
+                    <div class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#E2B96F]">Live Ensemble</div>
+                    <div class="font-medium text-[#F5F3EE]">8-Piece Acoustic Orchestra &amp; Vocalists</div>
                 </div>
-                <div class="space-y-1 sm:border-l sm:border-[#E3D8C8] sm:pl-4">
-                    <div class="font-semibold text-[#3B0A14] uppercase tracking-wider text-[11px]">Programme Duration &amp; Timings</div>
-                    <p class="text-[#4A3B36] leading-relaxed">
-                        <strong>Approx. 2.5 &ndash; 3 Hours with intermission</strong><br>
-                        Gates open: <strong>6:15 PM</strong> &bull; Curtain rises: <strong>7:00 PM Onwards</strong>
-                    </p>
+                <div class="pt-3 sm:pt-0 sm:px-4 space-y-1">
+                    <div class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#E2B96F]">Collection</div>
+                    <div class="font-medium text-[#F5F3EE]">1970s&ndash;2000s Hindi Cinema &amp; Retro Gems</div>
+                </div>
+                <div class="pt-3 sm:pt-0 sm:pl-4 space-y-1">
+                    <div class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#E2B96F]">Concert Duration</div>
+                    <div class="font-medium text-[#F5F3EE]">7:00 PM &ndash; 10:00 PM at Chavara Hall</div>
                 </div>
             </div>
         </div>
@@ -273,81 +218,61 @@
 
 
 {{-- =======================================================================
-     SECTION 4: THE CAUSE SECTION (Deep Burgundy Background)
+     SECTION 3: VYASA VIDYALAYA SCIENCE LAB CAUSE SPREAD (Exact Group Classroom Photo)
      ======================================================================= --}}
-<section id="the-cause" class="scroll-mt-16 relative bg-[#3B0A14] text-[#FAF6F0] overflow-hidden border-b border-[#D4AF37]/30">
-    <!-- Atmospheric Left Blend Image -->
-    <div class="hidden lg:block absolute inset-y-0 left-0 w-1/2 pointer-events-none">
-        <img src="{{ asset('images/cause-education.jpg') }}"
-             alt="Young student reading by warm light, representing Joygivers girls' education initiatives"
-             class="w-full h-full object-cover object-left opacity-80" />
-        <div class="absolute inset-0 bg-gradient-to-r from-[#24050B]/40 via-[#3B0A14]/75 to-[#3B0A14]"></div>
-    </div>
-
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-18 grid lg:grid-cols-12 gap-10 items-center">
-        <!-- Mobile Image -->
-        <div class="lg:hidden rounded-xl overflow-hidden border border-[#D4AF37]/35">
-            <img src="{{ asset('images/cause-education.jpg') }}"
-                 alt="Young girl reading a book in warm light for girls' education"
-                 class="w-full h-56 object-cover object-left" />
-        </div>
-
-        <!-- Cause Narrative (Center/Left Offset on Desktop over dark burgundy gradient) -->
-        <div class="lg:col-span-7 lg:pl-44 space-y-4">
-            <div class="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#E5C158]">The Cause</div>
-            <h2 class="font-serif-display italic text-3xl sm:text-4xl lg:text-[2.6rem] font-semibold text-[#FAF6F0] leading-[1.12]">
-                One evening for you.<br>A brighter tomorrow for her.
+<section id="the-cause" class="scroll-mt-16 bg-[#0D141F] text-[#F5F3EE] py-16 sm:py-20 lg:py-24 border-y border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 space-y-8 sm:space-y-10">
+        <div class="max-w-5xl space-y-4">
+            <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">The Cause &bull; Supporting Education</div>
+            <h2 class="font-serif-display capitalize text-3xl sm:text-5xl font-medium text-[#F5F3EE] leading-[1.48] sm:leading-[1.45] tracking-tight">
+                <span class="block">One evening for you.</span>
+                <span class="block mt-2 sm:mt-3">A brighter tomorrow through education.</span>
             </h2>
-            <p class="text-sm text-[#E8DFD3] leading-relaxed max-w-xl">
-                Every girl deserves uninterrupted schooling, books, safe learning environments, and encouragement to pursue her ambitions. Through community-funded scholarships and partner school programmes, Joygivers works so financial barriers never force a young girl out of the classroom.
-            </p>
-            <div class="p-4 rounded-xl bg-[#24050B]/85 border border-[#D4AF37]/40 text-xs text-[#FAF6F0] space-y-1 max-w-xl">
-                <div class="font-semibold text-[#E5C158]">Transparent Proceeds Allocation</div>
-                <p class="text-[#E8DFD3] leading-relaxed">
-                    <strong>100% of net proceeds go directly towards girls’ education initiatives.</strong> If event production and hall expenses are fully underwritten by generous sponsors, 100% of your ticket amount goes directly into classroom &amp; scholarship grants.
-                </p>
-            </div>
         </div>
 
-        <!-- Right Column: 4 Icon Pillars -->
-        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5 lg:border-l lg:border-[#D4AF37]/30 lg:pl-8">
-            <div class="flex items-center gap-3.5 p-3 rounded-lg bg-[#24050B]/60 border border-[#D4AF37]/25">
-                <div class="w-9 h-9 rounded-lg border border-[#D4AF37]/40 flex items-center justify-center text-[#E5C158] flex-shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147L12 6l7.74 4.147M4.26 10.147v5.25C7.3 17.6 10 18.75 12 18.75s4.7-1.15 7.74-3.353v-5.25"/></svg>
-                </div>
-                <div>
-                    <div class="font-serif-display text-lg font-medium text-[#FAF6F0]">Education Support</div>
-                    <div class="text-[11px] text-[#D8CBB8]">Tuition assistance &amp; exam fee grants</div>
+        <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 items-stretch">
+            <!-- Left 6 cols: Smiling Schoolgirls Group Classroom Photo -->
+            <div class="lg:col-span-6">
+                <div class="aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[26rem] rounded-2xl overflow-hidden border border-white/[0.1] bg-[#162030] shadow-2xl">
+                    <img src="{{ asset('images/cause-classroom-group.jpg') }}"
+                         alt="Happy school students smiling together over textbooks, representing the Vyasa Vidyalaya Science Lab fundraiser"
+                         class="w-full h-full object-cover object-center" />
                 </div>
             </div>
 
-            <div class="flex items-center gap-3.5 p-3 rounded-lg bg-[#24050B]/60 border border-[#D4AF37]/25">
-                <div class="w-9 h-9 rounded-lg border border-[#D4AF37]/40 flex items-center justify-center text-[#E5C158] flex-shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292"/></svg>
+            <!-- Right 6 cols: Structured Cause Panel Filling Height Cleanly with Big Headline & Adaptable Button -->
+            <div class="lg:col-span-6 rounded-2xl bg-[#162030] border border-white/[0.1] p-6 sm:p-8 flex flex-col justify-between gap-6 shadow-xl">
+                <div class="space-y-4">
+                    <h3 class="font-serif-display text-2xl sm:text-3xl font-medium text-[#F5F3EE] leading-[1.48] sm:leading-[1.48]">
+                        Equipping a Complete Science Lab for Vyasa Vidyalaya
+                    </h3>
+                    <p class="text-sm sm:text-[15px] text-[#B8C0CC] leading-relaxed pt-1">
+                        Raag-E-Ishq is more than an evening of music&mdash;it is a dedicated fundraising initiative to build and equip a complete Science Lab for Vyasa Vidyalaya. Hands-on scientific learning sparks curiosity, builds critical thinking, and opens doors to future careers in STEM.
+                    </p>
+                    <p class="text-sm text-[#9BA3B0] leading-relaxed">
+                        Every ticket reserved and contribution made through this concert goes directly toward setting up modern laboratory equipment, apparatus, and safe learning workstations for the students of Vyasa Vidyalaya.
+                    </p>
                 </div>
-                <div>
-                    <div class="font-serif-display text-lg font-medium text-[#FAF6F0]">Learning Resources</div>
-                    <div class="text-[11px] text-[#D8CBB8]">Textbooks, notebooks &amp; digital study kits</div>
-                </div>
-            </div>
 
-            <div class="flex items-center gap-3.5 p-3 rounded-lg bg-[#24050B]/60 border border-[#D4AF37]/25">
-                <div class="w-9 h-9 rounded-lg border border-[#D4AF37]/40 flex items-center justify-center text-[#E5C158] flex-shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+                <div class="grid sm:grid-cols-2 gap-3.5 pt-4 border-t border-white/[0.08]">
+                    <div class="p-3.5 rounded-xl bg-[#111927] border border-white/[0.08] space-y-1">
+                        <div class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#E2B96F]">Apparatus &amp; Optics</div>
+                        <p class="text-xs text-[#9BA3B0] leading-relaxed">Microscopes, glass apparatus, and experiment kits built for everyday classroom use.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-[#111927] border border-white/[0.08] space-y-1">
+                        <div class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#E2B96F]">Safe STEM Benches</div>
+                        <p class="text-xs text-[#9BA3B0] leading-relaxed">Dedicated student workstations encouraging practical experimentation and curiosity.</p>
+                    </div>
                 </div>
-                <div>
-                    <div class="font-serif-display text-lg font-medium text-[#FAF6F0]">Safe &amp; Nurturing Spaces</div>
-                    <div class="text-[11px] text-[#D8CBB8]">Safe study rooms &amp; mentorship hubs</div>
-                </div>
-            </div>
 
-            <div class="flex items-center gap-3.5 p-3 rounded-lg bg-[#24050B]/60 border border-[#D4AF37]/25">
-                <div class="w-9 h-9 rounded-lg border border-[#D4AF37]/40 flex items-center justify-center text-[#E5C158] flex-shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-12c-3 0-5-2-5-5 3 0 5 2 5 5zm0 5c3 0 5-2 5-5-3 0-5 2-5 5z"/></svg>
-                </div>
-                <div>
-                    <div class="font-serif-display text-lg font-medium text-[#FAF6F0]">Holistic Development</div>
-                    <div class="text-[11px] text-[#D8CBB8]">Confidence, guidance &amp; life skills</div>
+                <div class="flex flex-wrap items-center gap-4 pt-1">
+                    <a href="#donate" class="btn-ivory-primary w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-lg text-xs sm:text-sm font-semibold transition shadow-lg">
+                        <span>Support the Cause</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                    <a href="#tickets" class="text-xs font-semibold text-[#E2B96F] hover:text-[#F5F3EE] transition">
+                        Reserve Concert Seats &rarr;
+                    </a>
                 </div>
             </div>
         </div>
@@ -356,445 +281,879 @@
 
 
 {{-- =======================================================================
-     SECTION 5: TICKETS & INTERACTIVE HALL SEATING LAYOUT (Warm Ivory)
+     SECTION 4: EVENING SCHEDULE & COOL CYAN SILHOUETTE STAGE BANNER
      ======================================================================= --}}
-<section id="tickets" class="scroll-mt-16 bg-[#FAF6F0] text-[#231715] py-14 sm:py-18 border-b border-[#E3D8C8]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
-        <!-- Section Heading -->
-        <div class="text-center space-y-2">
-            <div class="flex items-center justify-center gap-3">
-                <span class="h-px w-12 bg-[#D4AF37]"></span>
-                <span class="font-serif-display text-2xl sm:text-3xl font-semibold tracking-wide text-[#3B0A14]">CHOOSE YOUR SEATS</span>
-                <span class="h-px w-12 bg-[#D4AF37]"></span>
+<section id="teaser-video" class="scroll-mt-16 bg-[#111927] text-[#F5F3EE] py-16 sm:py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 grid lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 items-stretch">
+        <!-- Left 5 cols: Structured Schedule Card With Hairline Separators -->
+        <div class="lg:col-span-5 rounded-2xl bg-[#162030] border border-white/[0.1] p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-xl">
+            <div class="space-y-4">
+                <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">Evening Schedule</div>
+                <h2 class="font-serif-display text-3xl sm:text-4xl font-medium text-[#F5F3EE] leading-[1.44] sm:leading-[1.42]">How the Night Runs</h2>
+                <p class="text-xs text-[#9BA3B0] leading-relaxed pt-1.5">Doors open 45 minutes prior for smooth QR pass check-in and zone seating.</p>
             </div>
-            <p class="text-xs sm:text-sm text-[#5A4640]">Select a ticket category below or tap a zone on the Chavara Hall seating diagram.</p>
+
+            <div class="divide-y divide-white/[0.1] border-t border-white/[0.1]">
+                <div class="py-3.5 flex items-center justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <div class="font-serif-display text-lg font-medium text-[#F5F3EE] leading-[1.35]">Gates Open</div>
+                        <p class="text-xs text-[#9BA3B0]">QR Pass check-in &amp; seating</p>
+                    </div>
+                    <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded bg-[#1C283B] border border-white/[0.12] text-[#E2B96F] whitespace-nowrap">6:15 PM</span>
+                </div>
+
+                <div class="py-3.5 flex items-center justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <div class="font-serif-display text-lg font-medium text-[#F5F3EE] leading-[1.35]">Welcome Note</div>
+                        <p class="text-xs text-[#9BA3B0]">JoyGivers opening tribute</p>
+                    </div>
+                    <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded bg-[#1C283B] border border-white/[0.12] text-[#E2B96F] whitespace-nowrap">7:00 PM</span>
+                </div>
+
+                <div class="py-3.5 flex items-center justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <div class="font-serif-display text-lg font-medium text-[#F5F3EE] leading-[1.35]">Concert Part I</div>
+                        <p class="text-xs text-[#9BA3B0]">Live band &amp; soulful classics</p>
+                    </div>
+                    <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#E2B96F] whitespace-nowrap">7:15 PM</span>
+                </div>
+
+                <div class="py-3.5 flex items-center justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <div class="font-serif-display text-lg font-medium text-[#F5F3EE] leading-[1.35]">Intermission</div>
+                        <p class="text-xs text-[#9BA3B0]">Brief hall refreshments</p>
+                    </div>
+                    <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded bg-[#1C283B] border border-white/[0.12] text-[#E2B96F] whitespace-nowrap">8:30 PM</span>
+                </div>
+
+                <div class="pt-3.5 flex items-center justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <div class="font-serif-display text-lg font-medium text-[#F5F3EE] leading-[1.35]">Grand Finale</div>
+                        <p class="text-xs text-[#9BA3B0]">Acoustic ensemble encore</p>
+                    </div>
+                    <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded bg-[#1C283B] border border-white/[0.12] text-[#E2B96F] whitespace-nowrap">8:45&ndash;10 PM</span>
+                </div>
+            </div>
         </div>
 
-        <div class="grid lg:grid-cols-12 gap-8 items-center">
-            <!-- Left 7 cols: Gold / Silver / Bronze Cards -->
-            <div class="lg:col-span-7 grid sm:grid-cols-3 gap-4">
-                @foreach ($categories as $cat)
-                    @php
-                        $lower = strtolower($cat->name);
-                        $isGold = str_contains($lower, 'gold');
-                        $isSilver = str_contains($lower, 'silver');
-                    @endphp
-                    <div data-tier-card="{{ $cat->id }}"
-                         onclick="{{ !$cat->is_sold_out ? 'selectCategory(' . $cat->id . ')' : '' }}"
-                         class="relative rounded-xl border p-5 flex flex-col justify-between transition {{ !$cat->is_sold_out ? 'cursor-pointer hover:border-[#3B0A14]' : 'opacity-65 cursor-not-allowed' }} {{ $isGold ? 'bg-white border-[#C59B27]' : 'bg-[#F5EFE6]/70 border-[#D4AF37]/40' }}">
-                        <div class="space-y-3 text-center">
-                            <span class="inline-block px-4 py-1 rounded-md text-xs font-semibold tracking-wider uppercase {{ $isGold ? 'btn-antique-gold' : ($isSilver ? 'bg-[#E5E0D8] text-[#3B0A14] border border-[#BEB5A6]' : 'bg-[#E6D5C8] text-[#3B0A14] border border-[#C6A28B]') }}">
+        <!-- Right 7 cols: Misty Blue/Cyan Bollywood Melodies Orchestra Stage Banner -->
+        <div class="lg:col-span-7">
+            <div class="aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[26rem] rounded-2xl overflow-hidden border border-white/[0.08] bg-[#162030] shadow-2xl">
+                <img src="{{ asset('images/schedule-bollywood-melodies.jpg') }}"
+                     alt="Indian male and female vocalists performing live Bollywood melodies with violin, bansuri flute, tabla, guitar, and keyboard under misty sapphire-blue stage lights"
+                     class="w-full h-full object-cover object-center" />
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{{-- =======================================================================
+     SECTION 5: EXPERIENCE THE MOOD OF THE NIGHT (Unified Header + 4-Card Orbit)
+     ======================================================================= --}}
+<section id="gallery" class="scroll-mt-16 bg-[#0D141F] text-[#F5F3EE] py-16 sm:py-20 lg:py-24 border-t border-white/[0.06] overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 space-y-8 sm:space-y-10"
+         role="region" aria-roledescription="carousel" aria-label="Raag-E-Ishq Highlights Orbit">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-white/[0.08] pb-6">
+            <div class="space-y-4 max-w-2xl">
+                <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">
+                    Gallery Highlights &bull; Orbit Showcase
+                </div>
+                <h2 class="font-serif-display text-3xl sm:text-5xl font-medium text-[#F5F3EE] leading-[1.44] sm:leading-[1.42]">
+                    Experience the Mood of the Night
+                </h2>
+                <p class="text-xs sm:text-sm text-[#9BA3B0] leading-relaxed pt-1.5">
+                    A glimpse into our vocalists, percussion groove, orchestra strings, and Chavara Hall acoustic setting.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <button type="button" id="orbit_prev_btn" aria-label="Previous showcase card"
+                    class="w-9 h-9 rounded-lg border border-white/[0.16] bg-[#162030] hover:border-[#D4AF37] text-[#9BA3B0] hover:text-[#E2B96F] flex items-center justify-center transition">
+                    &larr;
+                </button>
+                <button type="button" id="orbit_next_btn" aria-label="Next showcase card"
+                    class="w-9 h-9 rounded-lg border border-white/[0.16] bg-[#162030] hover:border-[#D4AF37] text-[#9BA3B0] hover:text-[#E2B96F] flex items-center justify-center transition">
+                    &rarr;
+                </button>
+            </div>
+        </div>
+
+        <div id="orbit_fan_stage" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Card 0: Cool Blue Frontline Stage -->
+            <article role="group" aria-roledescription="slide" aria-label="1 of 4: The Frontline"
+                data-orbit-idx="0" onclick="orbitGoTo(0)"
+                class="orbit-gallery-card cursor-pointer relative h-80 rounded-xl overflow-hidden bg-[#162030] border border-white/[0.1] p-5 flex flex-col justify-between transition duration-300 shadow-lg">
+                <img src="{{ asset('images/hero-stage-blue.jpg') }}" alt="Live band frontline performing under blue concert stage beams"
+                     class="absolute inset-0 w-full h-full object-cover object-center opacity-85" />
+                <div class="absolute inset-0 bg-gradient-to-b from-[#0D141F]/70 via-transparent to-[#0D141F]/95"></div>
+                <div class="relative z-10 flex items-center justify-between text-xs font-semibold text-[#F5F3EE]">
+                    <span class="font-serif-display text-base">The Frontline</span>
+                    <span class="font-mono text-[#9BA3B0]">01</span>
+                </div>
+                <div class="relative z-10 text-xs text-[#F5F3EE] font-medium">
+                    Lead Vocals &amp; Guitar
+                </div>
+            </article>
+
+            <!-- Card 1 -->
+            <article role="group" aria-roledescription="slide" aria-label="2 of 4: The Rhythm Section"
+                data-orbit-idx="1" onclick="orbitGoTo(1)"
+                class="orbit-gallery-card cursor-pointer relative h-80 rounded-xl overflow-hidden bg-[#162030] border border-white/[0.1] p-5 flex flex-col justify-between transition duration-300 shadow-lg">
+                <img src="{{ asset('images/band-card-rhythm.jpg') }}" alt="Tabla, drums and concert groove section"
+                     class="absolute inset-0 w-full h-full object-cover object-[center_20%] opacity-85" />
+                <div class="absolute inset-0 bg-gradient-to-b from-[#0D141F]/70 via-transparent to-[#0D141F]/95"></div>
+                <div class="relative z-10 flex items-center justify-between text-xs font-semibold text-[#F5F3EE]">
+                    <span class="font-serif-display text-base">The Rhythm Section</span>
+                    <span class="font-mono text-[#9BA3B0]">02</span>
+                </div>
+                <div class="relative z-10 text-xs text-[#F5F3EE] font-medium">
+                    Tabla, Drums &amp; Groove
+                </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article role="group" aria-roledescription="slide" aria-label="3 of 4: The Live Band"
+                data-orbit-idx="2" onclick="orbitGoTo(2)"
+                class="orbit-gallery-card cursor-pointer relative h-80 rounded-xl overflow-hidden bg-[#162030] border border-white/[0.1] p-5 flex flex-col justify-between transition duration-300 shadow-lg">
+                <img src="{{ asset('images/band-card-ensemble.jpg') }}" alt="Full acoustic orchestra strings, keys and flute ensemble"
+                     class="absolute inset-0 w-full h-full object-cover object-[center_25%] opacity-85" />
+                <div class="absolute inset-0 bg-gradient-to-b from-[#0D141F]/70 via-transparent to-[#0D141F]/95"></div>
+                <div class="relative z-10 flex items-center justify-between text-xs font-semibold text-[#F5F3EE]">
+                    <span class="font-serif-display text-base">The Live Band</span>
+                    <span class="font-mono text-[#9BA3B0]">03</span>
+                </div>
+                <div class="relative z-10 text-xs text-[#F5F3EE] font-medium">
+                    Strings, Keys &amp; Ensemble
+                </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article role="group" aria-roledescription="slide" aria-label="4 of 4: Chavara Hall"
+                data-orbit-idx="3" onclick="orbitGoTo(3)"
+                class="orbit-gallery-card cursor-pointer relative h-80 rounded-xl overflow-hidden bg-[#162030] border border-white/[0.1] p-5 flex flex-col justify-between transition duration-300 shadow-lg">
+                <img src="{{ asset('images/hero-grand-doors-hall.jpg') }}" alt="Chavara Hall illuminated auditorium in Kochi"
+                     class="absolute inset-0 w-full h-full object-cover object-center opacity-85" />
+                <div class="absolute inset-0 bg-gradient-to-b from-[#0D141F]/70 via-transparent to-[#0D141F]/95"></div>
+                <div class="relative z-10 flex items-center justify-between text-xs font-semibold text-[#F5F3EE]">
+                    <span class="font-serif-display text-base">Chavara Hall</span>
+                    <span class="font-mono text-[#9BA3B0]">04</span>
+                </div>
+                <div class="relative z-10 text-xs text-[#F5F3EE] font-medium">
+                    Warm acoustic staging near South Railway Station, Kochi
+                </div>
+            </article>
+        </div>
+
+        <div class="sr-only" id="orbit_status_text" role="status" aria-live="polite">Card 1 of 4 &bull; The Frontline</div>
+    </div>
+</section>
+
+
+{{-- =======================================================================
+     SECTION 6: CHAVARA AUDITORIUM THEATRE SEAT MAP & CATEGORIES (#tickets)
+     ======================================================================= --}}
+@php
+    $platinumCat = $categories->first(fn($c) => str_contains(strtolower($c->name), 'platinum'));
+    $goldCat = $categories->first(fn($c) => str_contains(strtolower($c->name), 'gold'));
+    $silverCat = $categories->first(fn($c) => str_contains(strtolower($c->name), 'silver'));
+    $bronzeCat = $categories->first(fn($c) => str_contains(strtolower($c->name), 'bronze'));
+@endphp
+
+<style>
+    .seat-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 600;
+        transition: transform 0.14s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+        user-select: none;
+    }
+    .seat-btn-regular {
+        width: 30px;
+        height: 28px;
+        border-radius: 7px 7px 4px 4px;
+        font-size: 10px;
+        border-width: 1px;
+        box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.28);
+    }
+    .seat-btn-sofa {
+        width: 44px;
+        height: 36px;
+        border-radius: 11px 11px 6px 6px;
+        font-size: 10.5px;
+        border-width: 1.5px;
+        box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.35), 0 3px 10px rgba(212, 175, 55, 0.14);
+    }
+    .seat-btn-available:hover:not(:disabled) {
+        transform: translateY(-2px);
+    }
+    .seat-tier-platinum.seat-btn-available {
+        background-color: #1D2C44;
+        border-color: rgba(226, 232, 240, 0.65);
+        color: #F8FAFC;
+    }
+    .seat-tier-platinum.seat-btn-sofa.seat-btn-available {
+        background: linear-gradient(180deg, #3C2D12 0%, #261C0A 100%);
+        border-color: rgba(226, 185, 111, 0.85);
+        color: #FDE68A;
+    }
+    .seat-tier-gold.seat-btn-available {
+        background-color: #292110;
+        border-color: rgba(212, 175, 55, 0.6);
+        color: #EBD383;
+    }
+    .seat-tier-silver.seat-btn-available {
+        background-color: #122822;
+        border-color: rgba(78, 154, 132, 0.6);
+        color: #6EE7B7;
+    }
+    .seat-tier-bronze.seat-btn-available {
+        background-color: #2B1A12;
+        border-color: rgba(184, 115, 68, 0.6);
+        color: #FDBA74;
+    }
+    .seat-btn.is-selected {
+        background: linear-gradient(135deg, #F5E09D 0%, #D4AF37 65%, #B88F2A 100%) !important;
+        border-color: #FFF7D6 !important;
+        color: #090E16 !important;
+        font-weight: 800;
+        transform: translateY(-2px) scale(1.06);
+        box-shadow: 0 0 12px rgba(212, 175, 55, 0.55);
+        z-index: 2;
+    }
+    .seat-btn-reserved {
+        background-color: #1F1218;
+        background-image: repeating-linear-gradient(
+            -45deg,
+            transparent,
+            transparent 3px,
+            rgba(180, 65, 85, 0.2) 3px,
+            rgba(180, 65, 85, 0.2) 6px
+        );
+        border-color: rgba(180, 65, 85, 0.48);
+        color: rgba(244, 163, 177, 0.55);
+        cursor: not-allowed;
+    }
+    .seat-btn-occupied {
+        background-color: #0B1018;
+        border-color: rgba(255, 255, 255, 0.08);
+        color: #475569;
+        cursor: not-allowed;
+        opacity: 0.65;
+    }
+    .auditorium-aisle-carpet {
+        background: linear-gradient(180deg, rgba(120, 22, 38, 0.85) 0%, rgba(82, 13, 25, 0.92) 100%);
+        border-left: 1px solid rgba(212, 175, 55, 0.28);
+        border-right: 1px solid rgba(212, 175, 55, 0.28);
+    }
+    .auditorium-landing-carpet {
+        background: linear-gradient(90deg, rgba(82, 13, 25, 0.88) 0%, rgba(125, 24, 42, 0.95) 50%, rgba(82, 13, 25, 0.88) 100%);
+        border-top: 1px solid rgba(212, 175, 55, 0.35);
+        border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+    }
+</style>
+
+<section id="tickets" class="scroll-mt-16 bg-[#111927] text-[#F5F3EE] py-16 sm:py-20 lg:py-24 border-t border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 space-y-8 sm:space-y-10">
+        <!-- Section Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div class="space-y-3 max-w-2xl">
+                <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">Tickets &amp; Theatre Seating</div>
+                <h2 class="font-serif-display text-3xl sm:text-5xl font-medium text-[#F5F3EE] leading-[1.35] sm:leading-[1.32]">Choose Your Seats</h2>
+                <p class="text-xs sm:text-sm text-[#9BA3B0] leading-relaxed">
+                    Select your exact seats on the Chavara Auditorium seating map below. Click any category card to spotlight that section, or tap seats directly.
+                </p>
+            </div>
+            <div class="inline-flex items-center gap-2 self-start lg:self-auto px-3.5 py-2 rounded-xl bg-[#162030] border border-[#D4AF37]/35 text-xs text-[#E2B96F] font-semibold">
+                <svg class="w-4 h-4 text-[#D4AF37]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+                </svg>
+                <span>Booking Time: 9:00 AM &ndash; 9:00 PM IST</span>
+            </div>
+        </div>
+
+        <!-- 4 Category Overview Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            @foreach ($categories as $cat)
+                @php
+                    $lower = strtolower($cat->name);
+                    $isPlatinum = str_contains($lower, 'platinum');
+                    $isGold = str_contains($lower, 'gold');
+                    $isSilver = str_contains($lower, 'silver');
+                @endphp
+                <div data-tier-card="{{ $cat->id }}"
+                     onclick="{{ !$cat->is_sold_out ? 'selectCategory(' . $cat->id . ')' : '' }}"
+                     class="scroll-reveal motion-card-lift relative rounded-xl border border-white/[0.1] bg-[#162030] p-5 flex flex-col justify-between transition {{ !$cat->is_sold_out ? 'cursor-pointer hover:border-[#D4AF37]/60' : 'opacity-60 cursor-not-allowed' }}">
+                    <div class="space-y-2.5 text-center">
+                        <div class="flex items-center justify-center gap-2">
+                            <span class="inline-block px-3 py-0.5 rounded text-[10px] font-bold tracking-widest uppercase {{ $isPlatinum ? 'bg-[#E2E8F0] text-[#0D141F]' : ($isGold ? 'bg-[#D4AF37] text-[#0D141F]' : ($isSilver ? 'bg-[#1E473D] text-[#6EE7B7] border border-[#4E9A84]/50' : 'bg-[#3F2516] text-[#FDBA74] border border-[#B87344]/55')) }}">
                                 {{ $cat->name }}
                             </span>
-
-                            <div class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#3B0A14]">
-                                {{ $cat->formatted_price }}
-                            </div>
-
-                            <p class="text-xs text-[#5A4640] min-h-[2rem]">
-                                {{ $cat->description }}
-                            </p>
-
-                            <!-- Seat Silhouette Ornament -->
-                            <div class="flex items-center justify-center gap-1 pt-1 text-[#7A5C2E]/70" aria-hidden="true">
-                                @for ($s = 0; $s < 5; $s++)
-                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v7h1a1 1 0 011 1v4h-2v-2H5v2H3v-4a1 1 0 011-1h1V4z"/></svg>
-                                @endfor
-                            </div>
-
-                            <!-- Genuine Low-Availability Badge ONLY when < 20 left or Sold Out -->
-                            @if ($cat->is_sold_out)
-                                <span class="inline-block px-2.5 py-0.5 rounded bg-[#3B0A14] text-[#FAF6F0] text-[10px] font-semibold">Sold Out</span>
-                            @elseif ($cat->low_availability)
-                                <span class="inline-block px-2.5 py-0.5 rounded bg-[#FAF6F0] border border-[#3B0A14]/40 text-[#3B0A14] text-[10px] font-semibold">
-                                    Only {{ $cat->available }} seats left
-                                </span>
-                            @endif
+                            <span id="card_selected_badge_{{ $cat->id }}" class="hidden px-2 py-0.5 rounded-full bg-[#D4AF37] text-[#0D141F] text-[10px] font-bold"></span>
                         </div>
 
-                        <button type="button"
-                            onclick="event.stopPropagation(); selectCategory({{ $cat->id }})"
-                            {{ $cat->is_sold_out ? 'disabled' : '' }}
-                            class="mt-5 w-full py-2 px-3 rounded-lg text-xs font-semibold transition {{ $cat->is_sold_out ? 'bg-[#E5DDD2] text-[#8E7F79]' : ($isGold ? 'btn-deep-burgundy' : 'bg-white hover:bg-[#3B0A14] hover:text-[#FAF6F0] border border-[#D4AF37]/55 text-[#3B0A14]') }}">
-                            {{ $cat->is_sold_out ? 'Sold Out' : 'Select Category' }}
-                        </button>
+                        <div class="font-serif-display text-3xl font-medium text-[#F5F3EE] leading-[1.3]">
+                            {{ $cat->formatted_price }}
+                        </div>
+
+                        <p class="text-[11px] text-[#9BA3B0] min-h-[2rem]">
+                            {{ $cat->description }}
+                        </p>
+
+                        @if ($cat->is_sold_out)
+                            <span class="inline-block px-2 py-0.5 rounded bg-white/10 text-[#F5F3EE] text-[10px] font-semibold">Sold Out</span>
+                        @elseif ($cat->low_availability)
+                            <span class="inline-block px-2 py-0.5 rounded bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#E2B96F] text-[10px] font-semibold">
+                                Only {{ $cat->available }} bookable left
+                            </span>
+                        @else
+                            <span class="inline-block text-[10px] font-mono text-[#9BA3B0]">
+                                {{ $cat->available }} seats available
+                            </span>
+                        @endif
                     </div>
-                @endforeach
-            </div>
 
-            <!-- Right 5 cols: Colour-Coded Interactive Hall Seating Layout (Chavara Hall) -->
-            <div class="lg:col-span-5 rounded-xl bg-white border border-[#D4AF37]/45 p-5 space-y-4">
-                <div class="text-center space-y-0.5">
-                    <div class="text-xs font-semibold uppercase tracking-widest text-[#7A5C2E]">Seating Layout (Chavara Hall)</div>
-                    <p class="text-[11px] text-[#5A4640]">Tap a zone to select your category</p>
-                </div>
-
-                <!-- Curved Stage Banner -->
-                <div class="w-4/5 mx-auto py-2 rounded-b-2xl rounded-t-md bg-[#3B0A14] text-[#E5C158] text-center text-xs font-semibold tracking-[0.25em] uppercase border border-[#D4AF37]/50">
-                    Stage
-                </div>
-
-                <!-- Tiered Hall Zones -->
-                @php
-                    $goldCat = $categories->first(fn($c) => str_contains(strtolower($c->name), 'gold'));
-                    $silverCat = $categories->first(fn($c) => str_contains(strtolower($c->name), 'silver'));
-                    $bronzeCat = $categories->first(fn($c) => str_contains(strtolower($c->name), 'bronze'));
-                @endphp
-                <div class="space-y-2.5 max-w-sm mx-auto">
-                    <!-- Gold Zone -->
                     <button type="button"
-                        @if($goldCat && !$goldCat->is_sold_out) onclick="selectCategory({{ $goldCat->id }})" @endif
-                        class="w-full p-2.5 rounded-lg border border-[#C59B27] bg-[#FAF6F0] hover:bg-[#F3E9CE] transition text-center space-y-1.5">
-                        <div class="flex justify-between text-[10px] font-semibold text-[#3B0A14]">
-                            <span>Gold &bull; Rows A&ndash;D</span>
-                            <span>₹2,500</span>
-                        </div>
-                        <div class="flex flex-wrap justify-center gap-1" aria-hidden="true">
-                            @for ($i = 0; $i < 24; $i++)
-                                <span class="w-2.5 h-2.5 rounded-[2px] bg-[#D4AF37]"></span>
-                            @endfor
-                        </div>
-                    </button>
-
-                    <!-- Silver Zone -->
-                    <button type="button"
-                        @if($silverCat && !$silverCat->is_sold_out) onclick="selectCategory({{ $silverCat->id }})" @endif
-                        class="w-full p-2.5 rounded-lg border border-[#BEB5A6] bg-[#FAF6F0] hover:bg-[#ECE8E1] transition text-center space-y-1.5">
-                        <div class="flex justify-between text-[10px] font-semibold text-[#3B0A14]">
-                            <span>Silver &bull; Rows E&ndash;H</span>
-                            <span>₹1,500</span>
-                        </div>
-                        <div class="flex flex-wrap justify-center gap-1" aria-hidden="true">
-                            @for ($i = 0; $i < 28; $i++)
-                                <span class="w-2.5 h-2.5 rounded-[2px] bg-[#9E978E]"></span>
-                            @endfor
-                        </div>
-                    </button>
-
-                    <!-- Bronze Zone -->
-                    <button type="button"
-                        @if($bronzeCat && !$bronzeCat->is_sold_out) onclick="selectCategory({{ $bronzeCat->id }})" @endif
-                        class="w-full p-2.5 rounded-lg border border-[#C6A28B] bg-[#FAF6F0] hover:bg-[#F3E6DE] transition text-center space-y-1.5">
-                        <div class="flex justify-between text-[10px] font-semibold text-[#3B0A14]">
-                            <span>Bronze &bull; Rows J&ndash;S</span>
-                            <span>₹1,000</span>
-                        </div>
-                        <div class="flex flex-wrap justify-center gap-1" aria-hidden="true">
-                            @for ($i = 0; $i < 42; $i++)
-                                <span class="w-2.5 h-2.5 rounded-[2px] bg-[#B47B68]"></span>
-                            @endfor
-                        </div>
+                        onclick="event.stopPropagation(); selectCategory({{ $cat->id }})"
+                        {{ $cat->is_sold_out ? 'disabled' : '' }}
+                        class="mt-4 w-full py-2 px-3 rounded-lg text-xs font-semibold transition {{ $cat->is_sold_out ? 'bg-white/5 text-[#727C8C]' : ($isPlatinum ? 'btn-ivory-primary' : 'bg-[#1D283B] hover:bg-[#D4AF37] hover:text-[#0D141F] text-[#F5F3EE] border border-white/[0.12]') }}">
+                        {{ $cat->is_sold_out ? 'Sold Out' : 'Pick ' . $cat->name . ' Seats' }}
                     </button>
                 </div>
-
-                <!-- Legend & Seating Rule -->
-                <div class="flex items-center justify-center gap-4 text-[11px] text-[#42322D] pt-1">
-                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#D4AF37]"></span>Gold</span>
-                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#9E978E]"></span>Silver</span>
-                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#B47B68]"></span>Bronze</span>
-                </div>
-                <p class="text-[11px] text-[#5A4640] text-center leading-relaxed border-t border-[#EBE0D0] pt-2.5">
-                    Within each category, seating is on a <strong>first-come, first-served</strong> basis (gates open at 6:15 PM), except designated Sponsor/VIP front rows.
-                </p>
-            </div>
+            @endforeach
         </div>
 
-        <!-- Unified Common Benefits Bar (Single clean strip below all categories) -->
-        <div class="rounded-xl bg-white border border-[#D4AF37]/40 px-5 py-3.5 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs font-medium text-[#3B0A14]">
-            <div class="inline-flex items-center gap-2">
-                <svg class="w-4 h-4 text-[#7A5C2E]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 3h2m2 0h2m-4-3h4v4h-2"/></svg>
-                <span>Individual QR Entry Pass</span>
+        <!-- Full-Width Interactive Chavara Auditorium Theatre Seat Map -->
+        <div id="auditorium_seat_map" class="scroll-mt-20 rounded-2xl bg-[#0D1522] border border-white/[0.12] p-4 sm:p-6 lg:p-7 space-y-5 shadow-2xl">
+            <!-- Top Filter Tabs & Legend -->
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-4 border-b border-white/[0.08]">
+                <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter seats by category">
+                    <button type="button"
+                        data-tier-filter="ALL"
+                        onclick="filterSeatMap('ALL')"
+                        class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#D4AF37] text-[#0D141F] border-[#D4AF37]">
+                        All Sections
+                    </button>
+                    @foreach ($categories as $cat)
+                        <button type="button"
+                            data-tier-filter="{{ $cat->id }}"
+                            onclick="filterSeatMap({{ $cat->id }})"
+                            class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#162030] text-[#F5F3EE] border-white/[0.12] hover:border-[#D4AF37]/50">
+                            {{ $cat->name }} ({{ $cat->formatted_price }})
+                        </button>
+                    @endforeach
+                </div>
+
+                <!-- Legend -->
+                <div class="flex flex-wrap items-center gap-4 text-[11px] text-[#B8C0CC]">
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-4 h-4 rounded-t-md rounded-b-sm border border-[#D4AF37]/65 bg-[#292110]"></span>
+                        <span>Available</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-4 h-4 rounded-t-md rounded-b-sm bg-[#D4AF37] border border-[#FFF7D6]"></span>
+                        <span class="text-[#F5F3EE] font-semibold">Selected</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-4 h-4 rounded-t-md rounded-b-sm seat-btn-reserved border"></span>
+                        <span>Reserved (VIP / Locked)</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-4 h-4 rounded-t-md rounded-b-sm seat-btn-occupied border"></span>
+                        <span>Booked / On Hold</span>
+                    </span>
+                </div>
             </div>
-            <span class="hidden sm:inline text-[#D4AF37]">|</span>
-            <div class="inline-flex items-center gap-2">
-                <svg class="w-4 h-4 text-[#7A5C2E]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                <span>Admit 1 per ticket</span>
+
+            <!-- Mobile Scroll Hint -->
+            <div class="lg:hidden flex items-center justify-between text-[11px] text-[#E2B96F] bg-[#162030] border border-[#D4AF37]/25 rounded-lg px-3 py-1.5">
+                <span>&larr; Swipe sideways to view all 24 seats in each row</span>
+                <span class="font-mono text-[10px]">Left 1–12 | Right 13–24</span>
             </div>
-            <span class="hidden sm:inline text-[#D4AF37]">|</span>
-            <div class="inline-flex items-center gap-2">
-                <svg class="w-4 h-4 text-[#3B0A14]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
-                <span>Proceeds towards girls’ education</span>
+
+            <!-- Auditorium Theatre Map Scroll Container -->
+            <div class="overflow-x-auto pb-2">
+                <div class="min-w-[890px] max-w-[1060px] mx-auto space-y-2">
+                    <!-- Exits Header Row matching Reference Diagram -->
+                    <div class="flex items-center justify-between px-1 pb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#9BA3B0]">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-white/[0.18] bg-[#162030] text-[#E2B96F]">
+                            EXIT &larr;
+                        </span>
+                        <span class="text-[#9BA3B0]">Chavara Auditorium &bull; Back of Hall (Rows A&ndash;S + VIP Sofa)</span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-white/[0.18] bg-[#162030] text-[#E2B96F]">
+                            &rarr; EXIT
+                        </span>
+                    </div>
+
+                    <!-- Rows (A at top -> S + SOFA at bottom near Stage) -->
+                    @foreach ($seatMap['rows'] as $row)
+                        @php
+                            $rowCatName = strtolower($row['category_name']);
+                            $tierClass = str_contains($rowCatName, 'platinum')
+                                ? 'seat-tier-platinum'
+                                : (str_contains($rowCatName, 'gold')
+                                    ? 'seat-tier-gold'
+                                    : (str_contains($rowCatName, 'silver') ? 'seat-tier-silver' : 'seat-tier-bronze'));
+                            $isSofa = $row['seat_type'] === \App\Models\HallSeat::TYPE_SOFA;
+                        @endphp
+
+                        @if ($row['section_start'] && $row['section_title'])
+                            <div data-section-banner="{{ $row['category_id'] }}" class="pt-3 pb-1 flex items-center gap-3">
+                                <div class="h-px flex-1 bg-white/[0.08]"></div>
+                                <span class="text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-0.5 rounded-full bg-[#162030] border border-white/[0.12] {{ str_contains($rowCatName, 'platinum') ? 'text-[#E2E8F0]' : (str_contains($rowCatName, 'gold') ? 'text-[#E2B96F]' : (str_contains($rowCatName, 'silver') ? 'text-[#6EE7B7]' : 'text-[#FDBA74]')) }}">
+                                    {{ $row['section_title'] }} &bull; ₹{{ number_format($row['price_paise'] / 100, 0) }}
+                                </span>
+                                <div class="h-px flex-1 bg-white/[0.08]"></div>
+                            </div>
+                        @endif
+
+                        <div data-seat-row="{{ $row['row_label'] }}"
+                             data-row-category="{{ $row['category_id'] }}"
+                             class="flex items-center justify-center gap-2 transition-opacity duration-200 {{ $isSofa ? 'pt-2 pb-1' : '' }}">
+                            <!-- Left Row Label -->
+                            <div class="w-11 flex-shrink-0 text-center">
+                                <span class="inline-flex items-center justify-center w-full py-1 rounded {{ $isSofa ? 'bg-[#3C2D12] border border-[#E2B96F]/55 text-[#FDE68A]' : 'bg-[#162030] border border-white/[0.1] text-[#E2B96F]' }} text-[10px] font-bold tracking-wider">
+                                    {{ $row['display_row'] }}
+                                </span>
+                            </div>
+
+                            <!-- Left Seat Block (right-aligned against center aisle so Row A 1–6 aligns above B 7–12) -->
+                            <div class="flex-1 flex items-center justify-end gap-1">
+                                @foreach ($row['left_seats'] as $seat)
+                                    @php
+                                        $state = $seat['status'];
+                                        $isAvailable = $state === 'AVAILABLE';
+                                        $stateClass = $state === 'RESERVED'
+                                            ? 'seat-btn-reserved'
+                                            : ($isAvailable ? 'seat-btn-available' : 'seat-btn-occupied');
+                                        $title = $seat['label'] . ' (' . $seat['category_name'] . ') — ' . ($state === 'RESERVED' ? 'Reserved (Unavailable)' : ($state === 'AVAILABLE' ? '₹' . number_format($seat['price_paise'] / 100, 0) . ' • Click to select' : 'Already booked / held'));
+                                    @endphp
+                                    <button type="button"
+                                        data-seat-code="{{ $seat['code'] }}"
+                                        data-seat-label="{{ $seat['label'] }}"
+                                        data-seat-cat="{{ $seat['category_id'] }}"
+                                        data-seat-cat-name="{{ $seat['category_name'] }}"
+                                        data-seat-price="{{ $seat['price_paise'] }}"
+                                        data-seat-status="{{ $state }}"
+                                        aria-label="{{ $title }}"
+                                        aria-pressed="false"
+                                        title="{{ $title }}"
+                                        {{ !$isAvailable ? 'disabled' : '' }}
+                                        onclick="{{ $isAvailable ? "toggleSeatSelection('" . $seat['code'] . "')" : '' }}"
+                                        class="seat-btn {{ $isSofa ? 'seat-btn-sofa' : 'seat-btn-regular' }} {{ $tierClass }} {{ $stateClass }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2B96F]">
+                                        @if ($state === 'RESERVED')
+                                            <span class="text-[9px] tracking-tighter">R</span>
+                                        @elseif (!$isAvailable)
+                                            <span>&times;</span>
+                                        @else
+                                            <span>{{ $seat['num'] }}</span>
+                                        @endif
+                                    </button>
+                                @endforeach
+                            </div>
+
+                            <!-- Center Red Carpet Aisle -->
+                            <div class="w-8 sm:w-9 self-stretch flex-shrink-0 auditorium-aisle-carpet rounded-sm flex items-center justify-center" aria-hidden="true">
+                                <span class="text-[8px] font-bold uppercase tracking-widest text-[#F5D0A9]/35">
+                                    {{ $isSofa ? '★' : '' }}
+                                </span>
+                            </div>
+
+                            <!-- Right Seat Block (left-aligned against center aisle so Row A 7–14 aligns cleanly) -->
+                            <div class="flex-1 flex items-center justify-start gap-1">
+                                @foreach ($row['right_seats'] as $seat)
+                                    @php
+                                        $state = $seat['status'];
+                                        $isAvailable = $state === 'AVAILABLE';
+                                        $stateClass = $state === 'RESERVED'
+                                            ? 'seat-btn-reserved'
+                                            : ($isAvailable ? 'seat-btn-available' : 'seat-btn-occupied');
+                                        $title = $seat['label'] . ' (' . $seat['category_name'] . ') — ' . ($state === 'RESERVED' ? 'Reserved (Unavailable)' : ($state === 'AVAILABLE' ? '₹' . number_format($seat['price_paise'] / 100, 0) . ' • Click to select' : 'Already booked / held'));
+                                    @endphp
+                                    <button type="button"
+                                        data-seat-code="{{ $seat['code'] }}"
+                                        data-seat-label="{{ $seat['label'] }}"
+                                        data-seat-cat="{{ $seat['category_id'] }}"
+                                        data-seat-cat-name="{{ $seat['category_name'] }}"
+                                        data-seat-price="{{ $seat['price_paise'] }}"
+                                        data-seat-status="{{ $state }}"
+                                        aria-label="{{ $title }}"
+                                        aria-pressed="false"
+                                        title="{{ $title }}"
+                                        {{ !$isAvailable ? 'disabled' : '' }}
+                                        onclick="{{ $isAvailable ? "toggleSeatSelection('" . $seat['code'] . "')" : '' }}"
+                                        class="seat-btn {{ $isSofa ? 'seat-btn-sofa' : 'seat-btn-regular' }} {{ $tierClass }} {{ $stateClass }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2B96F]">
+                                        @if ($state === 'RESERVED')
+                                            <span class="text-[9px] tracking-tighter">R</span>
+                                        @elseif (!$isAvailable)
+                                            <span>&times;</span>
+                                        @else
+                                            <span>{{ $seat['num'] }}</span>
+                                        @endif
+                                    </button>
+                                @endforeach
+                            </div>
+
+                            <!-- Right Row Label -->
+                            <div class="w-11 flex-shrink-0 text-center">
+                                <span class="inline-flex items-center justify-center w-full py-1 rounded {{ $isSofa ? 'bg-[#3C2D12] border border-[#E2B96F]/55 text-[#FDE68A]' : 'bg-[#162030] border border-white/[0.1] text-[#E2B96F]' }} text-[10px] font-bold tracking-wider">
+                                    {{ $row['display_row'] }}
+                                </span>
+                            </div>
+                        </div>
+
+                        @if ($row['landing_after'])
+                            <div class="py-2 my-1 auditorium-landing-carpet rounded-md flex items-center justify-center text-[10px] font-bold uppercase tracking-[0.45em] text-[#F5D0A9]/90 shadow-inner">
+                                LANDING &bull; CROSS AISLE
+                            </div>
+                        @endif
+                    @endforeach
+
+                    <!-- Bottom Stage & Orchestra Banner Matching Image 1 Screen/Stage -->
+                    <div class="pt-4">
+                        <div class="w-full sm:w-5/6 mx-auto py-3 rounded-t-md rounded-b-3xl bg-gradient-to-b from-[#254A7A] to-[#162D4D] text-[#F5F3EE] text-center shadow-[0_10px_30px_rgba(37,99,235,0.28)] border border-[#60A5FA]/40">
+                            <div class="text-xs font-bold tracking-[0.35em] uppercase text-[#FFF3C4]">Stage &bull; Orchestra</div>
+                            <div class="text-[10px] text-[#BFDBFE] tracking-wide mt-0.5">Live Band Performance Area (Closest View: Front Sofa &amp; Row S)</div>
+                        </div>
+                    </div>
+                </div>
             </div>
+
+            <!-- Live Selected Seats Action Dock -->
+            <div class="pt-4 border-t border-white/[0.1] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="space-y-1.5 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <span class="font-semibold text-[#F5F3EE]">Selected Seats (<span id="map_selected_count" class="font-mono text-[#E2B96F]">0</span>/20):</span>
+                        <span id="map_selected_total" class="font-mono font-bold text-[#E2B96F]">₹0</span>
+                    </div>
+                    <div id="map_selected_chips" class="flex flex-wrap gap-1.5 text-[11px] text-[#9BA3B0]">
+                        <span>Tap any available seat above to add it to your reservation.</span>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5 flex-shrink-0">
+                    <button type="button" id="map_clear_btn" onclick="clearAllSelectedSeats()"
+                        class="hidden btn-obsidian-outline px-3.5 py-2.5 rounded-lg text-xs font-semibold transition">
+                        Clear Seats
+                    </button>
+                    <button type="button" id="map_proceed_btn" onclick="proceedWithSelectedSeats()"
+                        class="btn-antique-gold px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition shadow-md">
+                        Proceed With Selected Seats &rarr;
+                    </button>
+                </div>
+            </div>
+
+            <p class="text-[11px] text-[#9BA3B0] text-center leading-relaxed border-t border-white/[0.06] pt-3">
+                Pre-reserved VIP / Organiser seats (Front Sofa 5&ndash;10, Row S 10&ndash;15, Row R 10&ndash;15, and Row N 10&ndash;15) are marked <strong class="text-[#F5F3EE]">Reserved</strong> and excluded from public booking totals. Gates open at 6:15 PM IST; <strong class="text-[#E2B96F]">Booking Time: 9:00 AM &ndash; 9:00 PM IST</strong>.
+            </p>
         </div>
     </div>
 </section>
 
 
 {{-- =======================================================================
-     SECTION 6: SIMPLIFIED TICKET BOOKING FORM
+     SECTION 7: RESERVE YOUR SEATS & DIRECT CONTRIBUTION (#register + #donate)
      ======================================================================= --}}
-<section id="register" class="scroll-mt-16 bg-[#F5EFE6] text-[#231715] py-14 sm:py-18 border-b border-[#E3D8C8]">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
-        <div class="rounded-xl bg-white border border-[#D4AF37]/45 p-6 sm:p-10 space-y-7">
-            <div class="space-y-1.5 border-b border-[#EBE0D0] pb-4">
-                <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#7A5C2E]">Attend the Event</div>
-                <h2 class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#3B0A14]">Reserve Your Seats</h2>
-                <p class="text-xs sm:text-sm text-[#5A4640]">
-                    Select your category and guest count below to place a temporary {{ $holdMinutes }}-minute seat hold, receive your booking reference, and complete payment.
+<section id="register" class="scroll-mt-16 bg-[#0D141F] text-[#F5F3EE] py-16 sm:py-20 lg:py-24 border-t border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 space-y-14 sm:space-y-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="space-y-4 max-w-2xl">
+                <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">Attend the Event</div>
+                <h2 class="font-serif-display capitalize text-3xl sm:text-5xl font-medium text-[#F5F3EE] leading-[1.35] sm:leading-[1.32]">Reserve Your Seats</h2>
+                <p class="text-xs sm:text-sm text-[#9BA3B0] leading-relaxed">
+                    Confirm your selected seat numbers to place a temporary <span class="font-medium text-[#F5F3EE]">{{ $holdMinutes }}-minute seat hold</span>, receive your booking reference, and complete UPI payment.
                 </p>
             </div>
+            <div class="text-xs text-[#E2B96F] font-semibold bg-[#162030] border border-[#D4AF37]/30 rounded-xl px-4 py-2.5 self-start sm:self-auto">
+                Booking Time: 9:00 AM &ndash; 9:00 PM IST
+            </div>
+        </div>
 
-            <form action="{{ route('register.store') }}" method="POST" class="space-y-6">
+        <form id="event_registration_form" action="{{ route('register.store') }}" method="POST"
+              class="grid lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-start">
+            <!-- LEFT 7 COLS: Step 1 (Selected Seats Summary) + Step 2 (Guest Details) -->
+            <div class="lg:col-span-7 space-y-8">
                 @csrf
                 <input type="hidden" name="attending" value="yes">
                 <input type="hidden" name="utm_source" value="{{ $utmParams['utm_source'] }}">
                 <input type="hidden" name="utm_medium" value="{{ $utmParams['utm_medium'] }}">
                 <input type="hidden" name="utm_campaign" value="{{ $utmParams['utm_campaign'] }}">
                 <input type="hidden" name="utm_content" value="{{ $utmParams['utm_content'] }}">
+                <div id="booking_items_inputs" class="hidden"></div>
 
-                <!-- STEP 1: Ticket Category & Number of Guests First -->
-                <div class="space-y-4 p-5 rounded-xl bg-[#FAF6F0] border border-[#E3D8C8]">
-                    <div class="text-xs font-semibold uppercase tracking-wider text-[#3B0A14]">Step 1 &bull; Category &amp; Number of Guests</div>
-                    <div class="grid sm:grid-cols-12 gap-4 items-end">
-                        <div class="sm:col-span-5 space-y-1.5">
-                            <label for="ticket_category_id" class="block text-xs font-semibold text-[#3B0A14]">Ticket Category <span class="text-[#7A5C2E]">*</span></label>
-                            <select id="ticket_category_id" name="ticket_category_id" required onchange="updatePriceCalculation()"
-                                class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#D4AF37]/50 text-sm text-[#231715] focus:outline-none focus:border-[#3B0A14]">
-                                <option value="">-- Select Ticket Category --</option>
-                                @foreach ($categories as $cat)
-                                    <option value="{{ $cat->id }}"
-                                        data-price="{{ $cat->price_paise }}"
-                                        data-name="{{ $cat->name }}"
-                                        {{ old('ticket_category_id') == $cat->id ? 'selected' : '' }}
-                                        {{ $cat->is_sold_out ? 'disabled' : '' }}>
-                                        {{ $cat->name }} — {{ $cat->formatted_price }}{{ $cat->is_sold_out ? ' (Sold Out)' : ($cat->low_availability ? " (Only {$cat->available} left)" : '') }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <div class="sm:col-span-3 space-y-1.5">
-                            <label for="quantity" class="block text-xs font-semibold text-[#3B0A14]">Number of Guests <span class="text-[#7A5C2E]">*</span></label>
-                            <select id="quantity" name="quantity" required onchange="updatePriceCalculation()"
-                                class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#D4AF37]/50 text-sm text-[#231715] focus:outline-none focus:border-[#3B0A14]">
-                                @for ($i = 1; $i <= 10; $i++)
-                                    <option value="{{ $i }}" {{ old('quantity', 1) == $i ? 'selected' : '' }}>
-                                        {{ $i }} {{ $i === 1 ? 'Guest' : 'Guests' }}
-                                    </option>
-                                @endfor
-                            </select>
-                        </div>
-
-                        <div class="sm:col-span-4 p-3 rounded-lg bg-white border border-[#D4AF37]/50 text-right">
-                            <div class="text-[10px] uppercase tracking-wider font-semibold text-[#7A5C2E]">Estimated Total</div>
-                            <div id="calculated_total" class="font-serif-display text-lg sm:text-xl font-semibold text-[#3B0A14] mt-0.5">
-                                Select a ticket category
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- STEP 2: Guest Contact Details -->
+                <!-- Step 1: Selected Seats by Category -->
                 <div class="space-y-4">
-                    <div class="text-xs font-semibold uppercase tracking-wider text-[#3B0A14]">Step 2 &bull; Guest Contact Details</div>
-                    <div class="grid sm:grid-cols-3 gap-4">
-                        <div class="space-y-1.5">
-                            <label for="full_name" class="block text-xs font-semibold text-[#3B0A14]">Full Name <span class="text-[#7A5C2E]">*</span></label>
-                            <input type="text" id="full_name" name="full_name" value="{{ old('full_name') }}" required placeholder="e.g. Aarav Sharma"
-                                class="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF6F0] border border-[#D4AF37]/45 text-sm text-[#231715] focus:outline-none focus:border-[#3B0A14]">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="text-[11px] uppercase tracking-[0.2em] font-bold text-[#9BA3B0]">
+                            1 &bull; Your Selected Seats
                         </div>
-
-                        <div class="space-y-1.5">
-                            <label for="phone" class="block text-xs font-semibold text-[#3B0A14]">WhatsApp Number <span class="text-[#7A5C2E]">*</span></label>
-                            <div class="flex gap-1.5">
-                                <span class="inline-flex items-center px-3 rounded-lg border border-[#D4AF37]/45 bg-[#F5EFE6] text-xs font-semibold text-[#3B0A14]">+91</span>
-                                <input type="tel" id="phone" name="phone" value="{{ old('phone') }}" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number"
-                                    class="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF6F0] border border-[#D4AF37]/45 text-sm text-[#231715] font-mono focus:outline-none focus:border-[#3B0A14]">
-                            </div>
-                        </div>
-
-                        <div class="space-y-1.5">
-                            <label for="email" class="block text-xs font-semibold text-[#3B0A14]">Email Address <span class="text-[#7A5C2E]">*</span></label>
-                            <input type="email" id="email" name="email" value="{{ old('email') }}" required placeholder="aarav@example.com"
-                                class="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF6F0] border border-[#D4AF37]/45 text-sm text-[#231715] focus:outline-none focus:border-[#3B0A14]">
-                        </div>
+                        <a href="#auditorium_seat_map" class="text-xs font-semibold text-[#E2B96F] hover:underline">
+                            &uarr; Pick / Edit Seats on Auditorium Map
+                        </a>
                     </div>
+
+                    <div id="tier_selector_grid" class="space-y-3">
+                        @foreach ($categories as $cat)
+                            <div id="tier_picker_card_{{ $cat->id }}"
+                                 data-tier-picker="{{ $cat->id }}"
+                                 data-tier-name="{{ $cat->name }}"
+                                 data-tier-price="{{ $cat->price_paise }}"
+                                 class="rounded-xl bg-[#162030] border border-white/[0.1] px-5 py-4 sm:px-6 space-y-3 transition {{ $cat->is_sold_out ? 'opacity-55' : '' }}">
+                                <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+                                    <div class="space-y-1 min-w-0">
+                                        <div class="flex items-center gap-2.5">
+                                            <div class="font-serif-display text-2xl font-medium text-[#F5F3EE] leading-[1.35]">{{ $cat->name }}</div>
+                                            <span id="tier_qty_{{ $cat->id }}" class="px-2 py-0.5 rounded-full bg-[#1C283B] border border-white/[0.12] font-mono text-[11px] font-bold text-[#E2B96F]">0</span>
+                                        </div>
+                                        <div class="text-xs text-[#9BA3B0]">{{ $cat->description }} &bull; {{ $cat->available }} left</div>
+                                    </div>
+
+                                    <div class="flex items-center gap-4 ml-auto flex-shrink-0">
+                                        <div class="font-serif-display text-2xl font-medium text-[#F5F3EE]">
+                                            {{ $cat->formatted_price }}
+                                        </div>
+                                        @if ($cat->is_sold_out)
+                                            <span class="px-4 py-1.5 rounded-full bg-white/10 text-[#9BA3B0] text-xs font-semibold">Sold Out</span>
+                                        @else
+                                            <button type="button"
+                                                onclick="selectCategory({{ $cat->id }})"
+                                                class="px-3.5 py-2 rounded-lg bg-[#1C283B] hover:bg-[#D4AF37] hover:text-[#0D141F] border border-white/[0.16] text-xs font-semibold text-[#E2B96F] transition whitespace-nowrap">
+                                                Choose Seats &uarr;
+                                            </button>
+                                        @endif
+                                    </div>
+                                </div>
+
+                                <div id="tier_selected_seats_{{ $cat->id }}" class="hidden pt-2.5 border-t border-white/[0.08] flex flex-wrap gap-1.5"></div>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <div id="cart_feedback_msg" class="hidden text-xs font-medium text-[#FCA5A5] bg-[#2A1016] border border-[#F87171]/35 rounded-xl px-4 py-2.5"></div>
+
+                    <p class="text-[11px] text-[#9BA3B0] leading-relaxed">
+                        Every selected seat admits one guest and carries an individual QR Entry Pass printed with your exact seat number. Gates open at 6:15 PM IST; <strong class="text-[#F5F3EE]">Booking Time: 9:00 AM &ndash; 9:00 PM IST</strong>.
+                    </p>
                 </div>
 
-                <!-- Calm Charitable Notice & Consents -->
-                <div class="space-y-3">
-                    <div class="p-4 rounded-xl bg-[#FAF6F0] border border-[#E3D8C8] text-xs text-[#42322D] space-y-1 leading-relaxed">
-                        <div class="font-semibold text-[#3B0A14]">Booking &amp; Transfer Notice</div>
+                <!-- Step 2: Guest Contact Details -->
+                <div class="border-t border-white/[0.08] pt-7 space-y-4">
+                    <div class="text-[11px] uppercase tracking-[0.2em] font-bold text-[#9BA3B0]">
+                        2 &bull; Your Details
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="space-y-1.5">
+                            <label for="full_name" class="block text-xs font-semibold text-[#F5F3EE]">Full name <span class="text-[#D4AF37]">*</span></label>
+                            <input type="text" id="full_name" name="full_name" value="{{ old('full_name') }}" required placeholder="e.g. Aarav Sharma"
+                                class="w-full px-4 py-3 rounded-xl bg-[#162030] border border-white/[0.14] text-sm text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label for="phone" class="block text-xs font-semibold text-[#F5F3EE]">WhatsApp number <span class="text-[#D4AF37]">*</span></label>
+                                <div class="flex gap-1.5">
+                                    <span class="inline-flex items-center px-3 rounded-xl border border-white/[0.14] bg-[#1C283B] text-xs font-semibold text-[#E2B96F]">+91</span>
+                                    <input type="tel" id="phone" name="phone" value="{{ old('phone') }}" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric" autocomplete="tel-national" data-numeric-phone placeholder="10-digit number"
+                                        class="min-w-0 flex-1 px-4 py-3 rounded-xl bg-[#162030] border border-white/[0.14] text-sm text-[#F5F3EE] font-mono placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
+                                </div>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <label for="email" class="block text-xs font-semibold text-[#F5F3EE]">Email address <span class="text-[#D4AF37]">*</span></label>
+                                <input type="email" id="email" name="email" value="{{ old('email') }}" required placeholder="name@example.com"
+                                    class="w-full px-4 py-3 rounded-xl bg-[#162030] border border-white/[0.14] text-sm text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Booking and Transfer Notice -->
+                    <div class="rounded-xl bg-[#162030] border border-white/[0.08] p-4 sm:p-5 space-y-1.5 text-xs text-[#9BA3B0] leading-relaxed">
+                        <div class="text-[10px] uppercase tracking-[0.2em] font-bold text-[#F5F3EE]">Booking &amp; Transfer Notice</div>
                         <p>
                             As this is a charitable fundraising event, all confirmed and paid bookings are non-refundable. Ticket transfers to another guest are permitted prior to the event; in the unlikely event of cancellation or postponement, full refunds or rescheduled dates will be offered. We appreciate your understanding and support for the cause.
                         </p>
                     </div>
 
-                    <label class="flex items-start gap-2.5 cursor-pointer text-xs text-[#3B0A14]">
-                        <input type="checkbox" name="privacy_consent" value="1" required class="mt-0.5 w-4 h-4 rounded border-[#C59B27] text-[#3B0A14] focus:ring-0">
-                        <span>
-                            I confirm the details above for issuing my Booking Reference and QR Entry Passes, and acknowledge the charitable event booking policy.
-                        </span>
-                    </label>
-
-                    <label class="flex items-start gap-2.5 cursor-pointer text-xs text-[#5A4640]">
-                        <input type="checkbox" name="marketing_opt_in" value="1" {{ old('marketing_opt_in') ? 'checked' : '' }} class="mt-0.5 w-4 h-4 rounded border-[#C59B27] text-[#3B0A14] focus:ring-0">
-                        <span>
-                            Keep me updated on future Joygivers musical evenings and girls’ education initiatives (optional).
-                        </span>
-                    </label>
+                    <!-- Consents -->
+                    <div class="space-y-2.5 pt-1">
+                        <label class="flex items-start gap-2.5 cursor-pointer text-xs text-[#F5F3EE]">
+                            <input type="checkbox" name="privacy_consent" value="1" required class="mt-0.5 w-4 h-4 rounded border-[#D4AF37]/50 bg-[#162030] text-[#D4AF37] focus:ring-0">
+                            <span>
+                                I confirm the details for issuing my booking reference and QR entry passes, and acknowledge the charitable event booking policy.
+                            </span>
+                        </label>
+                        <label class="flex items-start gap-2.5 cursor-pointer text-xs text-[#9BA3B0]">
+                            <input type="checkbox" name="marketing_opt_in" value="1" {{ old('marketing_opt_in') ? 'checked' : '' }} class="mt-0.5 w-4 h-4 rounded border-white/25 bg-[#162030] text-[#D4AF37] focus:ring-0">
+                            <span>
+                                Keep me updated on future JoyGivers musical evenings and supporting education initiatives (optional).
+                            </span>
+                        </label>
+                    </div>
                 </div>
+            </div>
 
-                <div class="space-y-2">
+            <!-- RIGHT 5 COLS: High-Contrast Ivory Reservation Card -->
+            <div class="lg:col-span-5 lg:sticky lg:top-20 space-y-5">
+                <div class="rounded-2xl bg-[#F5F3EE] text-[#0D141F] p-6 sm:p-7 space-y-5 shadow-2xl border border-[#D4AF37]/40">
+                    <div class="space-y-2.5">
+                        <div class="text-[10px] uppercase tracking-[0.22em] font-semibold text-[#8D662A]">Your Reservation</div>
+                        <h3 class="font-serif-display text-3xl font-medium text-[#0D141F] leading-[1.3] pt-0.5 pb-1">Raag-E-Ishq</h3>
+                        <p class="text-xs text-[#54524C]">17th January 2027 &bull; 7:00 PM IST &bull; Chavara Hall</p>
+                        <p class="text-[11px] font-semibold text-[#8D662A]">Booking Time: 9:00 AM &ndash; 9:00 PM IST</p>
+                    </div>
+
+                    <div id="reservation_breakdown_lines" class="py-3.5 border-y border-[#D4CFC4] space-y-2.5 text-xs">
+                        <div class="text-[#6E6B62]">Select seats on the auditorium map above</div>
+                    </div>
+
+                    <div class="flex items-baseline justify-between gap-2">
+                        <span class="text-xs text-[#54524C] font-medium">Estimated total</span>
+                        <span id="calculated_total" class="font-serif-display text-3xl font-medium text-[#0D141F]">
+                            ₹0
+                        </span>
+                    </div>
+
                     <button type="submit" id="submit_btn"
-                        class="btn-antique-gold w-full py-3.5 px-6 rounded-lg font-semibold text-sm tracking-wide transition">
+                        class="btn-antique-gold w-full py-3.5 px-6 rounded-lg font-semibold text-sm tracking-wide transition shadow-md">
                         Request Reservation &rarr;
                     </button>
-                    <p class="text-[11px] text-[#5A4640] text-center">
-                        Submitting creates a reservation request with a temporary {{ $holdMinutes }}-minute seat hold while you complete UPI payment. Seats are confirmed after payment verification.
-                    </p>
-                </div>
-            </form>
-        </div>
-    </div>
-</section>
 
-
-{{-- =======================================================================
-     SECTION 7: SEPARATE "SUPPORT THE CAUSE" DONATIONS MODULE
-     ======================================================================= --}}
-<section id="donate" class="scroll-mt-16 bg-[#FAF6F0] text-[#231715] py-14 sm:py-18 border-b border-[#E3D8C8]">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
-        <div class="rounded-xl bg-white border border-[#D4AF37]/45 p-6 sm:p-10 space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#EBE0D0] pb-4">
-                <div>
-                    <span class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#7A5C2E]">Support the Cause &bull; Without Attending</span>
-                    <h2 class="font-serif-display text-3xl font-semibold text-[#3B0A14]">Direct Contribution for Girls’ Education</h2>
-                    <p class="text-xs sm:text-sm text-[#5A4640] mt-1">
-                        Unable to attend in Kochi? Contribute any amount directly towards scholarships and learning kits. <strong>Donations never reduce concert hall seating inventory.</strong>
-                    </p>
-                </div>
-                <span class="self-start px-3 py-1 rounded-md bg-[#3B0A14] text-[#E5C158] text-[11px] font-semibold whitespace-nowrap">
-                    0 Hall Seats Used
-                </span>
-            </div>
-
-            <form id="cause_donation_form" action="{{ route('donate.store') }}" method="POST" class="space-y-5">
-                @csrf
-                <!-- Preset Amounts + Custom Input -->
-                <div class="space-y-2">
-                    <label class="block text-xs font-semibold text-[#3B0A14]">Select Contribution Amount (INR)</label>
-                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-                        @foreach ([500, 1000, 2500, 5000] as $preset)
-                            <button type="button" onclick="setDonationAmount({{ $preset }}, this)"
-                                data-preset-btn="{{ $preset }}"
-                                class="py-2.5 px-3 rounded-lg border text-sm font-semibold transition {{ $preset === 1000 ? 'bg-[#3B0A14] text-[#E5C158] border-[#D4AF37]' : 'bg-[#FAF6F0] text-[#3B0A14] border-[#D4AF37]/45 hover:border-[#3B0A14]' }}">
-                                ₹{{ number_format($preset, 0) }}
-                            </button>
-                        @endforeach
-                        <div class="relative col-span-2 sm:col-span-1">
-                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#7A5C2E]">₹</span>
-                            <input type="number" id="donate_amount_rupees" name="amount_rupees" min="100" max="5000000" value="1000" required
-                                oninput="clearPresetHighlight()"
-                                placeholder="Custom"
-                                aria-label="Custom donation amount in rupees"
-                                class="w-full pl-7 pr-3 py-2.5 rounded-lg bg-[#FAF6F0] border border-[#D4AF37]/50 text-sm font-semibold text-[#231715] focus:outline-none focus:border-[#3B0A14]">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Donor Info -->
-                <div class="grid sm:grid-cols-3 gap-4">
-                    <div class="space-y-1">
-                        <label for="donor_full_name" class="block text-xs font-semibold text-[#3B0A14]">Donor Name *</label>
-                        <input type="text" id="donor_full_name" name="full_name" required placeholder="Your full name"
-                            class="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF6F0] border border-[#D4AF37]/45 text-sm text-[#231715] focus:outline-none focus:border-[#3B0A14]">
-                    </div>
-                    <div class="space-y-1">
-                        <label for="donor_phone" class="block text-xs font-semibold text-[#3B0A14]">WhatsApp Number</label>
-                        <input type="tel" id="donor_phone" name="phone" maxlength="10" pattern="[0-9]{10}" placeholder="10-digit WhatsApp"
-                            class="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF6F0] border border-[#D4AF37]/45 text-sm font-mono text-[#231715] focus:outline-none focus:border-[#3B0A14]">
-                    </div>
-                    <div class="space-y-1">
-                        <label for="donor_email" class="block text-xs font-semibold text-[#3B0A14]">Email Address</label>
-                        <input type="email" id="donor_email" name="email" placeholder="donor@example.com"
-                            class="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF6F0] border border-[#D4AF37]/45 text-sm text-[#231715] focus:outline-none focus:border-[#3B0A14]">
-                    </div>
-                </div>
-
-                <div class="grid sm:grid-cols-2 gap-4 items-end">
-                    <div class="space-y-1">
-                        <label for="donor_note" class="block text-xs font-semibold text-[#3B0A14]">Dedication / Message (Optional)</label>
-                        <input type="text" id="donor_note" name="donor_note" placeholder="e.g. Towards school books & uniforms"
-                            class="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF6F0] border border-[#D4AF37]/45 text-xs text-[#231715] focus:outline-none focus:border-[#3B0A14]">
-                    </div>
-                    <button type="submit" id="donate_submit_btn"
-                        class="btn-deep-burgundy py-3 px-6 rounded-lg font-semibold text-xs sm:text-sm tracking-wide transition">
-                        Support the Cause &amp; Get Reference &rarr;
-                    </button>
-                </div>
-
-                <div id="donate_feedback_box" class="hidden p-4 rounded-xl border text-xs space-y-2"></div>
-            </form>
-        </div>
-    </div>
-</section>
-
-
-{{-- =======================================================================
-     SECTION 8: ABOUT JOYGIVERS & PAST IMPACT
-     ======================================================================= --}}
-<section id="about-joygivers" class="scroll-mt-16 bg-[#F5EFE6] text-[#231715] py-14 sm:py-18 border-b border-[#E3D8C8]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
-        <div class="grid lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-6 space-y-4">
-                <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#7A5C2E]">About Joygivers</div>
-                <h2 class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#3B0A14]">
-                    Grassroots Impact Across Kerala
-                </h2>
-                <p class="text-sm text-[#4A3B36] leading-relaxed">
-                    <strong>Joygivers</strong> brings together community volunteers, educators, and cultural patrons to support girls’ schooling across Ernakulam and rural Kerala. Beyond organizing benefit evenings like <em>Raag-E-Ishq</em>, Joygivers delivers school bags, bilingual books, exam-fee stipends, and supervised study support throughout the academic year.
-                </p>
-
-                <!-- Impact Metrics Strip -->
-                <div class="grid grid-cols-3 gap-3 pt-2">
-                    <div class="p-3.5 rounded-lg bg-white border border-[#D4AF37]/40 text-center">
-                        <div class="font-serif-display text-2xl font-semibold text-[#3B0A14]">1,200+</div>
-                        <div class="text-[11px] text-[#5A4640]">Girls Supported*</div>
-                    </div>
-                    <div class="p-3.5 rounded-lg bg-white border border-[#D4AF37]/40 text-center">
-                        <div class="font-serif-display text-2xl font-semibold text-[#3B0A14]">45+</div>
-                        <div class="text-[11px] text-[#5A4640]">Partner Schools*</div>
-                    </div>
-                    <div class="p-3.5 rounded-lg bg-white border border-[#D4AF37]/40 text-center">
-                        <div class="font-serif-display text-2xl font-semibold text-[#3B0A14]">100%</div>
-                        <div class="text-[11px] text-[#5A4640]">Net Cause Focus</div>
-                    </div>
-                </div>
-
-                <!-- Registration & 80G Tax Exemption Slot -->
-                <div class="p-4 rounded-xl bg-white border border-[#D4AF37]/40 text-xs text-[#42322D] space-y-1">
-                    <div class="font-semibold text-[#3B0A14]">Trust Registration &amp; 80G Details</div>
-                    <p>
-                        Registered Charitable Initiative — Kochi, Kerala. Official Trust Registration No. &amp; 80G tax-exemption status will be displayed here upon final compliance verification.
+                    <p class="text-[11px] text-[#54524C] leading-relaxed">
+                        Submitting creates a reservation request with a temporary {{ $holdMinutes }}-minute seat hold on your selected seats while you complete UPI payment. Seats are confirmed after payment verification.
                     </p>
                 </div>
             </div>
+        </form>
 
-            <!-- Right 6 cols: Initiative Photo Cards & Caption Slots -->
-            <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4">
-                <div class="rounded-xl bg-white border border-[#D4AF37]/40 overflow-hidden">
-                    <img src="{{ asset('images/joygivers-classroom.jpg') }}"
-                         alt="Schoolgirls studying together with textbooks in a community classroom"
-                         class="w-full h-44 object-cover" />
-                    <div class="p-4 space-y-1">
-                        <div class="text-[10px] uppercase tracking-wider font-semibold text-[#7A5C2E]">Classroom Support</div>
-                        <div class="font-serif-display text-lg font-semibold text-[#3B0A14]">Scholarship &amp; Tuition Drives</div>
-                        <p class="text-xs text-[#5A4640]">Funding annual exam fees, uniforms, and school kits for secondary students. *(Illustrative photo until latest event gallery is uploaded)*</p>
-                    </div>
+        <!-- Direct Contribution Module (#donate) — Structured Balanced Cards -->
+        <div id="donate" class="scroll-mt-16 pt-14 sm:pt-16 border-t border-white/[0.08] grid lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 items-stretch">
+            <!-- Left 5 cols: Structured Impact Card with Cause Photo Banner -->
+            <div class="lg:col-span-5 rounded-2xl bg-[#162030] border border-white/[0.1] overflow-hidden flex flex-col justify-between shadow-xl">
+                <div class="relative h-44 w-full overflow-hidden">
+                    <img src="{{ asset('images/cause-classroom-group.jpg') }}"
+                         alt="Students benefitting from the Vyasa Vidyalaya Science Lab fundraiser"
+                         class="w-full h-full object-cover object-center" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#162030] via-[#162030]/40 to-transparent"></div>
+                    <span class="absolute bottom-3 left-5 inline-flex items-center px-3 py-1 rounded-full bg-[#0D141F]/85 border border-[#D4AF37]/40 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#E2B96F]">
+                        Vyasa Vidyalaya Science Lab
+                    </span>
                 </div>
 
-                <div class="rounded-xl bg-white border border-[#D4AF37]/40 p-5 flex flex-col justify-between space-y-4">
-                    <div class="space-y-3">
-                        <div class="w-full h-36 rounded-lg bg-[#FAF6F0] border border-dashed border-[#D4AF37]/60 flex items-center justify-center text-center p-4">
-                            <span class="text-xs text-[#7A5C2E]">Photo Slot 2: Recent Book &amp; Learning Kit Distribution (with consent)</span>
-                        </div>
-                        <div class="font-serif-display text-lg font-semibold text-[#3B0A14]">Mentorship &amp; Study Kits</div>
-                        <p class="text-xs text-[#5A4640]">
-                            Community study circles, bilingual reading corners, and mentorship guidance supporting girls through board exams and higher education.
+                <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5">
+                    <div class="space-y-4">
+                        <div class="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#9BA3B0]">Support the Cause &bull; Without Attending</div>
+                        <h2 class="font-serif-display text-2xl sm:text-3xl font-medium text-[#F5F3EE] leading-[1.46] sm:leading-[1.44]">
+                            Direct Contribution for Supporting Education
+                        </h2>
+                        <p class="text-xs sm:text-sm text-[#9BA3B0] leading-relaxed pt-1">
+                            Unable to attend in Kochi? Contribute any amount directly towards the Vyasa Vidyalaya Science Lab fundraiser. Donations never reduce concert hall seating inventory.
                         </p>
                     </div>
+
+                    <div class="grid grid-cols-2 gap-3 pt-4 border-t border-white/[0.08] text-[11px]">
+                        <div class="rounded-lg bg-[#111927] border border-white/[0.08] px-3 py-2.5">
+                            <div class="font-semibold text-[#F5F3EE]">Direct Impact</div>
+                            <div class="text-[#9BA3B0]">Supports STEM lab gear</div>
+                        </div>
+                        <div class="rounded-lg bg-[#111927] border border-white/[0.08] px-3 py-2.5">
+                            <div class="font-semibold text-[#F5F3EE]">Seats Unaffected</div>
+                            <div class="text-[#9BA3B0]">Zero hall inventory used</div>
+                        </div>
+                    </div>
                 </div>
+            </div>
+
+            <!-- Right 7 cols: Structured Donation Form Card Starting From ₹1,000 + Visible Custom Button -->
+            <div class="lg:col-span-7 rounded-2xl bg-[#162030] border border-white/[0.12] p-6 sm:p-7 flex flex-col justify-between gap-5 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
+                    <div class="space-y-2.5">
+                        <div class="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">Vyasa Vidyalaya &bull; Direct Grant</div>
+                        <h3 class="font-serif-display text-2xl sm:text-[1.7rem] font-medium text-[#F5F3EE] leading-[1.35]">Make a Science Lab Contribution</h3>
+                    </div>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#111927] border border-white/[0.1] text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9BA3B0]">
+                        Instant Ref Receipt
+                    </span>
+                </div>
+
+                <form id="cause_donation_form" action="{{ route('donate.store') }}" method="POST" class="space-y-5 flex-1 flex flex-col justify-between">
+                    @csrf
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <label class="block text-xs font-semibold text-[#F5F3EE]">Select Contribution Amount (INR)</label>
+                            <span id="donate_selected_summary" class="text-[11px] font-mono font-semibold text-[#E2B96F]">Selected: ₹1,000</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                            @foreach ([1000, 2500, 5000, 10000] as $preset)
+                                <button type="button" onclick="setDonationAmount({{ $preset }}, this)"
+                                    data-preset-btn="{{ $preset }}"
+                                    class="py-2.5 px-3 rounded-lg border text-sm font-semibold transition {{ $preset === 1000 ? 'bg-[#F5F3EE] text-[#0D141F] border-white' : 'bg-[#1C283B] text-[#F5F3EE] border-white/[0.12] hover:border-[#D4AF37]/50' }}">
+                                    ₹{{ number_format($preset, 0) }}
+                                </button>
+                            @endforeach
+                            <button type="button" id="donate_custom_btn" onclick="enableCustomDonationAmount()"
+                                class="col-span-2 sm:col-span-1 py-2.5 px-3 rounded-lg border text-sm font-semibold transition bg-[#1C283B] text-[#E2B96F] border-[#D4AF37]/40 hover:border-[#D4AF37]">
+                                Custom
+                            </button>
+                        </div>
+
+                        <div id="donate_custom_panel" class="hidden pt-1">
+                            <div class="flex items-center gap-3 rounded-xl bg-[#111927] border border-[#D4AF37]/45 px-4 py-2.5">
+                                <span class="text-sm font-semibold text-[#E2B96F]">₹</span>
+                                <input type="number" id="donate_amount_rupees" name="amount_rupees" min="100" max="5000000" value="1000" required
+                                    oninput="syncCustomDonationAmount(this.value)"
+                                    placeholder="Enter custom amount (min ₹100)"
+                                    aria-label="Custom donation amount in rupees"
+                                    class="no-number-spin min-w-0 flex-1 bg-transparent text-sm font-mono font-semibold text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none">
+                                <span class="text-[10px] uppercase tracking-wider text-[#9BA3B0] whitespace-nowrap">Min ₹100</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-3 gap-4">
+                        <div class="space-y-1">
+                            <label for="donor_full_name" class="block text-xs font-semibold text-[#F5F3EE]">Donor Name *</label>
+                            <input type="text" id="donor_full_name" name="full_name" required placeholder="Your full name"
+                                class="w-full px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-sm text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
+                        </div>
+                        <div class="space-y-1">
+                            <label for="donor_phone" class="block text-xs font-semibold text-[#F5F3EE]">WhatsApp Number</label>
+                            <input type="tel" id="donor_phone" name="phone" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" autocomplete="tel-national" data-numeric-phone placeholder="10-digit WhatsApp"
+                                class="w-full px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-sm font-mono text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
+                        </div>
+                        <div class="space-y-1">
+                            <label for="donor_email" class="block text-xs font-semibold text-[#F5F3EE]">Email Address</label>
+                            <input type="email" id="donor_email" name="email" placeholder="donor@example.com"
+                                class="w-full px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-sm text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center">
+                        <input type="text" id="donor_message" name="message" maxlength="400" placeholder="Dedication / Message (Optional)"
+                            aria-label="Donation dedication or message"
+                            class="w-full sm:flex-1 px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-xs sm:text-sm text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
+                        <button type="submit" id="donate_submit_btn"
+                            class="btn-ivory-primary w-full sm:w-auto flex-shrink-0 whitespace-nowrap py-3 px-5 rounded-lg font-semibold text-xs sm:text-sm tracking-wide transition">
+                            Support the Cause &amp; Get Reference &rarr;
+                        </button>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-3 pt-4 border-t border-white/[0.08] text-[11px] text-[#9BA3B0]">
+                        <div class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#D4AF37] flex-shrink-0"></span>
+                            <span><strong class="text-[#F5F3EE]">₹1,000&ndash;₹2,500</strong> equips student glassware &amp; science kits</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#4E9A84] flex-shrink-0"></span>
+                            <span><strong class="text-[#F5F3EE]">₹5,000&ndash;₹10,000+</strong> funds optical scopes &amp; lab stations</span>
+                        </div>
+                    </div>
+                </form>
+
+                <div id="donate_feedback_box" class="hidden mt-5 p-4 rounded-xl border text-xs space-y-2"></div>
             </div>
         </div>
     </div>
@@ -802,31 +1161,178 @@
 
 
 {{-- =======================================================================
-     SECTION 9: SPONSORS SHOWCASE STRIP
+     SECTION 8: ABOUT US — GREEN BLAZER VOCALIST SHOWCASE BANNER & 01–04 ROWS
      ======================================================================= --}}
-<section id="sponsors" class="scroll-mt-16 bg-[#FAF6F0] text-[#231715] py-10 sm:py-12 border-b border-[#E3D8C8]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6 text-center">
-        <div class="space-y-1">
-            <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#7A5C2E]">With Gratitude</div>
-            <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#3B0A14]">Concert Partners &amp; Sponsors</h2>
-            <p class="text-xs text-[#5A4640]">Event sponsorship helps underwrite venue and production costs so maximum proceeds reach girls’ education.</p>
+<section id="about-us" aria-labelledby="about_us_heading" class="scroll-mt-16 bg-[#111927] text-[#F5F3EE] py-16 sm:py-20 lg:py-24 border-t border-white/[0.06] overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 space-y-8 sm:space-y-10">
+        <!-- Structured 12-Col Editorial Header So Right Half Is Balanced -->
+        <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-end border-b border-white/[0.08] pb-8">
+            <div class="lg:col-span-7 space-y-4">
+                <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">
+                    About Us &bull; Grand Music Party Night
+                </div>
+                <h2 id="about_us_heading" class="font-serif-display capitalize text-3xl sm:text-4xl lg:text-[2.6rem] font-medium text-[#F5F3EE] leading-[1.44] sm:leading-[1.42]">
+                    <span class="block">Kochi&rsquo;s Grand Live Music Party,</span>
+                    <span class="block mt-1.5 sm:mt-2">Crafted With Purpose.</span>
+                </h2>
+            </div>
+
+            <div class="lg:col-span-5 rounded-xl bg-[#162030] border border-white/[0.08] p-5 space-y-3">
+                <p class="text-xs sm:text-sm text-[#B8C0CC] leading-relaxed">
+                    An electrifying musical gala uniting nostalgic Bollywood favorites, high-energy choreography, hospitality, and community giving.
+                </p>
+                <div class="grid grid-cols-2 gap-3 pt-2 border-t border-white/[0.08] text-[11px]">
+                    <div>
+                        <div class="text-[#9BA3B0]">Evening Timing</div>
+                        <div class="font-semibold text-[#F5F3EE]">17 Jan 2027 &bull; 7:00 PM</div>
+                    </div>
+                    <div>
+                        <div class="text-[#9BA3B0]">Concert Hall</div>
+                        <div class="font-semibold text-[#E2B96F]">Chavara Hall, Kochi</div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto text-xs">
-            <div class="p-4 rounded-xl bg-white border border-[#D4AF37]/40 space-y-1">
-                <div class="text-[10px] uppercase tracking-wider text-[#7A5C2E]">Venue Partner</div>
-                <div class="font-serif-display text-base font-semibold text-[#3B0A14]">Chavara Cultural Centre</div>
+
+        <!-- Full-Width Gala Showcase Card featuring Green Blazer Lead Vocalist -->
+        <div class="relative rounded-xl overflow-hidden border border-white/[0.1] bg-[#162030] shadow-2xl">
+            <img src="{{ asset('images/band-card-frontline.jpg') }}"
+                 alt="Lead vocalist in green jacket singing with acoustic guitarist before a joyful live concert audience"
+                 class="w-full h-80 sm:h-[27rem] object-cover object-[center_20%]" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0D141F]/95 via-[#0D141F]/35 to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-6 sm:right-6 flex flex-wrap items-end justify-between gap-3.5">
+                <div class="space-y-2.5">
+                    <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#E2B96F] font-semibold leading-snug">JoyGivers Kochi &bull; 17 Jan 2027</div>
+                    <div class="font-serif-display text-2xl sm:text-3xl font-medium text-[#F5F3EE] leading-[1.32]">An Electrifying Gala Evening</div>
+                </div>
+                <span class="px-3.5 py-1 rounded bg-[#D4AF37] text-[#0D141F] font-mono text-[11px] font-bold">7:00 PM LIVE</span>
             </div>
-            <div class="p-4 rounded-xl bg-white border border-[#D4AF37]/40 space-y-1">
-                <div class="text-[10px] uppercase tracking-wider text-[#7A5C2E]">Cause Steward</div>
-                <div class="font-serif-display text-base font-semibold text-[#3B0A14]">Joygivers Initiative</div>
+        </div>
+
+        <p class="text-sm sm:text-base text-[#9BA3B0] leading-relaxed max-w-5xl">
+            At <strong class="text-[#F5F3EE] font-semibold">JoyGivers</strong>, we turn flagship musical nights into vibrant celebrations where friends, families, and music lovers gather for an unforgettable grand music party experience. Think blazing stage lights, high-energy Hindi &amp; Bollywood party anthems, live band choreography, curated refreshments, and joyful community togetherness.
+        </p>
+
+        <!-- 4 Horizontal Editorial Highlight Rows -->
+        <div class="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+            <div class="py-5 sm:py-6 grid md:grid-cols-12 gap-3.5 items-center text-xs sm:text-sm">
+                <div class="md:col-span-3 flex items-center gap-4 text-[#9BA3B0]">
+                    <span class="font-mono text-[#9BA3B0] font-semibold">01</span>
+                    <span>Full Live Band</span>
+                </div>
+                <div class="md:col-span-4 font-serif-display text-xl font-medium text-[#F5F3EE] leading-[1.35]">
+                    Non-Stop Party Sound
+                </div>
+                <p class="md:col-span-5 text-[#9BA3B0]">
+                    Powerhouse vocals, electric &amp; acoustic guitars, strings, keys, and booming percussion keeping the hall energized.
+                </p>
             </div>
-            <div class="p-4 rounded-xl bg-white border border-dashed border-[#D4AF37]/50 space-y-1">
-                <div class="text-[10px] uppercase tracking-wider text-[#7A5C2E]">Lead Sponsor Slot</div>
-                <div class="font-serif-display text-base font-medium text-[#5A4640]">Partner With Us</div>
+
+            <div class="py-5 sm:py-6 grid md:grid-cols-12 gap-3.5 items-center text-xs sm:text-sm">
+                <div class="md:col-span-3 flex items-center gap-4 text-[#9BA3B0]">
+                    <span class="font-mono text-[#9BA3B0] font-semibold">02</span>
+                    <span>Hospitality &amp; Vibe</span>
+                </div>
+                <div class="md:col-span-4 font-serif-display text-xl font-medium text-[#F5F3EE] leading-[1.35]">
+                    Music, Food &amp; Lounge
+                </div>
+                <p class="md:col-span-5 text-[#9BA3B0]">
+                    Festive hall lighting, curated bites during intermission, and an electric evening atmosphere at Chavara Hall.
+                </p>
             </div>
-            <div class="p-4 rounded-xl bg-white border border-dashed border-[#D4AF37]/50 space-y-1">
-                <div class="text-[10px] uppercase tracking-wider text-[#7A5C2E]">Hospitality Slot</div>
-                <div class="font-serif-display text-base font-medium text-[#5A4640]">Sponsorship Open</div>
+
+            <div class="py-5 sm:py-6 grid md:grid-cols-12 gap-3.5 items-center text-xs sm:text-sm">
+                <div class="md:col-span-3 flex items-center gap-4 text-[#9BA3B0]">
+                    <span class="font-mono text-[#9BA3B0] font-semibold">03</span>
+                    <span>Shared Celebration</span>
+                </div>
+                <div class="md:col-span-4 font-serif-display text-xl font-medium text-[#F5F3EE] leading-[1.35]">
+                    All Generations Welcome
+                </div>
+                <p class="md:col-span-5 text-[#9BA3B0]">
+                    Evergreen retro favorites and upbeat celebration tracks that invite the entire hall to sing along together.
+                </p>
+            </div>
+
+            <div class="py-5 sm:py-6 grid md:grid-cols-12 gap-3.5 items-center text-xs sm:text-sm">
+                <div class="md:col-span-3 flex items-center gap-4 text-[#9BA3B0]">
+                    <span class="font-mono text-[#9BA3B0] font-semibold">04</span>
+                    <span>Real Impact</span>
+                </div>
+                <div class="md:col-span-4 font-serif-display text-xl font-medium text-[#F5F3EE] leading-[1.35]">
+                    Every Ticket Builds Futures
+                </div>
+                <p class="md:col-span-5 text-[#9BA3B0]">
+                    Every seat booked and contribution made directly equips a complete Science Lab for Vyasa Vidyalaya.
+                </p>
+            </div>
+        </div>
+
+        <!-- White Join CTA + Champagne Gold Explore CTA (Matches Picture!) -->
+        <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+            <a href="#register" class="btn-ivory-primary inline-flex items-center gap-2 px-6 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+                <span>Join the Music Party &rarr;</span>
+            </a>
+            <a href="#the-cause" class="btn-antique-gold inline-flex items-center gap-2 px-6 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+                <span>Explore Our Cause</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+
+{{-- =======================================================================
+     SECTION 9: SPONSORS & PARTNERS (Chavara Cultural Crest + JoyGivers Green/Gold)
+     ======================================================================= --}}
+<section id="sponsors" class="scroll-mt-16 bg-[#0D141F] text-[#F5F3EE] py-16 sm:py-20 border-t border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 space-y-8">
+        <div class="grid md:grid-cols-12 gap-5 items-end">
+            <div class="md:col-span-7 space-y-3">
+                <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">With Gratitude</div>
+                <h2 class="font-serif-display text-3xl sm:text-4xl font-medium text-[#F5F3EE] leading-[1.38] sm:leading-[1.35]">Concert Partners &amp; Sponsors</h2>
+            </div>
+            <p class="md:col-span-5 text-xs text-[#9BA3B0] leading-relaxed">
+                Event sponsorship helps underwrite venue and production costs so maximum proceeds go towards the Vyasa Vidyalaya Science Lab.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <!-- Card 1: Chavara Cultural Centre Official Logo -->
+            <div class="p-6 rounded-xl bg-[#162030] border border-white/[0.1] flex flex-col justify-between min-h-[168px] space-y-4">
+                <div class="bg-white rounded-lg px-3 py-2 inline-flex items-center justify-center w-fit shadow-sm">
+                    <img src="{{ asset('images/chavara-cultural-logo.png') }}"
+                         alt="Chavara Cultural Centre Kochi logo"
+                         class="h-12 w-auto max-w-full object-contain">
+                </div>
+                <div>
+                    <div class="font-semibold text-[#F5F3EE]">Chavara Cultural Centre</div>
+                    <div class="text-[10px] text-[#9BA3B0]">Venue Partner</div>
+                </div>
+            </div>
+
+            <!-- Card 2: JoyGivers Initiative Official Logo -->
+            <div class="p-6 rounded-xl bg-[#162030] border border-white/[0.1] flex flex-col justify-between min-h-[168px] space-y-4">
+                <div class="h-16 flex items-center">
+                    <img src="{{ asset('images/joygivers-sponsor-logo.png') }}"
+                         alt="JoyGivers logo"
+                         class="h-9 sm:h-10 w-auto max-w-full object-contain object-left">
+                </div>
+                <div>
+                    <div class="font-semibold text-[#F5F3EE]">JoyGivers Initiative</div>
+                    <div class="text-[10px] text-[#9BA3B0]">Cause Steward</div>
+                </div>
+            </div>
+
+            <!-- Card 3: Lead Sponsor Slot -->
+            <div class="p-6 rounded-xl bg-[#162030] border border-white/[0.1] flex flex-col justify-end min-h-[168px] space-y-1">
+                <div class="font-semibold text-[#F5F3EE]">Lead Sponsor Slot</div>
+                <div class="text-[10px] text-[#9BA3B0]">Lead Sponsor Slot</div>
+            </div>
+
+            <!-- Card 4: Sponsorship Open -->
+            <div class="p-6 rounded-xl bg-[#162030] border border-white/[0.1] flex flex-col justify-end min-h-[168px] space-y-1">
+                <div class="font-semibold text-[#F5F3EE]">Sponsorship Open</div>
+                <div class="text-[10px] text-[#9BA3B0]">Hospitality Slot</div>
             </div>
         </div>
     </div>
@@ -834,120 +1340,116 @@
 
 
 {{-- =======================================================================
-     SECTION 10: HELPFUL INFO, FAQS & MAPS (Before Contact Footer)
+     SECTION 10: CALENDAR, UNIFIED 4-COLUMN INFO STRIP, FAQS & CHAVARA MAP
      ======================================================================= --}}
-<section id="faqs" class="scroll-mt-16 bg-[#F5EFE6] text-[#231715] py-14 sm:py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
-        <!-- Quick Practical Info Strip (Matches Reference Bottom Strip) -->
-        <div class="rounded-xl bg-white border border-[#D4AF37]/45 p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-center text-xs">
-            <div class="flex items-start gap-2.5">
-                <svg class="w-4 h-4 text-[#7A5C2E] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                <div>
-                    <div class="font-semibold text-[#3B0A14]">Date &amp; Gate Time</div>
-                    <div class="text-[#5A4640]">17 Jan 2027 &bull; Gates 6:15 PM<br>Programme 7:00 PM Onwards</div>
-                </div>
-            </div>
-
-            <div class="flex items-start gap-2.5">
-                <svg class="w-4 h-4 text-[#7A5C2E] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.3-6-10.5A6 6 0 1118 10.5C18 15.7 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/></svg>
-                <div>
-                    <div class="font-semibold text-[#3B0A14]">Venue</div>
-                    <div class="text-[#5A4640]">Chavara Hall, Near South Rly Stn, Kochi</div>
-                </div>
-            </div>
-
-            <div class="flex items-start gap-2.5">
-                <svg class="w-4 h-4 text-[#7A5C2E] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                <div>
-                    <div class="font-semibold text-[#3B0A14]">Duration</div>
-                    <div class="text-[#5A4640]">Approx. 2.5 &ndash; 3 Hours<br>(with brief intermission)</div>
-                </div>
-            </div>
-
-            <div class="flex items-start gap-2.5">
-                <svg class="w-4 h-4 text-[#7A5C2E] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14M6 9l1.5-4h9L18 9m-12 0h12v6H6V9z"/></svg>
-                <div>
-                    <div class="font-semibold text-[#3B0A14]">Parking &amp; Access</div>
-                    <div class="text-[#5A4640]">On-site parking + wheelchair accessible ground entry</div>
-                </div>
-            </div>
-
-            <div class="flex flex-wrap lg:justify-end gap-2">
-                <a href="{{ route('event.calendar') }}" class="btn-antique-gold px-3.5 py-2 rounded-lg font-semibold text-xs">
+<section id="faqs" class="scroll-mt-16 bg-[#111927] text-[#F5F3EE] py-16 sm:py-20 lg:py-24 border-t border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 space-y-12">
+        <!-- Calendar Buttons (White + Gold Matching Picture) + Unified 4-Col Info Strip -->
+        <div class="space-y-4">
+            <div class="flex flex-wrap justify-end gap-2">
+                <a href="{{ route('event.calendar') }}" class="btn-ivory-primary px-4 py-2 rounded-lg font-semibold text-xs">
                     Add to Calendar (.ics)
                 </a>
-                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text={{ urlencode('Raag-E-Ishq Featuring Kuldeep Sagar | Joygivers') }}&dates=20270117T133000Z/20270117T163000Z&location={{ urlencode('Chavara Hall, Near South Railway Station, Kochi, Kerala') }}&details={{ urlencode('Evening of timeless Hindi melodies by Kuldeep Sagar and a live orchestra in support of girls\' education.') }}"
+                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text={{ urlencode('Raag-E-Ishq Live Concert | Joygivers') }}&dates=20270117T133000Z/20270117T163000Z&location={{ urlencode('Chavara Hall, Near South Railway Station, Kochi, Kerala') }}&details={{ urlencode('Evening of timeless Hindi melodies with a live band and orchestra in aid of supporting education.') }}"
                    target="_blank" rel="noopener noreferrer"
-                   class="px-3 py-2 rounded-lg border border-[#D4AF37]/55 bg-[#FAF6F0] hover:bg-white text-[#3B0A14] font-semibold text-xs">
+                   class="btn-antique-gold px-4 py-2 rounded-lg font-semibold text-xs">
                     Google Calendar
                 </a>
             </div>
+
+            <div class="rounded-xl bg-[#162030] border border-white/[0.1] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08] text-xs">
+                <div class="p-5 sm:p-6 space-y-3">
+                    <svg class="w-4 h-4 text-[#9BA3B0]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    <div class="font-serif-display text-lg font-medium text-[#F5F3EE] leading-[1.35]">Date &amp; Gate Time</div>
+                    <div class="text-[#9BA3B0] pt-0.5 leading-relaxed">17th January 2027 &bull; Gates 6:15 PM<br>Programme 7:00 PM IST</div>
+                </div>
+
+                <div class="p-5 sm:p-6 space-y-3">
+                    <svg class="w-4 h-4 text-[#9BA3B0]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.3-6-10.5A6 6 0 1118 10.5C18 15.7 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/></svg>
+                    <div class="font-serif-display text-lg font-medium text-[#F5F3EE] leading-[1.35]">Venue</div>
+                    <div class="text-[#9BA3B0] pt-0.5 leading-relaxed">Chavara Hall, Near South Rly Stn, Kochi</div>
+                </div>
+
+                <div class="p-5 sm:p-6 space-y-3">
+                    <svg class="w-4 h-4 text-[#9BA3B0]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    <div class="font-serif-display text-lg font-medium text-[#F5F3EE] leading-[1.35]">Duration</div>
+                    <div class="text-[#9BA3B0] pt-0.5 leading-relaxed">Approx. 2.5 &ndash; 3 Hours<br>(with brief intermission)</div>
+                </div>
+
+                <div class="p-5 sm:p-6 space-y-3">
+                    <svg class="w-4 h-4 text-[#9BA3B0]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14M6 9l1.5-4h9L18 9m-12 0h12v6H6V9z"/></svg>
+                    <div class="font-serif-display text-lg font-medium text-[#F5F3EE] leading-[1.35]">Parking</div>
+                    <div class="text-[#9BA3B0] pt-0.5 leading-relaxed">On-site parking + wheelchair accessible ground entry</div>
+                </div>
+            </div>
         </div>
 
-        <div class="grid lg:grid-cols-12 gap-8 items-start">
-            <!-- Left 7 cols: Accessible FAQ Accordion -->
-            <div class="lg:col-span-7 space-y-3" aria-labelledby="faq_heading">
-                <div class="space-y-1 pb-2">
-                    <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#7A5C2E]">Helpful Information</div>
-                    <h2 id="faq_heading" class="font-serif-display text-3xl font-semibold text-[#3B0A14]">Frequently Asked Questions</h2>
-                </div>
-
-                @php
-                    $faqs = [
-                        ['q' => 'What time do gates open and how long is the programme?', 'a' => 'Gates at Chavara Hall open at 6:15 PM for relaxed QR Entry Pass check-in. The live concert begins at 7:00 PM IST and runs approximately 2.5 to 3 hours including a short intermission.'],
-                        ['q' => 'How does the 30-minute reservation hold and confirmation process work?', 'a' => 'Submitting the reservation form places a temporary 30-minute hold on your selected seats and gives you a Booking Reference (e.g., REI-...). Once you complete UPI payment and submit your UTR reference, our team verifies it and issues your individual QR Entry Passes via WhatsApp and Email.'],
-                        ['q' => 'Are seats within Gold, Silver, and Bronze allocated or first-come, first-served?', 'a' => 'Seating within each zone (Gold front rows, Silver central rows, and Bronze general rows) is first-come, first-served on the evening of the programme, except specifically marked Sponsor and VIP front seats.'],
-                        ['q' => 'Can I transfer my ticket if I cannot attend, or donate without attending?', 'a' => 'Yes! While confirmed charitable bookings are non-refundable, ticket transfers to another guest are permitted prior to the event by messaging our WhatsApp desk. If you simply wish to contribute without attending, use the dedicated Support the Cause section above.'],
-                        ['q' => 'Is venue parking and wheelchair access available at Chavara Hall?', 'a' => 'Chavara Cultural Centre (near Ernakulam South Railway Station) provides on-site and nearby parking options along with step-free, wheelchair-friendly hall entry. Please inform our gate volunteers on arrival if you need priority seating assistance.'],
-                    ];
-                @endphp
-
-                @foreach ($faqs as $faq)
-                    <details class="faq-item rounded-xl bg-white border border-[#D4AF37]/40 px-5 py-3.5 text-sm">
-                        <summary class="flex items-center justify-between gap-3 font-medium text-[#3B0A14]">
-                            <span>{{ $faq['q'] }}</span>
-                            <svg class="faq-chevron w-4 h-4 text-[#7A5C2E] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                            </svg>
-                        </summary>
-                        <p class="mt-2.5 pt-2.5 border-t border-[#EBE0D0] text-xs text-[#5A4640] leading-relaxed">
-                            {{ $faq['a'] }}
-                        </p>
-                    </details>
-                @endforeach
+        <!-- FAQ Split: Left Dark Accordions | Right Map + Concierge Support -->
+        <div class="space-y-6">
+            <div class="space-y-3.5">
+                <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">Helpful Information</div>
+                <h2 id="faq_heading" class="font-serif-display uppercase text-3xl sm:text-5xl font-medium text-[#F5F3EE] leading-[1.34] sm:leading-[1.3]">Frequently Asked Questions</h2>
             </div>
 
-            <!-- Right 5 cols: Chavara Hall Google Map & WhatsApp Support -->
-            <div class="lg:col-span-5 space-y-4">
-                <div class="rounded-xl bg-white border border-[#D4AF37]/45 overflow-hidden">
-                    <iframe
-                        title="Google Map — Chavara Cultural Centre, Kochi"
-                        src="https://www.google.com/maps?q=Chavara+Cultural+Centre+Near+South+Railway+Station+Kochi+Kerala&output=embed"
-                        class="w-full h-56 border-0"
-                        loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade"></iframe>
-                    <div class="p-4 flex items-center justify-between gap-3 text-xs">
-                        <div>
-                            <div class="font-semibold text-[#3B0A14]">Chavara Cultural Centre</div>
-                            <div class="text-[#5A4640]">South Railway Station Road, Kochi</div>
-                        </div>
-                        <a href="https://maps.google.com/?q=Chavara+Cultural+Centre+Kochi" target="_blank" rel="noopener noreferrer"
-                           class="btn-deep-burgundy px-3.5 py-2 rounded-lg font-semibold whitespace-nowrap">
-                            Directions &rarr;
-                        </a>
-                    </div>
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Left 6 cols: Accessible Minimalist Dark Accordion -->
+                <div class="lg:col-span-6 divide-y divide-white/[0.1] border-y border-white/[0.1]" aria-labelledby="faq_heading">
+                    @php
+                        $faqs = [
+                            ['q' => 'What time do gates open and how long is the programme?', 'a' => 'Gates at Chavara Hall open at 6:15 PM for relaxed QR Entry Pass check-in. The live concert begins at 7:00 PM IST and runs approximately 2.5 to 3 hours including a short intermission. Booking & support desk hours are 9:00 AM – 9:00 PM IST.'],
+                            ['q' => 'How does the 30-minute reservation hold and confirmation process work?', 'a' => 'Submitting the reservation form places a temporary 30-minute hold on your exact selected seats and gives you a Booking Reference (e.g., REI-...). Once you complete UPI payment and submit your UTR reference, our team verifies it and issues your individual QR Entry Passes via WhatsApp and Email.'],
+                            ['q' => 'How does seat selection work for Platinum, Gold, Silver, and Bronze?', 'a' => 'You can select your exact seats directly on the Chavara Auditorium seat map: Platinum (₹2,500) covers the Front VIP Sofas & Row S, Gold (₹2,000) covers Rows O–R, Silver (₹1,500) covers Rows K–N, and Bronze (₹1,000) covers Rows A–J. Pre-reserved VIP & organiser seats are marked Reserved and locked out of public booking.'],
+                            ['q' => 'Can I transfer my ticket if I cannot attend, or donate without attending?', 'a' => 'Yes! While confirmed charitable bookings are non-refundable, ticket transfers to another guest are permitted prior to the event by messaging our WhatsApp desk (9:00 AM – 9:00 PM IST). If you simply wish to contribute without attending, use the dedicated Support the Cause section above.'],
+                            ['q' => 'Is venue parking and wheelchair access available at Chavara Hall?', 'a' => 'Chavara Cultural Centre (near Ernakulam South Railway Station) provides on-site and nearby parking options along with step-free, wheelchair-friendly hall entry. Please inform our gate volunteers on arrival if you need priority seating assistance.'],
+                        ];
+                    @endphp
+
+                    @foreach ($faqs as $faq)
+                        <details class="faq-item py-4 text-sm">
+                            <summary class="flex items-center justify-between gap-3 font-medium text-[#F5F3EE] hover:text-[#E2B96F] transition">
+                                <span>{{ $faq['q'] }}</span>
+                                <svg class="faq-chevron w-4 h-4 text-[#D4AF37] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </summary>
+                            <p class="mt-2.5 text-xs text-[#9BA3B0] leading-relaxed">
+                                {{ $faq['a'] }}
+                            </p>
+                        </details>
+                    @endforeach
                 </div>
 
-                <div class="p-4 rounded-xl bg-white border border-[#D4AF37]/40 flex items-center justify-between gap-3 text-xs">
-                    <div>
-                        <div class="font-semibold text-[#3B0A14]">Need help booking?</div>
-                        <div class="text-[#5A4640]">Official Concierge &bull; 9 AM &ndash; 9 PM</div>
+                <!-- Right 6 cols: Embedded Map & WhatsApp Support -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="rounded-xl bg-[#162030] border border-white/[0.1] overflow-hidden shadow-lg">
+                        <iframe
+                            title="Google Map — Chavara Cultural Centre, Kochi"
+                            src="https://www.google.com/maps?q=Chavara+Cultural+Centre+Near+South+Railway+Station+Kochi+Kerala&output=embed"
+                            class="w-full h-56 border-0"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <div class="p-4 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 text-xs border-t border-white/[0.08]">
+                            <div>
+                                <div class="font-semibold text-[#F5F3EE]">Chavara Cultural Centre</div>
+                                <div class="text-[#9BA3B0]">South Railway Station Road, Kochi</div>
+                            </div>
+                            <a href="https://maps.google.com/?q=Chavara+Cultural+Centre+Kochi" target="_blank" rel="noopener noreferrer"
+                               class="btn-obsidian-outline px-3.5 py-2 rounded-lg font-semibold whitespace-nowrap">
+                                Directions &rarr;
+                            </a>
+                        </div>
                     </div>
-                    <a href="https://wa.me/917736606506?text={{ urlencode('Hi Joygivers, I have an enquiry about Raag-E-Ishq tickets at Chavara Hall.') }}"
-                       target="_blank" rel="noopener noreferrer"
-                       class="btn-antique-gold px-4 py-2 rounded-lg font-semibold whitespace-nowrap">
-                        WhatsApp Support
-                    </a>
+
+                    <div class="p-4 rounded-xl bg-[#162030] border border-white/[0.1] flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 text-xs">
+                        <div>
+                            <div class="font-semibold text-[#F5F3EE]">Need help booking?</div>
+                            <div class="text-[#9BA3B0]">Booking Time &amp; Concierge &bull; 9:00 AM &ndash; 9:00 PM IST</div>
+                        </div>
+                        <a href="https://wa.me/917736606506?text={{ urlencode('Hi Joygivers, I have an enquiry about Raag-E-Ishq tickets at Chavara Hall.') }}"
+                           target="_blank" rel="noopener noreferrer"
+                           class="btn-antique-gold px-4 py-2 rounded-lg font-semibold whitespace-nowrap">
+                            WhatsApp Support
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -955,57 +1457,356 @@
 </section>
 
 <script>
+    const selectedSeats = new Map(); // seatCode -> { code, label, catId, catName, pricePaise }
+    let activeTierFilter = 'ALL';
+
     function formatInrWhole(paise) {
         const rupees = paise / 100;
         return '₹' + Number(rupees).toLocaleString('en-IN', { maximumFractionDigits: paise % 100 === 0 ? 0 : 2 });
     }
 
-    function updatePriceCalculation() {
-        const catSelect = document.getElementById('ticket_category_id');
-        const qtySelect = document.getElementById('quantity');
-        const totalDisplay = document.getElementById('calculated_total');
-        if (!catSelect || !qtySelect || !totalDisplay) return;
+    function escapeHtml(val) {
+        return String(val ?? '').replace(/[&<>"']/g, (ch) => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+        })[ch]);
+    }
 
-        const selectedOption = catSelect.options[catSelect.selectedIndex];
-        const pricePaise = selectedOption ? parseInt(selectedOption.getAttribute('data-price') || '0', 10) : 0;
-        const qty = parseInt(qtySelect.value || '1', 10);
-
-        if (!catSelect.value || !pricePaise) {
-            totalDisplay.textContent = 'Select a ticket category';
+    function showCartFeedback(msg) {
+        const el = document.getElementById('cart_feedback_msg');
+        if (!el) return;
+        if (!msg) {
+            el.classList.add('hidden');
+            el.textContent = '';
             return;
         }
+        el.textContent = msg;
+        el.classList.remove('hidden');
+    }
 
-        const unitText = formatInrWhole(pricePaise);
-        const totalText = formatInrWhole(pricePaise * qty);
-        totalDisplay.textContent = `${unitText} × ${qty} = ${totalText}`;
+    function filterSeatMap(catId) {
+        activeTierFilter = catId === 'ALL' ? 'ALL' : String(catId);
+
+        document.querySelectorAll('[data-tier-filter]').forEach((btn) => {
+            const val = btn.getAttribute('data-tier-filter');
+            const isActive = val === activeTierFilter;
+            btn.className = isActive
+                ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#D4AF37] text-[#0D141F] border-[#D4AF37]'
+                : 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#162030] text-[#F5F3EE] border-white/[0.12] hover:border-[#D4AF37]/50';
+        });
+
+        document.querySelectorAll('[data-row-category]').forEach((row) => {
+            const matches = activeTierFilter === 'ALL' || row.getAttribute('data-row-category') === activeTierFilter;
+            row.classList.toggle('opacity-30', !matches);
+        });
+
+        document.querySelectorAll('[data-section-banner]').forEach((banner) => {
+            const matches = activeTierFilter === 'ALL' || banner.getAttribute('data-section-banner') === activeTierFilter;
+            banner.classList.toggle('opacity-30', !matches);
+        });
+    }
+
+    function toggleSeatSelection(seatCode) {
+        showCartFeedback('');
+        const btn = document.querySelector(`[data-seat-code="${CSS.escape(seatCode)}"]`);
+        if (!btn || btn.disabled) return;
+
+        if (selectedSeats.has(seatCode)) {
+            selectedSeats.delete(seatCode);
+        } else {
+            if (selectedSeats.size >= 20) {
+                showCartFeedback('Maximum 20 seats allowed per combined reservation.');
+                return;
+            }
+            selectedSeats.set(seatCode, {
+                code: seatCode,
+                label: btn.getAttribute('data-seat-label') || seatCode,
+                catId: parseInt(btn.getAttribute('data-seat-cat') || '0', 10),
+                catName: btn.getAttribute('data-seat-cat-name') || 'Seat',
+                pricePaise: parseInt(btn.getAttribute('data-seat-price') || '0', 10),
+            });
+        }
+
+        renderSeatSelection();
+    }
+
+    function clearAllSelectedSeats() {
+        selectedSeats.clear();
+        showCartFeedback('');
+        renderSeatSelection();
+    }
+
+    function proceedWithSelectedSeats() {
+        if (selectedSeats.size === 0) {
+            showCartFeedback('Please tap at least 1 available seat on the Chavara Auditorium seat map first.');
+            document.getElementById('auditorium_seat_map')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
+        document.getElementById('full_name')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => document.getElementById('full_name')?.focus(), 350);
+    }
+
+    function renderSeatSelection() {
+        const container = document.getElementById('booking_items_inputs');
+        const breakdownEl = document.getElementById('reservation_breakdown_lines');
+        const totalEl = document.getElementById('calculated_total');
+        const mapCountEl = document.getElementById('map_selected_count');
+        const mapTotalEl = document.getElementById('map_selected_total');
+        const mapChipsEl = document.getElementById('map_selected_chips');
+        const clearBtn = document.getElementById('map_clear_btn');
+
+        // 1. Sync visual seat buttons on the theatre map
+        document.querySelectorAll('[data-seat-code]').forEach((btn) => {
+            const code = btn.getAttribute('data-seat-code');
+            const isSel = selectedSeats.has(code);
+            btn.classList.toggle('is-selected', isSel);
+            btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+        });
+
+        // Group selected seats by category ID
+        const byCat = new Map();
+        let totalSeats = 0;
+        let totalPaise = 0;
+        const mapChips = [];
+
+        selectedSeats.forEach((seat) => {
+            totalSeats++;
+            totalPaise += seat.pricePaise;
+            if (!byCat.has(seat.catId)) {
+                byCat.set(seat.catId, []);
+            }
+            byCat.get(seat.catId).push(seat);
+            mapChips.push(`
+                <button type="button" onclick="toggleSeatSelection('${escapeHtml(seat.code)}')"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1C283B] border border-[#D4AF37]/50 text-[#F5F3EE] hover:border-[#FCA5A5] text-[11px] font-mono transition"
+                    title="Remove seat ${escapeHtml(seat.label)}">
+                    <span>${escapeHtml(seat.label)}</span>
+                    <span class="text-[#E2B96F]">&times;</span>
+                </button>
+            `);
+        });
+
+        if (mapCountEl) mapCountEl.textContent = String(totalSeats);
+        if (mapTotalEl) mapTotalEl.textContent = formatInrWhole(totalPaise);
+        if (clearBtn) clearBtn.classList.toggle('hidden', totalSeats === 0);
+        if (mapChipsEl) {
+            mapChipsEl.innerHTML = totalSeats > 0
+                ? mapChips.join('')
+                : '<span>Tap any available seat above to add it to your reservation.</span>';
+        }
+
+        if (!container || !totalEl) return;
+        container.innerHTML = '';
+        const breakdownLines = [];
+        let itemIdx = 0;
+
+        document.querySelectorAll('[data-tier-picker]').forEach((card) => {
+            const catId = parseInt(card.getAttribute('data-tier-picker'), 10);
+            const name = card.getAttribute('data-tier-name') || 'Tier';
+            const pricePaise = parseInt(card.getAttribute('data-tier-price') || '0', 10);
+            const catSeats = byCat.get(catId) || [];
+            const qty = catSeats.length;
+
+            const qtySpan = document.getElementById(`tier_qty_${catId}`);
+            if (qtySpan) qtySpan.textContent = qty > 0 ? `${qty} selected` : '0';
+
+            const cardBadge = document.getElementById(`card_selected_badge_${catId}`);
+            if (cardBadge) {
+                cardBadge.textContent = `${qty} selected`;
+                cardBadge.classList.toggle('hidden', qty === 0);
+            }
+
+            const seatsBox = document.getElementById(`tier_selected_seats_${catId}`);
+            if (seatsBox) {
+                if (qty > 0) {
+                    seatsBox.innerHTML = catSeats.map((s) => `
+                        <button type="button" onclick="toggleSeatSelection('${escapeHtml(s.code)}')"
+                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1C283B] border border-[#D4AF37]/55 text-[#E2B96F] hover:text-[#FCA5A5] font-mono text-[11px] font-semibold transition">
+                            <span>${escapeHtml(s.label)}</span>
+                            <span>&times;</span>
+                        </button>
+                    `).join('');
+                    seatsBox.classList.remove('hidden');
+                } else {
+                    seatsBox.innerHTML = '';
+                    seatsBox.classList.add('hidden');
+                }
+            }
+
+            card.classList.toggle('border-[#D4AF37]', qty > 0);
+            card.classList.toggle('ring-1', qty > 0);
+            card.classList.toggle('ring-[#D4AF37]', qty > 0);
+
+            document.querySelectorAll(`[data-tier-card="${catId}"]`).forEach((el) => {
+                el.classList.toggle('ring-2', qty > 0);
+                el.classList.toggle('ring-[#D4AF37]', qty > 0);
+            });
+
+            if (qty > 0) {
+                const seatLabels = catSeats.map((s) => s.label).join(', ');
+                breakdownLines.push(`
+                    <div class="space-y-0.5 text-[#0D141F]">
+                        <div class="flex items-center justify-between">
+                            <span class="font-semibold">${qty} &times; ${escapeHtml(name)}</span>
+                            <span class="font-semibold text-[#8D662A]">${formatInrWhole(pricePaise * qty)}</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#54524C]">Seats: ${escapeHtml(seatLabels)}</div>
+                    </div>
+                `);
+
+                const iCat = document.createElement('input');
+                iCat.type = 'hidden';
+                iCat.name = `items[${itemIdx}][ticket_category_id]`;
+                iCat.value = String(catId);
+
+                const iQty = document.createElement('input');
+                iQty.type = 'hidden';
+                iQty.name = `items[${itemIdx}][quantity]`;
+                iQty.value = String(qty);
+
+                container.append(iCat, iQty);
+
+                catSeats.forEach((s) => {
+                    const iSeat = document.createElement('input');
+                    iSeat.type = 'hidden';
+                    iSeat.name = `items[${itemIdx}][seat_codes][]`;
+                    iSeat.value = s.code;
+                    container.appendChild(iSeat);
+                });
+
+                itemIdx++;
+            }
+        });
+
+        if (totalSeats === 0) {
+            if (breakdownEl) {
+                breakdownEl.innerHTML = '<div class="text-[#6E6B62]">Select seats on the auditorium map above</div>';
+            }
+            totalEl.textContent = '₹0';
+        } else {
+            if (breakdownEl) {
+                breakdownEl.innerHTML = breakdownLines.join('');
+            }
+            totalEl.textContent = formatInrWhole(totalPaise);
+        }
+    }
+
+    function renderTierSelector() {
+        renderSeatSelection();
     }
 
     function selectCategory(catId) {
-        const select = document.getElementById('ticket_category_id');
-        if (!select) return;
-        select.value = catId;
-        updatePriceCalculation();
-        document.querySelectorAll('[data-tier-card]').forEach((card) => {
-            const match = parseInt(card.getAttribute('data-tier-card'), 10) === catId;
-            card.classList.toggle('ring-2', match);
-            card.classList.toggle('ring-[#3B0A14]', match);
-        });
-        document.getElementById('register')?.scrollIntoView({ behavior: 'smooth' });
+        filterSeatMap(catId);
+        renderSeatSelection();
+        document.getElementById('auditorium_seat_map')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+
+    document.getElementById('event_registration_form')?.addEventListener('submit', function (e) {
+        if (selectedSeats.size < 1) {
+            e.preventDefault();
+            showCartFeedback('Please tap at least 1 available seat on the Chavara Auditorium seat map above before submitting.');
+            document.getElementById('auditorium_seat_map')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    });
 
     function clearPresetHighlight() {
         document.querySelectorAll('[data-preset-btn]').forEach((btn) => {
-            btn.className = 'py-2.5 px-3 rounded-lg border text-sm font-semibold transition bg-[#FAF6F0] text-[#3B0A14] border-[#D4AF37]/45 hover:border-[#3B0A14]';
+            btn.className = 'py-2.5 px-3 rounded-lg border text-sm font-semibold transition bg-[#1C283B] text-[#F5F3EE] border-white/[0.12] hover:border-[#D4AF37]/50';
         });
+        const customBtn = document.getElementById('donate_custom_btn');
+        if (customBtn) {
+            customBtn.className = 'col-span-2 sm:col-span-1 py-2.5 px-3 rounded-lg border text-sm font-semibold transition bg-[#1C283B] text-[#E2B96F] border-[#D4AF37]/40 hover:border-[#D4AF37]';
+        }
+    }
+
+    function updateDonationSummary(amount) {
+        const summaryEl = document.getElementById('donate_selected_summary');
+        const num = parseInt(amount || 0, 10);
+        if (summaryEl) {
+            summaryEl.textContent = num > 0 ? `Selected: ₹${num.toLocaleString('en-IN')}` : 'Enter custom amount';
+        }
     }
 
     function setDonationAmount(amount, clickedBtn) {
         const input = document.getElementById('donate_amount_rupees');
+        const customPanel = document.getElementById('donate_custom_panel');
         if (input) input.value = amount;
+        if (customPanel) customPanel.classList.add('hidden');
         clearPresetHighlight();
         if (clickedBtn) {
-            clickedBtn.className = 'py-2.5 px-3 rounded-lg border text-sm font-semibold transition bg-[#3B0A14] text-[#E5C158] border-[#D4AF37]';
+            clickedBtn.className = 'py-2.5 px-3 rounded-lg border text-sm font-semibold transition bg-[#F5F3EE] text-[#0D141F] border-white';
         }
+        updateDonationSummary(amount);
+    }
+
+    function enableCustomDonationAmount() {
+        clearPresetHighlight();
+        const customBtn = document.getElementById('donate_custom_btn');
+        const customPanel = document.getElementById('donate_custom_panel');
+        const input = document.getElementById('donate_amount_rupees');
+        if (customBtn) {
+            customBtn.className = 'col-span-2 sm:col-span-1 py-2.5 px-3 rounded-lg border text-sm font-semibold transition bg-[#F5F3EE] text-[#0D141F] border-white';
+        }
+        if (customPanel) {
+            customPanel.classList.remove('hidden');
+        }
+        if (input) {
+            input.focus();
+            input.select();
+            updateDonationSummary(input.value);
+        }
+    }
+
+    function syncCustomDonationAmount(val) {
+        clearPresetHighlight();
+        const customBtn = document.getElementById('donate_custom_btn');
+        if (customBtn) {
+            customBtn.className = 'col-span-2 sm:col-span-1 py-2.5 px-3 rounded-lg border text-sm font-semibold transition bg-[#F5F3EE] text-[#0D141F] border-white';
+        }
+        updateDonationSummary(val);
+    }
+
+    function initFloatingPaths() {
+        const svgs = document.querySelectorAll('.floating-paths-svg[data-fp-layer]');
+        if (!svgs.length) return;
+        const ns = 'http://www.w3.org/2000/svg';
+
+        svgs.forEach((svg) => {
+            if (svg.childElementCount > 0) return;
+            const pos = parseInt(svg.getAttribute('data-fp-layer') || '1', 10) || 1;
+            const tiers = ['fp-tier-a', 'fp-tier-b', 'fp-tier-c'].map((cls) => {
+                const g = document.createElementNS(ns, 'g');
+                g.setAttribute('class', cls);
+                return g;
+            });
+
+            for (let i = 0; i < 24; i++) {
+                const path = document.createElementNS(ns, 'path');
+                const step = i * 1.4;
+                const xStart = -(380 - step * 5 * pos);
+                const yStart = -(189 + step * 6);
+                const c1x = -(312 - step * 5 * pos);
+                const c1y = 216 - step * 6;
+                const midX = 152 - step * 5 * pos;
+                const midY = 343 - step * 6;
+                const c2x = 616 - step * 5 * pos;
+                const c2y = 470 - step * 6;
+                const endX = 684 - step * 5 * pos;
+                const endY = 875 - step * 6;
+                path.setAttribute(
+                    'd',
+                    `M${xStart} ${yStart} C${xStart} ${yStart} ${c1x} ${c1y} ${midX} ${midY} C${c2x} ${c2y} ${endX} ${endY} ${endX} ${endY}`
+                );
+                const isGold = i % 3 === 0;
+                const op = isGold
+                    ? (0.14 + i * 0.008).toFixed(2)
+                    : (0.12 + i * 0.007).toFixed(2);
+                path.setAttribute('stroke', isGold ? `rgba(212, 175, 55, ${op})` : `rgba(96, 165, 250, ${op})`);
+                path.setAttribute('stroke-width', (0.7 + i * 0.045).toFixed(2));
+                path.setAttribute('stroke-linecap', 'round');
+                tiers[i % 3].appendChild(path);
+            }
+            tiers.forEach((g) => svg.appendChild(g));
+        });
     }
 
     document.getElementById('cause_donation_form')?.addEventListener('submit', async function (e) {
@@ -1031,25 +1832,161 @@
                 body: formData,
             });
 
+            const csrfToken = formData.get('_token');
             const data = await res.json();
+            const escHtml = (val) => String(val ?? '').replace(/[&<>"']/g, (ch) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+            })[ch]);
+
             if (!res.ok) {
                 const errMsg = data?.errors ? Object.values(data.errors).flat()[0] : (data?.message || 'Unable to process donation.');
-                feedback.className = 'p-4 rounded-xl border border-[#641728]/40 bg-[#FDF2F4] text-[#3B0A14] text-xs space-y-2';
+                feedback.className = 'p-4 rounded-xl border border-[#F87171]/40 bg-[#2A1016] text-[#FCA5A5] text-xs space-y-2';
                 feedback.textContent = errMsg;
                 feedback.classList.remove('hidden');
             } else {
-                feedback.className = 'p-5 rounded-xl border border-[#C59B27] bg-[#FAF6F0] text-[#231715] text-xs space-y-3';
+                feedback.className = 'p-5 rounded-xl border border-[#D4AF37]/45 bg-[#1C283B] text-[#F5F3EE] text-xs space-y-4';
                 feedback.innerHTML = `
-                    <div class="font-semibold text-[#3B0A14] text-sm">Instant Contribution Acknowledgement &bull; Ref: <span class="font-mono">${data.donation_reference}</span></div>
-                    <p>${data.message}</p>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="font-semibold text-[#E2B96F] text-sm">Step 2: Complete UPI Payment &bull; Ref: <span class="font-mono">${escHtml(data.donation_reference)}</span></div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#111927] border border-[#D4AF37]/40 text-[10px] uppercase tracking-wider font-semibold text-[#E2B96F]">Awaiting Payment</span>
+                    </div>
+                    <p class="text-[#9BA3B0] leading-relaxed">${escHtml(data.message)}</p>
                     <div class="flex flex-wrap gap-2 pt-1">
-                        <a href="${data.upi_uri}" class="btn-antique-gold px-4 py-2 rounded-lg font-semibold">Pay ${data.formatted_amount} via UPI &rarr;</a>
-                        <a href="${data.acknowledgement_url}" class="btn-deep-burgundy px-4 py-2 rounded-lg font-semibold">Open Receipt &amp; Submit UTR &rarr;</a>
+                        <button type="button" id="donate_open_upi_btn" aria-expanded="false" aria-controls="donate_upi_payment_panel"
+                            class="btn-antique-gold px-4 py-2 rounded-lg font-semibold transition">
+                            Pay ${escHtml(data.formatted_amount)} via UPI &rarr;
+                        </button>
+                        <a href="${escHtml(data.acknowledgement_url)}" class="btn-obsidian-outline px-4 py-2 rounded-lg font-semibold transition">
+                            Open Payment &amp; UTR Page &rarr;
+                        </a>
+                    </div>
+                    <div id="donate_upi_payment_panel" class="hidden pt-4 border-t border-white/[0.1]">
+                        <div class="grid sm:grid-cols-12 gap-5 items-center">
+                            <div class="sm:col-span-5 text-center space-y-2">
+                                <div class="inline-block p-2.5 bg-white rounded-lg border border-[#D4AF37]/45 max-w-[175px] [&>svg]:w-full [&>svg]:h-auto">
+                                    ${data.qr_svg || ''}
+                                </div>
+                                <div class="text-[10px] uppercase tracking-wider text-[#E2B96F] font-semibold">Scan with GPay / PhonePe / Paytm</div>
+                            </div>
+                            <div class="sm:col-span-7 space-y-3">
+                                <div class="p-3 rounded-lg bg-[#111927] border border-white/[0.08] space-y-1.5">
+                                    <div class="text-[10px] uppercase tracking-wider text-[#9BA3B0]">Payee &bull; ${escHtml(data.payee_name || 'Joygivers')}</div>
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <span class="font-mono text-xs font-semibold text-[#F5F3EE]">${escHtml(data.upi_vpa)}</span>
+                                        <button type="button" id="donate_copy_vpa_btn" class="px-2.5 py-1 rounded bg-[#162030] border border-white/[0.14] hover:border-[#D4AF37]/50 text-[11px] font-semibold text-[#E2B96F] transition">
+                                            Copy UPI ID
+                                        </button>
+                                    </div>
+                                    <a href="${escHtml(data.upi_uri)}" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#E2B96F] hover:underline pt-0.5">
+                                        <span>Open Mobile UPI App &rarr;</span>
+                                    </a>
+                                </div>
+                                <form id="donate_confirm_utr_form" class="space-y-2">
+                                    <label for="inline_donate_utr" class="block text-[11px] font-semibold text-[#F5F3EE]">
+                                        Completed payment? Enter 12-digit UTR / Transaction ID <span class="text-[#D4AF37]">*</span>
+                                    </label>
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <input type="text" id="inline_donate_utr" required minlength="4" maxlength="120" placeholder="e.g. 432918273645"
+                                            class="min-w-0 flex-1 px-3 py-2 rounded-lg bg-[#111927] border border-white/[0.16] text-xs font-mono text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
+                                        <button type="submit" id="donate_confirm_utr_btn"
+                                            class="btn-ivory-primary px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition">
+                                            Confirm Payment &rarr;
+                                        </button>
+                                    </div>
+                                    <div id="inline_donate_utr_err" class="hidden text-[11px] text-[#FCA5A5]"></div>
+                                </form>
+                            </div>
+                        </div>
                     </div>
                 `;
                 feedback.classList.remove('hidden');
+
+                const openBtn = document.getElementById('donate_open_upi_btn');
+                const upiPanel = document.getElementById('donate_upi_payment_panel');
+                const copyBtn = document.getElementById('donate_copy_vpa_btn');
+                const utrForm = document.getElementById('donate_confirm_utr_form');
+
+                openBtn?.addEventListener('click', () => {
+                    upiPanel?.classList.remove('hidden');
+                    openBtn.setAttribute('aria-expanded', 'true');
+                    upiPanel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    document.getElementById('inline_donate_utr')?.focus();
+                });
+
+                copyBtn?.addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText(String(data.upi_vpa || ''));
+                        copyBtn.textContent = 'Copied!';
+                        setTimeout(() => { copyBtn.textContent = 'Copy UPI ID'; }, 2000);
+                    } catch {
+                        copyBtn.textContent = data.upi_vpa || '';
+                    }
+                });
+
+                utrForm?.addEventListener('submit', async (ev) => {
+                    ev.preventDefault();
+                    const utrInput = document.getElementById('inline_donate_utr');
+                    const utrBtn = document.getElementById('donate_confirm_utr_btn');
+                    const utrErr = document.getElementById('inline_donate_utr_err');
+                    const utrVal = utrInput?.value.trim() || '';
+                    if (utrVal.length < 4) return;
+
+                    if (utrBtn) {
+                        utrBtn.disabled = true;
+                        utrBtn.textContent = 'Recording...';
+                    }
+                    utrErr?.classList.add('hidden');
+
+                    try {
+                        const submitUrl = data.submit_payment_url || `/donations/${encodeURIComponent(data.donation_reference)}/submit-payment`;
+                        const confirmRes = await fetch(submitUrl, {
+                            method: 'POST',
+                            headers: {
+                                'Accept': 'application/json',
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': csrfToken || '',
+                            },
+                            body: JSON.stringify({ utr_reference: utrVal }),
+                        });
+                        const confirmData = await confirmRes.json();
+                        if (!confirmRes.ok) {
+                            const msg = confirmData?.errors ? Object.values(confirmData.errors).flat()[0] : (confirmData?.message || 'Unable to verify UTR reference.');
+                            if (utrErr) {
+                                utrErr.textContent = msg;
+                                utrErr.classList.remove('hidden');
+                            }
+                        } else {
+                            feedback.className = 'p-5 rounded-xl border border-[#D4AF37]/60 bg-[#162030] text-[#F5F3EE] text-xs space-y-3';
+                            feedback.innerHTML = `
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-full bg-[#D4AF37] text-[#0B0D10] inline-flex items-center justify-center font-bold text-xs flex-shrink-0">&#10003;</span>
+                                    <div class="font-semibold text-[#E2B96F] text-sm">Thank You for Your Payment! &bull; Ref: <span class="font-mono">${escHtml(confirmData.donation_reference)}</span></div>
+                                </div>
+                                <p class="text-[#F5F3EE] leading-relaxed">${escHtml(confirmData.message)}</p>
+                                <div class="flex flex-wrap items-center gap-3 pt-1">
+                                    <a href="${escHtml(confirmData.acknowledgement_url)}" class="btn-antique-gold px-4 py-2 rounded-lg font-semibold transition">
+                                        View / Print Official Receipt &rarr;
+                                    </a>
+                                    <span class="font-mono text-[11px] text-[#9BA3B0]">UTR: ${escHtml(confirmData.utr_reference)}</span>
+                                </div>
+                            `;
+                        }
+                    } catch {
+                        if (utrErr) {
+                            utrErr.textContent = 'Network issue while recording UTR. Please use the Payment & UTR Page button above.';
+                            utrErr.classList.remove('hidden');
+                        }
+                    } finally {
+                        if (utrBtn) {
+                            utrBtn.disabled = false;
+                            utrBtn.textContent = 'Confirm Payment →';
+                        }
+                    }
+                });
+
                 form.reset();
-                document.getElementById('donate_amount_rupees').value = 1000;
+                const defaultPresetBtn = document.querySelector('[data-preset-btn="1000"]');
+                setDonationAmount(1000, defaultPresetBtn);
             }
         } catch (err) {
             form.submit();
@@ -1059,6 +1996,113 @@
         }
     });
 
-    document.addEventListener('DOMContentLoaded', updatePriceCalculation);
+    function normalizePhoneDigits(raw) {
+        let digits = String(raw || '').replace(/[^0-9]/g, '');
+        if (digits.length > 10 && digits.startsWith('91')) {
+            digits = digits.slice(-10);
+        }
+        return digits.slice(0, 10);
+    }
+
+    function bindNumericPhoneInputs() {
+        document.querySelectorAll('input[data-numeric-phone]').forEach((input) => {
+            if (input.dataset.phoneBound === '1') return;
+            input.dataset.phoneBound = '1';
+
+            input.addEventListener('beforeinput', (e) => {
+                if (e.inputType === 'insertText' && e.data && /[^0-9]/.test(e.data)) {
+                    e.preventDefault();
+                }
+            });
+
+            input.addEventListener('input', () => {
+                const clean = normalizePhoneDigits(input.value);
+                if (input.value !== clean) {
+                    input.value = clean;
+                }
+            });
+        });
+    }
+
+    bindNumericPhoneInputs();
+
+    document.addEventListener('DOMContentLoaded', () => {
+        bindNumericPhoneInputs();
+        if (typeof initFloatingPaths === 'function') {
+            initFloatingPaths();
+        }
+        const preselectedOldSeats = @json(collect(old('items', []))->flatMap(fn ($row) => is_array($row['seat_codes'] ?? null) ? $row['seat_codes'] : [])->values()->all());
+        if (Array.isArray(preselectedOldSeats) && preselectedOldSeats.length > 0) {
+            preselectedOldSeats.forEach((code) => {
+                const btn = document.querySelector(`[data-seat-code="${CSS.escape(String(code))}"]`);
+                if (btn && !btn.disabled) {
+                    selectedSeats.set(String(code), {
+                        code: String(code),
+                        label: btn.getAttribute('data-seat-label') || String(code),
+                        catId: parseInt(btn.getAttribute('data-seat-cat') || '0', 10),
+                        catName: btn.getAttribute('data-seat-cat-name') || 'Seat',
+                        pricePaise: parseInt(btn.getAttribute('data-seat-price') || '0', 10),
+                    });
+                }
+            });
+        }
+        if (typeof renderTierSelector === 'function') {
+            renderTierSelector();
+        }
+
+        const cards = Array.from(document.querySelectorAll('#orbit_fan_stage [data-orbit-idx]'));
+        const statusText = document.getElementById('orbit_status_text');
+        const prevBtn = document.getElementById('orbit_prev_btn');
+        const nextBtn = document.getElementById('orbit_next_btn');
+        if (!cards.length) return;
+
+        const labels = [
+            'The Frontline',
+            'The Rhythm Section',
+            'The Live Band',
+            'Chavara Hall'
+        ];
+        const total = cards.length;
+        let activeIdx = 0;
+        let autoTimer = null;
+
+        function layoutOrbit() {
+            cards.forEach((card, idx) => {
+                const isActive = idx === activeIdx;
+                card.classList.toggle('border-[#D4AF37]/70', isActive);
+                card.classList.toggle('border-white/[0.1]', !isActive);
+                card.style.transform = isActive ? 'translateY(-4px)' : 'translateY(0)';
+                card.setAttribute('aria-current', isActive ? 'true' : 'false');
+            });
+
+            if (statusText) {
+                statusText.textContent = `Card ${activeIdx + 1} of ${total} • ${labels[activeIdx] || ''}`;
+            }
+        }
+
+        window.orbitGoTo = function (idx) {
+            activeIdx = ((idx % total) + total) % total;
+            layoutOrbit();
+        };
+
+        function stepOrbit(dir) {
+            orbitGoTo(activeIdx + dir);
+        }
+
+        function startAutoOrbit() {
+            clearInterval(autoTimer);
+            autoTimer = setInterval(() => stepOrbit(1), 3200);
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') startAutoOrbit();
+        });
+
+        prevBtn?.addEventListener('click', () => { stepOrbit(-1); startAutoOrbit(); });
+        nextBtn?.addEventListener('click', () => { stepOrbit(1); startAutoOrbit(); });
+
+        layoutOrbit();
+        startAutoOrbit();
+    });
 </script>
 @endsection

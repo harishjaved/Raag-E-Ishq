@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\DonationController as AdminDonationController;
 use App\Http\Controllers\Admin\PaymentController as AdminPaymentController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\SecurityController;
@@ -21,8 +22,52 @@ use App\Http\Controllers\Staff\ScanController;
 use App\Http\Controllers\Webhooks\RazorpayWebhookController;
 use Illuminate\Support\Facades\Route;
 
-// Unified Joygivers Presents: Raag-E-Ishq Public Experience
-Route::get('/', [EventController::class, 'show'])->name('home');
+// Primary Public Homepage: Joygivers Foundation Green Theme Landing + Live Tier Injection
+Route::get('/', function (\App\Services\InventoryService $inventoryService) {
+    $html = file_get_contents(base_path('joygivers-website/index.html'));
+    $html = str_replace(
+        ['src="./images/', 'content="./images/', 'href="./images/'],
+        ['src="/joygivers/images/', 'content="/joygivers/images/', 'href="/joygivers/images/'],
+        $html
+    );
+
+    $categoriesPayload = [];
+    try {
+        $event = \App\Models\Event::with(['categories' => function ($q) {
+            $q->where('is_active', true)->orderBy('display_order');
+        }])->where('slug', 'sagar-kinare-2026')->first();
+
+        if ($event) {
+            $snapshot = $inventoryService->getEventInventorySnapshot($event);
+            $categoriesPayload = $event->categories->map(function ($cat) use ($snapshot) {
+                return [
+                    'id' => $cat->id,
+                    'name' => $cat->name,
+                    'price_paise' => $cat->price_paise,
+                    'available' => $snapshot['per_category'][$cat->id]['available'] ?? 0,
+                ];
+            })->values()->all();
+        }
+    } catch (\Throwable $e) {
+        // Fallback to default Gold / Silver / Bronze tiers inside joygivers-website/index.html
+    }
+
+    $runtimeInjection = '<meta name="csrf-token" content="' . csrf_token() . '" />' . "\n"
+        . '  <script>window.JOYGIVERS_LIVE = ' . json_encode([
+            'enabled' => true,
+            'registerUrl' => route('register.store', [], false),
+            'eventPageUrl' => route('event.show', [], false),
+            'categories' => $categoriesPayload,
+        ]) . ';</script>' . "\n</head>";
+
+    $html = str_replace('</head>', $runtimeInjection, $html);
+
+    return response($html, 200, [
+        'Content-Type' => 'text/html; charset=UTF-8',
+    ]);
+})->name('home');
+
+// Separate Raag-E-Ishq Event & Ticketing Experience (Deep Burgundy & Antique Gold)
 Route::get('/event', [EventController::class, 'show'])->name('event.show');
 Route::get('/joygivers', fn () => redirect()->route('home', [], 301))->name('joygivers.landing');
 Route::get('/calendar/raag-e-ishq.ics', [EventController::class, 'calendarIcs'])->name('event.calendar');
@@ -104,6 +149,7 @@ Route::prefix('admin')->middleware(['auth', 'role:admin'])->name('admin.')->grou
     Route::post('/bookings/{id}/confirm-payment', [BookingController::class, 'confirmPayment'])->name('bookings.confirm-payment');
     Route::post('/bookings/{id}/resend', [BookingController::class, 'resendPasses'])->name('bookings.resend');
     Route::post('/bookings/{id}/status', [BookingController::class, 'updateStatus'])->name('bookings.update-status');
+    Route::get('/donations', [AdminDonationController::class, 'index'])->name('donations');
     Route::post('/donations/{id}/acknowledge', [BookingController::class, 'acknowledgeDonation'])->name('donations.acknowledge');
 
     // Ticket Generator & Dispatch Desk

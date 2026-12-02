@@ -16,10 +16,7 @@ class DonationRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
-        $rawPhone = preg_replace('/[^0-9]/', '', (string) $this->input('phone'));
-        if (strlen($rawPhone) > 10 && str_starts_with($rawPhone, '91')) {
-            $rawPhone = substr($rawPhone, -10);
-        }
+        $rawPhone = $this->sanitizePhone($this->input('phone'));
 
         $this->merge([
             'full_name' => $this->sanitizeString($this->input('full_name')),
