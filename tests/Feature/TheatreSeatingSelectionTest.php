@@ -80,14 +80,16 @@ class TheatreSeatingSelectionTest extends TestCase
         $response->assertSee('.seat-tier-silver.is-selected', false);
         $response->assertSee('.seat-tier-bronze.is-selected', false);
 
-        // Top nav Reserve Seats links go directly to #tickets (seat map section) and headings are reversed
+        // Top nav Reserve Seats links go directly to #tickets (seat map section), headings match booking flow, and Booking Time loop animation renders
         $response->assertSee('href="#tickets"', false);
+        $response->assertSee('booking-time-loop', false);
+        $response->assertSee('bookingTimeMarquee', false);
         $response->assertSeeInOrder([
             'id="tickets"',
             'Reserve Your Seats',
             'id="auditorium_seat_map"',
             'id="register"',
-            'Choose Your Seats',
+            'Confirm Your Booking',
         ], false);
     }
 

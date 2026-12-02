@@ -58,7 +58,11 @@
                         </svg>
                         <span>Chavara Hall, Kochi</span>
                     </div>
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D141F]/75 border border-[#D4AF37]/40 text-[#E2B96F] text-xs font-semibold backdrop-blur-sm">
+                    <div class="booking-time-loop inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D141F]/75 border border-[#D4AF37]/40 text-[#E2B96F] text-xs font-semibold backdrop-blur-sm">
+                        <span class="relative flex h-2 w-2 flex-shrink-0" aria-hidden="true">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E2B96F] opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-[#D4AF37]"></span>
+                        </span>
                         <svg class="w-3.5 h-3.5 text-[#D4AF37] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
                             <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
                         </svg>
@@ -575,6 +579,75 @@
         border-top: 1px solid rgba(212, 175, 55, 0.35);
         border-bottom: 1px solid rgba(212, 175, 55, 0.35);
     }
+    @keyframes bookingTimeGlowPulse {
+        0%, 100% {
+            border-color: rgba(212, 175, 55, 0.35);
+            box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.14);
+        }
+        50% {
+            border-color: rgba(226, 185, 111, 0.88);
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.28);
+        }
+    }
+    @keyframes bookingTimeSheen {
+        0% { transform: translateX(-140%) skewX(-18deg); }
+        60%, 100% { transform: translateX(250%) skewX(-18deg); }
+    }
+    @keyframes bookingTimeMarquee {
+        0% { transform: translate3d(0, 0, 0); }
+        100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .booking-time-loop {
+        position: relative;
+        overflow: hidden;
+    }
+    .booking-time-loop::after {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 42%;
+        background: linear-gradient(90deg, transparent, rgba(226, 185, 111, 0.18), transparent);
+        pointer-events: none;
+    }
+    .booking-time-viewport {
+        overflow: hidden;
+        mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    }
+    .booking-time-track {
+        display: flex;
+        width: max-content;
+        white-space: nowrap;
+        will-change: transform;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .booking-time-loop {
+            animation: bookingTimeGlowPulse 3.2s ease-in-out infinite;
+        }
+        .booking-time-loop::after {
+            animation: bookingTimeSheen 4s ease-in-out infinite;
+        }
+        .booking-time-track {
+            animation: bookingTimeMarquee 10.5s linear infinite;
+        }
+        .booking-time-loop:hover .booking-time-track {
+            animation-play-state: paused;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .booking-time-loop,
+        .booking-time-loop::after,
+        .booking-time-track {
+            animation: none !important;
+        }
+        .booking-time-clone {
+            display: none !important;
+        }
+        .booking-time-viewport {
+            mask-image: none;
+            -webkit-mask-image: none;
+        }
+    }
 </style>
 
 <section id="tickets" class="scroll-mt-16 bg-[#111927] text-[#F5F3EE] py-16 sm:py-20 lg:py-24 border-t border-white/[0.06]">
@@ -588,11 +661,20 @@
                     Select your exact seats on the Chavara Auditorium seating map below. Click any category card to spotlight that section, or tap seats directly.
                 </p>
             </div>
-            <div class="inline-flex items-center gap-2 self-start lg:self-auto px-3.5 py-2 rounded-xl bg-[#162030] border border-[#D4AF37]/35 text-xs text-[#E2B96F] font-semibold">
-                <svg class="w-4 h-4 text-[#D4AF37]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <div class="booking-time-loop inline-flex items-center gap-2.5 self-start lg:self-auto px-3.5 py-2 rounded-xl bg-[#162030] border border-[#D4AF37]/35 text-xs text-[#E2B96F] font-semibold max-w-full">
+                <span class="relative flex h-2 w-2 flex-shrink-0" aria-hidden="true">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E2B96F] opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-[#D4AF37]"></span>
+                </span>
+                <svg class="w-4 h-4 text-[#D4AF37] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                     <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
                 </svg>
-                <span>Booking Time: 9:00 AM &ndash; 9:00 PM IST</span>
+                <div class="booking-time-viewport w-[210px] sm:w-[255px] max-w-full">
+                    <div class="booking-time-track">
+                        <span class="pr-5">Booking Time: 9:00 AM &ndash; 9:00 PM IST <span class="text-[#9BA3B0]/70 mx-2">&bull;</span></span>
+                        <span class="pr-5 booking-time-clone" aria-hidden="true">Booking Time: 9:00 AM &ndash; 9:00 PM IST <span class="text-[#9BA3B0]/70 mx-2">&bull;</span></span>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -919,13 +1001,22 @@
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div class="space-y-4 max-w-2xl">
                 <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">Attend the Event</div>
-                <h2 class="font-serif-display capitalize text-3xl sm:text-5xl font-medium text-[#F5F3EE] leading-[1.35] sm:leading-[1.32]">Choose Your Seats</h2>
+                <h2 class="font-serif-display capitalize text-3xl sm:text-5xl font-medium text-[#F5F3EE] leading-[1.35] sm:leading-[1.32]">Confirm Your Booking</h2>
                 <p class="text-xs sm:text-sm text-[#9BA3B0] leading-relaxed">
                     Confirm your selected seat numbers to place a temporary <span class="font-medium text-[#F5F3EE]">{{ $holdMinutes }}-minute seat hold</span>, receive your booking reference, and complete UPI payment.
                 </p>
             </div>
-            <div class="text-xs text-[#E2B96F] font-semibold bg-[#162030] border border-[#D4AF37]/30 rounded-xl px-4 py-2.5 self-start sm:self-auto">
-                Booking Time: 9:00 AM &ndash; 9:00 PM IST
+            <div class="booking-time-loop inline-flex items-center gap-2.5 text-xs text-[#E2B96F] font-semibold bg-[#162030] border border-[#D4AF37]/35 rounded-xl px-4 py-2.5 self-start sm:self-auto max-w-full">
+                <span class="relative flex h-2 w-2 flex-shrink-0" aria-hidden="true">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E2B96F] opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-[#D4AF37]"></span>
+                </span>
+                <div class="booking-time-viewport w-[215px] sm:w-[265px] max-w-full">
+                    <div class="booking-time-track">
+                        <span class="pr-5">Booking Time: 9:00 AM &ndash; 9:00 PM IST <span class="text-[#9BA3B0]/70 mx-2">&bull;</span></span>
+                        <span class="pr-5 booking-time-clone" aria-hidden="true">Booking Time: 9:00 AM &ndash; 9:00 PM IST <span class="text-[#9BA3B0]/70 mx-2">&bull;</span></span>
+                    </div>
+                </div>
             </div>
         </div>
 
