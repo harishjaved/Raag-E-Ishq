@@ -29,11 +29,11 @@
     <div class="silk-wave-content flex-1 flex flex-col justify-between">
         <div class="max-w-7xl w-full mx-auto px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 pt-16 sm:pt-20 lg:pt-28 pb-8 sm:pb-12">
             <div class="max-w-2xl space-y-6 text-left">
-                <div class="flex flex-wrap items-center gap-4">
-                    <div class="inline-flex flex-col items-start leading-none">
-                        <img src="{{ asset('images/joygivers-brand-logo.png') }}" alt="Joygivers" width="930" height="216" class="h-6 sm:h-7 w-auto object-contain" />
-                        <span class="text-xs text-[#C7D0DC] mt-1 font-medium">Presents</span>
-                    </div>
+                <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                    <span class="text-xs sm:text-sm font-semibold tracking-wide text-[#F5F3EE]">
+                        Joygivers Presents
+                    </span>
+                    <span class="hidden sm:inline-block h-3.5 w-px bg-white/25" aria-hidden="true"></span>
                     <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] font-semibold text-[#E2B96F]">
                         An Evening of Music &bull; Supporting Education
                     </span>
@@ -406,7 +406,7 @@
         margin-inline: auto;
     }
     .auditorium-map-inner[data-wing-view="both"] {
-        min-width: 600px;
+        min-width: 635px;
     }
     .auditorium-map-inner[data-wing-view="left"],
     .auditorium-map-inner[data-wing-view="right"] {
@@ -420,9 +420,31 @@
         gap: clamp(3px, 0.7cqw, 8px);
     }
     .seat-row-label {
-        width: clamp(22px, 3.8cqw, 44px);
+        width: clamp(26px, 3.8cqw, 44px);
         flex-shrink: 0;
         text-align: center;
+    }
+    @media (max-width: 767px) {
+        .auditorium-map-inner[data-wing-view="both"] .seat-row-label-left {
+            position: sticky;
+            left: 0;
+            z-index: 15;
+            background-color: #0D1522;
+            padding-right: 2px;
+        }
+        .auditorium-map-inner[data-wing-view="both"] .seat-row-label-right {
+            position: sticky;
+            right: 0;
+            z-index: 15;
+            background-color: #0D1522;
+            padding-left: 2px;
+        }
+        .auditorium-map-inner[data-wing-view="both"] .seat-sticky-banner {
+            position: sticky;
+            left: 0;
+            width: 100cqw;
+            max-width: 100%;
+        }
     }
     .seat-wing {
         flex: 1 1 0%;
@@ -468,6 +490,8 @@
         .auditorium-map-inner[data-wing-view="right"] .seat-wing-left,
         .auditorium-map-inner[data-wing-view="left"] .seat-aisle,
         .auditorium-map-inner[data-wing-view="right"] .seat-aisle,
+        .auditorium-map-inner[data-wing-view="left"] .seat-row-label-right,
+        .auditorium-map-inner[data-wing-view="right"] .seat-row-label-left,
         .auditorium-map-inner[data-wing-view="left"] .seat-exit-right,
         .auditorium-map-inner[data-wing-view="right"] .seat-exit-left {
             display: none;
@@ -840,7 +864,7 @@
                 <div class="overflow-x-auto pb-2">
                     <div id="auditorium_map_inner" data-wing-view="both" class="auditorium-map-inner space-y-1.5 sm:space-y-2">
                         <!-- Exits Header Row matching Reference Diagram -->
-                        <div class="flex items-center justify-between gap-2 px-1 pb-2 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#9BA3B0]">
+                        <div class="seat-sticky-banner flex items-center justify-between gap-2 px-1 pb-2 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#9BA3B0]">
                             <span class="seat-exit-left inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded border border-white/[0.18] bg-[#162030] text-[#E2B96F] whitespace-nowrap">
                                 EXIT &larr;
                             </span>
@@ -863,9 +887,9 @@
                             @endphp
 
                             @if ($row['section_start'] && $row['section_title'])
-                                <div data-section-banner="{{ $row['category_id'] }}" class="pt-3 pb-1 flex items-center gap-2 sm:gap-3">
+                                <div data-section-banner="{{ $row['category_id'] }}" class="seat-sticky-banner pt-3 pb-1 flex items-center gap-2 sm:gap-3">
                                     <div class="h-px flex-1 bg-white/[0.08]"></div>
-                                    <span class="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.18em] px-2.5 sm:px-3 py-0.5 rounded-full bg-[#162030] border border-white/[0.12] whitespace-nowrap {{ str_contains($rowCatName, 'platinum') ? 'text-[#93C5FD]' : (str_contains($rowCatName, 'gold') ? 'text-[#E2B96F]' : (str_contains($rowCatName, 'silver') ? 'text-[#E2E8F0]' : 'text-[#FDBA74]')) }}">
+                                    <span class="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] px-2.5 sm:px-3 py-0.5 rounded-full bg-[#162030] border border-white/[0.12] whitespace-nowrap {{ str_contains($rowCatName, 'platinum') ? 'text-[#93C5FD]' : (str_contains($rowCatName, 'gold') ? 'text-[#E2B96F]' : (str_contains($rowCatName, 'silver') ? 'text-[#E2E8F0]' : 'text-[#FDBA74]')) }}">
                                         {{ $row['section_title'] }} &bull; ₹{{ number_format($row['price_paise'] / 100, 0) }}
                                     </span>
                                     <div class="h-px flex-1 bg-white/[0.08]"></div>
@@ -876,7 +900,7 @@
                                  data-row-category="{{ $row['category_id'] }}"
                                  class="seat-map-row transition-opacity duration-200 {{ $isSofa ? 'pt-2 pb-1' : '' }}">
                                 <!-- Left Row Label -->
-                                <div class="seat-row-label">
+                                <div class="seat-row-label seat-row-label-left">
                                     <span class="inline-flex items-center justify-center w-full py-1 rounded {{ $isSofa ? 'bg-[#3C2D12] border border-[#E2B96F]/55 text-[#FDE68A]' : 'bg-[#162030] border border-white/[0.1] text-[#E2B96F]' }} text-[9px] sm:text-[10px] font-bold tracking-wider">
                                         {{ $row['display_row'] }}
                                     </span>
@@ -959,8 +983,8 @@
                                     @endforeach
                                 </div>
 
-                                <!-- Right Row Label (hidden on tiny screens when only left label is needed) -->
-                                <div class="seat-row-label hidden sm:block">
+                                <!-- Right Row Label (always rendered so row letters remain visible on the right edge on phones too) -->
+                                <div class="seat-row-label seat-row-label-right">
                                     <span class="inline-flex items-center justify-center w-full py-1 rounded {{ $isSofa ? 'bg-[#3C2D12] border border-[#E2B96F]/55 text-[#FDE68A]' : 'bg-[#162030] border border-white/[0.1] text-[#E2B96F]' }} text-[9px] sm:text-[10px] font-bold tracking-wider">
                                         {{ $row['display_row'] }}
                                     </span>
@@ -968,8 +992,8 @@
                             </div>
 
                             @if ($row['landing_after'])
-                                <div class="py-1.5 sm:py-2 my-1 auditorium-landing-carpet rounded-md flex items-center justify-center text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.3em] sm:tracking-[0.45em] text-[#F5D0A9]/90 shadow-inner">
-                                    LANDING &bull; CROSS AISLE
+                                <div class="py-1.5 sm:py-2 my-1 auditorium-landing-carpet rounded-md flex items-center text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.25em] sm:tracking-[0.45em] text-[#F5D0A9]/90 shadow-inner">
+                                    <span class="seat-sticky-banner w-full text-center">LANDING &bull; CROSS AISLE</span>
                                 </div>
                             @endif
                         @endforeach
@@ -977,8 +1001,10 @@
                         <!-- Bottom Stage & Orchestra Banner Matching Image 1 Screen/Stage -->
                         <div class="pt-4">
                             <div class="w-[94%] sm:w-5/6 mx-auto py-3 rounded-t-md rounded-b-3xl bg-gradient-to-b from-[#254A7A] to-[#162D4D] text-[#F5F3EE] text-center shadow-[0_10px_30px_rgba(37,99,235,0.28)] border border-[#60A5FA]/40">
-                                <div class="text-[11px] sm:text-xs font-bold tracking-[0.28em] sm:tracking-[0.35em] uppercase text-[#FFF3C4]">Stage &bull; Orchestra</div>
-                                <div class="text-[9.5px] sm:text-[10px] text-[#BFDBFE] tracking-wide mt-0.5 px-2">Live Band Performance Area (Closest View: Front Sofa &amp; Row S)</div>
+                                <div class="seat-sticky-banner">
+                                    <div class="text-[11px] sm:text-xs font-bold tracking-[0.28em] sm:tracking-[0.35em] uppercase text-[#FFF3C4]">Stage &bull; Orchestra</div>
+                                    <div class="text-[9.5px] sm:text-[10px] text-[#BFDBFE] tracking-wide mt-0.5 px-2">Live Band Performance Area (Closest View: Front Sofa &amp; Row S)</div>
+                                </div>
                             </div>
                         </div>
                     </div>
