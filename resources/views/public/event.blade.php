@@ -1035,9 +1035,16 @@
                 </div>
             </div>
 
-            <p class="text-[11px] text-[#9BA3B0] text-center leading-relaxed border-t border-white/[0.06] pt-3">
-                Pre-reserved VIP / Organiser seats (Front Sofa 5&ndash;10, Row S 10&ndash;15, Row R 10&ndash;15, and Row K 10&ndash;15) are marked <strong class="text-[#F5F3EE]">Reserved</strong> and excluded from public booking totals. Gates open at 6:15 PM IST; <strong class="text-[#E2B96F]">Booking Time: 9:00 AM &ndash; 9:00 PM IST</strong>.
-            </p>
+            <div class="text-[11px] text-[#9BA3B0] text-center leading-relaxed border-t border-white/[0.06] pt-3 space-y-1">
+                <p>
+                    Pre-reserved VIP / Organiser seats (Front Sofa 5&ndash;10, Row S 10&ndash;15, Row R 10&ndash;15, and Row K 10&ndash;15) are marked <strong class="text-[#F5F3EE]">Reserved</strong> and excluded from public booking totals.
+                </p>
+                <p class="text-[#C7D0DC]">
+                    <span>Gates open at 6:15 PM IST</span>
+                    <span class="mx-1.5 text-white/30" aria-hidden="true">&bull;</span>
+                    <strong class="text-[#E2B96F] whitespace-nowrap">Booking Time: 9:00 AM &ndash; 9:00 PM IST</strong>
+                </p>
+            </div>
         </div>
     </div>
 </section>
@@ -1145,9 +1152,16 @@
 
                     <div id="cart_feedback_msg" class="hidden text-xs font-medium text-[#FCA5A5] bg-[#2A1016] border border-[#F87171]/35 rounded-xl px-4 py-2.5"></div>
 
-                    <p class="text-[11px] text-[#9BA3B0] leading-relaxed">
-                        Every selected seat admits one guest and carries an individual QR Entry Pass printed with your exact seat number. Gates open at 6:15 PM IST; <strong class="text-[#F5F3EE]">Booking Time: 9:00 AM &ndash; 9:00 PM IST</strong>.
-                    </p>
+                    <div class="text-[11px] text-[#9BA3B0] leading-relaxed space-y-1">
+                        <p>
+                            Every selected seat admits one guest and carries an individual QR Entry Pass printed with your exact seat number.
+                        </p>
+                        <p class="text-[#C7D0DC]">
+                            <span>Gates open at 6:15 PM IST</span>
+                            <span class="mx-1.5 text-white/30" aria-hidden="true">&bull;</span>
+                            <strong class="text-[#E2B96F] whitespace-nowrap">Booking Time: 9:00 AM &ndash; 9:00 PM IST</strong>
+                        </p>
+                    </div>
                 </div>
 
                 <!-- Step 2: Guest Contact Details -->
