@@ -255,4 +255,44 @@ class TheatreSeatingSelectionTest extends TestCase
             'seat_code' => 'SOFA-2',
         ]);
     }
+
+    public function test_seat_booking_limit_enforces_maximum_10_seats_per_reservation(): void
+    {
+        Queue::fake();
+
+        $elevenSeats = ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'B11'];
+
+        $overLimit = $this->postJson('/register', [
+            'full_name' => 'Too Many Seats',
+            'email' => 'eleven@example.com',
+            'phone' => '9876543211',
+            'attending' => 'yes',
+            'privacy_consent' => 1,
+            'items' => [
+                [
+                    'ticket_category_id' => $this->bronze->id,
+                    'quantity' => 11,
+                    'seat_codes' => $elevenSeats,
+                ],
+            ],
+        ]);
+        $overLimit->assertStatus(422);
+
+        $tenSeats = array_slice($elevenSeats, 0, 10);
+        $validLimit = $this->postJson('/register', [
+            'full_name' => 'Ten Seats Max',
+            'email' => 'ten@example.com',
+            'phone' => '9876543212',
+            'attending' => 'yes',
+            'privacy_consent' => 1,
+            'items' => [
+                [
+                    'ticket_category_id' => $this->bronze->id,
+                    'quantity' => 10,
+                    'seat_codes' => $tenSeats,
+                ],
+            ],
+        ]);
+        $validLimit->assertCreated();
+    }
 }

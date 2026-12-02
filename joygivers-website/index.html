@@ -1753,7 +1753,7 @@
         const totalCurrent = Object.values(modalCounts).reduce((s, v) => s + (parseInt(v || 0, 10) || 0), 0);
         const nextVal = current + delta;
         if (nextVal < 0 || nextVal > 10) return;
-        if (delta > 0 && totalCurrent + delta > 20) return;
+        if (delta > 0 && totalCurrent + delta > 10) return;
         modalCounts[idx] = nextVal;
         renderModalSelection();
       };

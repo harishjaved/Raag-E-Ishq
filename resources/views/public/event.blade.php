@@ -883,12 +883,13 @@
             <div class="pt-4 border-t border-white/[0.1] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div class="space-y-1.5 min-w-0">
                     <div class="flex flex-wrap items-center gap-2 text-xs">
-                        <span class="font-semibold text-[#F5F3EE]">Selected Seats (<span id="map_selected_count" class="font-mono text-[#E2B96F]">0</span>/20):</span>
+                        <span class="font-semibold text-[#F5F3EE]">Selected Seats (<span id="map_selected_count" class="font-mono text-[#E2B96F]">0</span>/10):</span>
                         <span id="map_selected_total" class="font-mono font-bold text-[#E2B96F]">₹0</span>
                     </div>
                     <div id="map_selected_chips" class="flex flex-wrap gap-1.5 text-[11px] text-[#9BA3B0]">
-                        <span>Tap any available seat above to add it to your reservation.</span>
+                        <span>Tap any available seat above to add it to your reservation (max 10 seats).</span>
                     </div>
+                    <div id="map_feedback_msg" class="hidden text-xs font-medium text-[#FCA5A5] bg-[#2A1016] border border-[#F87171]/35 rounded-lg px-3 py-1.5"></div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2.5 flex-shrink-0">
                     <button type="button" id="map_clear_btn" onclick="clearAllSelectedSeats()"
@@ -1593,15 +1594,17 @@
     }
 
     function showCartFeedback(msg) {
-        const el = document.getElementById('cart_feedback_msg');
-        if (!el) return;
-        if (!msg) {
-            el.classList.add('hidden');
-            el.textContent = '';
-            return;
-        }
-        el.textContent = msg;
-        el.classList.remove('hidden');
+        ['cart_feedback_msg', 'map_feedback_msg'].forEach((id) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (!msg) {
+                el.classList.add('hidden');
+                el.textContent = '';
+            } else {
+                el.textContent = msg;
+                el.classList.remove('hidden');
+            }
+        });
     }
 
     function filterSeatMap(catId) {
@@ -1645,8 +1648,8 @@
         if (selectedSeats.has(seatCode)) {
             selectedSeats.delete(seatCode);
         } else {
-            if (selectedSeats.size >= 20) {
-                showCartFeedback('Maximum 20 seats allowed per combined reservation.');
+            if (selectedSeats.size >= 10) {
+                showCartFeedback('Maximum 10 seats allowed per booking.');
                 return;
             }
             const catName = btn.getAttribute('data-seat-cat-name') || 'Seat';
@@ -1726,7 +1729,7 @@
         if (mapChipsEl) {
             mapChipsEl.innerHTML = totalSeats > 0
                 ? mapChips.join('')
-                : '<span>Tap any available seat above to add it to your reservation.</span>';
+                : '<span>Tap any available seat above to add it to your reservation (max 10 seats).</span>';
         }
 
         if (!container || !totalEl) return;
