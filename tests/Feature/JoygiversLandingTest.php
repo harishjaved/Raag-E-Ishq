@@ -155,9 +155,10 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('Chavara Hall, Kochi');
         $response->assertSee('Reserve Your Seats');
         $response->assertSee('Support the Cause');
-        $response->assertSee('Music, purpose and community');
+        $response->assertDontSee('Music, purpose and community');
+        $response->assertSee('2 Main Singers &amp; 5 Live Musicians', false);
 
-        // 4. Aesthetic Band Triptych (Evening Schedule section removed)
+        // 4. Aesthetic Band Triptych & 2+5 Ensemble (Evening Schedule & 4-pillar cards removed)
         $response->assertSee('A Musical Journey Through Timeless Hindi Melodies');
         $response->assertSee('>Collection<', false);
         $response->assertDontSee('>Repertoire<', false);

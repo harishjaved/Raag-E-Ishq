@@ -96,116 +96,141 @@
 
 
 {{-- =======================================================================
-     SECTION 2: VERTICAL 4-PILLAR STACK + PROGRAMME & ENSEMBLE TRIPTYCH
+     SECTION 2: THE PROGRAMME & ENSEMBLE (2 MAIN SINGERS + 5 ANIMATED MUSICIANS)
      ======================================================================= --}}
 <section id="the-event" class="scroll-mt-16 bg-[#111927] text-[#F5F3EE] py-12 sm:py-20 lg:py-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 md:px-10 lg:px-12 xl:px-16 grid lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 xl:gap-12 items-stretch">
-        <!-- Left 4 cols: Highlight Cards (2x2 compact grid on mobile, vertical stack on desktop) -->
-        <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-2.5 sm:gap-4">
-            <div class="scroll-reveal motion-card-lift p-3.5 sm:p-6 rounded-xl bg-[#162030] border border-white/[0.08] flex flex-col justify-between gap-3 sm:gap-4" style="--reveal-delay: 0ms;">
-                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-white/[0.12] bg-[#1C283B] flex items-center justify-center text-[#E2B96F]">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-2v13M9 19a2 2 0 11-4 0 2 2 0 014 0zm12-2a2 2 0 11-4 0 2 2 0 014 0z"/>
-                    </svg>
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 md:px-10 lg:px-12 xl:px-16 space-y-6 sm:space-y-8">
+        <div id="artist" class="scroll-mt-16 flex flex-col justify-between space-y-6 sm:space-y-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                <div class="space-y-3 sm:space-y-4 max-w-2xl">
+                    <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">
+                        The Programme &amp; Ensemble &bull; 2 Main Singers &amp; 5 Live Musicians
+                    </div>
+                    <h2 class="font-serif-display text-2xl sm:text-4xl lg:text-[2.6rem] font-medium text-[#F5F3EE] leading-[1.38] sm:leading-[1.42]">
+                        A Musical Journey Through Timeless Hindi Melodies
+                    </h2>
+                    <p class="text-xs sm:text-sm text-[#9BA3B0] leading-relaxed">
+                        Two permanent lead singers take center stage alongside five live ensemble musicians across electric guitar, keyboards, dholak percussion, bansuri flute, and classical sitar.
+                    </p>
                 </div>
-                <div class="space-y-1.5 sm:space-y-2.5">
-                    <h2 class="font-serif-display text-base sm:text-xl font-medium text-[#F5F3EE] leading-[1.3]">Live Orchestra</h2>
-                    <p class="text-[11px] sm:text-xs text-[#9BA3B0] leading-relaxed">A rich, immersive musical experience with acoustic &amp; contemporary strings.</p>
+
+                <div class="inline-flex items-center gap-2 self-start lg:self-auto px-3.5 py-2 rounded-xl bg-[#162030] border border-white/[0.1] text-[11px] font-semibold text-[#E2B96F]">
+                    <span>2 Lead Singers</span>
+                    <span class="text-white/30" aria-hidden="true">&bull;</span>
+                    <span class="text-[#F5F3EE]">5 Live Musicians</span>
                 </div>
             </div>
 
-            <div class="scroll-reveal motion-card-lift p-3.5 sm:p-6 rounded-xl bg-[#162030] border border-white/[0.08] flex flex-col justify-between gap-3 sm:gap-4" style="--reveal-delay: 70ms;">
-                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-white/[0.12] bg-[#1C283B] flex items-center justify-center text-[#E2B96F]">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
-                        <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>
-                    </svg>
-                </div>
-                <div class="space-y-1.5 sm:space-y-2.5">
-                    <h2 class="font-serif-display text-base sm:text-xl font-medium text-[#F5F3EE] leading-[1.3]">Timeless Classics</h2>
-                    <p class="text-[11px] sm:text-xs text-[#9BA3B0] leading-relaxed">Beloved Hindi melodies across generations curated for live listening.</p>
-                </div>
-            </div>
+            <!-- 2 Permanent Main Singer Cards + 1 Animated Looping 5-Musician Stack -->
+            <div class="grid grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-5 items-stretch">
+                <!-- Permanent Slot 1: Main Singer 1 -->
+                <article class="lg:col-span-4 scroll-reveal motion-card-lift relative h-64 sm:h-80 lg:h-[26rem] rounded-2xl overflow-hidden border border-[#D4AF37]/30 bg-[#162030] shadow-xl">
+                    <img src="{{ asset('images/artist-singer-1.jpg') }}"
+                         alt="Main male lead singer performing on harmonium and vocals"
+                         class="w-full h-full object-cover object-[center_18%]" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#090E16]/95 via-[#090E16]/25 to-transparent"></div>
+                    <div class="absolute top-3 left-3 sm:top-4 sm:left-4">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#090E16]/80 border border-[#D4AF37]/45 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.16em] text-[#E2B96F] backdrop-blur-sm">
+                            Main Singer 01
+                        </span>
+                    </div>
+                    <div class="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-5 sm:left-5 sm:right-5 text-[#F5F3EE] space-y-1 sm:space-y-1.5">
+                        <div class="text-[9.5px] sm:text-[10px] uppercase tracking-[0.16em] text-[#E2B96F] font-semibold">Lead Vocals &amp; Harmonium</div>
+                        <div class="font-serif-display text-base sm:text-xl font-medium leading-[1.3]">Main Vocalist</div>
+                    </div>
+                </article>
 
-            <div class="scroll-reveal motion-card-lift p-3.5 sm:p-6 rounded-xl bg-[#162030] border border-white/[0.08] flex flex-col justify-between gap-3 sm:gap-4" style="--reveal-delay: 140ms;">
-                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-white/[0.12] bg-[#1C283B] flex items-center justify-center text-[#E2B96F]">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
-                    </svg>
-                </div>
-                <div class="space-y-1.5 sm:space-y-2.5">
-                    <h2 class="font-serif-display text-base sm:text-xl font-medium text-[#F5F3EE] leading-[1.3]">A Meaningful Cause</h2>
-                    <p class="text-[11px] sm:text-xs text-[#9BA3B0] leading-relaxed">Proceeds dedicated to supporting education and student science facilities.</p>
-                </div>
-            </div>
+                <!-- Permanent Slot 2: Main Singer 2 -->
+                <article class="lg:col-span-4 scroll-reveal motion-card-lift relative h-64 sm:h-80 lg:h-[26rem] rounded-2xl overflow-hidden border border-[#D4AF37]/30 bg-[#162030] shadow-xl" style="--reveal-delay: 80ms;">
+                    <img src="{{ asset('images/artist-singer-2.jpg') }}"
+                         alt="Main female lead singer performing live Hindi melodies"
+                         class="w-full h-full object-cover object-[center_15%]" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#090E16]/95 via-[#090E16]/25 to-transparent"></div>
+                    <div class="absolute top-3 left-3 sm:top-4 sm:left-4">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#090E16]/80 border border-[#D4AF37]/45 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.16em] text-[#E2B96F] backdrop-blur-sm">
+                            Main Singer 02
+                        </span>
+                    </div>
+                    <div class="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-5 sm:left-5 sm:right-5 text-[#F5F3EE] space-y-1 sm:space-y-1.5">
+                        <div class="text-[9.5px] sm:text-[10px] uppercase tracking-[0.16em] text-[#E2B96F] font-semibold">Lead Vocals &amp; Classics</div>
+                        <div class="font-serif-display text-base sm:text-xl font-medium leading-[1.3]">Main Vocalist</div>
+                    </div>
+                </article>
 
-            <div class="scroll-reveal motion-card-lift p-3.5 sm:p-6 rounded-xl bg-[#162030] border border-white/[0.08] flex flex-col justify-between gap-3 sm:gap-4" style="--reveal-delay: 210ms;">
-                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-white/[0.12] bg-[#1C283B] flex items-center justify-center text-[#E2B96F]">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    </svg>
-                </div>
-                <div class="space-y-1.5 sm:space-y-2.5">
-                    <h2 class="font-serif-display text-base sm:text-xl font-medium text-[#F5F3EE] leading-[1.3]">An Evening Together</h2>
-                    <p class="text-[11px] sm:text-xs text-[#9BA3B0] leading-relaxed">Music, purpose and community gathered under one roof at Chavara Hall.</p>
-                </div>
-            </div>
-        </div>
+                <!-- Slot 3: Animated Looping 5-Musician Stacked Spotlight (Matches Coverflow Reference) -->
+                <div class="col-span-2 lg:col-span-4 h-[23rem] sm:h-[25rem] lg:h-[26rem] rounded-2xl border border-white/[0.12] bg-[#080D16] p-3.5 sm:p-4 flex flex-col justify-between shadow-xl overflow-hidden"
+                     role="region" aria-roledescription="carousel" aria-label="Ensemble Musicians Spotlight">
+                    <div class="flex items-center justify-between gap-2 z-10">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" aria-hidden="true"></span>
+                            <span class="text-[10px] uppercase tracking-[0.18em] font-bold text-[#E2B96F]">Live Musicians &bull; 5 Artists</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span id="musician_counter_badge" class="font-mono text-[10px] text-[#9BA3B0] mr-1">1 / 5</span>
+                            <button type="button" id="musician_prev_btn" aria-label="Previous musician"
+                                class="w-7 h-7 rounded-lg border border-white/[0.15] bg-[#141D2D] hover:border-[#D4AF37] text-[#B8C0CC] hover:text-[#E2B96F] flex items-center justify-center text-xs transition">
+                                &larr;
+                            </button>
+                            <button type="button" id="musician_next_btn" aria-label="Next musician"
+                                class="w-7 h-7 rounded-lg border border-white/[0.15] bg-[#141D2D] hover:border-[#D4AF37] text-[#B8C0CC] hover:text-[#E2B96F] flex items-center justify-center text-xs transition">
+                                &rarr;
+                            </button>
+                        </div>
+                    </div>
 
-        <!-- Right 8 cols: The Programme & Ensemble 3-Column Triptych + Balanced Summary Bar -->
-        <div id="artist" class="lg:col-span-8 scroll-mt-16 flex flex-col justify-between space-y-5 sm:space-y-6">
-            <div class="space-y-3 sm:space-y-4">
-                <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">The Programme &amp; Ensemble</div>
-                <h2 class="font-serif-display text-2xl sm:text-4xl font-medium text-[#F5F3EE] leading-[1.4] sm:leading-[1.5]">
-                    A Musical Journey Through Timeless Hindi Melodies
-                </h2>
-                <p class="text-xs sm:text-sm text-[#9BA3B0] leading-relaxed max-w-2xl pt-0.5">
-                    An eight-piece concert ensemble uniting lead vocalists, acoustic percussion, strings, and brass in celebration of evergreen Hindi classics.
-                </p>
-            </div>
+                    @php
+                        $ensembleMusicians = [
+                            ['img' => 'images/artist-musician-guitar.jpg', 'role' => 'Lead Electric Guitar', 'tag' => 'Musician 01', 'pos' => 'object-[center_18%]'],
+                            ['img' => 'images/artist-musician-keyboard.jpg', 'role' => 'Keyboards & Synths', 'tag' => 'Musician 02', 'pos' => 'object-[center_20%]'],
+                            ['img' => 'images/artist-musician-dholak.jpg', 'role' => 'Dholak & Percussion', 'tag' => 'Musician 03', 'pos' => 'object-[center_20%]'],
+                            ['img' => 'images/artist-musician-flute.jpg', 'role' => 'Bansuri Flute', 'tag' => 'Musician 04', 'pos' => 'object-[center_20%]'],
+                            ['img' => 'images/artist-musician-sitar.jpg', 'role' => 'Classical Sitar', 'tag' => 'Musician 05', 'pos' => 'object-[center_22%]'],
+                        ];
+                    @endphp
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 flex-1">
-                <!-- Card 1: The Frontline -->
-                <div class="scroll-reveal motion-card-lift relative h-52 sm:h-72 lg:h-full min-h-[13rem] lg:min-h-[18rem] rounded-xl overflow-hidden border border-white/[0.1] bg-[#162030] shadow-lg">
-                    <img src="{{ asset('images/band-card-frontline.jpg') }}"
-                         alt="Lead vocalist and acoustic guitarist performing under warm concert stage lights"
-                         class="w-full h-full object-cover object-[center_20%]" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0D141F]/95 via-[#0D141F]/35 to-transparent"></div>
-                    <div class="absolute bottom-5 left-5 right-5 text-[#F5F3EE] space-y-2.5">
-                        <div class="text-[10px] uppercase tracking-[0.18em] text-[#E2B96F] font-semibold">The Frontline</div>
-                        <div class="font-serif-display text-xl font-medium leading-[1.35]">Lead Vocals &amp; Guitar</div>
+                    <div id="musicians_coverflow_stage" class="relative flex-1 min-h-0 my-1.5 overflow-hidden">
+                        @foreach ($ensembleMusicians as $mIdx => $musician)
+                            <article role="group" aria-roledescription="slide"
+                                aria-label="{{ $mIdx + 1 }} of 5: {{ $musician['role'] }}"
+                                data-musician-card="{{ $mIdx }}"
+                                onclick="musicianGoTo({{ $mIdx }})"
+                                class="musician-coverflow-card cursor-pointer rounded-xl overflow-hidden border bg-[#162030] shadow-2xl">
+                                <img src="{{ asset($musician['img']) }}"
+                                     alt="{{ $musician['role'] }}"
+                                     class="w-full h-full object-cover {{ $musician['pos'] }}" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#070B12]/95 via-[#070B12]/20 to-transparent"></div>
+                                <div class="absolute top-2.5 left-2.5">
+                                    <span class="px-2 py-0.5 rounded bg-[#090E16]/80 border border-white/[0.16] text-[9px] font-mono font-semibold text-[#E2B96F]">
+                                        {{ $musician['tag'] }}
+                                    </span>
+                                </div>
+                                <div class="absolute bottom-2.5 left-3 right-3 text-[#F5F3EE]">
+                                    <div class="font-serif-display text-sm sm:text-base font-medium leading-tight">{{ $musician['role'] }}</div>
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-white/[0.08] z-10">
+                        <span id="musician_active_label" class="text-[11px] font-medium text-[#F5F3EE] truncate">Lead Electric Guitar</span>
+                        <div class="flex items-center gap-1.5 flex-shrink-0" role="tablist" aria-label="Select ensemble musician">
+                            @foreach ($ensembleMusicians as $mIdx => $musician)
+                                <button type="button"
+                                    data-musician-dot="{{ $mIdx }}"
+                                    onclick="musicianGoTo({{ $mIdx }})"
+                                    aria-label="Show {{ $musician['role'] }}"
+                                    class="h-1.5 rounded-full transition-all duration-300 {{ $mIdx === 0 ? 'w-5 bg-[#D4AF37]' : 'w-1.5 bg-white/25 hover:bg-white/50' }}"></button>
+                            @endforeach
+                        </div>
                     </div>
                 </div>
-
-                <!-- Card 2: The Rhythm Section -->
-                <div class="scroll-reveal motion-card-lift relative h-52 sm:h-72 lg:h-full min-h-[13rem] lg:min-h-[18rem] rounded-xl overflow-hidden border border-white/[0.1] bg-[#162030] shadow-lg" style="--reveal-delay: 80ms;">
-                    <img src="{{ asset('images/band-card-rhythm.jpg') }}"
-                         alt="Live fusion tabla and drum kit percussionists driving the concert groove"
-                         class="w-full h-full object-cover object-[center_20%]" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0D141F]/95 via-[#0D141F]/35 to-transparent"></div>
-                    <div class="absolute bottom-5 left-5 right-5 text-[#F5F3EE] space-y-2.5">
-                        <div class="text-[10px] uppercase tracking-[0.18em] text-[#E2B96F] font-semibold">The Rhythm Section</div>
-                        <div class="font-serif-display text-xl font-medium leading-[1.35]">Tabla, Drums &amp; Groove</div>
-                    </div>
-                </div>
-
-                <!-- Card 3: The Live Band -->
-                <div class="scroll-reveal motion-card-lift relative h-52 sm:h-72 lg:h-full min-h-[13rem] lg:min-h-[18rem] rounded-xl overflow-hidden border border-white/[0.1] bg-[#162030] shadow-lg" style="--reveal-delay: 160ms;">
-                    <img src="{{ asset('images/band-card-ensemble.jpg') }}"
-                         alt="Full live Indian concert band with violins, cello, bansuri flute, guitar, and keys"
-                         class="w-full h-full object-cover object-[center_25%]" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0D141F]/95 via-[#0D141F]/35 to-transparent"></div>
-                    <div class="absolute bottom-5 left-5 right-5 text-[#F5F3EE] space-y-2.5">
-                        <div class="text-[10px] uppercase tracking-[0.18em] text-[#E2B96F] font-semibold">The Live Band</div>
-                        <div class="font-serif-display text-xl font-medium leading-[1.35]">Strings, Keys &amp; Ensemble</div>
-                    </div>
-                </div>
             </div>
 
-            <!-- Structured Programme Highlights Bar Eliminating Blank Void -->
+            <!-- Structured Programme Highlights Bar -->
             <div class="rounded-xl bg-[#162030] border border-white/[0.08] p-4 sm:p-5 grid sm:grid-cols-3 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08] text-xs">
                 <div class="sm:pr-4 space-y-1">
                     <div class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#E2B96F]">Live Ensemble</div>
-                    <div class="font-medium text-[#F5F3EE]">8-Piece Acoustic Orchestra &amp; Vocalists</div>
+                    <div class="font-medium text-[#F5F3EE]">2 Main Singers &amp; 5 Live Musicians</div>
                 </div>
                 <div class="pt-3 sm:pt-0 sm:px-4 space-y-1">
                     <div class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#E2B96F]">Collection</div>
@@ -397,6 +422,23 @@
 @endphp
 
 <style>
+    .musician-coverflow-card {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 52%;
+        max-width: 195px;
+        height: 88%;
+        max-height: 292px;
+        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease, border-color 0.45s ease;
+        will-change: transform, opacity;
+        user-select: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .musician-coverflow-card {
+            transition: none !important;
+        }
+    }
     .auditorium-map-stage {
         container-type: inline-size;
     }
@@ -2429,6 +2471,115 @@
 
         layoutOrbit();
         startAutoOrbit();
+
+        // 5-Musician Looping Stacked Coverflow Showcase
+        const mCards = Array.from(document.querySelectorAll('#musicians_coverflow_stage [data-musician-card]'));
+        const mDots = Array.from(document.querySelectorAll('[data-musician-dot]'));
+        const mLabel = document.getElementById('musician_active_label');
+        const mCounter = document.getElementById('musician_counter_badge');
+        const mPrev = document.getElementById('musician_prev_btn');
+        const mNext = document.getElementById('musician_next_btn');
+        const mStage = document.getElementById('musicians_coverflow_stage');
+
+        if (mCards.length) {
+            const mRoles = [
+                'Lead Electric Guitar',
+                'Keyboards & Synths',
+                'Dholak & Percussion',
+                'Bansuri Flute',
+                'Classical Sitar',
+            ];
+            const mTotal = mCards.length;
+            let mActive = 0;
+            let mTimer = null;
+            const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            function layoutMusicians() {
+                mCards.forEach((card, idx) => {
+                    let offset = (idx - mActive + mTotal) % mTotal;
+                    if (offset > Math.floor(mTotal / 2)) {
+                        offset -= mTotal;
+                    }
+
+                    card.classList.remove('border-[#D4AF37]/85', 'border-white/[0.16]');
+                    if (offset === 0) {
+                        card.style.transform = 'translate(-50%, -50%) scale(1)';
+                        card.style.opacity = '1';
+                        card.style.zIndex = '30';
+                        card.style.filter = 'brightness(1)';
+                        card.style.pointerEvents = 'auto';
+                        card.classList.add('border-[#D4AF37]/85');
+                        card.setAttribute('aria-current', 'true');
+                    } else if (offset === -1) {
+                        card.style.transform = 'translate(-98%, -50%) scale(0.84)';
+                        card.style.opacity = '0.75';
+                        card.style.zIndex = '20';
+                        card.style.filter = 'brightness(0.62)';
+                        card.style.pointerEvents = 'auto';
+                        card.classList.add('border-white/[0.16]');
+                        card.setAttribute('aria-current', 'false');
+                    } else if (offset === 1) {
+                        card.style.transform = 'translate(-2%, -50%) scale(0.84)';
+                        card.style.opacity = '0.75';
+                        card.style.zIndex = '20';
+                        card.style.filter = 'brightness(0.62)';
+                        card.style.pointerEvents = 'auto';
+                        card.classList.add('border-white/[0.16]');
+                        card.setAttribute('aria-current', 'false');
+                    } else {
+                        card.style.transform = 'translate(-50%, -50%) scale(0.68)';
+                        card.style.opacity = '0';
+                        card.style.zIndex = '10';
+                        card.style.filter = 'brightness(0.4)';
+                        card.style.pointerEvents = 'none';
+                        card.classList.add('border-white/[0.16]');
+                        card.setAttribute('aria-current', 'false');
+                    }
+                });
+
+                mDots.forEach((dot, idx) => {
+                    const isAct = idx === mActive;
+                    dot.className = isAct
+                        ? 'h-1.5 w-5 rounded-full bg-[#D4AF37] transition-all duration-300'
+                        : 'h-1.5 w-1.5 rounded-full bg-white/25 hover:bg-white/50 transition-all duration-300';
+                });
+
+                if (mLabel) mLabel.textContent = mRoles[mActive] || '';
+                if (mCounter) mCounter.textContent = `${mActive + 1} / ${mTotal}`;
+            }
+
+            window.musicianGoTo = function (idx) {
+                mActive = ((idx % mTotal) + mTotal) % mTotal;
+                layoutMusicians();
+            };
+
+            function startMusicianLoop() {
+                if (prefersReducedMotion) return;
+                clearInterval(mTimer);
+                mTimer = setInterval(() => window.musicianGoTo(mActive + 1), 2500);
+            }
+
+            mPrev?.addEventListener('click', () => {
+                window.musicianGoTo(mActive - 1);
+                startMusicianLoop();
+            });
+            mNext?.addEventListener('click', () => {
+                window.musicianGoTo(mActive + 1);
+                startMusicianLoop();
+            });
+            mStage?.addEventListener('mouseenter', () => clearInterval(mTimer));
+            mStage?.addEventListener('mouseleave', () => startMusicianLoop());
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    startMusicianLoop();
+                } else {
+                    clearInterval(mTimer);
+                }
+            });
+
+            layoutMusicians();
+            startMusicianLoop();
+        }
     });
 </script>
 @endsection

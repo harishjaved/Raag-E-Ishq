@@ -92,6 +92,16 @@ class TheatreSeatingSelectionTest extends TestCase
         $response->assertSee('&larr; EXIT WAY', false);
         $response->assertSee('EXIT WAY &rarr;', false);
         $response->assertSee('bg-[#991B1B]/95', false);
+        $response->assertDontSee('Live Orchestra');
+        $response->assertDontSee('Timeless Classics');
+        $response->assertSee('artist-singer-1.jpg');
+        $response->assertSee('artist-singer-2.jpg');
+        $response->assertSee('artist-musician-guitar.jpg');
+        $response->assertSee('artist-musician-keyboard.jpg');
+        $response->assertSee('artist-musician-dholak.jpg');
+        $response->assertSee('artist-musician-flute.jpg');
+        $response->assertSee('artist-musician-sitar.jpg');
+        $response->assertSee('musicians_coverflow_stage', false);
         $response->assertSee('<span>Silver</span>', false);
         $response->assertDontSee('Silver (Green)');
         $response->assertDontSee('id="teaser-video"', false);
