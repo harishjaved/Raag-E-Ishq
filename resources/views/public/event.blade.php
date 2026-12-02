@@ -583,7 +583,7 @@
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div class="space-y-3 max-w-2xl">
                 <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">Tickets &amp; Theatre Seating</div>
-                <h2 class="font-serif-display text-3xl sm:text-5xl font-medium text-[#F5F3EE] leading-[1.35] sm:leading-[1.32]">Choose Your Seats</h2>
+                <h2 class="font-serif-display text-3xl sm:text-5xl font-medium text-[#F5F3EE] leading-[1.35] sm:leading-[1.32]">Reserve Your Seats</h2>
                 <p class="text-xs sm:text-sm text-[#9BA3B0] leading-relaxed">
                     Select your exact seats on the Chavara Auditorium seating map below. Click any category card to spotlight that section, or tap seats directly.
                 </p>
@@ -919,7 +919,7 @@
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div class="space-y-4 max-w-2xl">
                 <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">Attend the Event</div>
-                <h2 class="font-serif-display capitalize text-3xl sm:text-5xl font-medium text-[#F5F3EE] leading-[1.35] sm:leading-[1.32]">Reserve Your Seats</h2>
+                <h2 class="font-serif-display capitalize text-3xl sm:text-5xl font-medium text-[#F5F3EE] leading-[1.35] sm:leading-[1.32]">Choose Your Seats</h2>
                 <p class="text-xs sm:text-sm text-[#9BA3B0] leading-relaxed">
                     Confirm your selected seat numbers to place a temporary <span class="font-medium text-[#F5F3EE]">{{ $holdMinutes }}-minute seat hold</span>, receive your booking reference, and complete UPI payment.
                 </p>

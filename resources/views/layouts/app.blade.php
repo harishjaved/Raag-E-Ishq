@@ -498,7 +498,7 @@
                         <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
                     </svg>
                 </a>
-                <a href="{{ $baseHref }}#register"
+                <a href="{{ $baseHref }}#tickets"
                     class="btn-antique-gold inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg transition whitespace-nowrap">
                     <span class="sm:hidden">Reserve</span>
                     <span class="hidden sm:inline">Reserve Seats</span>
@@ -547,7 +547,7 @@
                     </a>
                 </nav>
             </div>
-            <a href="{{ $baseHref }}#register" onclick="closeMobileNav()"
+            <a href="{{ $baseHref }}#tickets" onclick="closeMobileNav()"
                 class="btn-antique-gold w-full py-2.5 px-4 rounded-lg text-center text-xs font-semibold">
                 Reserve Seats
             </a>

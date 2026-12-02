@@ -79,6 +79,16 @@ class TheatreSeatingSelectionTest extends TestCase
         $response->assertSee('.seat-tier-gold.is-selected', false);
         $response->assertSee('.seat-tier-silver.is-selected', false);
         $response->assertSee('.seat-tier-bronze.is-selected', false);
+
+        // Top nav Reserve Seats links go directly to #tickets (seat map section) and headings are reversed
+        $response->assertSee('href="#tickets"', false);
+        $response->assertSeeInOrder([
+            'id="tickets"',
+            'Reserve Your Seats',
+            'id="auditorium_seat_map"',
+            'id="register"',
+            'Choose Your Seats',
+        ], false);
     }
 
     public function test_guest_can_select_specific_seats_hold_lock_prevents_double_booking_and_releases_on_expiry(): void

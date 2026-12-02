@@ -551,7 +551,7 @@ class Phase6BackOfficeAndAnalyticsTest extends TestCase
         $confirmed->assertSee('aria-label="Close ticket view and go to main page"', false);
         $confirmed->assertSee('aria-label="Go to main page"', false);
         $confirmed->assertSee('href="' . route('home') . '"', false);
-        $confirmed->assertSee('href="' . route('event.show') . '#register"', false);
+        $confirmed->assertSee('href="' . route('event.show') . '#tickets"', false);
 
         // 2. Signed single-pass screen includes clickable cross button to Main Page
         $signedDownloadUrl = \Illuminate\Support\Facades\URL::signedRoute('ticket.download', ['uuid' => $ticket->qr_uuid]);
