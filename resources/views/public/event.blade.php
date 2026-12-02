@@ -96,7 +96,7 @@
 
 
 {{-- =======================================================================
-     SECTION 2: THE PROGRAMME & ENSEMBLE (2 MAIN SINGERS + 5 ANIMATED MUSICIANS)
+     SECTION 2: THE PROGRAMME & ENSEMBLE (3 MAIN SINGERS + 8 ANIMATED MUSICIANS)
      ======================================================================= --}}
 <section id="the-event" class="scroll-mt-16 bg-[#111927] text-[#F5F3EE] py-12 sm:py-20 lg:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 md:px-10 lg:px-12 xl:px-16 space-y-6 sm:space-y-8">
@@ -104,65 +104,77 @@
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
                 <div class="space-y-3 sm:space-y-4 max-w-2xl">
                     <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">
-                        The Programme &amp; Ensemble &bull; 2 Main Singers &amp; 5 Live Musicians
+                        The Programme &amp; Ensemble &bull; 3 Main Singers &amp; 8 Live Musicians
                     </div>
                     <h2 class="font-serif-display text-2xl sm:text-4xl lg:text-[2.6rem] font-medium text-[#F5F3EE] leading-[1.38] sm:leading-[1.42]">
                         A Musical Journey Through Timeless Hindi Melodies
                     </h2>
                     <p class="text-xs sm:text-sm text-[#9BA3B0] leading-relaxed">
-                        Two permanent lead singers take center stage alongside five live ensemble musicians across electric guitar, keyboards, dholak percussion, bansuri flute, and classical sitar.
+                        Three permanent lead singers take center stage alongside eight live ensemble musicians across electric guitar, keyboards, dholak, bansuri flute, sitar, rhythm pad, bass guitar, and tabla.
                     </p>
                 </div>
 
                 <div class="inline-flex items-center gap-2 self-start lg:self-auto px-3.5 py-2 rounded-xl bg-[#162030] border border-white/[0.1] text-[11px] font-semibold text-[#E2B96F]">
-                    <span>2 Lead Singers</span>
+                    <span>3 Lead Singers</span>
                     <span class="text-white/30" aria-hidden="true">&bull;</span>
-                    <span class="text-[#F5F3EE]">5 Live Musicians</span>
+                    <span class="text-[#F5F3EE]">8 Live Musicians</span>
                 </div>
             </div>
 
-            <!-- 2 Permanent Main Singer Cards + 1 Animated Looping 5-Musician Stack -->
-            <div class="grid grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-5 items-stretch">
+            <!-- 3 Permanent Main Singer Cards + 1 Animated Looping 8-Musician Stack -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 items-stretch">
                 <!-- Permanent Slot 1: Main Singer (Kuldeep Sagar) -->
-                <article class="lg:col-span-4 scroll-reveal motion-card-lift relative h-64 sm:h-80 lg:h-[26rem] rounded-2xl overflow-hidden border border-[#D4AF37]/30 bg-[#162030] shadow-xl">
+                <article class="scroll-reveal motion-card-lift relative h-64 sm:h-72 md:h-80 lg:h-[25rem] rounded-2xl overflow-hidden border border-[#D4AF37]/30 bg-[#162030] shadow-xl">
                     <img src="{{ asset('images/artist-singer-1.jpg') }}"
                          alt="Male Singer Kuldeep Sagar"
                          class="w-full h-full object-cover object-[center_18%]" />
                     <div class="absolute inset-0 bg-gradient-to-t from-[#090E16]/95 via-[#090E16]/25 to-transparent"></div>
                     <div class="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-5 sm:left-5 sm:right-5 text-[#F5F3EE] space-y-1 sm:space-y-1.5">
                         <div class="text-[9.5px] sm:text-[10px] uppercase tracking-[0.16em] text-[#E2B96F] font-semibold">Male Singer</div>
-                        <div class="font-serif-display text-base sm:text-xl font-medium leading-[1.3]">Kuldeep Sagar</div>
+                        <div class="font-serif-display text-base sm:text-lg xl:text-xl font-medium leading-[1.3]">Kuldeep Sagar</div>
                     </div>
                 </article>
 
                 <!-- Permanent Slot 2: Main Singer (Namratha Othayoth) -->
-                <article class="lg:col-span-4 scroll-reveal motion-card-lift relative h-64 sm:h-80 lg:h-[26rem] rounded-2xl overflow-hidden border border-[#D4AF37]/30 bg-[#162030] shadow-xl" style="--reveal-delay: 80ms;">
+                <article class="scroll-reveal motion-card-lift relative h-64 sm:h-72 md:h-80 lg:h-[25rem] rounded-2xl overflow-hidden border border-[#D4AF37]/30 bg-[#162030] shadow-xl" style="--reveal-delay: 80ms;">
                     <img src="{{ asset('images/artist-singer-2.jpg') }}"
                          alt="Female Singer Namratha Othayoth"
                          class="w-full h-full object-cover object-[center_15%]" />
                     <div class="absolute inset-0 bg-gradient-to-t from-[#090E16]/95 via-[#090E16]/25 to-transparent"></div>
                     <div class="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-5 sm:left-5 sm:right-5 text-[#F5F3EE] space-y-1 sm:space-y-1.5">
                         <div class="text-[9.5px] sm:text-[10px] uppercase tracking-[0.16em] text-[#E2B96F] font-semibold">Female Singer</div>
-                        <div class="font-serif-display text-base sm:text-xl font-medium leading-[1.3]">Namratha Othayoth</div>
+                        <div class="font-serif-display text-base sm:text-lg xl:text-xl font-medium leading-[1.3]">Namratha Othayoth</div>
                     </div>
                 </article>
 
-                <!-- Slot 3: Animated Looping 5-Musician Stacked Spotlight (Matches Coverflow Reference) -->
-                <div class="col-span-2 lg:col-span-4 h-[23rem] sm:h-[25rem] lg:h-[26rem] rounded-2xl border border-white/[0.12] bg-[#080D16] p-3.5 sm:p-4 flex flex-col justify-between shadow-xl overflow-hidden"
+                <!-- Permanent Slot 3: Main Singer (Josu) -->
+                <article class="col-span-2 sm:col-span-1 scroll-reveal motion-card-lift relative h-64 sm:h-72 md:h-80 lg:h-[25rem] rounded-2xl overflow-hidden border border-[#D4AF37]/30 bg-[#162030] shadow-xl" style="--reveal-delay: 140ms;">
+                    <img src="{{ asset('images/artist-singer-3.jpg') }}"
+                         alt="Male Singer Josu"
+                         class="w-full h-full object-cover object-[center_15%]" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#090E16]/95 via-[#090E16]/25 to-transparent"></div>
+                    <div class="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-5 sm:left-5 sm:right-5 text-[#F5F3EE] space-y-1 sm:space-y-1.5">
+                        <div class="text-[9.5px] sm:text-[10px] uppercase tracking-[0.16em] text-[#E2B96F] font-semibold">Male Singer</div>
+                        <div class="font-serif-display text-base sm:text-lg xl:text-xl font-medium leading-[1.3]">Josu</div>
+                    </div>
+                </article>
+
+                <!-- Slot 4: Animated Looping 8-Musician Stacked Spotlight (Matches Coverflow Reference) -->
+                <div class="col-span-2 sm:col-span-3 lg:col-span-1 h-[22rem] sm:h-[23rem] lg:h-[25rem] rounded-2xl border border-white/[0.12] bg-[#080D16] p-3 sm:p-3.5 flex flex-col justify-between shadow-xl overflow-hidden"
                      role="region" aria-roledescription="carousel" aria-label="Ensemble Musicians Spotlight">
-                    <div class="flex items-center justify-between gap-2 z-10">
-                        <div class="flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" aria-hidden="true"></span>
-                            <span class="text-[10px] uppercase tracking-[0.18em] font-bold text-[#E2B96F]">Live Musicians &bull; 5 Artists</span>
+                    <div class="flex items-center justify-between gap-1.5 z-10">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse flex-shrink-0" aria-hidden="true"></span>
+                            <span class="text-[9.5px] xl:text-[10px] uppercase tracking-[0.14em] font-bold text-[#E2B96F] truncate">8 Live Musicians</span>
                         </div>
-                        <div class="flex items-center gap-1.5">
-                            <span id="musician_counter_badge" class="font-mono text-[10px] text-[#9BA3B0] mr-1">1 / 5</span>
+                        <div class="flex items-center gap-1 flex-shrink-0">
+                            <span id="musician_counter_badge" class="font-mono text-[10px] text-[#9BA3B0] mr-0.5">1 / 8</span>
                             <button type="button" id="musician_prev_btn" aria-label="Previous musician"
-                                class="w-7 h-7 rounded-lg border border-white/[0.15] bg-[#141D2D] hover:border-[#D4AF37] text-[#B8C0CC] hover:text-[#E2B96F] flex items-center justify-center text-xs transition">
+                                class="w-6 h-6 xl:w-7 xl:h-7 rounded-lg border border-white/[0.15] bg-[#141D2D] hover:border-[#D4AF37] text-[#B8C0CC] hover:text-[#E2B96F] flex items-center justify-center text-xs transition">
                                 &larr;
                             </button>
                             <button type="button" id="musician_next_btn" aria-label="Next musician"
-                                class="w-7 h-7 rounded-lg border border-white/[0.15] bg-[#141D2D] hover:border-[#D4AF37] text-[#B8C0CC] hover:text-[#E2B96F] flex items-center justify-center text-xs transition">
+                                class="w-6 h-6 xl:w-7 xl:h-7 rounded-lg border border-white/[0.15] bg-[#141D2D] hover:border-[#D4AF37] text-[#B8C0CC] hover:text-[#E2B96F] flex items-center justify-center text-xs transition">
                                 &rarr;
                             </button>
                         </div>
@@ -173,15 +185,18 @@
                             ['img' => 'images/artist-musician-guitar.jpg', 'name' => 'Hexon', 'role' => 'Lead Electric Guitar', 'pos' => 'object-[center_18%]'],
                             ['img' => 'images/artist-musician-keyboard.jpg', 'name' => 'Jobin', 'role' => 'Keyboards & Synths', 'pos' => 'object-[center_20%]'],
                             ['img' => 'images/artist-musician-dholak.jpg', 'name' => 'Rajat Behera', 'role' => 'Dholak & Percussion', 'pos' => 'object-[center_20%]'],
-                            ['img' => 'images/artist-musician-flute.jpg', 'name' => 'Sanvin Jenil', 'role' => 'Bansuri Flute', 'pos' => 'object-[center_20%]'],
+                            ['img' => 'images/artist-musician-flute.jpg', 'name' => 'Sanwin Jenil', 'role' => 'Bansuri Flute', 'pos' => 'object-[center_20%]'],
                             ['img' => 'images/artist-musician-sitar.jpg', 'name' => 'Yani', 'role' => 'Classical Sitar', 'pos' => 'object-[center_22%]'],
+                            ['img' => 'images/artist-musician-rhythmpad.jpg', 'name' => 'Nikhil', 'role' => 'Rhythm Pad', 'pos' => 'object-[center_20%]'],
+                            ['img' => 'images/artist-musician-bass.jpg', 'name' => 'Roshan', 'role' => 'Bass Guitar', 'pos' => 'object-[center_20%]'],
+                            ['img' => 'images/artist-musician-tabla.jpg', 'name' => 'Denil', 'role' => 'Tabla', 'pos' => 'object-[center_25%]'],
                         ];
                     @endphp
 
                     <div id="musicians_coverflow_stage" class="relative flex-1 min-h-0 my-1.5 overflow-hidden">
                         @foreach ($ensembleMusicians as $mIdx => $musician)
                             <article role="group" aria-roledescription="slide"
-                                aria-label="{{ $mIdx + 1 }} of 5: {{ $musician['name'] }} — {{ $musician['role'] }}"
+                                aria-label="{{ $mIdx + 1 }} of 8: {{ $musician['name'] }} — {{ $musician['role'] }}"
                                 data-musician-card="{{ $mIdx }}"
                                 onclick="musicianGoTo({{ $mIdx }})"
                                 class="musician-coverflow-card cursor-pointer rounded-xl overflow-hidden border bg-[#162030] shadow-2xl">
@@ -189,9 +204,9 @@
                                      alt="{{ $musician['name'] }} — {{ $musician['role'] }}"
                                      class="w-full h-full object-cover {{ $musician['pos'] }}" />
                                 <div class="absolute inset-0 bg-gradient-to-t from-[#070B12]/95 via-[#070B12]/25 to-transparent"></div>
-                                <div class="absolute bottom-2.5 left-3 right-3 text-[#F5F3EE] space-y-0.5">
-                                    <div class="text-[9px] uppercase tracking-[0.14em] text-[#E2B96F] font-semibold">{{ $musician['role'] }}</div>
-                                    <div class="font-serif-display text-sm sm:text-base font-medium leading-tight">{{ $musician['name'] }}</div>
+                                <div class="absolute bottom-2.5 left-2.5 right-2.5 text-[#F5F3EE] space-y-0.5">
+                                    <div class="text-[8.5px] sm:text-[9px] uppercase tracking-[0.12em] text-[#E2B96F] font-semibold leading-tight">{{ $musician['role'] }}</div>
+                                    <div class="font-serif-display text-xs sm:text-sm xl:text-base font-medium leading-tight">{{ $musician['name'] }}</div>
                                 </div>
                             </article>
                         @endforeach
@@ -199,13 +214,13 @@
 
                     <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-white/[0.08] z-10">
                         <span id="musician_active_label" class="text-[11px] font-medium text-[#F5F3EE] truncate">Hexon &mdash; Lead Electric Guitar</span>
-                        <div class="flex items-center gap-1.5 flex-shrink-0" role="tablist" aria-label="Select ensemble musician">
+                        <div class="flex items-center gap-1 flex-shrink-0" role="tablist" aria-label="Select ensemble musician">
                             @foreach ($ensembleMusicians as $mIdx => $musician)
                                 <button type="button"
                                     data-musician-dot="{{ $mIdx }}"
                                     onclick="musicianGoTo({{ $mIdx }})"
                                     aria-label="Show {{ $musician['name'] }} ({{ $musician['role'] }})"
-                                    class="h-1.5 rounded-full transition-all duration-300 {{ $mIdx === 0 ? 'w-5 bg-[#D4AF37]' : 'w-1.5 bg-white/25 hover:bg-white/50' }}"></button>
+                                    class="h-1.5 rounded-full transition-all duration-300 {{ $mIdx === 0 ? 'w-4 bg-[#D4AF37]' : 'w-1.5 bg-white/25 hover:bg-white/50' }}"></button>
                             @endforeach
                         </div>
                     </div>
@@ -216,7 +231,7 @@
             <div class="rounded-xl bg-[#162030] border border-white/[0.08] p-4 sm:p-5 grid sm:grid-cols-3 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08] text-xs">
                 <div class="sm:pr-4 space-y-1">
                     <div class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#E2B96F]">Live Ensemble</div>
-                    <div class="font-medium text-[#F5F3EE]">2 Main Singers &amp; 5 Live Musicians</div>
+                    <div class="font-medium text-[#F5F3EE]">3 Main Singers &amp; 8 Live Musicians</div>
                 </div>
                 <div class="pt-3 sm:pt-0 sm:px-4 space-y-1">
                     <div class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#E2B96F]">Collection</div>
@@ -412,9 +427,8 @@
         position: absolute;
         left: 50%;
         top: 50%;
-        width: 52%;
-        max-width: 195px;
-        height: 88%;
+        width: clamp(128px, 56%, 195px);
+        height: 86%;
         max-height: 292px;
         transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease, border-color 0.45s ease;
         will-change: transform, opacity;
@@ -2458,7 +2472,7 @@
         layoutOrbit();
         startAutoOrbit();
 
-        // 5-Musician Looping Stacked Coverflow Showcase
+        // 8-Musician Looping Stacked Coverflow Showcase
         const mCards = Array.from(document.querySelectorAll('#musicians_coverflow_stage [data-musician-card]'));
         const mDots = Array.from(document.querySelectorAll('[data-musician-dot]'));
         const mLabel = document.getElementById('musician_active_label');
@@ -2472,8 +2486,11 @@
                 'Hexon — Lead Electric Guitar',
                 'Jobin — Keyboards & Synths',
                 'Rajat Behera — Dholak & Percussion',
-                'Sanvin Jenil — Bansuri Flute',
+                'Sanwin Jenil — Bansuri Flute',
                 'Yani — Classical Sitar',
+                'Nikhil — Rhythm Pad',
+                'Roshan — Bass Guitar',
+                'Denil — Tabla',
             ];
             const mTotal = mCards.length;
             let mActive = 0;

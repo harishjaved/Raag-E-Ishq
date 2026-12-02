@@ -147,11 +147,16 @@ class JoygiversLandingTest extends TestCase
         $response->assertDontSee('Watch &rarr;', false);
         $response->assertSee('Kuldeep Sagar');
         $response->assertSee('Namratha Othayoth');
+        $response->assertSee('Josu');
         $response->assertSee('Hexon');
         $response->assertSee('Jobin');
         $response->assertSee('Rajat Behera');
-        $response->assertSee('Sanvin Jenil');
+        $response->assertSee('Sanwin Jenil');
+        $response->assertDontSee('Sanvin Jenil');
         $response->assertSee('Yani');
+        $response->assertSee('Nikhil');
+        $response->assertSee('Roshan');
+        $response->assertSee('Denil');
         $response->assertDontSee('Main Singer 01');
         $response->assertDontSee('Main Singer 02');
         $response->assertDontSee('Musician 01');
@@ -164,9 +169,9 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('Reserve Your Seats');
         $response->assertSee('Support the Cause');
         $response->assertDontSee('Music, purpose and community');
-        $response->assertSee('2 Main Singers &amp; 5 Live Musicians', false);
+        $response->assertSee('3 Main Singers &amp; 8 Live Musicians', false);
 
-        // 4. Aesthetic Band Triptych & 2+5 Ensemble (Evening Schedule & 4-pillar cards removed)
+        // 4. Aesthetic Band Triptych & 3+8 Ensemble (Evening Schedule & 4-pillar cards removed)
         $response->assertSee('A Musical Journey Through Timeless Hindi Melodies');
         $response->assertSee('>Collection<', false);
         $response->assertDontSee('>Repertoire<', false);
