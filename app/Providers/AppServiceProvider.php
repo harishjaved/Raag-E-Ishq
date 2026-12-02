@@ -24,13 +24,15 @@ class AppServiceProvider extends ServiceProvider
         }
 
         // Auto-initialize and upgrade managed PostgreSQL schema on cold serverless requests
-        if (config('database.default') === 'pgsql' && !app()->runningInConsole() && !file_exists('/tmp/.pg_schema_v5_seats_ready')) {
+        if (config('database.default') === 'pgsql' && !app()->runningInConsole() && !file_exists('/tmp/.pg_schema_v6_rowa_ready')) {
             try {
                 $missingFourTiers = Schema::hasTable('ticket_categories')
                     && !TicketCategory::where('name', 'Platinum')->exists();
                 $missingSeatSchema = !Schema::hasTable('hall_seats')
                     || !Schema::hasColumn('tickets', 'seat_code')
                     || !Schema::hasColumn('booking_items', 'seat_codes');
+                $staleRowASymmetry = Schema::hasTable('hall_seats')
+                    && \App\Models\HallSeat::where('seat_code', 'A7')->where('side', 'RIGHT')->exists();
 
                 if (
                     !Schema::hasTable('events')
@@ -39,6 +41,7 @@ class AppServiceProvider extends ServiceProvider
                     || !Schema::hasColumn('bookings', 'utr_reference')
                     || $missingFourTiers
                     || $missingSeatSchema
+                    || $staleRowASymmetry
                 ) {
                     \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
                 }
@@ -57,7 +60,7 @@ class AppServiceProvider extends ServiceProvider
                 }
 
                 if (is_dir('/tmp')) {
-                    @file_put_contents('/tmp/.pg_schema_v5_seats_ready', '1');
+                    @file_put_contents('/tmp/.pg_schema_v6_rowa_ready', '1');
                 }
             } catch (\Throwable $e) {
                 \Illuminate\Support\Facades\Log::error('PostgreSQL auto-bootstrap failed: ' . $e->getMessage());

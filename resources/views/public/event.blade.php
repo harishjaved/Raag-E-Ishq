@@ -491,38 +491,59 @@
         transform: translateY(-2px);
     }
     .seat-tier-platinum.seat-btn-available {
-        background-color: #1D2C44;
-        border-color: rgba(226, 232, 240, 0.65);
-        color: #F8FAFC;
+        background-color: #162B4D;
+        border-color: rgba(96, 165, 250, 0.72);
+        color: #DBEAFE;
     }
     .seat-tier-platinum.seat-btn-sofa.seat-btn-available {
-        background: linear-gradient(180deg, #3C2D12 0%, #261C0A 100%);
-        border-color: rgba(226, 185, 111, 0.85);
-        color: #FDE68A;
+        background: linear-gradient(180deg, #1D3E72 0%, #112445 100%);
+        border-color: rgba(147, 197, 253, 0.85);
+        color: #EFF6FF;
+        box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.35), 0 3px 10px rgba(59, 130, 246, 0.22);
     }
     .seat-tier-gold.seat-btn-available {
         background-color: #292110;
-        border-color: rgba(212, 175, 55, 0.6);
+        border-color: rgba(212, 175, 55, 0.68);
         color: #EBD383;
     }
     .seat-tier-silver.seat-btn-available {
-        background-color: #122822;
-        border-color: rgba(78, 154, 132, 0.6);
+        background-color: #102921;
+        border-color: rgba(52, 211, 153, 0.62);
         color: #6EE7B7;
     }
     .seat-tier-bronze.seat-btn-available {
         background-color: #2B1A12;
-        border-color: rgba(184, 115, 68, 0.6);
+        border-color: rgba(184, 115, 68, 0.68);
         color: #FDBA74;
     }
     .seat-btn.is-selected {
-        background: linear-gradient(135deg, #F5E09D 0%, #D4AF37 65%, #B88F2A 100%) !important;
-        border-color: #FFF7D6 !important;
-        color: #090E16 !important;
         font-weight: 800;
         transform: translateY(-2px) scale(1.06);
-        box-shadow: 0 0 12px rgba(212, 175, 55, 0.55);
         z-index: 2;
+    }
+    .seat-tier-platinum.is-selected {
+        background: linear-gradient(135deg, #60A5FA 0%, #2563EB 60%, #1D4ED8 100%) !important;
+        border-color: #DBEAFE !important;
+        color: #FFFFFF !important;
+        box-shadow: 0 0 13px rgba(59, 130, 246, 0.65);
+    }
+    .seat-tier-gold.is-selected {
+        background: linear-gradient(135deg, #FDE68A 0%, #D4AF37 60%, #B48218 100%) !important;
+        border-color: #FFF7D6 !important;
+        color: #090E16 !important;
+        box-shadow: 0 0 13px rgba(212, 175, 55, 0.6);
+    }
+    .seat-tier-silver.is-selected {
+        background: linear-gradient(135deg, #34D399 0%, #10B981 60%, #059669 100%) !important;
+        border-color: #D1FAE5 !important;
+        color: #042F2E !important;
+        box-shadow: 0 0 13px rgba(16, 185, 129, 0.6);
+    }
+    .seat-tier-bronze.is-selected {
+        background: linear-gradient(135deg, #D98245 0%, #B45324 60%, #8C3B14 100%) !important;
+        border-color: #FED7AA !important;
+        color: #FFFFFF !important;
+        box-shadow: 0 0 13px rgba(196, 125, 78, 0.6);
     }
     .seat-btn-reserved {
         background-color: #1F1218;
@@ -580,19 +601,38 @@
             @foreach ($categories as $cat)
                 @php
                     $lower = strtolower($cat->name);
-                    $isPlatinum = str_contains($lower, 'platinum');
-                    $isGold = str_contains($lower, 'gold');
-                    $isSilver = str_contains($lower, 'silver');
+                    $tierKey = str_contains($lower, 'platinum')
+                        ? 'platinum'
+                        : (str_contains($lower, 'gold') ? 'gold' : (str_contains($lower, 'silver') ? 'silver' : 'bronze'));
+                    $badgeCls = match ($tierKey) {
+                        'platinum' => 'bg-[#2563EB] text-white border border-[#60A5FA]/60',
+                        'gold' => 'bg-[#D4AF37] text-[#0D141F]',
+                        'silver' => 'bg-[#10B981] text-[#042F2E] border border-[#6EE7B7]/60',
+                        default => 'bg-[#B45324] text-white border border-[#FDBA74]/45',
+                    };
+                    $cardPickBtnCls = match ($tierKey) {
+                        'platinum' => 'bg-[#162B4D] hover:bg-[#2563EB] text-[#DBEAFE] hover:text-white border border-[#60A5FA]/55',
+                        'gold' => 'bg-[#292110] hover:bg-[#D4AF37] text-[#EBD383] hover:text-[#0D141F] border border-[#D4AF37]/60',
+                        'silver' => 'bg-[#102921] hover:bg-[#10B981] text-[#6EE7B7] hover:text-[#042F2E] border border-[#34D399]/55',
+                        default => 'bg-[#2B1A12] hover:bg-[#B45324] text-[#FDBA74] hover:text-white border border-[#C47D4E]/60',
+                    };
+                    $cardHoverBorderCls = match ($tierKey) {
+                        'platinum' => 'hover:border-[#60A5FA]/80',
+                        'gold' => 'hover:border-[#D4AF37]/80',
+                        'silver' => 'hover:border-[#34D399]/80',
+                        default => 'hover:border-[#C47D4E]/80',
+                    };
                 @endphp
                 <div data-tier-card="{{ $cat->id }}"
+                     data-tier-key="{{ $tierKey }}"
                      onclick="{{ !$cat->is_sold_out ? 'selectCategory(' . $cat->id . ')' : '' }}"
-                     class="scroll-reveal motion-card-lift relative rounded-xl border border-white/[0.1] bg-[#162030] p-5 flex flex-col justify-between transition {{ !$cat->is_sold_out ? 'cursor-pointer hover:border-[#D4AF37]/60' : 'opacity-60 cursor-not-allowed' }}">
+                     class="scroll-reveal motion-card-lift relative rounded-xl border border-white/[0.1] bg-[#162030] p-5 flex flex-col justify-between transition {{ !$cat->is_sold_out ? 'cursor-pointer ' . $cardHoverBorderCls : 'opacity-60 cursor-not-allowed' }}">
                     <div class="space-y-2.5 text-center">
                         <div class="flex items-center justify-center gap-2">
-                            <span class="inline-block px-3 py-0.5 rounded text-[10px] font-bold tracking-widest uppercase {{ $isPlatinum ? 'bg-[#E2E8F0] text-[#0D141F]' : ($isGold ? 'bg-[#D4AF37] text-[#0D141F]' : ($isSilver ? 'bg-[#1E473D] text-[#6EE7B7] border border-[#4E9A84]/50' : 'bg-[#3F2516] text-[#FDBA74] border border-[#B87344]/55')) }}">
+                            <span class="inline-block px-3 py-0.5 rounded text-[10px] font-bold tracking-widest uppercase {{ $badgeCls }}">
                                 {{ $cat->name }}
                             </span>
-                            <span id="card_selected_badge_{{ $cat->id }}" class="hidden px-2 py-0.5 rounded-full bg-[#D4AF37] text-[#0D141F] text-[10px] font-bold"></span>
+                            <span id="card_selected_badge_{{ $cat->id }}" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold {{ $badgeCls }}"></span>
                         </div>
 
                         <div class="font-serif-display text-3xl font-medium text-[#F5F3EE] leading-[1.3]">
@@ -617,9 +657,10 @@
                     </div>
 
                     <button type="button"
+                        data-tier-card-btn="{{ $cat->id }}"
                         onclick="event.stopPropagation(); selectCategory({{ $cat->id }})"
                         {{ $cat->is_sold_out ? 'disabled' : '' }}
-                        class="mt-4 w-full py-2 px-3 rounded-lg text-xs font-semibold transition {{ $cat->is_sold_out ? 'bg-white/5 text-[#727C8C]' : ($isPlatinum ? 'btn-ivory-primary' : 'bg-[#1D283B] hover:bg-[#D4AF37] hover:text-[#0D141F] text-[#F5F3EE] border border-white/[0.12]') }}">
+                        class="mt-4 w-full py-2 px-3 rounded-lg text-xs font-semibold transition {{ $cat->is_sold_out ? 'bg-white/5 text-[#727C8C]' : $cardPickBtnCls }}">
                         {{ $cat->is_sold_out ? 'Sold Out' : 'Pick ' . $cat->name . ' Seats' }}
                     </button>
                 </div>
@@ -633,45 +674,61 @@
                 <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter seats by category">
                     <button type="button"
                         data-tier-filter="ALL"
+                        data-tier-key="all"
                         onclick="filterSeatMap('ALL')"
-                        class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#D4AF37] text-[#0D141F] border-[#D4AF37]">
+                        class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#F5F3EE] text-[#0D141F] border-white">
                         All Sections
                     </button>
                     @foreach ($categories as $cat)
+                        @php
+                            $fLower = strtolower($cat->name);
+                            $fKey = str_contains($fLower, 'platinum')
+                                ? 'platinum'
+                                : (str_contains($fLower, 'gold') ? 'gold' : (str_contains($fLower, 'silver') ? 'silver' : 'bronze'));
+                        @endphp
                         <button type="button"
                             data-tier-filter="{{ $cat->id }}"
+                            data-tier-key="{{ $fKey }}"
                             onclick="filterSeatMap({{ $cat->id }})"
-                            class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#162030] text-[#F5F3EE] border-white/[0.12] hover:border-[#D4AF37]/50">
+                            class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#162030] text-[#F5F3EE] border-white/[0.12] hover:border-white/35">
                             {{ $cat->name }} ({{ $cat->formatted_price }})
                         </button>
                     @endforeach
                 </div>
 
                 <!-- Legend -->
-                <div class="flex flex-wrap items-center gap-4 text-[11px] text-[#B8C0CC]">
+                <div class="flex flex-wrap items-center gap-3.5 text-[11px] text-[#B8C0CC]">
                     <span class="inline-flex items-center gap-1.5">
-                        <span class="w-4 h-4 rounded-t-md rounded-b-sm border border-[#D4AF37]/65 bg-[#292110]"></span>
-                        <span>Available</span>
+                        <span class="w-3.5 h-3.5 rounded-t-md rounded-b-sm bg-[#2563EB] border border-[#93C5FD]"></span>
+                        <span>Platinum (Blue)</span>
                     </span>
                     <span class="inline-flex items-center gap-1.5">
-                        <span class="w-4 h-4 rounded-t-md rounded-b-sm bg-[#D4AF37] border border-[#FFF7D6]"></span>
-                        <span class="text-[#F5F3EE] font-semibold">Selected</span>
+                        <span class="w-3.5 h-3.5 rounded-t-md rounded-b-sm bg-[#D4AF37] border border-[#FFF7D6]"></span>
+                        <span>Gold</span>
                     </span>
                     <span class="inline-flex items-center gap-1.5">
-                        <span class="w-4 h-4 rounded-t-md rounded-b-sm seat-btn-reserved border"></span>
-                        <span>Reserved (VIP / Locked)</span>
+                        <span class="w-3.5 h-3.5 rounded-t-md rounded-b-sm bg-[#10B981] border border-[#A7F3D0]"></span>
+                        <span>Silver (Green)</span>
                     </span>
                     <span class="inline-flex items-center gap-1.5">
-                        <span class="w-4 h-4 rounded-t-md rounded-b-sm seat-btn-occupied border"></span>
-                        <span>Booked / On Hold</span>
+                        <span class="w-3.5 h-3.5 rounded-t-md rounded-b-sm bg-[#B45324] border border-[#FED7AA]"></span>
+                        <span>Bronze (Brown)</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-3.5 h-3.5 rounded-t-md rounded-b-sm seat-btn-reserved border"></span>
+                        <span>Reserved</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-3.5 h-3.5 rounded-t-md rounded-b-sm seat-btn-occupied border"></span>
+                        <span>Booked / Held</span>
                     </span>
                 </div>
             </div>
 
             <!-- Mobile Scroll Hint -->
             <div class="lg:hidden flex items-center justify-between text-[11px] text-[#E2B96F] bg-[#162030] border border-[#D4AF37]/25 rounded-lg px-3 py-1.5">
-                <span>&larr; Swipe sideways to view all 24 seats in each row</span>
-                <span class="font-mono text-[10px]">Left 1–12 | Right 13–24</span>
+                <span>&larr; Swipe sideways to view all seats in each row</span>
+                <span class="font-mono text-[10px]">Row A: 7+7 | B&ndash;S: 12+12</span>
             </div>
 
             <!-- Auditorium Theatre Map Scroll Container -->
@@ -896,8 +953,21 @@
 
                     <div id="tier_selector_grid" class="space-y-3">
                         @foreach ($categories as $cat)
+                            @php
+                                $rLower = strtolower($cat->name);
+                                $rKey = str_contains($rLower, 'platinum')
+                                    ? 'platinum'
+                                    : (str_contains($rLower, 'gold') ? 'gold' : (str_contains($rLower, 'silver') ? 'silver' : 'bronze'));
+                                $rBtnCls = match ($rKey) {
+                                    'platinum' => 'bg-[#162B4D] hover:bg-[#2563EB] text-[#DBEAFE] hover:text-white border-[#60A5FA]/50',
+                                    'gold' => 'bg-[#292110] hover:bg-[#D4AF37] text-[#EBD383] hover:text-[#0D141F] border-[#D4AF37]/50',
+                                    'silver' => 'bg-[#102921] hover:bg-[#10B981] text-[#6EE7B7] hover:text-[#042F2E] border-[#34D399]/50',
+                                    default => 'bg-[#2B1A12] hover:bg-[#B45324] text-[#FDBA74] hover:text-white border-[#C47D4E]/50',
+                                };
+                            @endphp
                             <div id="tier_picker_card_{{ $cat->id }}"
                                  data-tier-picker="{{ $cat->id }}"
+                                 data-tier-key="{{ $rKey }}"
                                  data-tier-name="{{ $cat->name }}"
                                  data-tier-price="{{ $cat->price_paise }}"
                                  class="rounded-xl bg-[#162030] border border-white/[0.1] px-5 py-4 sm:px-6 space-y-3 transition {{ $cat->is_sold_out ? 'opacity-55' : '' }}">
@@ -919,7 +989,7 @@
                                         @else
                                             <button type="button"
                                                 onclick="selectCategory({{ $cat->id }})"
-                                                class="px-3.5 py-2 rounded-lg bg-[#1C283B] hover:bg-[#D4AF37] hover:text-[#0D141F] border border-white/[0.16] text-xs font-semibold text-[#E2B96F] transition whitespace-nowrap">
+                                                class="px-3.5 py-2 rounded-lg border text-xs font-semibold transition whitespace-nowrap {{ $rBtnCls }}">
                                                 Choose Seats &uarr;
                                             </button>
                                         @endif
@@ -1457,8 +1527,59 @@
 </section>
 
 <script>
-    const selectedSeats = new Map(); // seatCode -> { code, label, catId, catName, pricePaise }
+    const selectedSeats = new Map(); // seatCode -> { code, label, catId, catName, pricePaise, tierKey }
     let activeTierFilter = 'ALL';
+
+    const TIER_STYLES = {
+        all: {
+            filterActive: 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#F5F3EE] text-[#0D141F] border-white shadow-sm',
+            filterIdle: 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#162030] text-[#F5F3EE] border-white/[0.12] hover:border-white/35',
+        },
+        platinum: {
+            filterActive: 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#2563EB] text-white border-[#93C5FD] shadow-sm shadow-blue-500/30',
+            filterIdle: 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#162B4D]/80 text-[#DBEAFE] border-[#60A5FA]/40 hover:bg-[#1D3E72] hover:border-[#60A5FA]',
+            cardBtnActive: 'mt-4 w-full py-2 px-3 rounded-lg text-xs font-semibold transition bg-[#2563EB] text-white border border-[#93C5FD] shadow-md shadow-blue-500/25',
+            cardBtnIdle: 'mt-4 w-full py-2 px-3 rounded-lg text-xs font-semibold transition bg-[#162B4D] hover:bg-[#2563EB] text-[#DBEAFE] hover:text-white border border-[#60A5FA]/55',
+            chip: 'bg-[#162B4D] border-[#60A5FA]/70 text-[#DBEAFE]',
+            ringBorder: 'border-[#60A5FA]',
+            ringColor: 'ring-[#3B82F6]',
+        },
+        gold: {
+            filterActive: 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#D4AF37] text-[#0D141F] border-[#FFF3C4] shadow-sm shadow-amber-500/30',
+            filterIdle: 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#292110]/85 text-[#EBD383] border-[#D4AF37]/40 hover:bg-[#3A2E14] hover:border-[#D4AF37]',
+            cardBtnActive: 'mt-4 w-full py-2 px-3 rounded-lg text-xs font-semibold transition bg-[#D4AF37] text-[#0D141F] border border-[#FFF3C4] shadow-md shadow-amber-500/25',
+            cardBtnIdle: 'mt-4 w-full py-2 px-3 rounded-lg text-xs font-semibold transition bg-[#292110] hover:bg-[#D4AF37] text-[#EBD383] hover:text-[#0D141F] border border-[#D4AF37]/60',
+            chip: 'bg-[#292110] border-[#D4AF37]/70 text-[#EBD383]',
+            ringBorder: 'border-[#D4AF37]',
+            ringColor: 'ring-[#D4AF37]',
+        },
+        silver: {
+            filterActive: 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#10B981] text-[#042F2E] border-[#A7F3D0] shadow-sm shadow-emerald-500/30',
+            filterIdle: 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#102921]/85 text-[#6EE7B7] border-[#34D399]/40 hover:bg-[#153A2E] hover:border-[#34D399]',
+            cardBtnActive: 'mt-4 w-full py-2 px-3 rounded-lg text-xs font-semibold transition bg-[#10B981] text-[#042F2E] border border-[#A7F3D0] shadow-md shadow-emerald-500/25',
+            cardBtnIdle: 'mt-4 w-full py-2 px-3 rounded-lg text-xs font-semibold transition bg-[#102921] hover:bg-[#10B981] text-[#6EE7B7] hover:text-[#042F2E] border border-[#34D399]/55',
+            chip: 'bg-[#102921] border-[#34D399]/70 text-[#6EE7B7]',
+            ringBorder: 'border-[#34D399]',
+            ringColor: 'ring-[#10B981]',
+        },
+        bronze: {
+            filterActive: 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#B45324] text-white border-[#FED7AA] shadow-sm shadow-orange-700/30',
+            filterIdle: 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#2B1A12]/85 text-[#FDBA74] border-[#C47D4E]/45 hover:bg-[#3F2519] hover:border-[#C47D4E]',
+            cardBtnActive: 'mt-4 w-full py-2 px-3 rounded-lg text-xs font-semibold transition bg-[#B45324] text-white border border-[#FED7AA] shadow-md shadow-orange-700/25',
+            cardBtnIdle: 'mt-4 w-full py-2 px-3 rounded-lg text-xs font-semibold transition bg-[#2B1A12] hover:bg-[#B45324] text-[#FDBA74] hover:text-white border border-[#C47D4E]/60',
+            chip: 'bg-[#2B1A12] border-[#C47D4E]/70 text-[#FDBA74]',
+            ringBorder: 'border-[#C47D4E]',
+            ringColor: 'ring-[#C47D4E]',
+        },
+    };
+
+    function resolveTierKey(name) {
+        const lower = String(name || '').toLowerCase();
+        if (lower.includes('platinum')) return 'platinum';
+        if (lower.includes('gold')) return 'gold';
+        if (lower.includes('silver')) return 'silver';
+        return 'bronze';
+    }
 
     function formatInrWhole(paise) {
         const rupees = paise / 100;
@@ -1488,10 +1609,21 @@
 
         document.querySelectorAll('[data-tier-filter]').forEach((btn) => {
             const val = btn.getAttribute('data-tier-filter');
+            const key = btn.getAttribute('data-tier-key') || 'all';
+            const styleSet = TIER_STYLES[key] || TIER_STYLES.all;
             const isActive = val === activeTierFilter;
-            btn.className = isActive
-                ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#D4AF37] text-[#0D141F] border-[#D4AF37]'
-                : 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#162030] text-[#F5F3EE] border-white/[0.12] hover:border-[#D4AF37]/50';
+            btn.className = isActive ? styleSet.filterActive : styleSet.filterIdle;
+        });
+
+        document.querySelectorAll('[data-tier-card-btn]').forEach((btn) => {
+            if (btn.disabled) return;
+            const cardCatId = btn.getAttribute('data-tier-card-btn');
+            const card = document.querySelector(`[data-tier-card="${cardCatId}"]`);
+            const key = card?.getAttribute('data-tier-key') || 'gold';
+            const styleSet = TIER_STYLES[key] || TIER_STYLES.gold;
+            btn.className = (activeTierFilter !== 'ALL' && cardCatId === activeTierFilter)
+                ? styleSet.cardBtnActive
+                : styleSet.cardBtnIdle;
         });
 
         document.querySelectorAll('[data-row-category]').forEach((row) => {
@@ -1517,11 +1649,13 @@
                 showCartFeedback('Maximum 20 seats allowed per combined reservation.');
                 return;
             }
+            const catName = btn.getAttribute('data-seat-cat-name') || 'Seat';
             selectedSeats.set(seatCode, {
                 code: seatCode,
                 label: btn.getAttribute('data-seat-label') || seatCode,
                 catId: parseInt(btn.getAttribute('data-seat-cat') || '0', 10),
-                catName: btn.getAttribute('data-seat-cat-name') || 'Seat',
+                catName,
+                tierKey: resolveTierKey(catName),
                 pricePaise: parseInt(btn.getAttribute('data-seat-price') || '0', 10),
             });
         }
@@ -1575,12 +1709,13 @@
                 byCat.set(seat.catId, []);
             }
             byCat.get(seat.catId).push(seat);
+            const chipTheme = (TIER_STYLES[seat.tierKey] || TIER_STYLES.gold).chip;
             mapChips.push(`
                 <button type="button" onclick="toggleSeatSelection('${escapeHtml(seat.code)}')"
-                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1C283B] border border-[#D4AF37]/50 text-[#F5F3EE] hover:border-[#FCA5A5] text-[11px] font-mono transition"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border ${chipTheme} hover:border-[#FCA5A5] text-[11px] font-mono transition"
                     title="Remove seat ${escapeHtml(seat.label)}">
                     <span>${escapeHtml(seat.label)}</span>
-                    <span class="text-[#E2B96F]">&times;</span>
+                    <span class="opacity-80">&times;</span>
                 </button>
             `);
         });
@@ -1602,6 +1737,8 @@
         document.querySelectorAll('[data-tier-picker]').forEach((card) => {
             const catId = parseInt(card.getAttribute('data-tier-picker'), 10);
             const name = card.getAttribute('data-tier-name') || 'Tier';
+            const tierKey = card.getAttribute('data-tier-key') || resolveTierKey(name);
+            const styleSet = TIER_STYLES[tierKey] || TIER_STYLES.gold;
             const pricePaise = parseInt(card.getAttribute('data-tier-price') || '0', 10);
             const catSeats = byCat.get(catId) || [];
             const qty = catSeats.length;
@@ -1620,7 +1757,7 @@
                 if (qty > 0) {
                     seatsBox.innerHTML = catSeats.map((s) => `
                         <button type="button" onclick="toggleSeatSelection('${escapeHtml(s.code)}')"
-                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1C283B] border border-[#D4AF37]/55 text-[#E2B96F] hover:text-[#FCA5A5] font-mono text-[11px] font-semibold transition">
+                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border ${styleSet.chip} hover:border-[#FCA5A5] font-mono text-[11px] font-semibold transition">
                             <span>${escapeHtml(s.label)}</span>
                             <span>&times;</span>
                         </button>
@@ -1632,13 +1769,18 @@
                 }
             }
 
-            card.classList.toggle('border-[#D4AF37]', qty > 0);
-            card.classList.toggle('ring-1', qty > 0);
-            card.classList.toggle('ring-[#D4AF37]', qty > 0);
+            ['border-[#60A5FA]', 'border-[#D4AF37]', 'border-[#34D399]', 'border-[#C47D4E]', 'ring-1', 'ring-2', 'ring-[#3B82F6]', 'ring-[#D4AF37]', 'ring-[#10B981]', 'ring-[#C47D4E]'].forEach((cls) => {
+                card.classList.remove(cls);
+            });
+            if (qty > 0) {
+                card.classList.add(styleSet.ringBorder, 'ring-1', styleSet.ringColor);
+            }
 
             document.querySelectorAll(`[data-tier-card="${catId}"]`).forEach((el) => {
-                el.classList.toggle('ring-2', qty > 0);
-                el.classList.toggle('ring-[#D4AF37]', qty > 0);
+                ['ring-2', 'ring-[#3B82F6]', 'ring-[#D4AF37]', 'ring-[#10B981]', 'ring-[#C47D4E]'].forEach((cls) => el.classList.remove(cls));
+                if (qty > 0 || activeTierFilter === String(catId)) {
+                    el.classList.add('ring-2', styleSet.ringColor);
+                }
             });
 
             if (qty > 0) {
@@ -1691,6 +1833,7 @@
     }
 
     function renderTierSelector() {
+        filterSeatMap(activeTierFilter);
         renderSeatSelection();
     }
 
@@ -2036,11 +2179,13 @@
             preselectedOldSeats.forEach((code) => {
                 const btn = document.querySelector(`[data-seat-code="${CSS.escape(String(code))}"]`);
                 if (btn && !btn.disabled) {
+                    const preCatName = btn.getAttribute('data-seat-cat-name') || 'Seat';
                     selectedSeats.set(String(code), {
                         code: String(code),
                         label: btn.getAttribute('data-seat-label') || String(code),
                         catId: parseInt(btn.getAttribute('data-seat-cat') || '0', 10),
-                        catName: btn.getAttribute('data-seat-cat-name') || 'Seat',
+                        catName: preCatName,
+                        tierKey: resolveTierKey(preCatName),
                         pricePaise: parseInt(btn.getAttribute('data-seat-price') || '0', 10),
                     });
                 }

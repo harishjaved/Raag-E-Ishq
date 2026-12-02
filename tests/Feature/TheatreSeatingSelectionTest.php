@@ -58,7 +58,15 @@ class TheatreSeatingSelectionTest extends TestCase
         $this->assertEquals(230, $seats->where('ticket_category_id', $this->bronze->id)->count());
         $this->assertEquals(230, $seats->where('ticket_category_id', $this->bronze->id)->where('is_reserved', false)->count());
 
-        // Public /event renders full-bleed hero image + Booking Time 9 AM to 9 PM + interactive theatre seat map
+        // Row A is symmetrical: 7 left (A1–A7) and 7 right (A8–A14)
+        $rowALeft = $seats->where('row_label', 'A')->where('side', 'LEFT')->pluck('seat_code')->values()->all();
+        $rowARight = $seats->where('row_label', 'A')->where('side', 'RIGHT')->pluck('seat_code')->values()->all();
+        $this->assertCount(7, $rowALeft);
+        $this->assertCount(7, $rowARight);
+        $this->assertContains('A7', $rowALeft);
+        $this->assertContains('A8', $rowARight);
+
+        // Public /event renders full-bleed hero image + Booking Time 9 AM to 9 PM + interactive theatre seat map + tier color themes
         $response = $this->get('/event');
         $response->assertOk();
         $response->assertSee('hero-stage-royal.jpg');
@@ -67,6 +75,10 @@ class TheatreSeatingSelectionTest extends TestCase
         $response->assertSee('data-seat-code="SOFA-5"', false);
         $response->assertSee('data-seat-code="SOFA-1"', false);
         $response->assertSee('LANDING &bull; CROSS AISLE', false);
+        $response->assertSee('.seat-tier-platinum.is-selected', false);
+        $response->assertSee('.seat-tier-gold.is-selected', false);
+        $response->assertSee('.seat-tier-silver.is-selected', false);
+        $response->assertSee('.seat-tier-bronze.is-selected', false);
     }
 
     public function test_guest_can_select_specific_seats_hold_lock_prevents_double_booking_and_releases_on_expiry(): void

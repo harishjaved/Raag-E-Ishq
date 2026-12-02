@@ -45,13 +45,13 @@ class HallLayoutService
     {
         $rows = [];
 
-        // Row A: Left 1..6 (6), Right 7..14 (8) -> 14 seats (Bronze)
+        // Row A: Left 1..7 (7), Right 8..14 (7) -> 14 seats (Bronze)
         $rows[] = [
             'row_label' => 'A',
             'category_name' => 'Bronze',
             'seat_type' => HallSeat::TYPE_REGULAR,
-            'left_range' => [1, 6],
-            'right_range' => [7, 14],
+            'left_range' => [1, 7],
+            'right_range' => [8, 14],
             'section_start' => true,
             'section_title' => 'Bronze Section • Rows A–J',
             'landing_after' => false,
