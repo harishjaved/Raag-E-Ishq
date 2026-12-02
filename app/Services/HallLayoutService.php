@@ -18,19 +18,19 @@ class HallLayoutService
      * - Front VIP Sofa: 5, 6, 7, 8, 9, 10 (6 seats)
      * - Row S (Platinum): 10..15 (6 seats)
      * - Row R (Gold): 10..15 (6 seats)
-     * - Row N (Silver): 10..15 (6 seats)
+     * - Row K (Silver): 10..15 (6 seats)
      */
     public const RESERVED_SEAT_CODES = [
         'SOFA-5', 'SOFA-6', 'SOFA-7', 'SOFA-8', 'SOFA-9', 'SOFA-10',
         'S10', 'S11', 'S12', 'S13', 'S14', 'S15',
         'R10', 'R11', 'R12', 'R13', 'R14', 'R15',
-        'N10', 'N11', 'N12', 'N13', 'N14', 'N15',
+        'K10', 'K11', 'K12', 'K13', 'K14', 'K15',
     ];
 
     public const CATEGORY_CAPACITIES = [
         'Platinum' => 26, // Sofa (8 bookable / 14 total) + Row S (18 bookable / 24 total)
         'Gold' => 90,     // Rows O–R (96 total, R10–R15 reserved)
-        'Silver' => 90,   // Rows K–N (96 total, N10–N15 reserved)
+        'Silver' => 90,   // Rows K–N (96 total, K10–K15 reserved)
         'Bronze' => 230,  // Rows A–J (14 + 216 = 230 total)
     ];
 

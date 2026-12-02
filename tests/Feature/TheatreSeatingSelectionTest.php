@@ -80,10 +80,16 @@ class TheatreSeatingSelectionTest extends TestCase
         $response->assertSee('.seat-tier-silver.is-selected', false);
         $response->assertSee('.seat-tier-bronze.is-selected', false);
 
-        // Top nav Reserve Seats links go directly to #tickets (seat map section), headings match booking flow, and Booking Time loop animation renders
+        // Top nav Reserve Seats links go directly to #tickets (seat map section), headings match booking flow, responsive map & Silver metallic palette render
         $response->assertSee('href="#tickets"', false);
         $response->assertSee('booking-time-loop', false);
         $response->assertSee('bookingTimeMarquee', false);
+        $response->assertSee('auditorium-map-stage', false);
+        $response->assertSee('setSeatMapWing', false);
+        $response->assertSee('<span>Silver</span>', false);
+        $response->assertDontSee('Silver (Green)');
+        $response->assertDontSee('id="teaser-video"', false);
+        $response->assertSee('Row K 10&ndash;15', false);
         $response->assertSeeInOrder([
             'id="tickets"',
             'Reserve Your Seats',
@@ -167,7 +173,7 @@ class TheatreSeatingSelectionTest extends TestCase
 
     public function test_reserved_seats_and_category_mismatch_tampering_are_strictly_blocked(): void
     {
-        foreach (['SOFA-5', 'SOFA-10', 'S10', 'S15', 'R10', 'R15', 'N10', 'N15'] as $idx => $reservedCode) {
+        foreach (['SOFA-5', 'SOFA-10', 'S10', 'S15', 'R10', 'R15', 'K10', 'K15'] as $idx => $reservedCode) {
             $categoryId = match (true) {
                 str_starts_with($reservedCode, 'SOFA'), str_starts_with($reservedCode, 'S') => $this->platinum->id,
                 str_starts_with($reservedCode, 'R') => $this->gold->id,
@@ -190,6 +196,23 @@ class TheatreSeatingSelectionTest extends TestCase
             ]);
             $resp->assertStatus(422);
         }
+
+        // Row N (formerly reserved, now opened) is bookable under Silver
+        $silverRowNResp = $this->postJson('/register', [
+            'full_name' => 'Silver Row N Guest',
+            'email' => 'rown@example.com',
+            'phone' => '9876541111',
+            'attending' => 'yes',
+            'privacy_consent' => 1,
+            'items' => [
+                [
+                    'ticket_category_id' => $this->silver->id,
+                    'quantity' => 2,
+                    'seat_codes' => ['N10', 'N15'],
+                ],
+            ],
+        ]);
+        $silverRowNResp->assertCreated();
 
         // Price-tier spoofing: try booking Platinum seat S1 under Bronze price
         $spoofResp = $this->postJson('/register', [

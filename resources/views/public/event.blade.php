@@ -285,74 +285,6 @@
 
 
 {{-- =======================================================================
-     SECTION 4: EVENING SCHEDULE & COOL CYAN SILHOUETTE STAGE BANNER
-     ======================================================================= --}}
-<section id="teaser-video" class="scroll-mt-16 bg-[#111927] text-[#F5F3EE] py-16 sm:py-20 lg:py-24">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 grid lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 items-stretch">
-        <!-- Left 5 cols: Structured Schedule Card With Hairline Separators -->
-        <div class="lg:col-span-5 rounded-2xl bg-[#162030] border border-white/[0.1] p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-xl">
-            <div class="space-y-4">
-                <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">Evening Schedule</div>
-                <h2 class="font-serif-display text-3xl sm:text-4xl font-medium text-[#F5F3EE] leading-[1.44] sm:leading-[1.42]">How the Night Runs</h2>
-                <p class="text-xs text-[#9BA3B0] leading-relaxed pt-1.5">Doors open 45 minutes prior for smooth QR pass check-in and zone seating.</p>
-            </div>
-
-            <div class="divide-y divide-white/[0.1] border-t border-white/[0.1]">
-                <div class="py-3.5 flex items-center justify-between gap-4">
-                    <div class="space-y-1.5">
-                        <div class="font-serif-display text-lg font-medium text-[#F5F3EE] leading-[1.35]">Gates Open</div>
-                        <p class="text-xs text-[#9BA3B0]">QR Pass check-in &amp; seating</p>
-                    </div>
-                    <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded bg-[#1C283B] border border-white/[0.12] text-[#E2B96F] whitespace-nowrap">6:15 PM</span>
-                </div>
-
-                <div class="py-3.5 flex items-center justify-between gap-4">
-                    <div class="space-y-1.5">
-                        <div class="font-serif-display text-lg font-medium text-[#F5F3EE] leading-[1.35]">Welcome Note</div>
-                        <p class="text-xs text-[#9BA3B0]">JoyGivers opening tribute</p>
-                    </div>
-                    <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded bg-[#1C283B] border border-white/[0.12] text-[#E2B96F] whitespace-nowrap">7:00 PM</span>
-                </div>
-
-                <div class="py-3.5 flex items-center justify-between gap-4">
-                    <div class="space-y-1.5">
-                        <div class="font-serif-display text-lg font-medium text-[#F5F3EE] leading-[1.35]">Concert Part I</div>
-                        <p class="text-xs text-[#9BA3B0]">Live band &amp; soulful classics</p>
-                    </div>
-                    <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#E2B96F] whitespace-nowrap">7:15 PM</span>
-                </div>
-
-                <div class="py-3.5 flex items-center justify-between gap-4">
-                    <div class="space-y-1.5">
-                        <div class="font-serif-display text-lg font-medium text-[#F5F3EE] leading-[1.35]">Intermission</div>
-                        <p class="text-xs text-[#9BA3B0]">Brief hall refreshments</p>
-                    </div>
-                    <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded bg-[#1C283B] border border-white/[0.12] text-[#E2B96F] whitespace-nowrap">8:30 PM</span>
-                </div>
-
-                <div class="pt-3.5 flex items-center justify-between gap-4">
-                    <div class="space-y-1.5">
-                        <div class="font-serif-display text-lg font-medium text-[#F5F3EE] leading-[1.35]">Grand Finale</div>
-                        <p class="text-xs text-[#9BA3B0]">Acoustic ensemble encore</p>
-                    </div>
-                    <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded bg-[#1C283B] border border-white/[0.12] text-[#E2B96F] whitespace-nowrap">8:45&ndash;10 PM</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Right 7 cols: Misty Blue/Cyan Bollywood Melodies Orchestra Stage Banner -->
-        <div class="lg:col-span-7">
-            <div class="aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[26rem] rounded-2xl overflow-hidden border border-white/[0.08] bg-[#162030] shadow-2xl">
-                <img src="{{ asset('images/schedule-bollywood-melodies.jpg') }}"
-                     alt="Indian male and female vocalists performing live Bollywood melodies with violin, bansuri flute, tabla, guitar, and keyboard under misty sapphire-blue stage lights"
-                     class="w-full h-full object-cover object-center" />
-            </div>
-        </div>
-    </div>
-</section>
-
-
-{{-- =======================================================================
      SECTION 5: EXPERIENCE THE MOOD OF THE NIGHT (Unified Header + 4-Card Orbit)
      ======================================================================= --}}
 <section id="gallery" class="scroll-mt-16 bg-[#0D141F] text-[#F5F3EE] py-16 sm:py-20 lg:py-24 border-t border-white/[0.06] overflow-hidden">
@@ -465,31 +397,105 @@
 @endphp
 
 <style>
+    .auditorium-map-stage {
+        container-type: inline-size;
+    }
+    .auditorium-map-inner {
+        width: 100%;
+        max-width: 1060px;
+        margin-inline: auto;
+    }
+    .auditorium-map-inner[data-wing-view="both"] {
+        min-width: 600px;
+    }
+    .auditorium-map-inner[data-wing-view="left"],
+    .auditorium-map-inner[data-wing-view="right"] {
+        min-width: 0;
+        width: 100%;
+    }
+    .seat-map-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(3px, 0.7cqw, 8px);
+    }
+    .seat-row-label {
+        width: clamp(22px, 3.8cqw, 44px);
+        flex-shrink: 0;
+        text-align: center;
+    }
+    .seat-wing {
+        flex: 1 1 0%;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: clamp(2px, 0.42cqw, 5px);
+    }
+    .seat-aisle {
+        width: clamp(12px, 3.1cqw, 36px);
+        align-self: stretch;
+        flex-shrink: 0;
+    }
     .seat-btn {
         position: relative;
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        flex-shrink: 0;
         font-family: 'JetBrains Mono', monospace;
         font-weight: 600;
         transition: transform 0.14s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
         user-select: none;
     }
     .seat-btn-regular {
-        width: 30px;
-        height: 28px;
-        border-radius: 7px 7px 4px 4px;
-        font-size: 10px;
+        width: clamp(19px, 3.05cqw, 31px);
+        height: clamp(22px, 3.0cqw, 29px);
+        border-radius: clamp(4px, 0.65cqw, 7px) clamp(4px, 0.65cqw, 7px) 4px 4px;
+        font-size: clamp(8.5px, 0.95cqw, 10.5px);
         border-width: 1px;
         box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.28);
     }
     .seat-btn-sofa {
-        width: 44px;
-        height: 36px;
-        border-radius: 11px 11px 6px 6px;
-        font-size: 10.5px;
+        width: clamp(26px, 4.4cqw, 46px);
+        height: clamp(28px, 3.6cqw, 37px);
+        border-radius: clamp(7px, 1cqw, 11px) clamp(7px, 1cqw, 11px) 5px 5px;
+        font-size: clamp(9px, 1cqw, 11px);
         border-width: 1.5px;
         box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.35), 0 3px 10px rgba(212, 175, 55, 0.14);
+    }
+    @media (max-width: 767px) {
+        .auditorium-map-inner[data-wing-view="left"] .seat-wing-right,
+        .auditorium-map-inner[data-wing-view="right"] .seat-wing-left,
+        .auditorium-map-inner[data-wing-view="left"] .seat-aisle,
+        .auditorium-map-inner[data-wing-view="right"] .seat-aisle,
+        .auditorium-map-inner[data-wing-view="left"] .seat-exit-right,
+        .auditorium-map-inner[data-wing-view="right"] .seat-exit-left {
+            display: none;
+        }
+        .auditorium-map-inner[data-wing-view="left"] .seat-wing-left,
+        .auditorium-map-inner[data-wing-view="right"] .seat-wing-right {
+            gap: 3px;
+        }
+        .auditorium-map-inner[data-wing-view="left"] .seat-btn-regular,
+        .auditorium-map-inner[data-wing-view="right"] .seat-btn-regular {
+            width: calc((100% - 11 * 3px) / 12);
+            max-width: 34px;
+            height: clamp(24px, 7.5vw, 31px);
+            font-size: clamp(8.5px, 2.5vw, 10.5px);
+        }
+        .auditorium-map-inner[data-wing-view="left"] .seat-btn-sofa,
+        .auditorium-map-inner[data-wing-view="right"] .seat-btn-sofa {
+            width: calc((100% - 6 * 4px) / 7);
+            max-width: 48px;
+            height: clamp(28px, 8.5vw, 36px);
+            font-size: clamp(9px, 2.7vw, 11px);
+        }
+    }
+    @media (min-width: 768px) {
+        .auditorium-map-inner[data-wing-view="both"] {
+            min-width: 0 !important;
+            width: 100%;
+        }
     }
     .seat-btn-available:hover:not(:disabled) {
         transform: translateY(-2px);
@@ -511,9 +517,9 @@
         color: #EBD383;
     }
     .seat-tier-silver.seat-btn-available {
-        background-color: #102921;
-        border-color: rgba(52, 211, 153, 0.62);
-        color: #6EE7B7;
+        background: linear-gradient(180deg, #374151 0%, #1F2937 100%);
+        border-color: rgba(203, 213, 225, 0.72);
+        color: #F1F5F9;
     }
     .seat-tier-bronze.seat-btn-available {
         background-color: #2B1A12;
@@ -538,10 +544,10 @@
         box-shadow: 0 0 13px rgba(212, 175, 55, 0.6);
     }
     .seat-tier-silver.is-selected {
-        background: linear-gradient(135deg, #34D399 0%, #10B981 60%, #059669 100%) !important;
-        border-color: #D1FAE5 !important;
-        color: #042F2E !important;
-        box-shadow: 0 0 13px rgba(16, 185, 129, 0.6);
+        background: linear-gradient(135deg, #F8FAFC 0%, #CBD5E1 55%, #94A3B8 100%) !important;
+        border-color: #FFFFFF !important;
+        color: #0F172A !important;
+        box-shadow: 0 0 13px rgba(226, 232, 240, 0.65);
     }
     .seat-tier-bronze.is-selected {
         background: linear-gradient(135deg, #D98245 0%, #B45324 60%, #8C3B14 100%) !important;
@@ -651,7 +657,7 @@
 </style>
 
 <section id="tickets" class="scroll-mt-16 bg-[#111927] text-[#F5F3EE] py-16 sm:py-20 lg:py-24 border-t border-white/[0.06]">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 space-y-8 sm:space-y-10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-8 md:px-10 lg:px-12 xl:px-16 space-y-8 sm:space-y-10">
         <!-- Section Header -->
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div class="space-y-3 max-w-2xl">
@@ -689,19 +695,19 @@
                     $badgeCls = match ($tierKey) {
                         'platinum' => 'bg-[#2563EB] text-white border border-[#60A5FA]/60',
                         'gold' => 'bg-[#D4AF37] text-[#0D141F]',
-                        'silver' => 'bg-[#10B981] text-[#042F2E] border border-[#6EE7B7]/60',
+                        'silver' => 'bg-gradient-to-r from-[#E2E8F0] via-[#CBD5E1] to-[#94A3B8] text-[#0F172A] border border-[#F8FAFC]/70',
                         default => 'bg-[#B45324] text-white border border-[#FDBA74]/45',
                     };
                     $cardPickBtnCls = match ($tierKey) {
                         'platinum' => 'bg-[#162B4D] hover:bg-[#2563EB] text-[#DBEAFE] hover:text-white border border-[#60A5FA]/55',
                         'gold' => 'bg-[#292110] hover:bg-[#D4AF37] text-[#EBD383] hover:text-[#0D141F] border border-[#D4AF37]/60',
-                        'silver' => 'bg-[#102921] hover:bg-[#10B981] text-[#6EE7B7] hover:text-[#042F2E] border border-[#34D399]/55',
+                        'silver' => 'bg-[#252E3D] hover:bg-[#CBD5E1] text-[#E2E8F0] hover:text-[#0F172A] border border-[#CBD5E1]/55',
                         default => 'bg-[#2B1A12] hover:bg-[#B45324] text-[#FDBA74] hover:text-white border border-[#C47D4E]/60',
                     };
                     $cardHoverBorderCls = match ($tierKey) {
                         'platinum' => 'hover:border-[#60A5FA]/80',
                         'gold' => 'hover:border-[#D4AF37]/80',
-                        'silver' => 'hover:border-[#34D399]/80',
+                        'silver' => 'hover:border-[#CBD5E1]/80',
                         default => 'hover:border-[#C47D4E]/80',
                     };
                 @endphp
@@ -750,7 +756,7 @@
         </div>
 
         <!-- Full-Width Interactive Chavara Auditorium Theatre Seat Map -->
-        <div id="auditorium_seat_map" class="scroll-mt-20 rounded-2xl bg-[#0D1522] border border-white/[0.12] p-4 sm:p-6 lg:p-7 space-y-5 shadow-2xl">
+        <div id="auditorium_seat_map" class="scroll-mt-20 rounded-2xl bg-[#0D1522] border border-white/[0.12] p-3 sm:p-5 lg:p-7 space-y-4 sm:space-y-5 shadow-2xl">
             <!-- Top Filter Tabs & Legend -->
             <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-4 border-b border-white/[0.08]">
                 <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter seats by category">
@@ -779,7 +785,7 @@
                 </div>
 
                 <!-- Legend -->
-                <div class="flex flex-wrap items-center gap-3.5 text-[11px] text-[#B8C0CC]">
+                <div class="flex flex-wrap items-center gap-3 sm:gap-3.5 text-[11px] text-[#B8C0CC]">
                     <span class="inline-flex items-center gap-1.5">
                         <span class="w-3.5 h-3.5 rounded-t-md rounded-b-sm bg-[#2563EB] border border-[#93C5FD]"></span>
                         <span>Platinum (Blue)</span>
@@ -789,8 +795,8 @@
                         <span>Gold</span>
                     </span>
                     <span class="inline-flex items-center gap-1.5">
-                        <span class="w-3.5 h-3.5 rounded-t-md rounded-b-sm bg-[#10B981] border border-[#A7F3D0]"></span>
-                        <span>Silver (Green)</span>
+                        <span class="w-3.5 h-3.5 rounded-t-md rounded-b-sm bg-gradient-to-br from-[#F1F5F9] via-[#CBD5E1] to-[#94A3B8] border border-[#F8FAFC]"></span>
+                        <span>Silver</span>
                     </span>
                     <span class="inline-flex items-center gap-1.5">
                         <span class="w-3.5 h-3.5 rounded-t-md rounded-b-sm bg-[#B45324] border border-[#FED7AA]"></span>
@@ -807,155 +813,173 @@
                 </div>
             </div>
 
-            <!-- Mobile Scroll Hint -->
-            <div class="lg:hidden flex items-center justify-between text-[11px] text-[#E2B96F] bg-[#162030] border border-[#D4AF37]/25 rounded-lg px-3 py-1.5">
-                <span>&larr; Swipe sideways to view all seats in each row</span>
-                <span class="font-mono text-[10px]">Row A: 7+7 | B&ndash;S: 12+12</span>
+            <!-- Mobile Flexible Wing Switcher (Zero-Scroll Left/Right Fit or Compact Full Hall) -->
+            <div class="md:hidden flex flex-col gap-2 bg-[#162030] border border-[#D4AF37]/25 rounded-xl p-2.5">
+                <div class="flex items-center justify-between gap-2 text-[11px] text-[#E2B96F]">
+                    <span id="mobile_map_hint">Swipe sideways or pick Left / Right wing to fit</span>
+                    <span class="font-mono text-[10px] text-[#9BA3B0] whitespace-nowrap">A: 7+7 | B&ndash;S: 12+12</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="Mobile seat map view">
+                    <button type="button" data-wing-btn="both" aria-pressed="true" onclick="setSeatMapWing('both')"
+                        class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition bg-[#F5F3EE] text-[#0D141F] border-white shadow-sm">
+                        Full Hall
+                    </button>
+                    <button type="button" data-wing-btn="left" aria-pressed="false" onclick="setSeatMapWing('left')"
+                        class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition bg-[#0D1522] text-[#B8C0CC] border-white/[0.14] hover:border-[#D4AF37]/50">
+                        Left (1&ndash;12)
+                    </button>
+                    <button type="button" data-wing-btn="right" aria-pressed="false" onclick="setSeatMapWing('right')"
+                        class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition bg-[#0D1522] text-[#B8C0CC] border-white/[0.14] hover:border-[#D4AF37]/50">
+                        Right (13&ndash;24)
+                    </button>
+                </div>
             </div>
 
-            <!-- Auditorium Theatre Map Scroll Container -->
-            <div class="overflow-x-auto pb-2">
-                <div class="min-w-[890px] max-w-[1060px] mx-auto space-y-2">
-                    <!-- Exits Header Row matching Reference Diagram -->
-                    <div class="flex items-center justify-between px-1 pb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#9BA3B0]">
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-white/[0.18] bg-[#162030] text-[#E2B96F]">
-                            EXIT &larr;
-                        </span>
-                        <span class="text-[#9BA3B0]">Chavara Auditorium &bull; Back of Hall (Rows A&ndash;S + VIP Sofa)</span>
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-white/[0.18] bg-[#162030] text-[#E2B96F]">
-                            &rarr; EXIT
-                        </span>
-                    </div>
-
-                    <!-- Rows (A at top -> S + SOFA at bottom near Stage) -->
-                    @foreach ($seatMap['rows'] as $row)
-                        @php
-                            $rowCatName = strtolower($row['category_name']);
-                            $tierClass = str_contains($rowCatName, 'platinum')
-                                ? 'seat-tier-platinum'
-                                : (str_contains($rowCatName, 'gold')
-                                    ? 'seat-tier-gold'
-                                    : (str_contains($rowCatName, 'silver') ? 'seat-tier-silver' : 'seat-tier-bronze'));
-                            $isSofa = $row['seat_type'] === \App\Models\HallSeat::TYPE_SOFA;
-                        @endphp
-
-                        @if ($row['section_start'] && $row['section_title'])
-                            <div data-section-banner="{{ $row['category_id'] }}" class="pt-3 pb-1 flex items-center gap-3">
-                                <div class="h-px flex-1 bg-white/[0.08]"></div>
-                                <span class="text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-0.5 rounded-full bg-[#162030] border border-white/[0.12] {{ str_contains($rowCatName, 'platinum') ? 'text-[#E2E8F0]' : (str_contains($rowCatName, 'gold') ? 'text-[#E2B96F]' : (str_contains($rowCatName, 'silver') ? 'text-[#6EE7B7]' : 'text-[#FDBA74]')) }}">
-                                    {{ $row['section_title'] }} &bull; ₹{{ number_format($row['price_paise'] / 100, 0) }}
-                                </span>
-                                <div class="h-px flex-1 bg-white/[0.08]"></div>
-                            </div>
-                        @endif
-
-                        <div data-seat-row="{{ $row['row_label'] }}"
-                             data-row-category="{{ $row['category_id'] }}"
-                             class="flex items-center justify-center gap-2 transition-opacity duration-200 {{ $isSofa ? 'pt-2 pb-1' : '' }}">
-                            <!-- Left Row Label -->
-                            <div class="w-11 flex-shrink-0 text-center">
-                                <span class="inline-flex items-center justify-center w-full py-1 rounded {{ $isSofa ? 'bg-[#3C2D12] border border-[#E2B96F]/55 text-[#FDE68A]' : 'bg-[#162030] border border-white/[0.1] text-[#E2B96F]' }} text-[10px] font-bold tracking-wider">
-                                    {{ $row['display_row'] }}
-                                </span>
-                            </div>
-
-                            <!-- Left Seat Block (right-aligned against center aisle so Row A 1–6 aligns above B 7–12) -->
-                            <div class="flex-1 flex items-center justify-end gap-1">
-                                @foreach ($row['left_seats'] as $seat)
-                                    @php
-                                        $state = $seat['status'];
-                                        $isAvailable = $state === 'AVAILABLE';
-                                        $stateClass = $state === 'RESERVED'
-                                            ? 'seat-btn-reserved'
-                                            : ($isAvailable ? 'seat-btn-available' : 'seat-btn-occupied');
-                                        $title = $seat['label'] . ' (' . $seat['category_name'] . ') — ' . ($state === 'RESERVED' ? 'Reserved (Unavailable)' : ($state === 'AVAILABLE' ? '₹' . number_format($seat['price_paise'] / 100, 0) . ' • Click to select' : 'Already booked / held'));
-                                    @endphp
-                                    <button type="button"
-                                        data-seat-code="{{ $seat['code'] }}"
-                                        data-seat-label="{{ $seat['label'] }}"
-                                        data-seat-cat="{{ $seat['category_id'] }}"
-                                        data-seat-cat-name="{{ $seat['category_name'] }}"
-                                        data-seat-price="{{ $seat['price_paise'] }}"
-                                        data-seat-status="{{ $state }}"
-                                        aria-label="{{ $title }}"
-                                        aria-pressed="false"
-                                        title="{{ $title }}"
-                                        {{ !$isAvailable ? 'disabled' : '' }}
-                                        onclick="{{ $isAvailable ? "toggleSeatSelection('" . $seat['code'] . "')" : '' }}"
-                                        class="seat-btn {{ $isSofa ? 'seat-btn-sofa' : 'seat-btn-regular' }} {{ $tierClass }} {{ $stateClass }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2B96F]">
-                                        @if ($state === 'RESERVED')
-                                            <span class="text-[9px] tracking-tighter">R</span>
-                                        @elseif (!$isAvailable)
-                                            <span>&times;</span>
-                                        @else
-                                            <span>{{ $seat['num'] }}</span>
-                                        @endif
-                                    </button>
-                                @endforeach
-                            </div>
-
-                            <!-- Center Red Carpet Aisle -->
-                            <div class="w-8 sm:w-9 self-stretch flex-shrink-0 auditorium-aisle-carpet rounded-sm flex items-center justify-center" aria-hidden="true">
-                                <span class="text-[8px] font-bold uppercase tracking-widest text-[#F5D0A9]/35">
-                                    {{ $isSofa ? '★' : '' }}
-                                </span>
-                            </div>
-
-                            <!-- Right Seat Block (left-aligned against center aisle so Row A 7–14 aligns cleanly) -->
-                            <div class="flex-1 flex items-center justify-start gap-1">
-                                @foreach ($row['right_seats'] as $seat)
-                                    @php
-                                        $state = $seat['status'];
-                                        $isAvailable = $state === 'AVAILABLE';
-                                        $stateClass = $state === 'RESERVED'
-                                            ? 'seat-btn-reserved'
-                                            : ($isAvailable ? 'seat-btn-available' : 'seat-btn-occupied');
-                                        $title = $seat['label'] . ' (' . $seat['category_name'] . ') — ' . ($state === 'RESERVED' ? 'Reserved (Unavailable)' : ($state === 'AVAILABLE' ? '₹' . number_format($seat['price_paise'] / 100, 0) . ' • Click to select' : 'Already booked / held'));
-                                    @endphp
-                                    <button type="button"
-                                        data-seat-code="{{ $seat['code'] }}"
-                                        data-seat-label="{{ $seat['label'] }}"
-                                        data-seat-cat="{{ $seat['category_id'] }}"
-                                        data-seat-cat-name="{{ $seat['category_name'] }}"
-                                        data-seat-price="{{ $seat['price_paise'] }}"
-                                        data-seat-status="{{ $state }}"
-                                        aria-label="{{ $title }}"
-                                        aria-pressed="false"
-                                        title="{{ $title }}"
-                                        {{ !$isAvailable ? 'disabled' : '' }}
-                                        onclick="{{ $isAvailable ? "toggleSeatSelection('" . $seat['code'] . "')" : '' }}"
-                                        class="seat-btn {{ $isSofa ? 'seat-btn-sofa' : 'seat-btn-regular' }} {{ $tierClass }} {{ $stateClass }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2B96F]">
-                                        @if ($state === 'RESERVED')
-                                            <span class="text-[9px] tracking-tighter">R</span>
-                                        @elseif (!$isAvailable)
-                                            <span>&times;</span>
-                                        @else
-                                            <span>{{ $seat['num'] }}</span>
-                                        @endif
-                                    </button>
-                                @endforeach
-                            </div>
-
-                            <!-- Right Row Label -->
-                            <div class="w-11 flex-shrink-0 text-center">
-                                <span class="inline-flex items-center justify-center w-full py-1 rounded {{ $isSofa ? 'bg-[#3C2D12] border border-[#E2B96F]/55 text-[#FDE68A]' : 'bg-[#162030] border border-white/[0.1] text-[#E2B96F]' }} text-[10px] font-bold tracking-wider">
-                                    {{ $row['display_row'] }}
-                                </span>
-                            </div>
+            <!-- Responsive Auditorium Theatre Map Container -->
+            <div class="auditorium-map-stage w-full">
+                <div class="overflow-x-auto pb-2">
+                    <div id="auditorium_map_inner" data-wing-view="both" class="auditorium-map-inner space-y-1.5 sm:space-y-2">
+                        <!-- Exits Header Row matching Reference Diagram -->
+                        <div class="flex items-center justify-between gap-2 px-1 pb-2 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#9BA3B0]">
+                            <span class="seat-exit-left inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded border border-white/[0.18] bg-[#162030] text-[#E2B96F] whitespace-nowrap">
+                                EXIT &larr;
+                            </span>
+                            <span class="text-[#9BA3B0] text-center truncate">Chavara Auditorium &bull; Rows A&ndash;S + VIP Sofa</span>
+                            <span class="seat-exit-right inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded border border-white/[0.18] bg-[#162030] text-[#E2B96F] whitespace-nowrap">
+                                &rarr; EXIT
+                            </span>
                         </div>
 
-                        @if ($row['landing_after'])
-                            <div class="py-2 my-1 auditorium-landing-carpet rounded-md flex items-center justify-center text-[10px] font-bold uppercase tracking-[0.45em] text-[#F5D0A9]/90 shadow-inner">
-                                LANDING &bull; CROSS AISLE
-                            </div>
-                        @endif
-                    @endforeach
+                        <!-- Rows (A at top -> S + SOFA at bottom near Stage) -->
+                        @foreach ($seatMap['rows'] as $row)
+                            @php
+                                $rowCatName = strtolower($row['category_name']);
+                                $tierClass = str_contains($rowCatName, 'platinum')
+                                    ? 'seat-tier-platinum'
+                                    : (str_contains($rowCatName, 'gold')
+                                        ? 'seat-tier-gold'
+                                        : (str_contains($rowCatName, 'silver') ? 'seat-tier-silver' : 'seat-tier-bronze'));
+                                $isSofa = $row['seat_type'] === \App\Models\HallSeat::TYPE_SOFA;
+                            @endphp
 
-                    <!-- Bottom Stage & Orchestra Banner Matching Image 1 Screen/Stage -->
-                    <div class="pt-4">
-                        <div class="w-full sm:w-5/6 mx-auto py-3 rounded-t-md rounded-b-3xl bg-gradient-to-b from-[#254A7A] to-[#162D4D] text-[#F5F3EE] text-center shadow-[0_10px_30px_rgba(37,99,235,0.28)] border border-[#60A5FA]/40">
-                            <div class="text-xs font-bold tracking-[0.35em] uppercase text-[#FFF3C4]">Stage &bull; Orchestra</div>
-                            <div class="text-[10px] text-[#BFDBFE] tracking-wide mt-0.5">Live Band Performance Area (Closest View: Front Sofa &amp; Row S)</div>
+                            @if ($row['section_start'] && $row['section_title'])
+                                <div data-section-banner="{{ $row['category_id'] }}" class="pt-3 pb-1 flex items-center gap-2 sm:gap-3">
+                                    <div class="h-px flex-1 bg-white/[0.08]"></div>
+                                    <span class="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.18em] px-2.5 sm:px-3 py-0.5 rounded-full bg-[#162030] border border-white/[0.12] whitespace-nowrap {{ str_contains($rowCatName, 'platinum') ? 'text-[#93C5FD]' : (str_contains($rowCatName, 'gold') ? 'text-[#E2B96F]' : (str_contains($rowCatName, 'silver') ? 'text-[#E2E8F0]' : 'text-[#FDBA74]')) }}">
+                                        {{ $row['section_title'] }} &bull; ₹{{ number_format($row['price_paise'] / 100, 0) }}
+                                    </span>
+                                    <div class="h-px flex-1 bg-white/[0.08]"></div>
+                                </div>
+                            @endif
+
+                            <div data-seat-row="{{ $row['row_label'] }}"
+                                 data-row-category="{{ $row['category_id'] }}"
+                                 class="seat-map-row transition-opacity duration-200 {{ $isSofa ? 'pt-2 pb-1' : '' }}">
+                                <!-- Left Row Label -->
+                                <div class="seat-row-label">
+                                    <span class="inline-flex items-center justify-center w-full py-1 rounded {{ $isSofa ? 'bg-[#3C2D12] border border-[#E2B96F]/55 text-[#FDE68A]' : 'bg-[#162030] border border-white/[0.1] text-[#E2B96F]' }} text-[9px] sm:text-[10px] font-bold tracking-wider">
+                                        {{ $row['display_row'] }}
+                                    </span>
+                                </div>
+
+                                <!-- Left Seat Block (right-aligned against center aisle so Row A aligns with B–S) -->
+                                <div class="seat-wing seat-wing-left justify-end">
+                                    @foreach ($row['left_seats'] as $seat)
+                                        @php
+                                            $state = $seat['status'];
+                                            $isAvailable = $state === 'AVAILABLE';
+                                            $stateClass = $state === 'RESERVED'
+                                                ? 'seat-btn-reserved'
+                                                : ($isAvailable ? 'seat-btn-available' : 'seat-btn-occupied');
+                                            $title = $seat['label'] . ' (' . $seat['category_name'] . ') — ' . ($state === 'RESERVED' ? 'Reserved (Unavailable)' : ($state === 'AVAILABLE' ? '₹' . number_format($seat['price_paise'] / 100, 0) . ' • Click to select' : 'Already booked / held'));
+                                        @endphp
+                                        <button type="button"
+                                            data-seat-code="{{ $seat['code'] }}"
+                                            data-seat-label="{{ $seat['label'] }}"
+                                            data-seat-cat="{{ $seat['category_id'] }}"
+                                            data-seat-cat-name="{{ $seat['category_name'] }}"
+                                            data-seat-price="{{ $seat['price_paise'] }}"
+                                            data-seat-status="{{ $state }}"
+                                            aria-label="{{ $title }}"
+                                            aria-pressed="false"
+                                            title="{{ $title }}"
+                                            {{ !$isAvailable ? 'disabled' : '' }}
+                                            onclick="{{ $isAvailable ? "toggleSeatSelection('" . $seat['code'] . "')" : '' }}"
+                                            class="seat-btn {{ $isSofa ? 'seat-btn-sofa' : 'seat-btn-regular' }} {{ $tierClass }} {{ $stateClass }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2B96F]">
+                                            @if ($state === 'RESERVED')
+                                                <span class="text-[8.5px] sm:text-[9px] tracking-tighter">R</span>
+                                            @elseif (!$isAvailable)
+                                                <span>&times;</span>
+                                            @else
+                                                <span>{{ $seat['num'] }}</span>
+                                            @endif
+                                        </button>
+                                    @endforeach
+                                </div>
+
+                                <!-- Center Red Carpet Aisle -->
+                                <div class="seat-aisle auditorium-aisle-carpet rounded-sm flex items-center justify-center" aria-hidden="true">
+                                    <span class="text-[8px] font-bold uppercase tracking-widest text-[#F5D0A9]/35">
+                                        {{ $isSofa ? '★' : '' }}
+                                    </span>
+                                </div>
+
+                                <!-- Right Seat Block (left-aligned against center aisle so Row A aligns with B–S) -->
+                                <div class="seat-wing seat-wing-right justify-start">
+                                    @foreach ($row['right_seats'] as $seat)
+                                        @php
+                                            $state = $seat['status'];
+                                            $isAvailable = $state === 'AVAILABLE';
+                                            $stateClass = $state === 'RESERVED'
+                                                ? 'seat-btn-reserved'
+                                                : ($isAvailable ? 'seat-btn-available' : 'seat-btn-occupied');
+                                            $title = $seat['label'] . ' (' . $seat['category_name'] . ') — ' . ($state === 'RESERVED' ? 'Reserved (Unavailable)' : ($state === 'AVAILABLE' ? '₹' . number_format($seat['price_paise'] / 100, 0) . ' • Click to select' : 'Already booked / held'));
+                                        @endphp
+                                        <button type="button"
+                                            data-seat-code="{{ $seat['code'] }}"
+                                            data-seat-label="{{ $seat['label'] }}"
+                                            data-seat-cat="{{ $seat['category_id'] }}"
+                                            data-seat-cat-name="{{ $seat['category_name'] }}"
+                                            data-seat-price="{{ $seat['price_paise'] }}"
+                                            data-seat-status="{{ $state }}"
+                                            aria-label="{{ $title }}"
+                                            aria-pressed="false"
+                                            title="{{ $title }}"
+                                            {{ !$isAvailable ? 'disabled' : '' }}
+                                            onclick="{{ $isAvailable ? "toggleSeatSelection('" . $seat['code'] . "')" : '' }}"
+                                            class="seat-btn {{ $isSofa ? 'seat-btn-sofa' : 'seat-btn-regular' }} {{ $tierClass }} {{ $stateClass }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2B96F]">
+                                            @if ($state === 'RESERVED')
+                                                <span class="text-[8.5px] sm:text-[9px] tracking-tighter">R</span>
+                                            @elseif (!$isAvailable)
+                                                <span>&times;</span>
+                                            @else
+                                                <span>{{ $seat['num'] }}</span>
+                                            @endif
+                                        </button>
+                                    @endforeach
+                                </div>
+
+                                <!-- Right Row Label (hidden on tiny screens when only left label is needed) -->
+                                <div class="seat-row-label hidden sm:block">
+                                    <span class="inline-flex items-center justify-center w-full py-1 rounded {{ $isSofa ? 'bg-[#3C2D12] border border-[#E2B96F]/55 text-[#FDE68A]' : 'bg-[#162030] border border-white/[0.1] text-[#E2B96F]' }} text-[9px] sm:text-[10px] font-bold tracking-wider">
+                                        {{ $row['display_row'] }}
+                                    </span>
+                                </div>
+                            </div>
+
+                            @if ($row['landing_after'])
+                                <div class="py-1.5 sm:py-2 my-1 auditorium-landing-carpet rounded-md flex items-center justify-center text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.3em] sm:tracking-[0.45em] text-[#F5D0A9]/90 shadow-inner">
+                                    LANDING &bull; CROSS AISLE
+                                </div>
+                            @endif
+                        @endforeach
+
+                        <!-- Bottom Stage & Orchestra Banner Matching Image 1 Screen/Stage -->
+                        <div class="pt-4">
+                            <div class="w-[94%] sm:w-5/6 mx-auto py-3 rounded-t-md rounded-b-3xl bg-gradient-to-b from-[#254A7A] to-[#162D4D] text-[#F5F3EE] text-center shadow-[0_10px_30px_rgba(37,99,235,0.28)] border border-[#60A5FA]/40">
+                                <div class="text-[11px] sm:text-xs font-bold tracking-[0.28em] sm:tracking-[0.35em] uppercase text-[#FFF3C4]">Stage &bull; Orchestra</div>
+                                <div class="text-[9.5px] sm:text-[10px] text-[#BFDBFE] tracking-wide mt-0.5 px-2">Live Band Performance Area (Closest View: Front Sofa &amp; Row S)</div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -973,20 +997,20 @@
                     </div>
                     <div id="map_feedback_msg" class="hidden text-xs font-medium text-[#FCA5A5] bg-[#2A1016] border border-[#F87171]/35 rounded-lg px-3 py-1.5"></div>
                 </div>
-                <div class="flex flex-wrap items-center gap-2.5 flex-shrink-0">
+                <div class="w-full lg:w-auto flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 flex-shrink-0">
                     <button type="button" id="map_clear_btn" onclick="clearAllSelectedSeats()"
-                        class="hidden btn-obsidian-outline px-3.5 py-2.5 rounded-lg text-xs font-semibold transition">
+                        class="hidden btn-obsidian-outline px-3.5 py-2.5 rounded-lg text-xs font-semibold transition text-center">
                         Clear Seats
                     </button>
                     <button type="button" id="map_proceed_btn" onclick="proceedWithSelectedSeats()"
-                        class="btn-antique-gold px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition shadow-md">
+                        class="btn-antique-gold px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition shadow-md text-center">
                         Proceed With Selected Seats &rarr;
                     </button>
                 </div>
             </div>
 
             <p class="text-[11px] text-[#9BA3B0] text-center leading-relaxed border-t border-white/[0.06] pt-3">
-                Pre-reserved VIP / Organiser seats (Front Sofa 5&ndash;10, Row S 10&ndash;15, Row R 10&ndash;15, and Row N 10&ndash;15) are marked <strong class="text-[#F5F3EE]">Reserved</strong> and excluded from public booking totals. Gates open at 6:15 PM IST; <strong class="text-[#E2B96F]">Booking Time: 9:00 AM &ndash; 9:00 PM IST</strong>.
+                Pre-reserved VIP / Organiser seats (Front Sofa 5&ndash;10, Row S 10&ndash;15, Row R 10&ndash;15, and Row K 10&ndash;15) are marked <strong class="text-[#F5F3EE]">Reserved</strong> and excluded from public booking totals. Gates open at 6:15 PM IST; <strong class="text-[#E2B96F]">Booking Time: 9:00 AM &ndash; 9:00 PM IST</strong>.
             </p>
         </div>
     </div>
@@ -1053,7 +1077,7 @@
                                 $rBtnCls = match ($rKey) {
                                     'platinum' => 'bg-[#162B4D] hover:bg-[#2563EB] text-[#DBEAFE] hover:text-white border-[#60A5FA]/50',
                                     'gold' => 'bg-[#292110] hover:bg-[#D4AF37] text-[#EBD383] hover:text-[#0D141F] border-[#D4AF37]/50',
-                                    'silver' => 'bg-[#102921] hover:bg-[#10B981] text-[#6EE7B7] hover:text-[#042F2E] border-[#34D399]/50',
+                                    'silver' => 'bg-[#252E3D] hover:bg-[#CBD5E1] text-[#E2E8F0] hover:text-[#0F172A] border-[#CBD5E1]/55',
                                     default => 'bg-[#2B1A12] hover:bg-[#B45324] text-[#FDBA74] hover:text-white border-[#C47D4E]/50',
                                 };
                             @endphp
@@ -1646,13 +1670,13 @@
             ringColor: 'ring-[#D4AF37]',
         },
         silver: {
-            filterActive: 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#10B981] text-[#042F2E] border-[#A7F3D0] shadow-sm shadow-emerald-500/30',
-            filterIdle: 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#102921]/85 text-[#6EE7B7] border-[#34D399]/40 hover:bg-[#153A2E] hover:border-[#34D399]',
-            cardBtnActive: 'mt-4 w-full py-2 px-3 rounded-lg text-xs font-semibold transition bg-[#10B981] text-[#042F2E] border border-[#A7F3D0] shadow-md shadow-emerald-500/25',
-            cardBtnIdle: 'mt-4 w-full py-2 px-3 rounded-lg text-xs font-semibold transition bg-[#102921] hover:bg-[#10B981] text-[#6EE7B7] hover:text-[#042F2E] border border-[#34D399]/55',
-            chip: 'bg-[#102921] border-[#34D399]/70 text-[#6EE7B7]',
-            ringBorder: 'border-[#34D399]',
-            ringColor: 'ring-[#10B981]',
+            filterActive: 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#CBD5E1] text-[#0F172A] border-[#F8FAFC] shadow-sm shadow-slate-300/30',
+            filterIdle: 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#252E3D]/90 text-[#E2E8F0] border-[#CBD5E1]/40 hover:bg-[#334155] hover:border-[#CBD5E1]',
+            cardBtnActive: 'mt-4 w-full py-2 px-3 rounded-lg text-xs font-semibold transition bg-[#CBD5E1] text-[#0F172A] border border-[#F8FAFC] shadow-md shadow-slate-300/25',
+            cardBtnIdle: 'mt-4 w-full py-2 px-3 rounded-lg text-xs font-semibold transition bg-[#252E3D] hover:bg-[#CBD5E1] text-[#E2E8F0] hover:text-[#0F172A] border border-[#CBD5E1]/55',
+            chip: 'bg-[#252E3D] border-[#CBD5E1]/70 text-[#F1F5F9]',
+            ringBorder: 'border-[#CBD5E1]',
+            ringColor: 'ring-[#CBD5E1]',
         },
         bronze: {
             filterActive: 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#B45324] text-white border-[#FED7AA] shadow-sm shadow-orange-700/30',
@@ -1863,7 +1887,7 @@
                 }
             }
 
-            ['border-[#60A5FA]', 'border-[#D4AF37]', 'border-[#34D399]', 'border-[#C47D4E]', 'ring-1', 'ring-2', 'ring-[#3B82F6]', 'ring-[#D4AF37]', 'ring-[#10B981]', 'ring-[#C47D4E]'].forEach((cls) => {
+            ['border-[#60A5FA]', 'border-[#D4AF37]', 'border-[#CBD5E1]', 'border-[#C47D4E]', 'ring-1', 'ring-2', 'ring-[#3B82F6]', 'ring-[#D4AF37]', 'ring-[#CBD5E1]', 'ring-[#C47D4E]'].forEach((cls) => {
                 card.classList.remove(cls);
             });
             if (qty > 0) {
@@ -1871,7 +1895,7 @@
             }
 
             document.querySelectorAll(`[data-tier-card="${catId}"]`).forEach((el) => {
-                ['ring-2', 'ring-[#3B82F6]', 'ring-[#D4AF37]', 'ring-[#10B981]', 'ring-[#C47D4E]'].forEach((cls) => el.classList.remove(cls));
+                ['ring-2', 'ring-[#3B82F6]', 'ring-[#D4AF37]', 'ring-[#CBD5E1]', 'ring-[#C47D4E]'].forEach((cls) => el.classList.remove(cls));
                 if (qty > 0 || activeTierFilter === String(catId)) {
                     el.classList.add('ring-2', styleSet.ringColor);
                 }
@@ -1929,6 +1953,29 @@
     function renderTierSelector() {
         filterSeatMap(activeTierFilter);
         renderSeatSelection();
+    }
+
+    function setSeatMapWing(wing) {
+        const allowed = ['both', 'left', 'right'].includes(wing) ? wing : 'both';
+        const inner = document.getElementById('auditorium_map_inner');
+        const hint = document.getElementById('mobile_map_hint');
+        if (inner) {
+            inner.setAttribute('data-wing-view', allowed);
+        }
+        document.querySelectorAll('[data-wing-btn]').forEach((btn) => {
+            const active = btn.getAttribute('data-wing-btn') === allowed;
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            btn.className = active
+                ? 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition bg-[#F5F3EE] text-[#0D141F] border-white shadow-sm'
+                : 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition bg-[#0D1522] text-[#B8C0CC] border-white/[0.14] hover:border-[#D4AF37]/50';
+        });
+        if (hint) {
+            hint.textContent = allowed === 'both'
+                ? 'Swipe sideways or pick Left / Right wing to fit'
+                : (allowed === 'left'
+                    ? 'Showing Left Wing (Seats 1–12 & Sofa 1–7)'
+                    : 'Showing Right Wing (Seats 13–24 & Sofa 8–14)');
+        }
     }
 
     function selectCategory(catId) {

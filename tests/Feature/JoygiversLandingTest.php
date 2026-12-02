@@ -136,11 +136,10 @@ class JoygiversLandingTest extends TestCase
         $this->assertTrue(file_exists(public_path('images/hero-stage-royal.jpg')));
         $response->assertSee('Kugile_Demo.ttf');
         $response->assertSee("'Kugile'", false);
-        $this->assertTrue(file_exists(public_path('images/schedule-bollywood-melodies.jpg')));
         $response->assertSee('hero-stage-royal.jpg');
         $response->assertSee('hero-stage-blue.jpg');
         $response->assertSee('cause-classroom-group.jpg');
-        $response->assertSee('schedule-bollywood-melodies.jpg');
+        $response->assertDontSee('schedule-bollywood-melodies.jpg');
         $response->assertDontSee('3D Hall View');
         $response->assertDontSee('Replay Doors');
         $response->assertDontSee('Pause 3D');
@@ -158,14 +157,15 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('Support the Cause');
         $response->assertSee('Music, purpose and community');
 
-        // 4. Aesthetic Band Triptych & Evening Schedule (Video showcase removed)
+        // 4. Aesthetic Band Triptych (Evening Schedule section removed)
         $response->assertSee('A Musical Journey Through Timeless Hindi Melodies');
         $response->assertSee('>Collection<', false);
         $response->assertDontSee('>Repertoire<', false);
         $response->assertSee('band-card-frontline.jpg');
         $response->assertSee('band-card-rhythm.jpg');
         $response->assertSee('band-card-ensemble.jpg');
-        $response->assertSee('How the Night Runs');
+        $response->assertDontSee('How the Night Runs');
+        $response->assertDontSee('id="teaser-video"', false);
         $response->assertDontSee('Soulful Bollywood &amp; Retro Hindi Melodies', false);
         $response->assertDontSee('Watch Melody Session');
         $response->assertDontSee('Unplugged Ghazal Live with Kuldeep Sagar');
@@ -199,6 +199,7 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('data-seat-code="SOFA-5"', false);
         $response->assertSee('data-seat-code="S10"', false);
         $response->assertSee('data-seat-code="R10"', false);
+        $response->assertSee('data-seat-code="K10"', false);
         $response->assertSee('data-seat-code="N10"', false);
         $response->assertSee('data-seat-code="A14"', false);
         $response->assertDontSee('₹2,500.00');
