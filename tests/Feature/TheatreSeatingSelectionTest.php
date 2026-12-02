@@ -89,6 +89,9 @@ class TheatreSeatingSelectionTest extends TestCase
         $response->assertSee('seat-row-label-left', false);
         $response->assertSee('seat-row-label-right', false);
         $response->assertSee('setSeatMapWing', false);
+        $response->assertSee('&larr; EXIT WAY', false);
+        $response->assertSee('EXIT WAY &rarr;', false);
+        $response->assertSee('bg-[#991B1B]/95', false);
         $response->assertSee('<span>Silver</span>', false);
         $response->assertDontSee('Silver (Green)');
         $response->assertDontSee('id="teaser-video"', false);

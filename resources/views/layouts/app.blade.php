@@ -462,12 +462,12 @@
 
     <!-- Slim Sticky Header & Navigation Bar (Midnight Navy Slate & Champagne Gold) -->
     <header class="sticky top-0 z-50 bg-[#0D141F]/[0.95] text-[#F5F3EE] border-b border-white/[0.08] backdrop-blur-md">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 py-3.5 flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-3 sm:gap-4">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-8 md:px-10 lg:px-12 xl:px-16 py-2.5 sm:py-3.5 flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-2 sm:gap-4">
             <!-- Left: Official Joygivers White Logo -->
-            <div class="flex items-center gap-3 flex-shrink-0 lg:justify-self-start">
+            <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0 lg:justify-self-start">
                 <a href="{{ route('home') }}" class="flex items-center gap-2 group flex-shrink-0" aria-label="Joygivers Home">
                     <img src="{{ asset('images/joygivers-brand-logo.png') }}" alt="Joygivers" width="930" height="216"
-                         class="h-5 sm:h-6 w-auto object-contain transition-transform group-hover:scale-[1.03]" />
+                         class="h-4 sm:h-6 w-auto object-contain transition-transform group-hover:scale-[1.03]" />
                 </a>
             </div>
 
@@ -483,7 +483,7 @@
             </nav>
 
             <!-- Right Actions: ← Joygivers + Instagram + Reserve Seats + Mobile Drawer Trigger -->
-            <div class="flex items-center gap-2 sm:gap-2.5 flex-shrink-0 lg:justify-self-end">
+            <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0 lg:justify-self-end">
                 <a href="{{ route('home') }}"
                     class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/[0.14] bg-[#12151B] hover:border-[#D4AF37]/45 text-xs font-medium text-[#F5F3EE] transition whitespace-nowrap">
                     <span aria-hidden="true">&larr;</span>
@@ -582,7 +582,7 @@
 
     <!-- Contact Footer (Deep Midnight Navy Slate & Champagne Gold) -->
     <footer id="contact" class="scroll-mt-16 bg-[#090E16] text-[#9BA3B0] border-t border-white/[0.08] no-print">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 py-14 sm:py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 md:px-10 lg:px-12 xl:px-16 py-10 sm:py-16 lg:py-20">
             <div class="grid gap-10 sm:grid-cols-2 md:grid-cols-12 items-start">
                 <div class="sm:col-span-2 md:col-span-5 space-y-4">
                     <div class="flex flex-wrap items-baseline gap-2.5">
@@ -643,7 +643,7 @@
                 </div>
             </div>
 
-            <div class="mt-10 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#7D7A72]">
+            <div class="mt-8 sm:mt-10 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-[11px] text-[#7D7A72]">
                 <p>&copy; 2026&ndash;2027 JoyGivers Collective &bull; Kochi, Kerala</p>
                 <p>17th January 2027 &bull; 7:00 PM IST &bull; Gates Open 6:15 PM</p>
                 <div class="flex items-center gap-4">
