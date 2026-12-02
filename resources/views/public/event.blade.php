@@ -121,46 +121,32 @@
                 </div>
             </div>
 
-            <!-- 3 Permanent Main Singer Cards + 1 Animated Looping 9-Musician Stack -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 items-stretch">
-                <!-- Permanent Slot 1: Main Singer (Kuldeep Sagar) -->
-                <article class="scroll-reveal motion-card-lift relative h-64 sm:h-72 md:h-80 lg:h-[25rem] rounded-2xl overflow-hidden border border-[#D4AF37]/30 bg-[#162030] shadow-xl">
-                    <img src="{{ asset('images/artist-singer-1.jpg') }}"
-                         alt="Male Singer Kuldeep Sagar"
-                         class="w-full h-full object-cover object-[center_18%]" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#090E16]/95 via-[#090E16]/25 to-transparent"></div>
-                    <div class="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-5 sm:left-5 sm:right-5 text-[#F5F3EE] space-y-1 sm:space-y-1.5">
-                        <div class="text-[9.5px] sm:text-[10px] uppercase tracking-[0.16em] text-[#E2B96F] font-semibold">Male Singer</div>
-                        <div class="font-serif-display text-base sm:text-lg xl:text-xl font-medium leading-[1.3]">Kuldeep Sagar</div>
-                    </div>
-                </article>
+            @php
+                $mainSingers = [
+                    ['img' => 'images/artist-singer-1.jpg', 'role' => 'Male Singer', 'name' => 'Kuldeep Sagar', 'pos' => 'object-[center_18%]', 'delay' => 0],
+                    ['img' => 'images/artist-singer-2.jpg', 'role' => 'Female Singer', 'name' => 'Namratha Othayoth', 'pos' => 'object-[center_15%]', 'delay' => 80],
+                    ['img' => 'images/artist-singer-3.jpg', 'role' => 'Male Singer', 'name' => 'Josu', 'pos' => 'object-[center_15%]', 'delay' => 140],
+                ];
+            @endphp
 
-                <!-- Permanent Slot 2: Main Singer (Namratha Othayoth) -->
-                <article class="scroll-reveal motion-card-lift relative h-64 sm:h-72 md:h-80 lg:h-[25rem] rounded-2xl overflow-hidden border border-[#D4AF37]/30 bg-[#162030] shadow-xl" style="--reveal-delay: 80ms;">
-                    <img src="{{ asset('images/artist-singer-2.jpg') }}"
-                         alt="Female Singer Namratha Othayoth"
-                         class="w-full h-full object-cover object-[center_15%]" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#090E16]/95 via-[#090E16]/25 to-transparent"></div>
-                    <div class="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-5 sm:left-5 sm:right-5 text-[#F5F3EE] space-y-1 sm:space-y-1.5">
-                        <div class="text-[9.5px] sm:text-[10px] uppercase tracking-[0.16em] text-[#E2B96F] font-semibold">Female Singer</div>
-                        <div class="font-serif-display text-base sm:text-lg xl:text-xl font-medium leading-[1.3]">Namratha Othayoth</div>
-                    </div>
-                </article>
-
-                <!-- Permanent Slot 3: Main Singer (Josu) -->
-                <article class="col-span-2 sm:col-span-1 scroll-reveal motion-card-lift relative h-64 sm:h-72 md:h-80 lg:h-[25rem] rounded-2xl overflow-hidden border border-[#D4AF37]/30 bg-[#162030] shadow-xl" style="--reveal-delay: 140ms;">
-                    <img src="{{ asset('images/artist-singer-3.jpg') }}"
-                         alt="Male Singer Josu"
-                         class="w-full h-full object-cover object-[center_15%]" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#090E16]/95 via-[#090E16]/25 to-transparent"></div>
-                    <div class="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-5 sm:left-5 sm:right-5 text-[#F5F3EE] space-y-1 sm:space-y-1.5">
-                        <div class="text-[9.5px] sm:text-[10px] uppercase tracking-[0.16em] text-[#E2B96F] font-semibold">Male Singer</div>
-                        <div class="font-serif-display text-base sm:text-lg xl:text-xl font-medium leading-[1.3]">Josu</div>
-                    </div>
-                </article>
+            <!-- 3 Equal-Size Permanent Main Singer Cards + 1 Animated Looping 9-Musician Stack -->
+            <div class="grid grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4 items-stretch">
+                @foreach ($mainSingers as $singer)
+                    <article class="scroll-reveal motion-card-lift relative h-52 sm:h-72 md:h-80 lg:h-[25rem] rounded-xl sm:rounded-2xl overflow-hidden border border-[#D4AF37]/30 bg-[#162030] shadow-xl"
+                             @if ($singer['delay'] > 0) style="--reveal-delay: {{ $singer['delay'] }}ms;" @endif>
+                        <img src="{{ asset($singer['img']) }}"
+                             alt="{{ $singer['role'] }} {{ $singer['name'] }}"
+                             class="w-full h-full object-cover {{ $singer['pos'] }}" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#090E16]/95 via-[#090E16]/25 to-transparent"></div>
+                        <div class="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-5 sm:left-5 sm:right-5 text-[#F5F3EE] space-y-0.5 sm:space-y-1.5">
+                            <div class="text-[7.5px] sm:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[#E2B96F] font-semibold leading-tight">{{ $singer['role'] }}</div>
+                            <div class="font-serif-display text-[13px] sm:text-lg xl:text-xl font-medium leading-[1.2] sm:leading-[1.3]">{{ $singer['name'] }}</div>
+                        </div>
+                    </article>
+                @endforeach
 
                 <!-- Slot 4: Animated Looping 9-Musician Stacked Spotlight (Matches Coverflow Reference) -->
-                <div class="col-span-2 sm:col-span-3 lg:col-span-1 h-[22rem] sm:h-[23rem] lg:h-[25rem] rounded-2xl border border-white/[0.12] bg-[#080D16] p-3 sm:p-3.5 flex flex-col justify-between shadow-xl overflow-hidden"
+                <div class="col-span-3 lg:col-span-1 h-[22rem] sm:h-[23rem] lg:h-[25rem] rounded-2xl border border-white/[0.12] bg-[#080D16] p-3 sm:p-3.5 flex flex-col justify-between shadow-xl overflow-hidden"
                      role="region" aria-roledescription="carousel" aria-label="Ensemble Musicians Spotlight">
                     <div class="flex items-center justify-between gap-1.5 z-10">
                         <div class="flex items-center gap-1.5 min-w-0">
