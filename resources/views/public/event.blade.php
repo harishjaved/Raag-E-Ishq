@@ -126,11 +126,11 @@
                 <!-- Permanent Slot 1: Main Singer (Kuldeep Sagar) -->
                 <article class="lg:col-span-4 scroll-reveal motion-card-lift relative h-64 sm:h-80 lg:h-[26rem] rounded-2xl overflow-hidden border border-[#D4AF37]/30 bg-[#162030] shadow-xl">
                     <img src="{{ asset('images/artist-singer-1.jpg') }}"
-                         alt="Kuldeep Sagar performing live on vocals and harmonium"
+                         alt="Male Singer Kuldeep Sagar"
                          class="w-full h-full object-cover object-[center_18%]" />
                     <div class="absolute inset-0 bg-gradient-to-t from-[#090E16]/95 via-[#090E16]/25 to-transparent"></div>
                     <div class="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-5 sm:left-5 sm:right-5 text-[#F5F3EE] space-y-1 sm:space-y-1.5">
-                        <div class="text-[9.5px] sm:text-[10px] uppercase tracking-[0.16em] text-[#E2B96F] font-semibold">Lead Vocals &amp; Harmonium</div>
+                        <div class="text-[9.5px] sm:text-[10px] uppercase tracking-[0.16em] text-[#E2B96F] font-semibold">Male Singer</div>
                         <div class="font-serif-display text-base sm:text-xl font-medium leading-[1.3]">Kuldeep Sagar</div>
                     </div>
                 </article>
@@ -138,11 +138,11 @@
                 <!-- Permanent Slot 2: Main Singer (Namratha Othayoth) -->
                 <article class="lg:col-span-4 scroll-reveal motion-card-lift relative h-64 sm:h-80 lg:h-[26rem] rounded-2xl overflow-hidden border border-[#D4AF37]/30 bg-[#162030] shadow-xl" style="--reveal-delay: 80ms;">
                     <img src="{{ asset('images/artist-singer-2.jpg') }}"
-                         alt="Namratha Othayoth performing live Hindi melodies"
+                         alt="Female Singer Namratha Othayoth"
                          class="w-full h-full object-cover object-[center_15%]" />
                     <div class="absolute inset-0 bg-gradient-to-t from-[#090E16]/95 via-[#090E16]/25 to-transparent"></div>
                     <div class="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-5 sm:left-5 sm:right-5 text-[#F5F3EE] space-y-1 sm:space-y-1.5">
-                        <div class="text-[9.5px] sm:text-[10px] uppercase tracking-[0.16em] text-[#E2B96F] font-semibold">Lead Vocals &amp; Classics</div>
+                        <div class="text-[9.5px] sm:text-[10px] uppercase tracking-[0.16em] text-[#E2B96F] font-semibold">Female Singer</div>
                         <div class="font-serif-display text-base sm:text-xl font-medium leading-[1.3]">Namratha Othayoth</div>
                     </div>
                 </article>
