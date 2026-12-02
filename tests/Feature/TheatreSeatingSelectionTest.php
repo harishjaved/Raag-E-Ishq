@@ -113,9 +113,11 @@ class TheatreSeatingSelectionTest extends TestCase
         $response->assertSee('Nikhil');
         $response->assertSee('Roshan');
         $response->assertSee('Denil');
+        $response->assertSee('Anoop');
         $response->assertSee('Rhythm Pad');
         $response->assertSee('Bass Guitar');
         $response->assertSee('Tabla');
+        $response->assertSee('Harmonium');
         $response->assertDontSee('Main Singer 01');
         $response->assertDontSee('Main Singer 02');
         $response->assertDontSee('Musician 01');
@@ -127,6 +129,7 @@ class TheatreSeatingSelectionTest extends TestCase
         $response->assertSee('artist-musician-rhythmpad.jpg');
         $response->assertSee('artist-musician-bass.jpg');
         $response->assertSee('artist-musician-tabla.jpg');
+        $response->assertSee('artist-musician-harmonium.jpg');
         $response->assertSee('musicians_coverflow_stage', false);
         $response->assertSee('<span>Silver</span>', false);
         $response->assertDontSee('Silver (Green)');
