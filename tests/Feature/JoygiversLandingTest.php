@@ -66,9 +66,10 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('#0F3219', false);
         $response->assertDontSee('#3B0A14', false);
 
-        // Header nav, official logo capsule & clean image route rewriting
+        // Header nav, transparent official logo & clean image route rewriting
         $response->assertSee('/joygivers/images/joygivers-official-logo.png', false);
         $response->assertSee('/joygivers/images/joygivers-founders-group.jpg', false);
+        $response->assertDontSee('logo-capsule', false);
         $response->assertDontSee('./images/', false);
         $response->assertSee('>About Us<', false);
         $response->assertSee('>Social Initiatives<', false);
