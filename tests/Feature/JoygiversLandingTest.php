@@ -33,6 +33,8 @@ class JoygiversLandingTest extends TestCase
             'book-exchange-team.jpg',
             'joymakers-yes-batch.jpg',
             'joymakers-jeevashraya.jpg',
+            'joygivers-nine-team.jpg',
+            'jeevashraya-joymakers-ceremony.jpg',
         ];
         foreach ($newAssets as $assetFile) {
             $this->assertFileExists(base_path('joygivers-website/images/' . $assetFile));
@@ -105,9 +107,21 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('book-exchange-team.jpg');
 
         $response->assertSee('Jeevashraya');
+        $response->assertSee('14 Rajlok Bird House');
+        $response->assertSee('30 March 2025');
+        $response->assertSee('9-metre-tall');
+        $response->assertSee('Madan Jerome');
+        $response->assertSee('Avanika Earth Hub');
+        $response->assertSee('Rajni Pillay');
+        $response->assertSee('Ashtamangala');
+        $response->assertSee('Shri Jayesh Khona');
+        $response->assertSee('300 homes');
         $response->assertSee('250 bird families');
+        $response->assertSee('monument to compassion');
         $response->assertSee('Jain Temple');
         $response->assertSee('joymakers-jeevashraya.jpg');
+        $response->assertSee('joygivers-nine-team.jpg');
+        $response->assertSee('jeevashraya-joymakers-ceremony.jpg');
 
         // JoyMakers Youth Initiative + Featured Quote
         $response->assertSee('4 December 2022');
