@@ -126,6 +126,8 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('Playfair Display', false);
         $response->assertSee('Cormorant Garamond', false);
         $response->assertSee('JetBrains Mono', false);
+        $response->assertSee('font-synthesis: none', false);
+        $response->assertSee('leading-[1.62]', false);
         $response->assertDontSee('Fraunces', false);
         $response->assertSee('events@joygivers.org');
         $response->assertSee('+91 77366 06506');

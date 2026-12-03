@@ -9,25 +9,25 @@
      ======================================================================= --}}
 <section id="event_hero_section"
          aria-label="Joygivers Presents: Raag-E-Ishq Live Concert"
-         class="silk-wave-wrapper hero-spotlight-host relative text-[#F5F3EE] bg-[#0D141F] overflow-hidden min-h-[480px] sm:min-h-[640px] lg:min-h-[720px] flex flex-col justify-between">
+         class="silk-wave-wrapper hero-spotlight-host relative text-[#F5F3EE] bg-[#0D141F] overflow-hidden min-h-[540px] sm:min-h-[660px] lg:min-h-[750px] flex flex-col justify-between">
     <!-- Full-Bleed Hero Stage Background Image -->
     <img id="hero_stage_image"
          src="{{ asset('images/hero-stage-royal.jpg') }}"
-         alt="Live Indian music ensemble performing on a glowing royal blue stage with arched backdrop and concert lighting"
-         class="hero-card-breathe pointer-events-none absolute inset-0 w-full h-full object-cover object-center z-0 opacity-90" />
+         alt="Vocalists and live concert orchestra performing under a royal blue and gold illuminated arched stage"
+         class="hero-card-breathe pointer-events-none absolute inset-0 w-full h-full object-cover object-[62%_28%] sm:object-[center_32%] z-0 opacity-95" />
 
     <!-- Soft Subtle Shader & Contrast Gradient Overlay Integrating Full Stage Backdrop Into #0D141F -->
-    <canvas class="silk-wave-canvas opacity-20" aria-hidden="true"></canvas>
+    <canvas class="silk-wave-canvas opacity-10" aria-hidden="true"></canvas>
     <div class="silk-wave-grain" aria-hidden="true"></div>
 
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-[1] overflow-hidden">
         <div class="hero-spotlight-layer absolute inset-0"></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-[#070E1A]/90 via-[#0A1527]/65 to-[#08101E]/30"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-[#070E1A]/60 via-transparent to-[#0D141F]"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#070E1A]/88 via-[#0A1527]/50 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#070E1A]/45 via-transparent via-65% to-[#0D141F]/95"></div>
     </div>
 
     <div class="silk-wave-content flex-1 flex flex-col justify-between">
-        <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 md:px-10 lg:px-12 xl:px-16 pt-10 sm:pt-20 lg:pt-28 pb-6 sm:pb-12">
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 md:px-10 lg:px-12 xl:px-16 pt-8 sm:pt-16 lg:pt-24 pb-4 sm:pb-8">
             <div class="max-w-2xl space-y-5 sm:space-y-6 text-left">
                 <div>
                     <span class="text-xs sm:text-sm font-semibold tracking-wide text-[#F5F3EE]">
@@ -84,7 +84,7 @@
         </div>
 
         <!-- Clean Unboxed Editorial Statement Open on Full Hero Background -->
-        <div class="max-w-4xl mx-auto px-4 sm:px-8 md:px-10 lg:px-12 pt-3 pb-8 sm:pb-16 text-center">
+        <div class="max-w-4xl mx-auto px-4 sm:px-8 md:px-10 lg:px-12 pt-3 pb-6 sm:pb-10 text-center">
             <p class="font-serif-display text-base sm:text-2xl lg:text-[1.7rem] font-medium text-[#F5F3EE] leading-[1.65] sm:leading-[1.7] tracking-normal drop-shadow-[0_2px_16px_rgba(0,0,0,0.8)]">
                 <span class="sm:block">An evening celebrating timeless Hindi melodies with</span>
                 <span class="sm:block sm:mt-1.5">a live orchestra, in aid of supporting education.</span>

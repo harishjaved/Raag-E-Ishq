@@ -96,22 +96,35 @@
 
     .font-editorial {
       font-family: 'Kugile', 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+      font-synthesis: none;
+      font-weight: 400;
+      font-style: normal;
+      letter-spacing: 0.025em;
+      word-spacing: 0.04em;
+      font-kerning: normal;
+    }
+    :where(.font-editorial) {
+      line-height: 1.62;
     }
 
     /* WCAG-safe fluid typography (max <= 2.5x min so zoom works smoothly) */
     .hero-display-title {
       font-size: clamp(2.1rem, 1.35rem + 3.2vw, 3.5rem);
-      line-height: 1.15;
+      line-height: 1.56;
+      letter-spacing: 0.025em;
     }
 
     .stat-figure {
       font-size: clamp(1.35rem, 0.95rem + 1.8vw, 1.95rem);
-      line-height: 1.15;
+      line-height: 1.45;
+      letter-spacing: 0.03em;
+      font-variant-numeric: lining-nums;
     }
 
     .quote-display {
       font-size: clamp(1.35rem, 1rem + 1.75vw, 2.15rem);
-      line-height: 1.3;
+      line-height: 1.62;
+      letter-spacing: 0.025em;
     }
 
     .pill-row {
@@ -437,9 +450,9 @@
               <span>Women&rsquo;s Social Collective &bull; Est. 2019 &bull; Kochi, Kerala</span>
             </div>
 
-            <h1 class="font-editorial hero-display-title font-semibold tracking-tight text-forest-900">
+            <h1 class="font-editorial hero-display-title font-medium text-forest-900 leading-[1.56]">
               Touching Lives,
-              <span class="block text-leaf-700 mt-1">Spreading Smiles.</span>
+              <span class="block text-leaf-700 mt-3 sm:mt-4">Spreading Smiles.</span>
             </h1>
 
             <p class="text-sm sm:text-base text-forest-700 leading-relaxed max-w-2xl">
@@ -520,7 +533,7 @@
         <div class="grid lg:grid-cols-12 gap-6 lg:gap-12 items-start">
           <div class="lg:col-span-5 min-w-0 space-y-3">
             <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-leaf-700">About JoyGivers</div>
-            <h2 class="font-editorial text-2xl sm:text-4xl font-semibold text-forest-900 leading-[1.22]">
+            <h2 class="font-editorial text-2xl sm:text-4xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
               Collective Intent Turned Into Meaningful Action
             </h2>
             <p class="text-xs sm:text-sm font-medium italic text-leaf-700 border-l-2 border-leaf-400 pl-3.5 py-0.5">
@@ -544,25 +557,25 @@
         <!-- 4 Real Verified Highlights From Documents 1 & 2 -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           <div class="min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-3.5 sm:p-6 space-y-1.5 reveal-item">
-            <div class="font-editorial stat-figure font-bold text-leaf-700">2019</div>
+            <div class="font-editorial stat-figure font-medium text-leaf-700">2019</div>
             <div class="text-xs sm:text-sm font-bold text-forest-900">Collective Founded</div>
             <p class="text-[11px] sm:text-xs text-forest-600 leading-relaxed">Women united to create lasting community impact across Kerala.</p>
           </div>
 
           <div class="min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-3.5 sm:p-6 space-y-1.5 reveal-item">
-            <div class="font-editorial stat-figure font-bold text-leaf-700">~2,000</div>
+            <div class="font-editorial stat-figure font-medium text-leaf-700">~2,000</div>
             <div class="text-xs sm:text-sm font-bold text-forest-900">Books &amp; Library Revived</div>
             <p class="text-[11px] sm:text-xs text-forest-600 leading-relaxed">136-year-old TDHS library restored in 50 days with ~₹3 lakh support.</p>
           </div>
 
           <div class="min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-3.5 sm:p-6 space-y-1.5 reveal-item">
-            <div class="font-editorial stat-figure font-bold text-leaf-700">₹1,75,000</div>
+            <div class="font-editorial stat-figure font-medium text-leaf-700">₹1,75,000</div>
             <div class="text-xs sm:text-sm font-bold text-forest-900">Cow Shelter Grant</div>
             <p class="text-[11px] sm:text-xs text-forest-600 leading-relaxed">Donated to Dhyan Foundation on 24 June 2026 via sold-out screening.</p>
           </div>
 
           <div class="min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-3.5 sm:p-6 space-y-1.5 reveal-item">
-            <div class="font-editorial stat-figure font-bold text-leaf-700">250+ &amp; 45+</div>
+            <div class="font-editorial stat-figure font-medium text-leaf-700">250+ &amp; 45+</div>
             <div class="text-xs sm:text-sm font-bold text-forest-900">Bird Haven &amp; Batch 3 Youth</div>
             <p class="text-[11px] sm:text-xs text-forest-600 leading-relaxed">250 bird families sheltered under Jeevashraya &amp; 45+ active JoyMakers.</p>
           </div>
@@ -578,7 +591,7 @@
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div class="space-y-2.5 max-w-2xl">
             <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-leaf-700">Our Social Work</div>
-            <h2 class="font-editorial text-2xl sm:text-4xl font-semibold text-forest-900 leading-[1.22]">
+            <h2 class="font-editorial text-2xl sm:text-4xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
               Community Initiatives &amp; Impact Stories
             </h2>
             <p class="text-xs sm:text-sm text-forest-700 leading-relaxed">
@@ -618,7 +631,7 @@
                   <span class="text-forest-600">28 January 2024 &bull; TDHS, Mattancherry</span>
                 </div>
 
-                <h3 class="font-editorial text-xl sm:text-3xl font-semibold text-forest-900 leading-[1.25]">
+                <h3 class="font-editorial text-xl sm:text-3xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
                   Reviving a Legacy &mdash; The Library Project at TDHS, Mattancherry
                 </h3>
                 <p class="text-xs sm:text-sm font-semibold text-leaf-700">Bringing Books and Learning Back to Life</p>
@@ -682,7 +695,7 @@
                   <span class="text-forest-600">24 June 2026 &bull; Dhyan Foundation</span>
                 </div>
 
-                <h3 class="font-editorial text-xl sm:text-2xl font-semibold text-forest-900 leading-[1.25]">
+                <h3 class="font-editorial text-xl sm:text-2xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
                   A Shelter of Hope &mdash; Supporting Dhyan Foundation
                 </h3>
 
@@ -718,7 +731,7 @@
                   <span class="text-forest-600">Jain Temple &bull; Mattancherry, Kochi</span>
                 </div>
 
-                <h3 class="font-editorial text-xl sm:text-2xl font-semibold text-forest-900 leading-[1.25]">
+                <h3 class="font-editorial text-xl sm:text-2xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
                   Jeevashraya &mdash; The Birdhouse Project
                 </h3>
 
@@ -790,7 +803,7 @@
                   <span class="text-forest-600">6 August 2023 &bull; Rotary Bal Bhavan</span>
                 </div>
 
-                <h3 class="font-editorial text-xl sm:text-3xl font-semibold text-forest-900 leading-[1.25]">
+                <h3 class="font-editorial text-xl sm:text-3xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
                   Turning Bookshelves into a World of Possibilities
                 </h3>
 
@@ -849,7 +862,7 @@
               <span>Launched 4 December 2022 &bull; Batch 3 (45+ Students)</span>
             </div>
 
-            <h2 class="font-editorial text-2xl sm:text-4xl font-semibold text-forest-900 leading-[1.2]">
+            <h2 class="font-editorial text-2xl sm:text-4xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
               JoyMakers &mdash; Young Minds, Meaningful Actions
             </h2>
             <p class="text-xs sm:text-sm font-semibold text-leaf-700">
@@ -889,7 +902,7 @@
           <div class="verticals-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
             <article class="vertical-card min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-5 reveal-item">
               <span class="text-[11px] font-bold uppercase tracking-wider text-leaf-700">01 &bull; Service</span>
-              <h4 class="font-editorial text-lg font-semibold text-forest-900">Social Projects</h4>
+              <h4 class="font-editorial text-lg font-medium text-forest-900 leading-[1.35]">Social Projects</h4>
               <p class="text-xs text-forest-700 leading-relaxed">
                 Encouraging children to participate in community service, understand real social challenges, and drive meaningful change.
               </p>
@@ -897,7 +910,7 @@
 
             <article class="vertical-card min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-5 reveal-item">
               <span class="text-[11px] font-bold uppercase tracking-wider text-leaf-700">02 &bull; Mentorship</span>
-              <h4 class="font-editorial text-lg font-semibold text-forest-900">Career Development</h4>
+              <h4 class="font-editorial text-lg font-medium text-forest-900 leading-[1.35]">Career Development</h4>
               <p class="text-xs text-forest-700 leading-relaxed">
                 Exposing students to diverse professions, discovering their personal strengths, and preparing them for future opportunities.
               </p>
@@ -905,7 +918,7 @@
 
             <article class="vertical-card min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-5 reveal-item">
               <span class="text-[11px] font-bold uppercase tracking-wider text-leaf-700">03 &bull; Balance</span>
-              <h4 class="font-editorial text-lg font-semibold text-forest-900">Holistic Living</h4>
+              <h4 class="font-editorial text-lg font-medium text-forest-900 leading-[1.35]">Holistic Living</h4>
               <p class="text-xs text-forest-700 leading-relaxed">
                 Promoting physical, emotional, and personal well-being alongside everyday habits that sustain a balanced life.
               </p>
@@ -913,7 +926,7 @@
 
             <article class="vertical-card min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-5 reveal-item">
               <span class="text-[11px] font-bold uppercase tracking-wider text-leaf-700">04 &bull; Nature</span>
-              <h4 class="font-editorial text-lg font-semibold text-forest-900">Outdoor Adventures</h4>
+              <h4 class="font-editorial text-lg font-medium text-forest-900 leading-[1.35]">Outdoor Adventures</h4>
               <p class="text-xs text-forest-700 leading-relaxed">
                 Taking children beyond screens into forest experiences, adventure activities, and real-world teamwork.
               </p>
@@ -931,7 +944,7 @@
               </div>
 
               <blockquote>
-                <p class="font-editorial quote-display italic text-white">
+                <p class="font-editorial quote-display not-italic font-medium text-white leading-[1.62]">
                   &ldquo;Young people are not just the leaders of tomorrow. They are changemakers today.&rdquo;
                 </p>
               </blockquote>
@@ -967,7 +980,7 @@
               <span>Current Fundraising Initiative</span>
             </div>
 
-            <h2 class="font-editorial text-2xl sm:text-4xl font-semibold text-forest-900 leading-[1.2]">
+            <h2 class="font-editorial text-2xl sm:text-4xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
               Raag-E-Ishq &mdash; <span class="text-leaf-700">Music for Education</span>
             </h2>
 
