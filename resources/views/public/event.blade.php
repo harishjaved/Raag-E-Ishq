@@ -10,15 +10,18 @@
 <section id="event_hero_section"
          aria-label="Joygivers Presents: Raag-E-Ishq Live Concert"
          class="silk-wave-wrapper hero-spotlight-host relative text-[#F5F3EE] bg-[#0D141F] overflow-hidden min-h-[540px] sm:min-h-[660px] lg:min-h-[750px] flex flex-col justify-between">
-    <!-- Full-Bleed Hero Stage Background Image -->
+    <!-- Full-Bleed High-Resolution Hero Stage Background Image -->
     <img id="hero_stage_image"
          src="{{ asset('images/hero-stage-royal.jpg') }}"
          alt="Vocalists and live concert orchestra performing under a royal blue and gold illuminated arched stage"
-         class="hero-card-breathe pointer-events-none absolute inset-0 w-full h-full object-cover object-[62%_28%] sm:object-[center_32%] z-0 opacity-95" />
+         width="2752"
+         height="1536"
+         fetchpriority="high"
+         decoding="async"
+         class="pointer-events-none absolute inset-0 w-full h-full object-cover object-[62%_28%] sm:object-[center_32%] z-0 opacity-100" />
 
-    <!-- Soft Subtle Shader & Contrast Gradient Overlay Integrating Full Stage Backdrop Into #0D141F -->
-    <canvas class="silk-wave-canvas opacity-10" aria-hidden="true"></canvas>
-    <div class="silk-wave-grain" aria-hidden="true"></div>
+    <!-- Clean Subtle Contrast Gradient Integrating High-Resolution Stage Backdrop Into #0D141F -->
+    <canvas class="silk-wave-canvas opacity-[0.03]" aria-hidden="true"></canvas>
 
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-[1] overflow-hidden">
         <div class="hero-spotlight-layer absolute inset-0"></div>
