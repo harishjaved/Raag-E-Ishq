@@ -57,7 +57,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 2. Seed Default Event (460 physical seats; 24 pre-reserved excluded = 436 bookable)
+        // 2. Seed Default Event (460 physical seats; 26 locked Sofa/Row S excluded = 434 bookable)
         $event = Event::updateOrCreate(
             ['slug' => 'sagar-kinare-2026'],
             [
@@ -74,7 +74,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 3. Upgrade any legacy Tier 1/2/3 category names and ensure 4 tiers: Platinum / Gold / Silver / Bronze (total bookable = 436)
+        // 3. Upgrade any legacy Tier 1/2/3 category names and ensure 4 tiers: Platinum / Gold / Silver / Bronze (total bookable = 434)
         $legacyMap = [
             'Tier 1' => 'Platinum',
             'Tier 2' => 'Silver',
@@ -92,7 +92,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Platinum',
                 'display_name' => 'Platinum (₹2,500)',
-                'description' => 'VIP Front Sofa & Row S',
+                'description' => 'Rows N–S (Front Sofa Booked)',
                 'price_paise' => 250000,
                 'capacity' => \App\Services\HallLayoutService::CATEGORY_CAPACITIES['Platinum'],
                 'display_order' => 1,
@@ -101,7 +101,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Gold',
                 'display_name' => 'Gold (₹2,000)',
-                'description' => 'Front-Central Seating (Rows O–R)',
+                'description' => 'Front-Central Seating (Rows J–M)',
                 'price_paise' => 200000,
                 'capacity' => \App\Services\HallLayoutService::CATEGORY_CAPACITIES['Gold'],
                 'display_order' => 2,
@@ -110,7 +110,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Silver',
                 'display_name' => 'Silver (₹1,500)',
-                'description' => 'Central Seating (Rows K–N)',
+                'description' => 'Central Seating (Rows E–I)',
                 'price_paise' => 150000,
                 'capacity' => \App\Services\HallLayoutService::CATEGORY_CAPACITIES['Silver'],
                 'display_order' => 3,
@@ -119,7 +119,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Bronze',
                 'display_name' => 'Bronze (₹1,000)',
-                'description' => 'Auditorium Seating (Rows A–J)',
+                'description' => 'Auditorium Seating (Rows A–D)',
                 'price_paise' => 100000,
                 'capacity' => \App\Services\HallLayoutService::CATEGORY_CAPACITIES['Bronze'],
                 'display_order' => 4,

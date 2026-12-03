@@ -46,17 +46,17 @@ class TheatreSeatingSelectionTest extends TestCase
         $reserved = $seats->where('is_reserved', true)->pluck('seat_code')->sort()->values()->all();
         $expectedReserved = collect(HallLayoutService::RESERVED_SEAT_CODES)->sort()->values()->all();
         $this->assertEquals($expectedReserved, $reserved);
-        $this->assertCount(24, $reserved);
+        $this->assertCount(26, $reserved);
 
         // Per-category physical vs bookable seats
-        $this->assertEquals(38, $seats->where('ticket_category_id', $this->platinum->id)->count());
-        $this->assertEquals(26, $seats->where('ticket_category_id', $this->platinum->id)->where('is_reserved', false)->count());
+        $this->assertEquals(158, $seats->where('ticket_category_id', $this->platinum->id)->count());
+        $this->assertEquals(132, $seats->where('ticket_category_id', $this->platinum->id)->where('is_reserved', false)->count());
         $this->assertEquals(96, $seats->where('ticket_category_id', $this->gold->id)->count());
-        $this->assertEquals(90, $seats->where('ticket_category_id', $this->gold->id)->where('is_reserved', false)->count());
-        $this->assertEquals(96, $seats->where('ticket_category_id', $this->silver->id)->count());
-        $this->assertEquals(90, $seats->where('ticket_category_id', $this->silver->id)->where('is_reserved', false)->count());
-        $this->assertEquals(230, $seats->where('ticket_category_id', $this->bronze->id)->count());
-        $this->assertEquals(230, $seats->where('ticket_category_id', $this->bronze->id)->where('is_reserved', false)->count());
+        $this->assertEquals(96, $seats->where('ticket_category_id', $this->gold->id)->where('is_reserved', false)->count());
+        $this->assertEquals(120, $seats->where('ticket_category_id', $this->silver->id)->count());
+        $this->assertEquals(120, $seats->where('ticket_category_id', $this->silver->id)->where('is_reserved', false)->count());
+        $this->assertEquals(86, $seats->where('ticket_category_id', $this->bronze->id)->count());
+        $this->assertEquals(86, $seats->where('ticket_category_id', $this->bronze->id)->where('is_reserved', false)->count());
 
         // Row A is symmetrical: 7 left (A1–A7) and 7 right (A8–A14)
         $rowALeft = $seats->where('row_label', 'A')->where('side', 'LEFT')->pluck('seat_code')->values()->all();
@@ -66,14 +66,18 @@ class TheatreSeatingSelectionTest extends TestCase
         $this->assertContains('A7', $rowALeft);
         $this->assertContains('A8', $rowARight);
 
-        // Public /event renders full-bleed hero image + Booking Time 9 AM to 9 PM + interactive theatre seat map + tier color themes
+        // Public /event renders separated mobile hero media + desktop full-bleed backdrop + Booking Time 9 AM to 9 PM + interactive theatre seat map
         $response = $this->get('/event');
         $response->assertOk();
         $response->assertSee('hero-stage-royal.jpg');
-        $response->assertSee('absolute inset-0 w-full h-full object-cover', false);
+        $response->assertSee('id="hero_stage_media"', false);
+        $response->assertSee('w-full aspect-[16/9]', false);
+        $response->assertSee('md:absolute md:inset-0 z-0 opacity-100', false);
         $response->assertSee('Booking Time: 9:00 AM &ndash; 9:00 PM IST', false);
-        $response->assertSee('data-seat-code="SOFA-5"', false);
         $response->assertSee('data-seat-code="SOFA-1"', false);
+        $response->assertSee('data-seat-code="SOFA-5"', false);
+        $response->assertSee('data-seat-code="S7"', false);
+        $response->assertSee('Front Sofa — Fully Booked');
         $response->assertSee('LANDING &bull; CROSS AISLE', false);
         $response->assertSee('.seat-tier-platinum.is-selected', false);
         $response->assertSee('.seat-tier-gold.is-selected', false);
@@ -139,7 +143,7 @@ class TheatreSeatingSelectionTest extends TestCase
         $response->assertDontSee('data-preset-btn="1000"', false);
         $response->assertDontSee('data-preset-btn="10000"', false);
         $response->assertDontSee('Venue &amp; Official Contact', false);
-        $response->assertSee('Row K 10&ndash;15', false);
+        $response->assertSee('Row S seats 7&ndash;18', false);
         $response->assertSeeInOrder([
             'id="tickets"',
             'Reserve Your Seats',
@@ -163,12 +167,12 @@ class TheatreSeatingSelectionTest extends TestCase
                 [
                     'ticket_category_id' => $this->platinum->id,
                     'quantity' => 2,
-                    'seat_codes' => ['SOFA-1', 'S16'],
+                    'seat_codes' => ['S1', 'S19'],
                 ],
                 [
                     'ticket_category_id' => $this->gold->id,
                     'quantity' => 1,
-                    'seat_codes' => ['R1'],
+                    'seat_codes' => ['M1'],
                 ],
             ],
         ]);
@@ -181,9 +185,9 @@ class TheatreSeatingSelectionTest extends TestCase
         $this->assertEquals(700000, $booking->total_amount_paise); // 2 x 2500 + 1 x 2000 = 7000 INR
 
         $platinumItem = $booking->items->firstWhere('ticket_category_id', $this->platinum->id);
-        $this->assertEquals(['SOFA-1', 'S16'], $platinumItem->seat_codes);
+        $this->assertEquals(['S1', 'S19'], $platinumItem->seat_codes);
 
-        // Concurrent guest tries to book S16 -> must be rejected cleanly
+        // Concurrent guest tries to book S19 -> must be rejected cleanly
         $conflictRes = $this->postJson('/register', [
             'full_name' => 'Other Guest',
             'email' => 'other@example.com',
@@ -194,13 +198,13 @@ class TheatreSeatingSelectionTest extends TestCase
                 [
                     'ticket_category_id' => $this->platinum->id,
                     'quantity' => 1,
-                    'seat_codes' => ['S16'],
+                    'seat_codes' => ['S19'],
                 ],
             ],
         ]);
         $conflictRes->assertStatus(422);
 
-        // Simulate hold expiry -> S16 becomes bookable again
+        // Simulate hold expiry -> S19 becomes bookable again
         InventoryHold::where('booking_id', $booking->id)->update(['expires_at' => Carbon::now()->subMinute()]);
         app(InventoryService::class)->releaseExpiredHolds();
 
@@ -214,7 +218,7 @@ class TheatreSeatingSelectionTest extends TestCase
                 [
                     'ticket_category_id' => $this->platinum->id,
                     'quantity' => 1,
-                    'seat_codes' => ['S16'],
+                    'seat_codes' => ['S19'],
                 ],
             ],
         ]);
@@ -223,13 +227,7 @@ class TheatreSeatingSelectionTest extends TestCase
 
     public function test_reserved_seats_and_category_mismatch_tampering_are_strictly_blocked(): void
     {
-        foreach (['SOFA-5', 'SOFA-10', 'S10', 'S15', 'R10', 'R15', 'K10', 'K15'] as $idx => $reservedCode) {
-            $categoryId = match (true) {
-                str_starts_with($reservedCode, 'SOFA'), str_starts_with($reservedCode, 'S') => $this->platinum->id,
-                str_starts_with($reservedCode, 'R') => $this->gold->id,
-                default => $this->silver->id,
-            };
-
+        foreach (['SOFA-1', 'SOFA-5', 'SOFA-14', 'S7', 'S10', 'S18'] as $idx => $reservedCode) {
             $resp = $this->postJson('/register', [
                 'full_name' => 'Bypass Attempt',
                 'email' => "bypass{$idx}@example.com",
@@ -238,7 +236,7 @@ class TheatreSeatingSelectionTest extends TestCase
                 'privacy_consent' => 1,
                 'items' => [
                     [
-                        'ticket_category_id' => $categoryId,
+                        'ticket_category_id' => $this->platinum->id,
                         'quantity' => 1,
                         'seat_codes' => [$reservedCode],
                     ],
@@ -247,22 +245,32 @@ class TheatreSeatingSelectionTest extends TestCase
             $resp->assertStatus(422);
         }
 
-        // Row N (formerly reserved, now opened) is bookable under Silver
-        $silverRowNResp = $this->postJson('/register', [
-            'full_name' => 'Silver Row N Guest',
-            'email' => 'rown@example.com',
+        // Row R (Platinum), Row K (Gold), and Row E (Silver) have zero reserved blocks and are bookable
+        $openRowsResp = $this->postJson('/register', [
+            'full_name' => 'Open Rows Guest',
+            'email' => 'openrows@example.com',
             'phone' => '9876541111',
             'attending' => 'yes',
             'privacy_consent' => 1,
             'items' => [
                 [
-                    'ticket_category_id' => $this->silver->id,
+                    'ticket_category_id' => $this->platinum->id,
                     'quantity' => 2,
-                    'seat_codes' => ['N10', 'N15'],
+                    'seat_codes' => ['R10', 'N15'],
+                ],
+                [
+                    'ticket_category_id' => $this->gold->id,
+                    'quantity' => 1,
+                    'seat_codes' => ['K10'],
+                ],
+                [
+                    'ticket_category_id' => $this->silver->id,
+                    'quantity' => 1,
+                    'seat_codes' => ['E10'],
                 ],
             ],
         ]);
-        $silverRowNResp->assertCreated();
+        $openRowsResp->assertCreated();
 
         // Price-tier spoofing: try booking Platinum seat S1 under Bronze price
         $spoofResp = $this->postJson('/register', [
@@ -296,7 +304,7 @@ class TheatreSeatingSelectionTest extends TestCase
                 [
                     'ticket_category_id' => $this->platinum->id,
                     'quantity' => 2,
-                    'seat_codes' => ['SOFA-2', 'S24'],
+                    'seat_codes' => ['S1', 'S24'],
                 ],
             ],
         ]);
@@ -313,13 +321,13 @@ class TheatreSeatingSelectionTest extends TestCase
         $booking->refresh();
         $tickets = $booking->tickets()->orderBy('id')->get();
         $this->assertCount(2, $tickets);
-        $this->assertEquals('SOFA-2', $tickets[0]->seat_code);
+        $this->assertEquals('S1', $tickets[0]->seat_code);
         $this->assertEquals('S24', $tickets[1]->seat_code);
 
         // Confirmed pass page displays assigned seat numbers
         $this->get(route('booking.confirmed', $booking->booking_reference))
             ->assertOk()
-            ->assertSee('SOFA-2')
+            ->assertSee('S1')
             ->assertSee('S24');
 
         // Compact signed /p/{token} pass link preserves seat codes too
@@ -327,7 +335,7 @@ class TheatreSeatingSelectionTest extends TestCase
         $shortUrl = $ticketService->buildSignedPassUrl($booking);
         $this->get($shortUrl)
             ->assertOk()
-            ->assertSee('SOFA-2')
+            ->assertSee('S1')
             ->assertSee('S24');
 
         // Gate scanner verify returns seat_code in payload
@@ -337,7 +345,7 @@ class TheatreSeatingSelectionTest extends TestCase
             'signature' => $sig,
         ])->assertOk()->assertJson([
             'result' => 'GREEN_VALID',
-            'seat_code' => 'SOFA-2',
+            'seat_code' => 'S1',
         ]);
     }
 

@@ -144,12 +144,12 @@ class Phase6BackOfficeAndAnalyticsTest extends TestCase
         $this->assertEquals(10, $metrics['comps_issued']);
         $this->assertEquals(1, $metrics['total_checked_in']);
 
-        // 3. 436 Bookable Shared Pool Math:
+        // 3. 434 Bookable Shared Pool Math:
         // Total allocated: 3 (paid) + 2 (active holds) + 10 (comps) = 15
-        // Remaining: 436 - 15 = 421
+        // Remaining: 434 - 15 = 419
         $this->assertEquals(15, $metrics['total_allocated']);
-        $this->assertEquals(421, $metrics['global_remaining']);
-        $this->assertEquals(436, $metrics['total_capacity']);
+        $this->assertEquals(419, $metrics['global_remaining']);
+        $this->assertEquals(434, $metrics['total_capacity']);
 
         // 4. Rates
         $this->assertEquals(33.3, $metrics['showup_rate']); // 1 checked in out of 3 paid tickets = 33.3%
@@ -159,7 +159,7 @@ class Phase6BackOfficeAndAnalyticsTest extends TestCase
     public function test_complimentary_allocations_reduce_available_seats_and_prevent_oversell(): void
     {
         $initialAvailable = $this->inventoryService->getAvailableCapacity($this->tier3);
-        $this->assertEquals(230, $initialAvailable);
+        $this->assertEquals(86, $initialAvailable);
 
         // Post 25 sponsor seats
         $response = $this->actingAs($this->eventManager)->post('/admin/allocations', [
@@ -171,12 +171,12 @@ class Phase6BackOfficeAndAnalyticsTest extends TestCase
         ]);
         $response->assertRedirect();
 
-        // Available must now be 205
+        // Available must now be 61
         $updatedAvailable = $this->inventoryService->getAvailableCapacity($this->tier3);
-        $this->assertEquals(205, $updatedAvailable);
+        $this->assertEquals(61, $updatedAvailable);
 
-        // Global capacity must also decrease by 25 (from 436 to 411)
-        $this->assertEquals(411, $this->inventoryService->getGlobalRemainingCapacity($this->event));
+        // Global capacity must also decrease by 25 (from 434 to 409)
+        $this->assertEquals(409, $this->inventoryService->getGlobalRemainingCapacity($this->event));
     }
 
     public function test_finance_csv_export_streams_sanitized_settlement_ledger(): void
@@ -517,18 +517,18 @@ class Phase6BackOfficeAndAnalyticsTest extends TestCase
         // Paid tickets issued = 2 only (NOT sponsor comp 2 or non-attending donation 4)
         $this->assertEquals(2, $metrics['paid_tickets_issued']);
         $this->assertEquals(2, $metrics['comps_issued']);
-        // Remaining seats: 436 - 2 (paid) - 2 (sponsor) = 432 (expired 3 seats released)
-        $this->assertEquals(432, $metrics['global_remaining']);
+        // Remaining seats: 434 - 2 (paid) - 2 (sponsor) = 430 (expired 3 seats released)
+        $this->assertEquals(430, $metrics['global_remaining']);
         $this->assertEquals(4, $metrics['total_allocated']);
 
         $tier1Row = collect($metrics['category_breakdown'])->firstWhere('name', 'Platinum');
         $this->assertEquals(2, $tier1Row['sold']);
         $this->assertEquals(2, $tier1Row['comps']);
-        $this->assertEquals(22, $tier1Row['available']);
+        $this->assertEquals(128, $tier1Row['available']);
         $this->assertEquals(500000, $tier1Row['revenue_paise']); // Does NOT add ₹5,000 fake revenue for comp
 
         $tier2Row = collect($metrics['category_breakdown'])->firstWhere('name', 'Silver');
-        $this->assertEquals(90, $tier2Row['available']); // Expired hold freed cleanly
+        $this->assertEquals(120, $tier2Row['available']); // Expired hold freed cleanly
     }
 
     public function test_public_ticket_views_and_back_office_whatsapp_modal_render_cross_navigation_controls(): void

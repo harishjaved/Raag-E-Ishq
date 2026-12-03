@@ -238,8 +238,8 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('Gold');
         $response->assertSee('Silver');
         $response->assertSee('Bronze');
-        $response->assertSee('VIP Front Sofa &amp; Row S', false);
-        $response->assertSee('Front-Central Seating (Rows O–R)');
+        $response->assertSee('Rows N–S (Front Sofa Booked)');
+        $response->assertSee('Front-Central Seating (Rows J–M)');
         $response->assertSee('₹2,500');
         $response->assertSee('₹2,000');
         $response->assertSee('₹1,500');

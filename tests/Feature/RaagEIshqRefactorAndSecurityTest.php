@@ -178,11 +178,11 @@ class RaagEIshqRefactorAndSecurityTest extends TestCase
         $donationRef = $donateRes->json('donation_reference');
         $this->assertStringStartsWith('REI-DON-', $donationRef);
 
-        // Critical invariant: 0 seats deducted from any category or 436-seat bookable capacity
-        $this->assertEquals(436, $inventoryService->getGlobalRemainingCapacity($this->event));
-        $this->assertEquals(90, $inventoryService->getAvailableCapacity($this->gold));
-        $this->assertEquals(90, $inventoryService->getAvailableCapacity($this->silver));
-        $this->assertEquals(230, $inventoryService->getAvailableCapacity($this->bronze));
+        // Critical invariant: 0 seats deducted from any category or 434-seat bookable capacity
+        $this->assertEquals(434, $inventoryService->getGlobalRemainingCapacity($this->event));
+        $this->assertEquals(96, $inventoryService->getAvailableCapacity($this->gold));
+        $this->assertEquals(120, $inventoryService->getAvailableCapacity($this->silver));
+        $this->assertEquals(86, $inventoryService->getAvailableCapacity($this->bronze));
 
         // Donor opens payment page while pending -> shows QR & awaiting payment (not premature thank-you)
         $this->get(route('donation.show', $donationRef))
@@ -381,9 +381,9 @@ class RaagEIshqRefactorAndSecurityTest extends TestCase
         $this->assertTrue($offlineBooking->isConfirmed());
         $this->assertCount(4, $offlineBooking->tickets);
 
-        // Remaining Gold seats dropped from 90 to 86
+        // Remaining Gold seats dropped from 96 to 92
         $inventoryService = app(InventoryService::class);
-        $this->assertEquals(86, $inventoryService->getAvailableCapacity($this->gold));
+        $this->assertEquals(92, $inventoryService->getAvailableCapacity($this->gold));
 
         // 2. Oversell prevention when remaining capacity drops below requested offline quantity
         $this->silver->update(['capacity' => 2]);

@@ -9,28 +9,31 @@
      ======================================================================= --}}
 <section id="event_hero_section"
          aria-label="Joygivers Presents: Raag-E-Ishq Live Concert"
-         class="silk-wave-wrapper hero-spotlight-host relative text-[#F5F3EE] bg-[#0D141F] overflow-hidden min-h-[540px] sm:min-h-[660px] lg:min-h-[750px] flex flex-col justify-between">
-    <!-- Full-Bleed High-Resolution Hero Stage Background Image -->
-    <img id="hero_stage_image"
-         src="{{ asset('images/hero-stage-royal.jpg') }}"
-         alt="Vocalists and live concert orchestra performing under a royal blue and gold illuminated arched stage"
-         width="2752"
-         height="1536"
-         fetchpriority="high"
-         decoding="async"
-         class="pointer-events-none absolute inset-0 w-full h-full object-cover object-[62%_28%] sm:object-[center_32%] z-0 opacity-100" />
+         class="silk-wave-wrapper hero-spotlight-host relative text-[#F5F3EE] bg-[#0D141F] overflow-hidden md:min-h-[660px] lg:min-h-[750px] flex flex-col justify-between">
+    <!-- Mobile (< md): Separate Unobstructed 16:9 Stage Image | Desktop (md+): Full-Bleed Hero Background -->
+    <div id="hero_stage_media" class="relative w-full aspect-[16/9] overflow-hidden bg-[#070E1A] md:static md:aspect-auto">
+        <img id="hero_stage_image"
+             src="{{ asset('images/hero-stage-royal.jpg') }}"
+             alt="Vocalists and live concert orchestra performing under a royal blue and gold illuminated arched stage"
+             width="2752"
+             height="1536"
+             fetchpriority="high"
+             decoding="async"
+             class="pointer-events-none w-full h-full object-cover object-center md:absolute md:inset-0 z-0 opacity-100" />
+        <div aria-hidden="true" class="md:hidden pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-b from-transparent to-[#0D141F]"></div>
+    </div>
 
-    <!-- Clean Subtle Contrast Gradient Integrating High-Resolution Stage Backdrop Into #0D141F -->
-    <canvas class="silk-wave-canvas opacity-[0.03]" aria-hidden="true"></canvas>
+    <!-- Desktop-only Subtle Contrast Gradients (Mobile Image Stays Clean & Unobstructed) -->
+    <canvas class="silk-wave-canvas opacity-[0.03] hidden md:block" aria-hidden="true"></canvas>
 
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-[1] overflow-hidden">
+    <div aria-hidden="true" class="hidden md:block pointer-events-none absolute inset-0 z-[1] overflow-hidden">
         <div class="hero-spotlight-layer absolute inset-0"></div>
         <div class="absolute inset-0 bg-gradient-to-r from-[#070E1A]/88 via-[#0A1527]/50 to-transparent"></div>
         <div class="absolute inset-0 bg-gradient-to-b from-[#070E1A]/45 via-transparent via-65% to-[#0D141F]/95"></div>
     </div>
 
-    <div class="silk-wave-content flex-1 flex flex-col justify-between">
-        <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 md:px-10 lg:px-12 xl:px-16 pt-8 sm:pt-16 lg:pt-24 pb-4 sm:pb-8">
+    <div class="silk-wave-content flex-1 flex flex-col justify-between bg-[#0D141F] md:bg-transparent">
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 md:px-10 lg:px-12 xl:px-16 pt-4 pb-5 sm:pt-6 md:pt-16 lg:pt-24 md:pb-8">
             <div class="max-w-2xl space-y-5 sm:space-y-6 text-left">
                 <div>
                     <span class="text-xs sm:text-sm font-semibold tracking-wide text-[#F5F3EE]">
@@ -948,7 +951,7 @@
                                             $stateClass = $state === 'RESERVED'
                                                 ? 'seat-btn-reserved'
                                                 : ($isAvailable ? 'seat-btn-available' : 'seat-btn-occupied');
-                                            $title = $seat['label'] . ' (' . $seat['category_name'] . ') — ' . ($state === 'RESERVED' ? 'Reserved (Unavailable)' : ($state === 'AVAILABLE' ? '₹' . number_format($seat['price_paise'] / 100, 0) . ' • Click to select' : 'Already booked / held'));
+                                            $title = $seat['label'] . ' (' . $seat['category_name'] . ') — ' . ($state === 'RESERVED' ? 'Reserved (Unavailable)' : ($state === 'AVAILABLE' ? '₹' . number_format($seat['price_paise'] / 100, 0) . ' • Click to select' : ($isSofa ? 'Front Sofa — Fully Booked' : 'Already booked / held')));
                                         @endphp
                                         <button type="button"
                                             data-seat-code="{{ $seat['code'] }}"
@@ -990,7 +993,7 @@
                                             $stateClass = $state === 'RESERVED'
                                                 ? 'seat-btn-reserved'
                                                 : ($isAvailable ? 'seat-btn-available' : 'seat-btn-occupied');
-                                            $title = $seat['label'] . ' (' . $seat['category_name'] . ') — ' . ($state === 'RESERVED' ? 'Reserved (Unavailable)' : ($state === 'AVAILABLE' ? '₹' . number_format($seat['price_paise'] / 100, 0) . ' • Click to select' : 'Already booked / held'));
+                                            $title = $seat['label'] . ' (' . $seat['category_name'] . ') — ' . ($state === 'RESERVED' ? 'Reserved (Unavailable)' : ($state === 'AVAILABLE' ? '₹' . number_format($seat['price_paise'] / 100, 0) . ' • Click to select' : ($isSofa ? 'Front Sofa — Fully Booked' : 'Already booked / held')));
                                         @endphp
                                         <button type="button"
                                             data-seat-code="{{ $seat['code'] }}"
@@ -1068,7 +1071,7 @@
 
             <div class="text-[11px] text-[#9BA3B0] text-center leading-relaxed border-t border-white/[0.06] pt-3 space-y-1">
                 <p>
-                    Pre-reserved VIP / Organiser seats (Front Sofa 5&ndash;10, Row S 10&ndash;15, Row R 10&ndash;15, and Row K 10&ndash;15) are marked <strong class="text-[#F5F3EE]">Reserved</strong> and excluded from public booking totals.
+                    Front VIP Sofa (1&ndash;14) is marked <strong class="text-[#FCA5A5]">Booked</strong>, Row S seats 7&ndash;18 are marked <strong class="text-[#F5F3EE]">Reserved</strong>, and Gold (J&ndash;M), Silver (E&ndash;I), &amp; Bronze (A&ndash;D) have zero reserved seats.
                 </p>
                 <p class="text-[#C7D0DC]">
                     <span>Gates open at 6:15 PM IST</span>
@@ -1724,7 +1727,7 @@
                         $faqs = [
                             ['q' => 'What time do gates open and how long is the programme?', 'a' => 'Gates at Chavara Hall open at 6:15 PM for relaxed QR Entry Pass check-in. The live concert begins at 7:00 PM IST and runs approximately 2.5 to 3 hours including a short intermission. Booking & support desk hours are 9:00 AM – 9:00 PM IST.'],
                             ['q' => 'How does the 30-minute reservation hold and confirmation process work?', 'a' => 'Submitting the reservation form places a temporary 30-minute hold on your exact selected seats and gives you a Booking Reference (e.g., REI-...). Once you complete UPI payment and submit your UTR reference, our team verifies it and issues your individual QR Entry Passes via WhatsApp and Email.'],
-                            ['q' => 'How does seat selection work for Platinum, Gold, Silver, and Bronze?', 'a' => 'You can select your exact seats directly on the Chavara Auditorium seat map: Platinum (₹2,500) covers the Front VIP Sofas & Row S, Gold (₹2,000) covers Rows O–R, Silver (₹1,500) covers Rows K–N, and Bronze (₹1,000) covers Rows A–J. Pre-reserved VIP & organiser seats are marked Reserved and locked out of public booking.'],
+                            ['q' => 'How does seat selection work for Platinum, Gold, Silver, and Bronze?', 'a' => 'You can select your exact seats directly on the Chavara Auditorium seat map: Platinum (₹2,500) covers Rows N–S (Front Sofa 1–14 is fully booked and Row S 7–18 is reserved), Gold (₹2,000) covers Rows J–M, Silver (₹1,500) covers Rows E–I, and Bronze (₹1,000) covers Rows A–D.'],
                             ['q' => 'Can I transfer my ticket if I cannot attend, or donate without attending?', 'a' => 'Yes! While confirmed charitable bookings are non-refundable, ticket transfers to another guest are permitted prior to the event by messaging our WhatsApp desk (9:00 AM – 9:00 PM IST). If you simply wish to contribute without attending, use the dedicated Support the Cause section above.'],
                             ['q' => 'Is venue parking and wheelchair access available at Chavara Hall?', 'a' => 'Chavara Cultural Centre (near Ernakulam South Railway Station) provides on-site and nearby parking options along with step-free, wheelchair-friendly hall entry. Please inform our gate volunteers on arrival if you need priority seating assistance.'],
                         ];

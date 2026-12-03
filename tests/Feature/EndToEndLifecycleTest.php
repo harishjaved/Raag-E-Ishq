@@ -225,7 +225,7 @@ class EndToEndLifecycleTest extends TestCase
         $this->assertEquals('5,000.00', $metrics['gross_collections_rupees']);
         $this->assertEquals(2, $metrics['paid_tickets_issued']);
         $this->assertEquals(1, $metrics['total_checked_in']);
-        $this->assertEquals(434, $metrics['global_remaining']); // 436 - 2 = 434
+        $this->assertEquals(432, $metrics['global_remaining']); // 434 - 2 = 432
         $this->assertEquals(50.0, $metrics['showup_rate']); // 1 of 2 checked in = 50%
     }
 }

@@ -13,28 +13,26 @@ use Illuminate\Support\Collection;
 class HallLayoutService
 {
     /**
-     * Exact pre-reserved seats excluded from public booking counts and locked on map.
+     * Exact pre-reserved & pre-booked seats excluded from public booking counts and locked on map.
      *
-     * - Front VIP Sofa: 5, 6, 7, 8, 9, 10 (6 seats)
-     * - Row S (Platinum): 10..15 (6 seats)
-     * - Row R (Gold): 10..15 (6 seats)
-     * - Row K (Silver): 10..15 (6 seats)
+     * - Front VIP Sofa: 1..14 (all 14 seats fully booked)
+     * - Row S (Platinum): 7..18 (12 seats reserved)
+     * - Gold (Rows J–M), Silver (Rows E–I), Bronze (Rows A–D): 0 reserved
      */
     public const RESERVED_SEAT_CODES = [
-        'SOFA-5', 'SOFA-6', 'SOFA-7', 'SOFA-8', 'SOFA-9', 'SOFA-10',
-        'S10', 'S11', 'S12', 'S13', 'S14', 'S15',
-        'R10', 'R11', 'R12', 'R13', 'R14', 'R15',
-        'K10', 'K11', 'K12', 'K13', 'K14', 'K15',
+        'SOFA-1', 'SOFA-2', 'SOFA-3', 'SOFA-4', 'SOFA-5', 'SOFA-6', 'SOFA-7',
+        'SOFA-8', 'SOFA-9', 'SOFA-10', 'SOFA-11', 'SOFA-12', 'SOFA-13', 'SOFA-14',
+        'S7', 'S8', 'S9', 'S10', 'S11', 'S12', 'S13', 'S14', 'S15', 'S16', 'S17', 'S18',
     ];
 
     public const CATEGORY_CAPACITIES = [
-        'Platinum' => 26, // Sofa (8 bookable / 14 total) + Row S (18 bookable / 24 total)
-        'Gold' => 90,     // Rows O–R (96 total, R10–R15 reserved)
-        'Silver' => 90,   // Rows K–N (96 total, K10–K15 reserved)
-        'Bronze' => 230,  // Rows A–J (14 + 216 = 230 total)
+        'Platinum' => 132, // Rows N–S (144 total, S7–S18 reserved) + Front Sofa (14, fully booked)
+        'Gold' => 96,      // Rows J–M (4 rows x 24 = 96 total, 0 reserved)
+        'Silver' => 120,   // Rows E–I (5 rows x 24 = 120 total, 0 reserved)
+        'Bronze' => 86,    // Rows A–D (14 + 72 = 86 total, 0 reserved)
     ];
 
-    public const TOTAL_BOOKABLE_CAPACITY = 436;
+    public const TOTAL_BOOKABLE_CAPACITY = 434;
 
     /**
      * Canonical row definitions in visual top-to-bottom hall order (Back Row A -> Stage & Sofa).
@@ -53,12 +51,12 @@ class HallLayoutService
             'left_range' => [1, 7],
             'right_range' => [8, 14],
             'section_start' => true,
-            'section_title' => 'Bronze Section • Rows A–J',
+            'section_title' => 'Bronze Section • Rows A–D',
             'landing_after' => false,
         ];
 
-        // Rows B–J: 9 rows x 24 seats (Left 1..12, Right 13..24) -> 216 seats (Bronze)
-        foreach (range('B', 'J') as $letter) {
+        // Rows B–D: 3 rows x 24 seats (Left 1..12, Right 13..24) -> 72 seats (Bronze)
+        foreach (['B', 'C', 'D'] as $letter) {
             $rows[] = [
                 'row_label' => $letter,
                 'category_name' => 'Bronze',
@@ -67,12 +65,12 @@ class HallLayoutService
                 'right_range' => [13, 24],
                 'section_start' => false,
                 'section_title' => null,
-                'landing_after' => ($letter === 'J'),
+                'landing_after' => false,
             ];
         }
 
-        // Rows K–N: 4 rows x 24 seats -> 96 seats (Silver)
-        foreach (['K', 'L', 'M', 'N'] as $idx => $letter) {
+        // Rows E–I: 5 rows x 24 seats -> 120 seats (Silver)
+        foreach (['E', 'F', 'G', 'H', 'I'] as $idx => $letter) {
             $rows[] = [
                 'row_label' => $letter,
                 'category_name' => 'Silver',
@@ -80,13 +78,13 @@ class HallLayoutService
                 'left_range' => [1, 12],
                 'right_range' => [13, 24],
                 'section_start' => ($idx === 0),
-                'section_title' => $idx === 0 ? 'Silver Section • Rows K–N' : null,
+                'section_title' => $idx === 0 ? 'Silver Section • Rows E–I' : null,
                 'landing_after' => false,
             ];
         }
 
-        // Rows O–R: 4 rows x 24 seats -> 96 seats (Gold)
-        foreach (['O', 'P', 'Q', 'R'] as $idx => $letter) {
+        // Rows J–M: 4 rows x 24 seats -> 96 seats (Gold)
+        foreach (['J', 'K', 'L', 'M'] as $idx => $letter) {
             $rows[] = [
                 'row_label' => $letter,
                 'category_name' => 'Gold',
@@ -94,24 +92,26 @@ class HallLayoutService
                 'left_range' => [1, 12],
                 'right_range' => [13, 24],
                 'section_start' => ($idx === 0),
-                'section_title' => $idx === 0 ? 'Gold Section • Rows O–R' : null,
+                'section_title' => $idx === 0 ? 'Gold Section • Rows J–M' : null,
+                'landing_after' => ($letter === 'J'),
+            ];
+        }
+
+        // Rows N–S: 6 rows x 24 seats -> 144 seats (Platinum, S7–S18 reserved = 132 bookable)
+        foreach (['N', 'O', 'P', 'Q', 'R', 'S'] as $idx => $letter) {
+            $rows[] = [
+                'row_label' => $letter,
+                'category_name' => 'Platinum',
+                'seat_type' => HallSeat::TYPE_REGULAR,
+                'left_range' => [1, 12],
+                'right_range' => [13, 24],
+                'section_start' => ($idx === 0),
+                'section_title' => $idx === 0 ? 'Platinum VIP • Rows N–S & Front Sofa' : null,
                 'landing_after' => false,
             ];
         }
 
-        // Row S: 24 seats (Platinum)
-        $rows[] = [
-            'row_label' => 'S',
-            'category_name' => 'Platinum',
-            'seat_type' => HallSeat::TYPE_REGULAR,
-            'left_range' => [1, 12],
-            'right_range' => [13, 24],
-            'section_start' => true,
-            'section_title' => 'Platinum VIP • Row S & Front Sofa',
-            'landing_after' => false,
-        ];
-
-        // Front Sofa Row: Left 1..7, Right 8..14 -> 14 seats (Platinum)
+        // Front Sofa Row: Left 1..7, Right 8..14 -> 14 seats (Platinum, fully booked)
         $rows[] = [
             'row_label' => 'SOFA',
             'category_name' => 'Platinum',
@@ -310,7 +310,7 @@ class HallLayoutService
                     $occupiedState = $occupiedMap[$code] ?? null;
 
                     if ($isPreReserved) {
-                        $status = 'RESERVED';
+                        $status = $spec['seat_type'] === HallSeat::TYPE_SOFA ? 'BOOKED' : 'RESERVED';
                         $reservedCount++;
                     } elseif ($occupiedState !== null) {
                         $status = $occupiedState; // BOOKED or HELD

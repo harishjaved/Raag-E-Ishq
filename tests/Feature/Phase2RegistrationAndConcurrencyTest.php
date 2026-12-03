@@ -191,7 +191,7 @@ class Phase2RegistrationAndConcurrencyTest extends TestCase
         ]);
 
         $initialAvailable = $inventoryService->getAvailableCapacity($this->tier1);
-        $this->assertEquals(21, $initialAvailable); // 26 - 5 = 21
+        $this->assertEquals(127, $initialAvailable); // 132 - 5 = 127
 
         // Fast-forward hold expiration past 10 minutes
         $hold = $booking->inventoryHolds->first();
@@ -210,8 +210,8 @@ class Phase2RegistrationAndConcurrencyTest extends TestCase
         $booking->refresh();
         $this->assertEquals(Booking::STATUS_HOLD_EXPIRED, $booking->status);
 
-        // Available capacity must be restored back to 26
+        // Available capacity must be restored back to 132
         $restoredAvailable = $inventoryService->getAvailableCapacity($this->tier1);
-        $this->assertEquals(26, $restoredAvailable);
+        $this->assertEquals(132, $restoredAvailable);
     }
 }
