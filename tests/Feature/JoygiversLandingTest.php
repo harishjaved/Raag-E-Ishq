@@ -124,6 +124,12 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('events@joygivers.org');
         $response->assertSee('+91 77366 06506');
         $response->assertSee('@joy_givers2022');
+        $response->assertSee('hero-display-title', false);
+        $response->assertSee('stat-figure', false);
+        $response->assertSee('quote-display', false);
+        $response->assertSee('caption-container', false);
+        $response->assertSee('overflow-x: clip', false);
+        $response->assertSee('w-[min(94dvw,56rem)]', false);
 
         // Legacy /joygivers URL redirects cleanly to root (/)
         $this->get('/joygivers')->assertRedirect(route('home'));

@@ -88,6 +88,39 @@
       font-family: 'Fraunces', Georgia, serif;
     }
 
+    /* WCAG-safe fluid typography (max <= 2.5x min so zoom works smoothly) */
+    .hero-display-title {
+      font-size: clamp(2.1rem, 1.35rem + 3.2vw, 3.5rem);
+      line-height: 1.12;
+    }
+
+    .stat-figure {
+      font-size: clamp(1.35rem, 0.95rem + 1.8vw, 1.95rem);
+      line-height: 1.15;
+    }
+
+    .quote-display {
+      font-size: clamp(1.35rem, 1rem + 1.75vw, 2.15rem);
+      line-height: 1.3;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      flex-wrap: balance;
+    }
+
+    .caption-container {
+      container: founder-caption / inline-size;
+    }
+
+    @container founder-caption (max-width: 310px) {
+      .caption-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
     .btn-leaf-primary {
       background: linear-gradient(135deg, #1E7E12 0%, #155B14 100%);
       color: #FFFFFF;
@@ -282,7 +315,7 @@
 
   <!-- Deep Botanical Header Bar (Zero box behind transparent white+green logo) -->
   <header class="sticky top-0 z-40 bg-[#0F3219]/95 backdrop-blur-md border-b border-[#60E800]/25">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-[4.25rem] flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-10 h-16 sm:h-[4.25rem] flex items-center justify-between gap-2 sm:gap-3">
       <!-- Brand Identity: Exact Uploaded Transparent White + Leaf-Green Logo -->
       <div class="flex items-center gap-3 min-w-0">
         <a href="#top" aria-label="JoyGivers Home"
@@ -291,7 +324,7 @@
                alt="JoyGivers"
                width="1024"
                height="349"
-               class="h-7 sm:h-9 w-auto object-contain" />
+               class="h-6 sm:h-8 lg:h-9 w-auto object-contain" />
         </a>
         <span class="hidden xl:inline-block border-l border-white/20 pl-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D7F7C2] whitespace-nowrap">
           Touching Lives, Spreading Smiles
@@ -309,11 +342,11 @@
       </nav>
 
       <!-- Header Actions -->
-      <div class="flex items-center gap-2 flex-shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
         <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer"
            aria-label="JoyGivers on Instagram (@joy_givers2022)"
            title="Follow @joy_givers2022 on Instagram"
-           class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#60E800]/35 bg-[#164223] text-[#60E800] hover:border-[#60E800] hover:bg-[#1B512B] transition">
+           class="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-[#60E800]/35 bg-[#164223] text-[#60E800] hover:border-[#60E800] hover:bg-[#1B512B] transition">
           <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="5" />
             <circle cx="12" cy="12" r="4" />
@@ -322,7 +355,7 @@
         </a>
 
         <a href="/event" data-event-page-link
-           class="inline-flex items-center gap-1.5 rounded-lg bg-[#60E800] hover:bg-[#70F515] text-[#0A2110] px-3.5 sm:px-4 py-2 text-xs font-bold tracking-wide transition whitespace-nowrap shadow-sm">
+           class="inline-flex items-center gap-1.5 rounded-lg bg-[#60E800] hover:bg-[#70F515] text-[#0A2110] px-2.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold tracking-wide transition whitespace-nowrap shadow-sm">
           <span class="sm:hidden">Raag-E-Ishq</span>
           <span class="hidden sm:inline">Raag-E-Ishq Concert</span>
           <span aria-hidden="true">&rarr;</span>
@@ -333,7 +366,7 @@
                 aria-label="Open navigation menu"
                 aria-controls="mobile-nav-drawer"
                 aria-expanded="false"
-                class="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#60E800]/35 bg-[#164223] text-white hover:border-[#60E800] transition">
+                class="lg:hidden inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-[#60E800]/35 bg-[#164223] text-white hover:border-[#60E800] transition">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -385,16 +418,16 @@
       <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-leaf-400/15 blur-3xl"></div>
       <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-leaf-300/20 blur-3xl"></div>
 
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-16 lg:py-20">
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-14 lg:py-20">
         <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <!-- Left 7 cols: Clean Mission Headline, Focus Pills & Primary CTAs -->
-          <div class="lg:col-span-7 space-y-5 sm:space-y-6">
-            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#CFEBB9] shadow-sm text-[11px] font-semibold uppercase tracking-[0.14em] text-leaf-700">
-              <span class="h-2 w-2 rounded-full bg-leaf-400" aria-hidden="true"></span>
+          <div class="lg:col-span-7 min-w-0 space-y-5 sm:space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#CFEBB9] shadow-sm text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-leaf-700">
+              <span class="h-2 w-2 rounded-full bg-leaf-400 flex-shrink-0" aria-hidden="true"></span>
               <span>Women&rsquo;s Social Collective &bull; Est. 2019 &bull; Kochi, Kerala</span>
             </div>
 
-            <h1 class="font-editorial font-semibold text-[2.35rem] sm:text-5xl lg:text-[3.5rem] leading-[1.12] tracking-tight text-forest-900">
+            <h1 class="font-editorial hero-display-title font-semibold tracking-tight text-forest-900">
               Touching Lives,
               <span class="block text-leaf-700 mt-1">Spreading Smiles.</span>
             </h1>
@@ -404,7 +437,7 @@
             </p>
 
             <!-- Focus Areas Chips -->
-            <ul class="flex flex-wrap gap-2 pt-1" aria-label="Core Focus Areas">
+            <ul class="pill-row gap-2 pt-1" aria-label="Core Focus Areas">
               <li class="px-3 py-1 rounded-full bg-white border border-[#D9EACA] text-xs font-semibold text-forest-900">Education &amp; Libraries</li>
               <li class="px-3 py-1 rounded-full bg-white border border-[#D9EACA] text-xs font-semibold text-forest-900">Animal &amp; Bird Welfare</li>
               <li class="px-3 py-1 rounded-full bg-white border border-[#D9EACA] text-xs font-semibold text-forest-900">Environment &amp; Sustainability</li>
@@ -426,8 +459,8 @@
           </div>
 
           <!-- Right 5 cols: Editorial Photo of JoyGivers Founders Under Greenery -->
-          <div class="lg:col-span-5">
-            <figure class="soft-card rounded-3xl p-2.5 sm:p-3 bg-white">
+          <div class="lg:col-span-5 min-w-0">
+            <figure class="soft-card caption-container max-w-md sm:max-w-lg lg:max-w-none mx-auto rounded-3xl p-2.5 sm:p-3 bg-white">
               <div class="relative aspect-square rounded-2xl overflow-hidden bg-[#ECF7E5]">
                 <img src="./images/joygivers-founders-group.jpg"
                      alt="The women founders and members of JoyGivers standing together under lush greenery"
@@ -436,12 +469,12 @@
                      fetchpriority="high"
                      class="w-full h-full object-cover object-center" />
               </div>
-              <figcaption class="px-2.5 pt-3 pb-1 flex items-center justify-between gap-3">
-                <div>
+              <figcaption class="caption-inner px-2.5 pt-3 pb-1 flex items-center justify-between gap-2.5">
+                <div class="min-w-0">
                   <div class="text-xs font-bold text-forest-900">The JoyGivers Collective</div>
                   <div class="text-[11px] text-forest-600">One initiative, one community, one life at a time</div>
                 </div>
-                <span class="px-2.5 py-1 rounded-full bg-[#F4FAF0] border border-[#CFEBB9] text-[10px] font-bold uppercase tracking-wider text-leaf-700 whitespace-nowrap">
+                <span class="px-2.5 py-1 rounded-full bg-[#F4FAF0] border border-[#CFEBB9] text-[10px] font-bold uppercase tracking-wider text-leaf-700 whitespace-nowrap flex-shrink-0">
                   Since 2019
                 </span>
               </figcaption>
@@ -453,16 +486,16 @@
 
     <!-- Crisp Light Announcement Strip Linking to Flagship Concert Event Page -->
     <section aria-label="Upcoming Fundraiser Highlight" class="bg-white border-b border-[#DCECD2]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
-        <div class="flex items-center gap-2.5 min-w-0">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 text-xs">
+        <div class="flex flex-wrap sm:flex-nowrap items-start sm:items-center gap-2 sm:gap-2.5 min-w-0">
           <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-leaf-400/20 text-leaf-800 font-bold uppercase tracking-wider text-[10px] flex-shrink-0">
             Upcoming Fundraiser
           </span>
-          <p class="font-medium text-forest-900 truncate">
+          <p class="font-medium text-forest-900 leading-relaxed min-w-0">
             <strong>Raag-E-Ishq</strong> &mdash; Music for Education &bull; 17th January 2027 &bull; 7:00 PM IST &bull; Chavara Hall, Kochi
           </p>
         </div>
-        <a href="/event" data-event-page-link class="font-bold text-leaf-700 hover:text-leaf-600 inline-flex items-center gap-1 flex-shrink-0">
+        <a href="/event" data-event-page-link class="font-bold text-leaf-700 hover:text-leaf-600 inline-flex items-center gap-1 flex-shrink-0 self-start lg:self-auto">
           <span>View Event &amp; Reserve Seats</span>
           <span aria-hidden="true">&rarr;</span>
         </a>
@@ -472,10 +505,10 @@
     <!-- =================================================================
          SECTION 2: WHO WE ARE & DOCUMENTED IMPACT METRICS
          ================================================================= -->
-    <section id="about" class="scroll-mt-20 py-14 sm:py-20 bg-white">
+    <section id="about" class="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-10 sm:space-y-12">
         <div class="grid lg:grid-cols-12 gap-6 lg:gap-12 items-start">
-          <div class="lg:col-span-5 space-y-3">
+          <div class="lg:col-span-5 min-w-0 space-y-3">
             <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-leaf-700">About JoyGivers</div>
             <h2 class="font-editorial text-2xl sm:text-4xl font-semibold text-forest-900 leading-[1.22]">
               Collective Intent Turned Into Meaningful Action
@@ -485,7 +518,7 @@
             </p>
           </div>
 
-          <div class="lg:col-span-7 space-y-4 text-sm text-forest-700 leading-relaxed">
+          <div class="lg:col-span-7 min-w-0 space-y-4 text-sm text-forest-700 leading-relaxed">
             <p>
               Over the years, JoyGivers has undertaken hands-on initiatives across <strong>education</strong>, <strong>environment</strong>, <strong>animal welfare</strong>, and <strong>community welfare</strong>.
             </p>
@@ -499,27 +532,27 @@
         </div>
 
         <!-- 4 Real Verified Highlights From Documents 1 & 2 -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-          <div class="rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-4 sm:p-6 space-y-1.5 reveal-item">
-            <div class="font-editorial text-2xl sm:text-3xl font-bold text-leaf-700">2019</div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          <div class="min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-3.5 sm:p-6 space-y-1.5 reveal-item">
+            <div class="font-editorial stat-figure font-bold text-leaf-700">2019</div>
             <div class="text-xs sm:text-sm font-bold text-forest-900">Collective Founded</div>
             <p class="text-[11px] sm:text-xs text-forest-600 leading-relaxed">Women united to create lasting community impact across Kerala.</p>
           </div>
 
-          <div class="rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-4 sm:p-6 space-y-1.5 reveal-item">
-            <div class="font-editorial text-2xl sm:text-3xl font-bold text-leaf-700">~2,000</div>
+          <div class="min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-3.5 sm:p-6 space-y-1.5 reveal-item">
+            <div class="font-editorial stat-figure font-bold text-leaf-700">~2,000</div>
             <div class="text-xs sm:text-sm font-bold text-forest-900">Books &amp; Library Revived</div>
             <p class="text-[11px] sm:text-xs text-forest-600 leading-relaxed">136-year-old TDHS library restored in 50 days with ~₹3 lakh support.</p>
           </div>
 
-          <div class="rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-4 sm:p-6 space-y-1.5 reveal-item">
-            <div class="font-editorial text-2xl sm:text-3xl font-bold text-leaf-700">₹1,75,000</div>
+          <div class="min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-3.5 sm:p-6 space-y-1.5 reveal-item">
+            <div class="font-editorial stat-figure font-bold text-leaf-700">₹1,75,000</div>
             <div class="text-xs sm:text-sm font-bold text-forest-900">Cow Shelter Grant</div>
             <p class="text-[11px] sm:text-xs text-forest-600 leading-relaxed">Donated to Dhyan Foundation on 24 June 2026 via sold-out screening.</p>
           </div>
 
-          <div class="rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-4 sm:p-6 space-y-1.5 reveal-item">
-            <div class="font-editorial text-2xl sm:text-3xl font-bold text-leaf-700">250+ &amp; 45+</div>
+          <div class="min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-3.5 sm:p-6 space-y-1.5 reveal-item">
+            <div class="font-editorial stat-figure font-bold text-leaf-700">250+ &amp; 45+</div>
             <div class="text-xs sm:text-sm font-bold text-forest-900">Bird Haven &amp; Batch 3 Youth</div>
             <p class="text-[11px] sm:text-xs text-forest-600 leading-relaxed">250 bird families sheltered under Jeevashraya &amp; 45+ active JoyMakers.</p>
           </div>
@@ -544,7 +577,7 @@
           </div>
 
           <!-- Clean Interactive Category Filters -->
-          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter social initiatives">
+          <div class="pill-row gap-2" role="group" aria-label="Filter social initiatives">
             <button type="button" data-filter-btn="all" aria-pressed="true"
                     class="filter-pill px-3.5 py-2 rounded-full text-xs font-semibold transition bg-[#0F3219] text-white border border-[#0F3219]">
               All Work
@@ -567,9 +600,9 @@
         <div class="initiative-grid space-y-6">
 
           <!-- INITIATIVE 1: REVIVING A LEGACY — TDHS MATTANCHERRY LIBRARY PROJECT -->
-          <article data-category="education" class="initiative-card soft-card rounded-3xl p-5 sm:p-8 reveal-item">
+          <article data-category="education" class="initiative-card soft-card min-w-0 rounded-3xl p-4 sm:p-8 reveal-item">
             <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-              <div class="lg:col-span-6 space-y-4">
+              <div class="lg:col-span-6 min-w-0 space-y-4">
                 <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
                   <span class="px-3 py-1 rounded-full bg-[#ECF7E5] border border-[#CFEBB9] text-leaf-800 uppercase tracking-wider">Education</span>
                   <span class="text-forest-600">28 January 2024 &bull; TDHS, Mattancherry</span>
@@ -594,11 +627,11 @@
                 </blockquote>
               </div>
 
-              <div class="lg:col-span-6 grid sm:grid-cols-2 gap-3.5">
+              <div class="lg:col-span-6 min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <button type="button"
                         data-lightbox-caption="JoyGivers team inside the newly restored and digitalised TDHS Mattancherry library."
-                        class="group text-left rounded-2xl overflow-hidden border border-[#DCECD2] bg-[#F4FAF0] focus:outline-none focus:ring-2 focus:ring-leaf-500">
-                  <div class="aspect-square overflow-hidden">
+                        class="group min-w-0 text-left rounded-2xl overflow-hidden border border-[#DCECD2] bg-[#F4FAF0] focus:outline-none focus:ring-2 focus:ring-leaf-500">
+                  <div class="aspect-[4/3] overflow-hidden">
                     <img src="./images/tdhs-library-team.jpg"
                          alt="JoyGivers members holding the LIBRARY sign and standing by bookshelves inside the restored TDHS Mattancherry library"
                          width="1169"
@@ -613,8 +646,8 @@
 
                 <button type="button"
                         data-lightbox-caption="TDHS Mattancherry community inauguration ceremony uniting donors, JoyGivers, and students."
-                        class="group text-left rounded-2xl overflow-hidden border border-[#DCECD2] bg-[#F4FAF0] focus:outline-none focus:ring-2 focus:ring-leaf-500">
-                  <div class="aspect-square overflow-hidden">
+                        class="group min-w-0 text-left rounded-2xl overflow-hidden border border-[#DCECD2] bg-[#F4FAF0] focus:outline-none focus:ring-2 focus:ring-leaf-500">
+                  <div class="aspect-[4/3] overflow-hidden">
                     <img src="./images/tdhs-library-ceremony.jpg"
                          alt="Students, school elders, donors, and JoyGivers gathered on stage for the TDHS Mattancherry library inauguration ceremony"
                          width="1600"
@@ -632,7 +665,7 @@
 
           <!-- INITIATIVE 2: A SHELTER OF HOPE — DHYAN FOUNDATION & JEEVASHRAYA BIRDHOUSE -->
           <div class="grid lg:grid-cols-12 gap-6">
-            <article data-category="welfare" class="initiative-card soft-card lg:col-span-7 rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-5 reveal-item">
+            <article data-category="welfare" class="initiative-card soft-card lg:col-span-7 min-w-0 rounded-3xl p-4 sm:p-7 flex flex-col justify-between gap-5 reveal-item">
               <div class="space-y-4">
                 <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
                   <span class="px-3 py-1 rounded-full bg-[#ECF7E5] border border-[#CFEBB9] text-leaf-800 uppercase tracking-wider">Animal Welfare</span>
@@ -668,7 +701,7 @@
             </article>
 
             <!-- JEEVASHRAYA BIRDHOUSE PROJECT -->
-            <article data-category="welfare" class="initiative-card soft-card lg:col-span-5 rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-5 reveal-item">
+            <article data-category="welfare" class="initiative-card soft-card lg:col-span-5 min-w-0 rounded-3xl p-4 sm:p-7 flex flex-col justify-between gap-5 reveal-item">
               <div class="space-y-4">
                 <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
                   <span class="px-3 py-1 rounded-full bg-[#ECF7E5] border border-[#CFEBB9] text-leaf-800 uppercase tracking-wider">Bird &amp; Habitat Welfare</span>
@@ -705,13 +738,13 @@
           </div>
 
           <!-- INITIATIVE 3: TURNING BOOKSHELVES INTO A WORLD OF POSSIBILITIES — BOOK EXCHANGE & LITERARY FEST -->
-          <article data-category="community education" class="initiative-card soft-card rounded-3xl p-5 sm:p-8 reveal-item">
+          <article data-category="community education" class="initiative-card soft-card min-w-0 rounded-3xl p-4 sm:p-8 reveal-item">
             <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-              <div class="lg:col-span-6 grid sm:grid-cols-2 gap-3.5 order-2 lg:order-1">
+              <div class="lg:col-span-6 min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-3.5 order-2 lg:order-1">
                 <button type="button"
                         data-lightbox-caption="Rotary Bal Bhavan Literary Fest — curated subject tables, panel stage, and families browsing books."
-                        class="group text-left rounded-2xl overflow-hidden border border-[#DCECD2] bg-[#F4FAF0] focus:outline-none focus:ring-2 focus:ring-leaf-500">
-                  <div class="aspect-[4/3] sm:aspect-[3/4] overflow-hidden">
+                        class="group min-w-0 text-left rounded-2xl overflow-hidden border border-[#DCECD2] bg-[#F4FAF0] focus:outline-none focus:ring-2 focus:ring-leaf-500">
+                  <div class="aspect-[4/3] overflow-hidden">
                     <img src="./images/book-exchange-stall.jpg"
                          alt="Curated book tables and stage panel during The Great Book Exchange and Literary Fest at Rotary Bal Bhavan"
                          width="960"
@@ -726,14 +759,14 @@
 
                 <button type="button"
                         data-lightbox-caption="JoyGivers and JoyMakers organisers welcoming readers at Rotary Bal Bhavan on 6 August 2023."
-                        class="group text-left rounded-2xl overflow-hidden border border-[#DCECD2] bg-[#F4FAF0] focus:outline-none focus:ring-2 focus:ring-leaf-500">
-                  <div class="aspect-[4/3] sm:aspect-[3/4] overflow-hidden">
+                        class="group min-w-0 text-left rounded-2xl overflow-hidden border border-[#DCECD2] bg-[#F4FAF0] focus:outline-none focus:ring-2 focus:ring-leaf-500">
+                  <div class="aspect-[4/3] overflow-hidden">
                     <img src="./images/book-exchange-team.jpg"
                          alt="JoyGivers team members in matching beige blazers standing before the Books For All Exchange banner"
                          width="883"
                          height="575"
                          loading="lazy"
-                         class="w-full h-full object-cover object-center transition duration-300 group-hover:scale-[1.03]" />
+                         class="w-full h-full object-cover object-[center_20%] transition duration-300 group-hover:scale-[1.03]" />
                   </div>
                   <div class="px-3 py-2 text-[11px] font-semibold text-forest-700 bg-white border-t border-[#DCECD2]">
                     Books For All Team (6 Aug 2023)
@@ -741,7 +774,7 @@
                 </button>
               </div>
 
-              <div class="lg:col-span-6 space-y-4 order-1 lg:order-2">
+              <div class="lg:col-span-6 min-w-0 space-y-4 order-1 lg:order-2">
                 <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
                   <span class="px-3 py-1 rounded-full bg-[#ECF7E5] border border-[#CFEBB9] text-leaf-800 uppercase tracking-wider">Community &amp; Sustainability</span>
                   <span class="text-forest-600">6 August 2023 &bull; Rotary Bal Bhavan</span>
@@ -798,11 +831,11 @@
     <!-- =================================================================
          SECTION 4: JOYMAKERS — YOUTH INITIATIVE & FEATURED QUOTE SPOTLIGHT
          ================================================================= -->
-    <section id="joymakers" class="scroll-mt-20 py-14 sm:py-20 bg-white">
+    <section id="joymakers" class="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-10 sm:space-y-12">
         <div class="grid lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-6 space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4FAF0] border border-[#CFEBB9] text-[11px] font-bold uppercase tracking-[0.14em] text-leaf-700">
+          <div class="lg:col-span-6 min-w-0 space-y-4">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-[#F4FAF0] border border-[#CFEBB9] text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-leaf-700">
               <span>Launched 4 December 2022 &bull; Batch 3 (45+ Students)</span>
             </div>
 
@@ -818,7 +851,7 @@
             </p>
           </div>
 
-          <div class="lg:col-span-6">
+          <div class="lg:col-span-6 min-w-0">
             <figure class="soft-card rounded-3xl p-2.5 sm:p-3 bg-white">
               <div class="aspect-[16/10] rounded-2xl overflow-hidden bg-[#ECF7E5]">
                 <img src="./images/joymakers-yes-batch.jpg"
@@ -838,13 +871,13 @@
 
         <!-- 4 Key Verticals Grid (CSS Subgrid Alignment) -->
         <div class="space-y-4">
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-xs font-bold uppercase tracking-[0.18em] text-leaf-700">Four Key Year-Long Verticals</h3>
             <span class="text-xs font-medium text-forest-600">Growing Together, Giving Back</span>
           </div>
 
-          <div class="verticals-grid grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <article class="vertical-card rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-5 reveal-item">
+          <div class="verticals-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+            <article class="vertical-card min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-5 reveal-item">
               <span class="text-[11px] font-bold uppercase tracking-wider text-leaf-700">01 &bull; Service</span>
               <h4 class="font-editorial text-lg font-semibold text-forest-900">Social Projects</h4>
               <p class="text-xs text-forest-700 leading-relaxed">
@@ -852,7 +885,7 @@
               </p>
             </article>
 
-            <article class="vertical-card rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-5 reveal-item">
+            <article class="vertical-card min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-5 reveal-item">
               <span class="text-[11px] font-bold uppercase tracking-wider text-leaf-700">02 &bull; Mentorship</span>
               <h4 class="font-editorial text-lg font-semibold text-forest-900">Career Development</h4>
               <p class="text-xs text-forest-700 leading-relaxed">
@@ -860,7 +893,7 @@
               </p>
             </article>
 
-            <article class="vertical-card rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-5 reveal-item">
+            <article class="vertical-card min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-5 reveal-item">
               <span class="text-[11px] font-bold uppercase tracking-wider text-leaf-700">03 &bull; Balance</span>
               <h4 class="font-editorial text-lg font-semibold text-forest-900">Holistic Living</h4>
               <p class="text-xs text-forest-700 leading-relaxed">
@@ -868,7 +901,7 @@
               </p>
             </article>
 
-            <article class="vertical-card rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-5 reveal-item">
+            <article class="vertical-card min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-5 reveal-item">
               <span class="text-[11px] font-bold uppercase tracking-wider text-leaf-700">04 &bull; Nature</span>
               <h4 class="font-editorial text-lg font-semibold text-forest-900">Outdoor Adventures</h4>
               <p class="text-xs text-forest-700 leading-relaxed">
@@ -879,16 +912,16 @@
         </div>
 
         <!-- Requested Feature Quote Spotlight Paired With Exact Group Photo -->
-        <figure class="rounded-3xl bg-gradient-to-br from-[#0F3219] to-[#174A25] text-white p-6 sm:p-10 shadow-xl border border-[#60E800]/30">
+        <figure class="rounded-3xl bg-gradient-to-br from-[#0F3219] to-[#174A25] text-white p-5 sm:p-10 shadow-xl border border-[#60E800]/30">
           <div class="grid lg:grid-cols-12 gap-6 sm:gap-8 items-center">
-            <div class="lg:col-span-6 space-y-4">
+            <div class="lg:col-span-6 min-w-0 space-y-4">
               <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#60E800]">
                 <span class="h-1.5 w-6 rounded-full bg-[#60E800]" aria-hidden="true"></span>
                 <span>JoyMakers Belief</span>
               </div>
 
               <blockquote>
-                <p class="font-editorial italic text-2xl sm:text-3xl lg:text-[2.15rem] leading-[1.3] text-white">
+                <p class="font-editorial quote-display italic text-white">
                   &ldquo;Young people are not just the leaders of tomorrow. They are changemakers today.&rdquo;
                 </p>
               </blockquote>
@@ -898,7 +931,7 @@
               </figcaption>
             </div>
 
-            <div class="lg:col-span-6">
+            <div class="lg:col-span-6 min-w-0">
               <div class="rounded-2xl overflow-hidden border border-white/20 shadow-lg aspect-[4/3]">
                 <img src="./images/joymakers-jeevashraya.jpg"
                      alt="JoyMakers students and JoyGivers mentors together holding community posters"
@@ -916,11 +949,11 @@
     <!-- =================================================================
          SECTION 5: RAAG-E-ISHQ FUNDRAISER SPOTLIGHT (LINKS DIRECTLY TO /event)
          ================================================================= -->
-    <section aria-label="Raag-E-Ishq Benefit Concert" class="py-14 sm:py-20 bg-[#F4FAF0] border-t border-[#DCECD2]">
+    <section aria-label="Raag-E-Ishq Benefit Concert" class="py-12 sm:py-16 lg:py-20 bg-[#F4FAF0] border-t border-[#DCECD2]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div class="soft-card rounded-3xl p-6 sm:p-10 bg-white grid lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-7 space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECF7E5] border border-[#CFEBB9] text-[11px] font-bold uppercase tracking-[0.16em] text-leaf-700">
+        <div class="soft-card rounded-3xl p-5 sm:p-10 bg-white grid lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+          <div class="lg:col-span-7 min-w-0 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECF7E5] border border-[#CFEBB9] text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-leaf-700">
               <span>Current Fundraising Initiative</span>
             </div>
 
@@ -932,20 +965,20 @@
               Join JoyGivers on <strong>17th January 2027 at 7:00 PM IST</strong> at <strong>Chavara Hall, Kochi</strong> for an unforgettable evening of live melodies in aid of setting up a complete <strong>Science Lab at Vyasa Vidyalaya</strong>. Reserve your auditorium seats or contribute directly on our dedicated event portal.
             </p>
 
-            <div class="flex flex-wrap gap-3 pt-1">
+            <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
               <a href="/event" data-event-page-link
-                 class="btn-leaf-primary px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-2">
+                 class="btn-leaf-primary px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 text-center">
                 <span>Open Raag-E-Ishq Event Page</span>
                 <span aria-hidden="true">&rarr;</span>
               </a>
               <a href="/event#tickets"
-                 class="btn-leaf-outline px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-2">
+                 class="btn-leaf-outline px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 text-center">
                 <span>Choose Auditorium Seats</span>
               </a>
             </div>
           </div>
 
-          <div class="lg:col-span-5">
+          <div class="lg:col-span-5 min-w-0">
             <div class="rounded-2xl overflow-hidden border border-[#DCECD2] aspect-[16/10] bg-[#ECF7E5]">
               <img src="./images/raag-e-ishq-hero.jpg"
                    alt="Stage performance spotlight for JoyGivers upcoming Raag-E-Ishq Music for Education fundraiser"
@@ -963,10 +996,10 @@
 
   <!-- Lightbox Dialog for Viewing Initiative Photos Larger -->
   <dialog id="photo-lightbox" closedby="any" aria-labelledby="lightbox-caption"
-          class="m-auto w-[min(94vw,56rem)] rounded-2xl border border-[#DCECD2] bg-white p-3 sm:p-4 text-forest-900 shadow-2xl">
+          class="m-auto w-[min(94dvw,56rem)] max-h-[92dvh] rounded-2xl border border-[#DCECD2] bg-white p-3 sm:p-4 text-forest-900 shadow-2xl">
     <div class="flex items-center justify-between gap-3 pb-3">
-      <p id="lightbox-caption" class="text-xs sm:text-sm font-semibold text-forest-900"></p>
-      <form method="dialog">
+      <p id="lightbox-caption" class="text-xs sm:text-sm font-semibold text-forest-900 min-w-0"></p>
+      <form method="dialog" class="flex-shrink-0">
         <button type="submit" aria-label="Close photo preview" autofocus
                 class="h-8 w-8 rounded-lg border border-[#D9EACA] bg-[#F4FAF0] text-forest-900 hover:border-leaf-500 font-bold leading-none">
           &times;
@@ -981,9 +1014,9 @@
   <!-- Deep Botanical Contact Footer (Zero box behind transparent white+green logo) -->
   <footer id="contact" class="scroll-mt-20 bg-[#0F3219] text-[#D7F7C2] border-t border-[#60E800]/25">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16">
-      <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 items-start">
+      <div class="grid gap-8 sm:gap-10 sm:grid-cols-2 lg:grid-cols-12 items-start">
         <!-- Brand Column -->
-        <div class="sm:col-span-2 lg:col-span-5 space-y-4">
+        <div class="sm:col-span-2 lg:col-span-5 min-w-0 space-y-4">
           <a href="#top" aria-label="JoyGivers Home" class="inline-flex items-center">
             <img src="./images/joygivers-official-logo.png"
                  alt="JoyGivers"
@@ -998,7 +1031,7 @@
         </div>
 
         <!-- Quick Links -->
-        <div class="lg:col-span-3 space-y-3 text-xs">
+        <div class="lg:col-span-3 min-w-0 space-y-3 text-xs">
           <h3 class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#60E800]">Explore</h3>
           <ul class="space-y-2 font-medium text-white/85">
             <li><a href="#top" class="hover:text-[#60E800] transition">Home</a></li>
@@ -1010,7 +1043,7 @@
         </div>
 
         <!-- Contact Details (Email ID, Contact No, Social Media) -->
-        <div class="lg:col-span-4 space-y-3 text-xs">
+        <div class="lg:col-span-4 min-w-0 space-y-3 text-xs break-words">
           <h3 class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#60E800]">Contact</h3>
           <p class="text-white/85">
             <span class="font-semibold text-white">Email ID:</span>
