@@ -471,11 +471,10 @@
                 </a>
             </div>
 
-            <!-- Center Desktop Links (Home, The Event, Artist, The Cause, Tickets, Gallery, Contact) -->
+            <!-- Center Desktop Links (Home, The Event, The Cause, Tickets, Gallery, Contact) -->
             <nav aria-label="Primary Navigation" class="hidden lg:inline-flex lg:justify-self-center items-center gap-4 xl:gap-6">
                 <a href="{{ $isEventPage ? '#top' : route('home') }}" class="text-xs xl:text-[13px] font-medium tracking-wide {{ $isEventPage ? 'text-[#F5F3EE]' : 'text-[#A8A59E] hover:text-[#E2B96F]' }} transition-colors whitespace-nowrap">Home</a>
                 <a href="{{ $baseHref }}#the-event" class="text-xs xl:text-[13px] font-medium tracking-wide text-[#A8A59E] hover:text-[#E2B96F] transition-colors whitespace-nowrap">The Event</a>
-                <a href="{{ $baseHref }}#artist" class="text-xs xl:text-[13px] font-medium tracking-wide text-[#A8A59E] hover:text-[#E2B96F] transition-colors whitespace-nowrap">Artist</a>
                 <a href="{{ $baseHref }}#the-cause" class="text-xs xl:text-[13px] font-medium tracking-wide text-[#A8A59E] hover:text-[#E2B96F] transition-colors whitespace-nowrap">The Cause</a>
                 <a href="{{ $baseHref }}#tickets" class="text-xs xl:text-[13px] font-medium tracking-wide text-[#A8A59E] hover:text-[#E2B96F] transition-colors whitespace-nowrap">Tickets</a>
                 <a href="{{ $baseHref }}#gallery" class="text-xs xl:text-[13px] font-medium tracking-wide text-[#A8A59E] hover:text-[#E2B96F] transition-colors whitespace-nowrap">Gallery</a>
@@ -534,7 +533,6 @@
                 <nav class="flex flex-col gap-1.5 text-sm font-medium text-[#A8A59E]">
                     <a href="{{ $isEventPage ? '#top' : route('home') }}" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">Home</a>
                     <a href="{{ $baseHref }}#the-event" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">The Event</a>
-                    <a href="{{ $baseHref }}#artist" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">Artist</a>
                     <a href="{{ $baseHref }}#the-cause" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">The Cause</a>
                     <a href="{{ $baseHref }}#tickets" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">Tickets</a>
                     <a href="{{ $baseHref }}#gallery" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">Gallery</a>
@@ -597,13 +595,6 @@
                     <p class="text-xs leading-relaxed text-[#9BA3B0] max-w-sm">
                         An evening celebrating timeless Hindi melodies with a live orchestra, in aid of supporting education across Kerala.
                     </p>
-                    <div class="pt-1">
-                        <a href="mailto:events@joygivers.org"
-                           class="inline-flex items-center justify-between gap-4 px-3.5 py-2 rounded-lg bg-[#162030] border border-white/[0.1] hover:border-[#D4AF37]/40 text-xs text-[#F5F3EE] transition w-full sm:w-auto sm:min-w-[210px]">
-                            <span>events@joygivers.org</span>
-                            <span class="text-[#D4AF37]">&rarr;</span>
-                        </a>
-                    </div>
                 </div>
 
                 <div class="md:col-span-3 space-y-2.5 text-xs">
@@ -619,34 +610,31 @@
                 </div>
 
                 <div class="md:col-span-4 space-y-2.5 text-xs">
-                    <h3 class="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#F5F3EE]">Venue &amp; Official Contact</h3>
-                    <p class="text-[#F5F3EE]">Chavara Cultural Centre (Chavara Hall)<br><span class="text-[#A8A59E]">Near South Railway Station, Kochi, Kerala</span></p>
+                    <h3 class="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#F5F3EE]">Contact</h3>
                     <p>
-                        Email:
+                        Email ID:
                         <a href="mailto:events@joygivers.org" class="text-[#F5F3EE] hover:text-[#E2B96F] underline-offset-2 hover:underline">events@joygivers.org</a>
                     </p>
                     <p>
-                        WhatsApp Support:
-                        <a href="https://wa.me/917736606506" target="_blank" rel="noopener noreferrer" class="text-[#E2B96F] font-semibold hover:underline">+91 77366 06506</a>
+                        Contact No:
+                        <a href="tel:+917736606506" class="text-[#E2B96F] font-semibold hover:underline">+91 77366 06506</a>
                     </p>
                     <p>
-                        Social:
+                        Social Media:
                         <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[#E2B96F] font-semibold hover:underline">
-                            <span>@joy_givers2022</span>
+                            <span>Instagram (@joy_givers2022)</span>
                         </a>
                     </p>
-                    <div class="pt-2 flex flex-wrap gap-4 text-[11px] text-[#7D7A72]">
-                        <a href="{{ route('tickets.resend.show') }}" class="hover:text-[#E2B96F] transition">Retrieve Existing Passes</a>
-                        <a href="{{ route('event.calendar') }}" class="hover:text-[#E2B96F] transition">Calendar (.ics)</a>
-                        <a href="{{ route('login') }}" class="hover:text-[#E2B96F] transition">Staff Sign In</a>
-                    </div>
                 </div>
             </div>
 
             <div class="mt-8 sm:mt-10 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-[11px] text-[#7D7A72]">
                 <p>&copy; 2026&ndash;2027 JoyGivers Collective &bull; Kochi, Kerala</p>
                 <p>17th January 2027 &bull; 7:00 PM IST &bull; Gates Open 6:15 PM</p>
-                <div class="flex items-center gap-4">
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <a href="{{ route('tickets.resend.show') }}" class="hover:text-[#E2B96F] transition">Retrieve Passes</a>
+                    <a href="{{ route('event.calendar') }}" class="hover:text-[#E2B96F] transition">Calendar (.ics)</a>
+                    <a href="{{ route('login') }}" class="hover:text-[#E2B96F] transition">Staff Sign In</a>
                     <button type="button" onclick="document.getElementById('privacy_policy_dialog')?.showModal()" class="hover:text-[#E2B96F] underline-offset-2 hover:underline">Privacy Policy</button>
                     <button type="button" onclick="document.getElementById('privacy_policy_dialog')?.showModal()" class="hover:text-[#E2B96F] underline-offset-2 hover:underline">Terms</button>
                 </div>

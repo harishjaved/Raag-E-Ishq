@@ -134,6 +134,11 @@ class TheatreSeatingSelectionTest extends TestCase
         $response->assertSee('<span>Silver</span>', false);
         $response->assertDontSee('Silver (Green)');
         $response->assertDontSee('id="teaser-video"', false);
+        $response->assertSee('Music for Education');
+        $response->assertDontSee('>Artist<', false);
+        $response->assertDontSee('data-preset-btn="1000"', false);
+        $response->assertDontSee('data-preset-btn="10000"', false);
+        $response->assertDontSee('Venue &amp; Official Contact', false);
         $response->assertSee('Row K 10&ndash;15', false);
         $response->assertSeeInOrder([
             'id="tickets"',

@@ -118,12 +118,13 @@ class JoygiversLandingTest extends TestCase
         $response->assertOk();
         $response->assertHeader('Content-Type', 'text/html; charset=UTF-8');
 
-        // 1. Header Navigation (Home, The Event, Artist, The Cause, Tickets, Gallery, Contact + Instagram)
+        // 1. Header Navigation (Home, The Event, The Cause, Tickets, Gallery, Contact + Instagram)
         $response->assertSee('Joygivers');
         $response->assertSee('href="' . route('home') . '"', false);
         $response->assertSee('>Home<', false);
         $response->assertSee('>The Event<', false);
-        $response->assertSee('>Artist<', false);
+        $response->assertDontSee('>Artist<', false);
+        $response->assertDontSee('>Artists<', false);
         $response->assertSee('>The Cause<', false);
         $response->assertSee('>Tickets<', false);
         $response->assertSee('>Gallery<', false);
@@ -163,6 +164,8 @@ class JoygiversLandingTest extends TestCase
         $response->assertDontSee('Musician 01');
         $response->assertSee('Presents');
         $response->assertSee('Raag-e-ishq');
+        $response->assertSee('Music for Education');
+        $response->assertDontSee('An Evening of Music');
         $response->assertSee('Raag-E-Ishq');
         $response->assertSee('17th January 2027');
         $response->assertSee('7:00 PM IST');
@@ -224,15 +227,20 @@ class JoygiversLandingTest extends TestCase
         // 7. Standalone Donate Module, 3D Silk Wave Hero, Grand Music Party About Us & Sponsors on /event
         $response->assertSee('silk-wave-wrapper');
         $response->assertSee('silk-wave-canvas');
-        $response->assertSee('₹1,000');
+        $response->assertSee('₹2,500');
         $response->assertSee('₹5,000');
-        $response->assertSee('₹10,000');
         $response->assertSee('Custom');
+        $response->assertDontSee('data-preset-btn="1000"', false);
+        $response->assertDontSee('data-preset-btn="10000"', false);
+        $response->assertDontSee('₹10,000');
         $response->assertSee('id="about-us"', false);
         $response->assertSee('Grand Music Party Night');
         $response->assertSee('Grand Live Music Party');
         $response->assertSee('Join the Music Party');
         $response->assertDontSee('Founded in 2020, JoyGivers is a collective of ten women');
+        $response->assertSee('Email ID:');
+        $response->assertSee('Contact No:');
+        $response->assertSee('Social Media:');
         $response->assertSee('@joy_givers2022');
         $response->assertSee('https://www.instagram.com/joy_givers2022/', false);
         $response->assertSee('Concert Partners &amp; Sponsors', false);

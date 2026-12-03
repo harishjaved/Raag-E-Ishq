@@ -29,20 +29,19 @@
     <div class="silk-wave-content flex-1 flex flex-col justify-between">
         <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 md:px-10 lg:px-12 xl:px-16 pt-10 sm:pt-20 lg:pt-28 pb-6 sm:pb-12">
             <div class="max-w-2xl space-y-5 sm:space-y-6 text-left">
-                <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <div>
                     <span class="text-xs sm:text-sm font-semibold tracking-wide text-[#F5F3EE]">
                         Joygivers Presents
                     </span>
-                    <span class="hidden sm:inline-block h-3.5 w-px bg-white/25" aria-hidden="true"></span>
-                    <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] font-semibold text-[#E2B96F]">
-                        An Evening of Music &bull; Supporting Education
-                    </span>
                 </div>
 
-                <div>
-                    <h1 class="font-serif-display font-medium text-[2.65rem] sm:text-6xl lg:text-[4.25rem] xl:text-[4.75rem] tracking-tight text-[#D4AF37] leading-[1.15] sm:leading-[1.18] pt-1 pb-1.5 sm:pb-2 drop-shadow-[0_6px_24px_rgba(0,0,0,0.65)]">
+                <div class="space-y-1.5 sm:space-y-2">
+                    <h1 class="font-serif-display font-medium text-[2.65rem] sm:text-6xl lg:text-[4.25rem] xl:text-[4.75rem] tracking-tight text-[#D4AF37] leading-[1.15] sm:leading-[1.18] pt-1 pb-0.5 sm:pb-1 drop-shadow-[0_6px_24px_rgba(0,0,0,0.65)]">
                         Raag-e-ishq
                     </h1>
+                    <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#E2B96F]">
+                        Music for Education
+                    </p>
                 </div>
 
                 <div class="pt-0.5 flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-[#F5F3EE]">
@@ -1321,7 +1320,7 @@
                 </div>
             </div>
 
-            <!-- Right 7 cols: Structured Donation Form Card Starting From ₹1,000 + Visible Custom Button -->
+            <!-- Right 7 cols: Structured Donation Form Card Starting From ₹2,500 + Visible Custom Button -->
             <div class="lg:col-span-7 rounded-2xl bg-[#162030] border border-white/[0.12] p-4 sm:p-7 flex flex-col justify-between gap-4 sm:gap-5 shadow-xl">
                 <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 pb-3.5 sm:pb-4 border-b border-white/[0.08]">
                     <div class="space-y-1.5 sm:space-y-2.5">
@@ -1338,19 +1337,19 @@
                     <div class="space-y-3">
                         <div class="flex items-center justify-between gap-2">
                             <label class="block text-xs font-semibold text-[#F5F3EE]">Select Contribution Amount (INR)</label>
-                            <span id="donate_selected_summary" class="text-[11px] font-mono font-semibold text-[#E2B96F]">Selected: ₹1,000</span>
+                            <span id="donate_selected_summary" class="text-[11px] font-mono font-semibold text-[#E2B96F]">Selected: ₹2,500</span>
                         </div>
 
-                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-                            @foreach ([1000, 2500, 5000, 10000] as $preset)
+                        <div class="grid grid-cols-3 gap-2.5">
+                            @foreach ([2500, 5000] as $preset)
                                 <button type="button" onclick="setDonationAmount({{ $preset }}, this)"
                                     data-preset-btn="{{ $preset }}"
-                                    class="py-2.5 px-3 rounded-lg border text-sm font-semibold transition {{ $preset === 1000 ? 'bg-[#F5F3EE] text-[#0D141F] border-white' : 'bg-[#1C283B] text-[#F5F3EE] border-white/[0.12] hover:border-[#D4AF37]/50' }}">
+                                    class="py-2.5 px-3 rounded-lg border text-sm font-semibold transition {{ $preset === 2500 ? 'bg-[#F5F3EE] text-[#0D141F] border-white' : 'bg-[#1C283B] text-[#F5F3EE] border-white/[0.12] hover:border-[#D4AF37]/50' }}">
                                     ₹{{ number_format($preset, 0) }}
                                 </button>
                             @endforeach
                             <button type="button" id="donate_custom_btn" onclick="enableCustomDonationAmount()"
-                                class="col-span-2 sm:col-span-1 py-2.5 px-3 rounded-lg border text-sm font-semibold transition bg-[#1C283B] text-[#E2B96F] border-[#D4AF37]/40 hover:border-[#D4AF37]">
+                                class="py-2.5 px-3 rounded-lg border text-sm font-semibold transition bg-[#1C283B] text-[#E2B96F] border-[#D4AF37]/40 hover:border-[#D4AF37]">
                                 Custom
                             </button>
                         </div>
@@ -1358,7 +1357,7 @@
                         <div id="donate_custom_panel" class="hidden pt-1">
                             <div class="flex items-center gap-3 rounded-xl bg-[#111927] border border-[#D4AF37]/45 px-4 py-2.5">
                                 <span class="text-sm font-semibold text-[#E2B96F]">₹</span>
-                                <input type="number" id="donate_amount_rupees" name="amount_rupees" min="100" max="5000000" value="1000" required
+                                <input type="number" id="donate_amount_rupees" name="amount_rupees" min="100" max="5000000" value="2500" required
                                     oninput="syncCustomDonationAmount(this.value)"
                                     placeholder="Enter custom amount (min ₹100)"
                                     aria-label="Custom donation amount in rupees"
@@ -1399,11 +1398,11 @@
                     <div class="grid sm:grid-cols-2 gap-3 pt-4 border-t border-white/[0.08] text-[11px] text-[#9BA3B0]">
                         <div class="flex items-center gap-2">
                             <span class="w-1.5 h-1.5 rounded-full bg-[#D4AF37] flex-shrink-0"></span>
-                            <span><strong class="text-[#F5F3EE]">₹1,000&ndash;₹2,500</strong> equips student glassware &amp; science kits</span>
+                            <span><strong class="text-[#F5F3EE]">₹2,500</strong> equips student glassware &amp; science kits</span>
                         </div>
                         <div class="flex items-center gap-2">
                             <span class="w-1.5 h-1.5 rounded-full bg-[#4E9A84] flex-shrink-0"></span>
-                            <span><strong class="text-[#F5F3EE]">₹5,000&ndash;₹10,000+</strong> funds optical scopes &amp; lab stations</span>
+                            <span><strong class="text-[#F5F3EE]">₹5,000+</strong> funds optical scopes &amp; lab stations</span>
                         </div>
                     </div>
                 </form>
@@ -2067,7 +2066,7 @@
         });
         const customBtn = document.getElementById('donate_custom_btn');
         if (customBtn) {
-            customBtn.className = 'col-span-2 sm:col-span-1 py-2.5 px-3 rounded-lg border text-sm font-semibold transition bg-[#1C283B] text-[#E2B96F] border-[#D4AF37]/40 hover:border-[#D4AF37]';
+            customBtn.className = 'py-2.5 px-3 rounded-lg border text-sm font-semibold transition bg-[#1C283B] text-[#E2B96F] border-[#D4AF37]/40 hover:border-[#D4AF37]';
         }
     }
 
@@ -2097,7 +2096,7 @@
         const customPanel = document.getElementById('donate_custom_panel');
         const input = document.getElementById('donate_amount_rupees');
         if (customBtn) {
-            customBtn.className = 'col-span-2 sm:col-span-1 py-2.5 px-3 rounded-lg border text-sm font-semibold transition bg-[#F5F3EE] text-[#0D141F] border-white';
+            customBtn.className = 'py-2.5 px-3 rounded-lg border text-sm font-semibold transition bg-[#F5F3EE] text-[#0D141F] border-white';
         }
         if (customPanel) {
             customPanel.classList.remove('hidden');
@@ -2113,7 +2112,7 @@
         clearPresetHighlight();
         const customBtn = document.getElementById('donate_custom_btn');
         if (customBtn) {
-            customBtn.className = 'col-span-2 sm:col-span-1 py-2.5 px-3 rounded-lg border text-sm font-semibold transition bg-[#F5F3EE] text-[#0D141F] border-white';
+            customBtn.className = 'py-2.5 px-3 rounded-lg border text-sm font-semibold transition bg-[#F5F3EE] text-[#0D141F] border-white';
         }
         updateDonationSummary(val);
     }
@@ -2338,8 +2337,8 @@
                 });
 
                 form.reset();
-                const defaultPresetBtn = document.querySelector('[data-preset-btn="1000"]');
-                setDonationAmount(1000, defaultPresetBtn);
+                const defaultPresetBtn = document.querySelector('[data-preset-btn="2500"]');
+                setDonationAmount(2500, defaultPresetBtn);
             }
         } catch (err) {
             form.submit();
