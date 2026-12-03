@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\DonationRequest;
 use App\Models\AuditLog;
 use App\Models\Donation;
+use App\Models\Event;
 use App\Services\InventoryService;
 use App\Services\RazorpayService;
 use Illuminate\Http\JsonResponse;
@@ -32,6 +33,9 @@ class DonationController extends Controller
         $upiUri = "upi://pay?pa={$vpa}&pn=" . urlencode($merchantName) . "&am={$rupees}&cu=INR&tr={$donation->donation_reference}&tn=" . urlencode("Joygivers Cause - {$donation->donation_reference}");
         $qrSvg = $razorpayService->generateQrSvgFromPayload($upiUri, 200);
 
+        $donation->loadMissing('event');
+        $donationProgress = $inventoryService->getDonationProgress($donation->event);
+
         $pendingNotice = "Contribution pledge for {$donation->formatted_amount} is registered under reference {$donation->donation_reference} (zero hall seats affected). Complete UPI payment below and submit your UTR reference to receive your thank-you acknowledgement.";
 
         if ($request->expectsJson()) {
@@ -47,6 +51,7 @@ class DonationController extends Controller
                 'qr_svg' => $qrSvg,
                 'acknowledgement_url' => route('donation.show', ['reference' => $donation->donation_reference]),
                 'submit_payment_url' => route('donation.submit-payment', ['reference' => $donation->donation_reference], false),
+                'donation_progress' => $donationProgress,
                 'message' => $pendingNotice,
             ], 201);
         }
@@ -79,13 +84,23 @@ class DonationController extends Controller
         ]);
     }
 
-    public function submitPaymentProof(Request $request, string $reference): RedirectResponse|JsonResponse
+    public function progress(InventoryService $inventoryService): JsonResponse
+    {
+        $event = Event::where('slug', 'sagar-kinare-2026')->firstOrFail();
+
+        return response()->json([
+            'status' => 'success',
+            'donation_progress' => $inventoryService->getDonationProgress($event),
+        ]);
+    }
+
+    public function submitPaymentProof(Request $request, string $reference, InventoryService $inventoryService): RedirectResponse|JsonResponse
     {
         $validated = $request->validate([
             'utr_reference' => ['required', 'string', 'min:4', 'max:120'],
         ]);
 
-        $donation = Donation::with('contact')->where('donation_reference', $reference)->firstOrFail();
+        $donation = Donation::with(['contact', 'event'])->where('donation_reference', $reference)->firstOrFail();
 
         $donation->update([
             'utr_reference' => trim($validated['utr_reference']),
@@ -114,6 +129,7 @@ class DonationController extends Controller
                 'formatted_amount' => $donation->formatted_amount,
                 'utr_reference' => $donation->utr_reference,
                 'acknowledgement_url' => route('donation.show', ['reference' => $donation->donation_reference]),
+                'donation_progress' => $inventoryService->getDonationProgress($donation->event),
                 'message' => $thankYouMsg,
             ]);
         }

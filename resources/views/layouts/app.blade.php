@@ -471,13 +471,12 @@
                 </a>
             </div>
 
-            <!-- Center Desktop Links (Home, The Event, The Cause, Gallery, Tickets, Contact) -->
+            <!-- Center Desktop Links (Home, The Event, The Cause, Gallery, Contact) -->
             <nav aria-label="Primary Navigation" class="hidden lg:inline-flex lg:justify-self-center items-center gap-4 xl:gap-6">
                 <a href="{{ $isEventPage ? '#top' : route('home') }}" class="text-xs xl:text-[13px] font-medium tracking-wide {{ $isEventPage ? 'text-[#F5F3EE]' : 'text-[#A8A59E] hover:text-[#E2B96F]' }} transition-colors whitespace-nowrap">Home</a>
                 <a href="{{ $baseHref }}#the-event" class="text-xs xl:text-[13px] font-medium tracking-wide text-[#A8A59E] hover:text-[#E2B96F] transition-colors whitespace-nowrap">The Event</a>
                 <a href="{{ $baseHref }}#the-cause" class="text-xs xl:text-[13px] font-medium tracking-wide text-[#A8A59E] hover:text-[#E2B96F] transition-colors whitespace-nowrap">The Cause</a>
                 <a href="{{ $baseHref }}#gallery" class="text-xs xl:text-[13px] font-medium tracking-wide text-[#A8A59E] hover:text-[#E2B96F] transition-colors whitespace-nowrap">Gallery</a>
-                <a href="{{ $baseHref }}#tickets" class="text-xs xl:text-[13px] font-medium tracking-wide text-[#A8A59E] hover:text-[#E2B96F] transition-colors whitespace-nowrap">Tickets</a>
                 <a href="{{ $baseHref }}#contact" class="text-xs xl:text-[13px] font-medium tracking-wide text-[#A8A59E] hover:text-[#E2B96F] transition-colors whitespace-nowrap">Contact</a>
             </nav>
 
@@ -535,7 +534,6 @@
                     <a href="{{ $baseHref }}#the-event" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">The Event</a>
                     <a href="{{ $baseHref }}#the-cause" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">The Cause</a>
                     <a href="{{ $baseHref }}#gallery" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">Gallery</a>
-                    <a href="{{ $baseHref }}#tickets" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">Tickets</a>
                     <a href="{{ $baseHref }}#contact" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">Contact</a>
                     <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg hover:bg-[#12151B] text-[#E2B96F] flex items-center gap-2 mt-2 border-t border-white/[0.08] pt-3">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
@@ -604,7 +602,6 @@
                         <li><a href="{{ $baseHref }}#the-event" class="hover:text-[#E2B96F] transition">The Event</a></li>
                         <li><a href="{{ $baseHref }}#the-cause" class="hover:text-[#E2B96F] transition">The Cause</a></li>
                         <li><a href="{{ $baseHref }}#gallery" class="hover:text-[#E2B96F] transition">Gallery</a></li>
-                        <li><a href="{{ $baseHref }}#tickets" class="hover:text-[#E2B96F] transition">Tickets</a></li>
                         <li><a href="{{ $baseHref }}#contact" class="hover:text-[#E2B96F] transition">Contact</a></li>
                     </ul>
                 </div>

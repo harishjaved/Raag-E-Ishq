@@ -772,6 +772,67 @@ class InventoryService
         return $picked;
     }
 
+    /**
+     * Format an amount in paise using Indian numbering commas (e.g. ₹10,00,000).
+     */
+    public static function formatInr(int $paise): string
+    {
+        $rupees = intdiv(max(0, $paise), 100);
+        $str = (string) $rupees;
+        if (strlen($str) <= 3) {
+            return '₹' . $str;
+        }
+        $lastThree = substr($str, -3);
+        $rest = substr($str, 0, -3);
+        $formattedRest = preg_replace('/\B(?=(\d{2})+(?!\d))/', ',', $rest);
+        return '₹' . $formattedRest . ',' . $lastThree;
+    }
+
+    /**
+     * Compute live web donation progress toward the ₹10,00,000 (10 Lakh) Science Lab goal.
+     */
+    public function getDonationProgress(Event $event): array
+    {
+        $targetPaise = max(100, (int) EventSetting::get('donation_target_paise', 100_000_000));
+
+        $standaloneStats = Donation::query()
+            ->where('event_id', $event->id)
+            ->selectRaw('COUNT(*) as donors_count')
+            ->selectRaw('COALESCE(SUM(amount_paise), 0) as total_paise')
+            ->first();
+
+        $bookingDonationStats = Booking::query()
+            ->where('event_id', $event->id)
+            ->where('is_donation', true)
+            ->whereIn('status', [
+                Booking::STATUS_CONFIRMED,
+                Booking::STATUS_BOOKING_CONFIRMED,
+                Booking::STATUS_TICKETS_ISSUED,
+            ])
+            ->selectRaw('COUNT(*) as donors_count')
+            ->selectRaw('COALESCE(SUM(total_amount_paise), 0) as total_paise')
+            ->first();
+
+        $raisedPaise = (int) ($standaloneStats->total_paise ?? 0) + (int) ($bookingDonationStats->total_paise ?? 0);
+        $contributorsCount = (int) ($standaloneStats->donors_count ?? 0) + (int) ($bookingDonationStats->donors_count ?? 0);
+        $remainingPaise = max(0, $targetPaise - $raisedPaise);
+        $percentage = round(min(100, ($raisedPaise / $targetPaise) * 100), 1);
+
+        return [
+            'target_paise' => $targetPaise,
+            'target_rupees' => intdiv($targetPaise, 100),
+            'raised_paise' => $raisedPaise,
+            'raised_rupees' => intdiv($raisedPaise, 100),
+            'remaining_paise' => $remainingPaise,
+            'remaining_rupees' => intdiv($remainingPaise, 100),
+            'formatted_target' => self::formatInr($targetPaise),
+            'formatted_raised' => self::formatInr($raisedPaise),
+            'formatted_remaining' => self::formatInr($remainingPaise),
+            'percentage' => $percentage,
+            'contributors_count' => $contributorsCount,
+        ];
+    }
+
     protected function generateUniqueBookingReference(): string
     {
         $datePrefix = date('Ymd');

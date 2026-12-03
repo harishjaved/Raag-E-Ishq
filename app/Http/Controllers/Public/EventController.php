@@ -33,12 +33,14 @@ class EventController extends Controller
 
         $seatMap = $hallLayoutService->getPublicSeatMap($event, $categoriesWithAvailability);
         $holdMinutes = max(1, (int) EventSetting::get('hold_duration_minutes', 30));
+        $donationProgress = $inventoryService->getDonationProgress($event);
 
         return view('public.event', [
             'event' => $event,
             'categories' => $categoriesWithAvailability,
             'seatMap' => $seatMap,
             'holdMinutes' => $holdMinutes,
+            'donationProgress' => $donationProgress,
             'utmParams' => [
                 'utm_source' => $request->query('utm_source'),
                 'utm_medium' => $request->query('utm_medium'),

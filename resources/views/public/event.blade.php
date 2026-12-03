@@ -1285,8 +1285,77 @@
             </div>
         </form>
 
-        <!-- Direct Contribution Module (#donate) — Structured Balanced Cards -->
+        <!-- Direct Contribution Module (#donate) — Structured Balanced Cards + Live 10 Lakh Target Bar -->
+        @php
+            $donPct = (float) ($donationProgress['percentage'] ?? 0);
+            $donRaisedPaise = (int) ($donationProgress['raised_paise'] ?? 0);
+            $donTargetPaise = (int) ($donationProgress['target_paise'] ?? 100000000);
+            $donRemainingPaise = (int) ($donationProgress['remaining_paise'] ?? $donTargetPaise);
+            $donCount = (int) ($donationProgress['contributors_count'] ?? 0);
+            $barWidthStyle = $donRaisedPaise > 0 ? max(1.5, min(100, $donPct)) . '%' : '0%';
+        @endphp
         <div id="donate" class="scroll-mt-16 pt-10 sm:pt-16 border-t border-white/[0.08] grid lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 xl:gap-10 items-stretch">
+            <!-- Full-Width ₹10,00,000 (10 Lakh) Science Lab Fundraising Target Bar -->
+            <div id="donation_goal_card"
+                 data-progress-url="{{ route('donation.progress', [], false) }}"
+                 class="lg:col-span-12 rounded-2xl bg-gradient-to-br from-[#162030] via-[#131C2B] to-[#0D141F] border border-[#D4AF37]/30 p-4 sm:p-6 lg:p-7 space-y-4 shadow-xl transition-all duration-300">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
+                    <div class="space-y-1">
+                        <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">
+                            Vyasa Vidyalaya Science Lab &bull; Live Fundraiser Progress
+                        </div>
+                        <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                            <span id="donation_raised_amount" class="font-serif-display text-2xl sm:text-3xl font-medium text-[#F5F3EE]">
+                                {{ $donationProgress['formatted_raised'] }}
+                            </span>
+                            <span class="text-xs sm:text-sm text-[#9BA3B0]">
+                                raised of <strong id="donation_target_amount" class="text-[#E2B96F] font-semibold">{{ $donationProgress['formatted_target'] }}</strong> (10 Lakh) goal
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 sm:justify-end">
+                        <span id="donation_donors_count"
+                              class="inline-flex items-center px-3 py-1 rounded-full bg-[#111927] border border-white/[0.1] text-[11px] font-semibold text-[#B8C0CC]">
+                            {{ $donCount }} {{ $donCount === 1 ? 'Contribution' : 'Contributions' }}
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[11px] font-mono font-semibold text-[#FDE68A]">
+                            <span id="donation_progress_percent">{{ number_format($donPct, 1) }}%</span>
+                            <span>funded</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <div id="donation_progress_bar"
+                         role="progressbar"
+                         aria-label="Vyasa Vidyalaya Science Lab ₹10,00,000 Fundraising Progress"
+                         aria-valuemin="0"
+                         aria-valuemax="{{ $donationProgress['target_rupees'] }}"
+                         aria-valuenow="{{ $donationProgress['raised_rupees'] }}"
+                         class="w-full h-3.5 sm:h-4 rounded-full bg-[#090E16] border border-white/[0.12] p-0.5 overflow-hidden">
+                        <div id="donation_progress_fill"
+                             class="h-full rounded-full transition-all duration-700 ease-out"
+                             style="width: {{ $barWidthStyle }}; background: linear-gradient(90deg, #D4AF37 0%, #FDE68A 60%, #6EE7B7 100%);"></div>
+                    </div>
+
+                    <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-[#9BA3B0]">
+                        <span>₹0</span>
+                        <span class="hidden sm:inline">₹2.5 Lakh</span>
+                        <span>₹5 Lakh</span>
+                        <span class="hidden sm:inline">₹7.5 Lakh</span>
+                        <span class="text-[#E2B96F] font-semibold">₹10 Lakh Target</span>
+                    </div>
+
+                    <div class="pt-1 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#9BA3B0] border-t border-white/[0.06]">
+                        <span>Every direct Science Lab contribution updates this live goal tracker.</span>
+                        <span id="donation_remaining_amount" class="font-medium text-[#F5F3EE]">
+                            {{ $donRemainingPaise > 0 ? $donationProgress['formatted_remaining'] . ' left to reach goal' : '₹10 Lakh Goal Reached!' }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
             <!-- Left 5 cols: Structured Impact Card with Cause Photo Banner -->
             <div class="lg:col-span-5 rounded-2xl bg-[#162030] border border-white/[0.1] overflow-hidden flex flex-col justify-between shadow-xl">
                 <div class="relative h-40 sm:h-44 w-full overflow-hidden">
@@ -2198,6 +2267,68 @@
         });
     }
 
+    function renderDonationProgress(progress, pulseHighlight = false) {
+        if (!progress || typeof progress !== 'object') return;
+        const raisedEl = document.getElementById('donation_raised_amount');
+        const targetEl = document.getElementById('donation_target_amount');
+        const donorsEl = document.getElementById('donation_donors_count');
+        const pctEl = document.getElementById('donation_progress_percent');
+        const remainingEl = document.getElementById('donation_remaining_amount');
+        const barEl = document.getElementById('donation_progress_bar');
+        const fillEl = document.getElementById('donation_progress_fill');
+        const goalCard = document.getElementById('donation_goal_card');
+
+        const pct = Math.max(0, Math.min(100, Number(progress.percentage ?? 0)));
+        const raisedPaise = Number(progress.raised_paise ?? 0);
+        const remainingPaise = Number(progress.remaining_paise ?? 0);
+        const donors = Number(progress.contributors_count ?? 0);
+
+        if (raisedEl && progress.formatted_raised) raisedEl.textContent = progress.formatted_raised;
+        if (targetEl && progress.formatted_target) targetEl.textContent = progress.formatted_target;
+        if (donorsEl) donorsEl.textContent = `${donors} ${donors === 1 ? 'Contribution' : 'Contributions'}`;
+        if (pctEl) pctEl.textContent = `${pct.toFixed(1)}%`;
+        if (remainingEl) {
+            remainingEl.textContent = remainingPaise > 0 && progress.formatted_remaining
+                ? `${progress.formatted_remaining} left to reach goal`
+                : '₹10 Lakh Goal Reached!';
+        }
+        if (barEl) {
+            barEl.setAttribute('aria-valuemax', String(progress.target_rupees ?? 1000000));
+            barEl.setAttribute('aria-valuenow', String(progress.raised_rupees ?? 0));
+        }
+        if (fillEl) {
+            fillEl.style.width = raisedPaise > 0 ? `${Math.max(1.5, pct)}%` : '0%';
+        }
+        if (pulseHighlight && goalCard) {
+            goalCard.classList.add('ring-2', 'ring-[#D4AF37]/75');
+            window.setTimeout(() => {
+                goalCard.classList.remove('ring-2', 'ring-[#D4AF37]/75');
+            }, 1400);
+        }
+    }
+
+    async function refreshDonationProgress() {
+        const card = document.getElementById('donation_goal_card');
+        const url = card?.getAttribute('data-progress-url');
+        if (!url) return;
+        try {
+            const res = await fetch(url, { headers: { 'Accept': 'application/json' }, cache: 'no-store' });
+            if (!res.ok) return;
+            const payload = await res.json();
+            if (payload?.donation_progress) {
+                renderDonationProgress(payload.donation_progress, false);
+            }
+        } catch {
+            // Silent ignore on transient network hiccup
+        }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+            refreshDonationProgress();
+        }
+    });
+
     document.getElementById('cause_donation_form')?.addEventListener('submit', async function (e) {
         e.preventDefault();
         const form = this;
@@ -2233,6 +2364,9 @@
                 feedback.textContent = errMsg;
                 feedback.classList.remove('hidden');
             } else {
+                if (data.donation_progress) {
+                    renderDonationProgress(data.donation_progress, true);
+                }
                 feedback.className = 'p-5 rounded-xl border border-[#D4AF37]/45 bg-[#1C283B] text-[#F5F3EE] text-xs space-y-4';
                 feedback.innerHTML = `
                     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2345,6 +2479,9 @@
                                 utrErr.classList.remove('hidden');
                             }
                         } else {
+                            if (confirmData.donation_progress) {
+                                renderDonationProgress(confirmData.donation_progress, true);
+                            }
                             feedback.className = 'p-5 rounded-xl border border-[#D4AF37]/60 bg-[#162030] text-[#F5F3EE] text-xs space-y-3';
                             feedback.innerHTML = `
                                 <div class="flex items-center gap-2.5">

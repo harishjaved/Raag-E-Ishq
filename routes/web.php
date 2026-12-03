@@ -100,6 +100,7 @@ Route::get('/joygivers/images/{file}', function (string $file) {
 Route::get('/register', fn () => redirect()->route('event.show'))->name('register.show');
 Route::post('/register', [RegistrationController::class, 'store'])->name('register.store')->middleware('throttle:30,1');
 Route::post('/donate', [DonationController::class, 'store'])->name('donate.store')->middleware('throttle:30,1');
+Route::get('/donations/progress', [DonationController::class, 'progress'])->name('donation.progress');
 Route::get('/donations/{reference}', [DonationController::class, 'show'])->name('donation.show');
 Route::post('/donations/{reference}/submit-payment', [DonationController::class, 'submitPaymentProof'])->name('donation.submit-payment')->middleware('throttle:20,1');
 

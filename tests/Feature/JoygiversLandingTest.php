@@ -138,6 +138,7 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('stat-figure', false);
         $response->assertSee('quote-display', false);
         $response->assertSee('caption-container', false);
+        $response->assertDontSee('donation_goal_card', false);
         $response->assertSee('overflow-x: clip', false);
         $response->assertSee('w-[min(94dvw,56rem)]', false);
 
@@ -154,10 +155,11 @@ class JoygiversLandingTest extends TestCase
         $response->assertOk();
         $response->assertHeader('Content-Type', 'text/html; charset=UTF-8');
 
-        // 1. Header Navigation (Home, The Event, The Cause, Gallery, Tickets, Contact + Instagram)
+        // 1. Header Navigation (Home, The Event, The Cause, Gallery, Contact + Instagram; Tickets tab removed)
         $response->assertSee('Joygivers');
         $response->assertSee('href="' . route('home') . '"', false);
-        $response->assertSeeInOrder(['>Home<', '>The Event<', '>The Cause<', '>Gallery<', '>Tickets<', '>Contact<'], false);
+        $response->assertSeeInOrder(['>Home<', '>The Event<', '>The Cause<', '>Gallery<', '>Contact<'], false);
+        $response->assertDontSee('>Tickets<', false);
         $response->assertDontSee('>Artist<', false);
         $response->assertDontSee('>Artists<', false);
         $response->assertDontSee('>FAQs<', false);
@@ -258,9 +260,14 @@ class JoygiversLandingTest extends TestCase
         $response->assertDontSee('450 seats available');
         $response->assertSee('Request Reservation');
 
-        // 7. Standalone Donate Module, 3D Silk Wave Hero, Curated Musical Evening About Us & Sponsors on /event
+        // 7. Standalone Donate Module (₹10,00,000 Target Bar), 3D Silk Wave Hero, Curated Musical Evening About Us & Sponsors on /event
         $response->assertSee('silk-wave-wrapper');
         $response->assertSee('silk-wave-canvas');
+        $response->assertSee('donation_goal_card', false);
+        $response->assertSee('donation_progress_bar', false);
+        $response->assertSee('₹10,00,000');
+        $response->assertSee('10 Lakh');
+        $response->assertSee('renderDonationProgress', false);
         $response->assertSee('₹2,500');
         $response->assertSee('₹5,000');
         $response->assertSee('Custom');
@@ -405,5 +412,54 @@ class JoygiversLandingTest extends TestCase
         $this->assertEquals(1, $booking->tickets->where('ticket_category_id', $gold->id)->count());
         $this->assertEquals(2, $booking->tickets->where('ticket_category_id', $silver->id)->count());
         $this->assertEquals(3, $booking->tickets->where('ticket_category_id', $bronze->id)->count());
+    }
+
+    public function test_event_page_donation_bar_tracks_ten_lakh_target_and_updates_via_web_donations(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $initial = $this->get('/event');
+        $initial->assertOk();
+        $initial->assertSee('donation_goal_card', false);
+        $initial->assertSee('₹10,00,000');
+        $initial->assertSee('0 Contributions');
+        $initial->assertSee('0.0%');
+
+        $donateRes = $this->postJson('/donate', [
+            'full_name' => 'Ananya Menon',
+            'phone' => '9876543211',
+            'email' => 'ananya@example.com',
+            'amount_rupees' => 250000,
+        ]);
+
+        $donateRes->assertCreated();
+        $donateRes->assertJsonPath('donation_progress.target_rupees', 1000000);
+        $donateRes->assertJsonPath('donation_progress.raised_rupees', 250000);
+        $donateRes->assertJsonPath('donation_progress.formatted_target', '₹10,00,000');
+        $donateRes->assertJsonPath('donation_progress.formatted_raised', '₹2,50,000');
+        $donateRes->assertJsonPath('donation_progress.formatted_remaining', '₹7,50,000');
+        $donateRes->assertJsonPath('donation_progress.percentage', 25);
+        $donateRes->assertJsonPath('donation_progress.contributors_count', 1);
+
+        $ref = $donateRes->json('donation_reference');
+
+        $utrRes = $this->postJson(route('donation.submit-payment', $ref), [
+            'utr_reference' => '432918273645',
+        ]);
+        $utrRes->assertOk();
+        $utrRes->assertJsonPath('donation_progress.raised_rupees', 250000);
+        $utrRes->assertJsonPath('donation_progress.contributors_count', 1);
+
+        $progressRes = $this->getJson(route('donation.progress'));
+        $progressRes->assertOk();
+        $progressRes->assertJsonPath('donation_progress.formatted_raised', '₹2,50,000');
+        $progressRes->assertJsonPath('donation_progress.percentage', 25);
+
+        $updatedPage = $this->get('/event');
+        $updatedPage->assertOk();
+        $updatedPage->assertSee('₹2,50,000');
+        $updatedPage->assertSee('₹7,50,000 left to reach goal');
+        $updatedPage->assertSee('1 Contribution');
+        $updatedPage->assertSee('25.0%');
     }
 }
