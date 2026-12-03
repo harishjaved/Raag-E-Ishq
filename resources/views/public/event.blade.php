@@ -9,7 +9,7 @@
      ======================================================================= --}}
 <section id="event_hero_section"
          aria-label="Joygivers Presents: Raag-E-Ishq Live Concert"
-         class="silk-wave-wrapper hero-spotlight-host relative text-[#F5F3EE] bg-[#0D141F] overflow-hidden md:min-h-[680px] lg:min-h-[750px] xl:min-h-[800px] flex flex-col justify-between">
+         class="silk-wave-wrapper hero-spotlight-host relative text-[#F5F3EE] bg-[#0D141F] overflow-hidden md:min-h-[650px] lg:min-h-[720px] xl:min-h-[760px] flex flex-col justify-start">
     <!-- Hidden shader canvas kept strictly behind hero photography -->
     <canvas class="silk-wave-canvas hidden md:block pointer-events-none" style="z-index: -1; opacity: 0;" aria-hidden="true"></canvas>
 
@@ -26,32 +26,32 @@
         <div aria-hidden="true" class="md:hidden pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-b from-transparent to-[#0D141F]"></div>
     </div>
 
-    <!-- Desktop-only Whisper-Light Title Contrast Feather + Slim Floor Blend Preserving Full Stage Brightness & Opacity -->
+    <!-- Desktop-only Light Upper-Sky Title Feather + Minimal Floor Seam Preserving Unobstructed Stage -->
     <div aria-hidden="true" class="hidden md:block pointer-events-none absolute inset-0 z-[1] overflow-hidden">
         <div class="hero-spotlight-layer absolute inset-0"></div>
-        <div class="absolute inset-0" style="background: radial-gradient(ellipse 38% 36% at 50% 24%, rgba(5, 11, 24, 0.28) 0%, rgba(5, 11, 24, 0.08) 58%, rgba(5, 11, 24, 0) 100%);"></div>
-        <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0D141F]/88 via-[#0D141F]/35 to-transparent"></div>
+        <div class="absolute inset-0" style="background: radial-gradient(ellipse 40% 38% at 50% 24%, rgba(5, 11, 24, 0.34) 0%, rgba(5, 11, 24, 0.12) 56%, rgba(5, 11, 24, 0) 100%);"></div>
+        <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#090E16]/70 to-transparent"></div>
     </div>
 
-    <div class="silk-wave-content flex-1 flex flex-col justify-between bg-[#0D141F] md:bg-transparent">
-        <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 md:px-10 lg:px-12 xl:px-16 pt-4 pb-5 sm:pt-6 md:pt-8 lg:pt-10 md:pb-4">
+    <div class="silk-wave-content flex-1 flex flex-col justify-start bg-[#0D141F] md:bg-transparent">
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 md:px-10 lg:px-12 xl:px-16 pt-4 pb-6 sm:pt-6 md:pt-10 lg:pt-12 md:pb-8">
             <div class="max-w-2xl md:max-w-3xl md:mx-auto space-y-3.5 sm:space-y-4 text-left md:text-center">
                 <div>
-                    <span class="text-xs sm:text-sm font-semibold tracking-wide text-[#F5F3EE] drop-shadow-[0_2px_10px_rgba(4,9,20,0.95)]">
+                    <span class="text-xs sm:text-sm font-semibold tracking-wide text-[#F5F3EE]" style="text-shadow: 0 2px 12px rgba(4, 9, 20, 0.96);">
                         Joygivers Presents
                     </span>
                 </div>
 
                 <div class="space-y-1 sm:space-y-1.5">
-                    <h1 class="font-serif-display font-medium text-[2.65rem] sm:text-6xl lg:text-[4.25rem] xl:text-[4.75rem] tracking-tight text-[#D4AF37] leading-[1.15] sm:leading-[1.18] pt-1 pb-0.5 sm:pb-1 drop-shadow-[0_4px_22px_rgba(4,9,20,0.96)]">
+                    <h1 class="font-serif-display font-medium text-[2.65rem] sm:text-6xl lg:text-[4.25rem] xl:text-[4.75rem] tracking-tight text-[#D4AF37] leading-[1.15] sm:leading-[1.18] pt-1 pb-0.5 sm:pb-1" style="text-shadow: 0 3px 18px rgba(4, 9, 20, 0.96), 0 6px 32px rgba(4, 9, 20, 0.85);">
                         Raag-e-ishq
                     </h1>
-                    <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#E2B96F] drop-shadow-[0_2px_10px_rgba(4,9,20,0.95)]">
+                    <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#E2B96F]" style="text-shadow: 0 2px 12px rgba(4, 9, 20, 0.96);">
                         Music for Education
                     </p>
                 </div>
 
-                <div class="pt-0.5 flex flex-wrap items-center justify-start md:justify-center gap-x-4 sm:gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-[#F5F3EE] drop-shadow-[0_2px_10px_rgba(4,9,20,0.95)]">
+                <div class="pt-0.5 flex flex-wrap items-center justify-start md:justify-center gap-x-4 sm:gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-[#F5F3EE]" style="text-shadow: 0 2px 12px rgba(4, 9, 20, 0.96);">
                     <div class="flex items-center gap-2">
                         <svg class="w-4 h-4 text-[#D4AF37] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                             <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
@@ -89,14 +89,23 @@
                 </div>
             </div>
         </div>
+    </div>
+</section>
 
-        <!-- Clean Unboxed Editorial Statement Open on Full Hero Background -->
-        <div class="max-w-4xl mx-auto px-4 sm:px-8 md:px-10 lg:px-12 pt-2 pb-5 sm:pb-6 text-center">
-            <p class="font-serif-display text-base sm:text-2xl lg:text-[1.7rem] font-medium text-[#F5F3EE] leading-[1.65] sm:leading-[1.7] tracking-normal drop-shadow-[0_2px_16px_rgba(4,9,20,0.98)]">
-                <span class="sm:block">An evening celebrating timeless Hindi melodies with</span>
-                <span class="sm:block sm:mt-1.5">a live orchestra, in aid of supporting education.</span>
-            </p>
+<!-- Structured Editorial Statement Band Directly Below Hero Image (100% High-Contrast Legibility) -->
+<section id="hero_editorial_band"
+         aria-label="Concert Editorial Mission Statement"
+         class="relative bg-[#090E16] bg-[radial-gradient(ellipse_65%_120%_at_50%_50%,rgba(22,38,68,0.45),transparent_75%)] text-[#F5F3EE] border-y border-[#D4AF37]/25">
+    <div class="max-w-4xl mx-auto px-4 sm:px-8 md:px-10 lg:px-12 py-6 sm:py-8 lg:py-9 text-center space-y-3">
+        <div class="flex items-center justify-center gap-3" aria-hidden="true">
+            <span class="h-px w-10 sm:w-14 bg-gradient-to-r from-transparent to-[#D4AF37]/65"></span>
+            <span class="w-1.5 h-1.5 rotate-45 bg-[#D4AF37]/80"></span>
+            <span class="h-px w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#D4AF37]/65"></span>
         </div>
+        <p class="font-serif-display text-lg sm:text-2xl lg:text-[1.75rem] font-medium text-[#F5F3EE] leading-[1.6] sm:leading-[1.65] tracking-normal">
+            <span class="sm:block">An evening celebrating timeless Hindi melodies with</span>
+            <span class="sm:block sm:mt-1">a live orchestra, in aid of supporting education.</span>
+        </p>
     </div>
 </section>
 

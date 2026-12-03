@@ -66,11 +66,18 @@ class TheatreSeatingSelectionTest extends TestCase
         $this->assertContains('A7', $rowALeft);
         $this->assertContains('A8', $rowARight);
 
-        // Public /event renders separated mobile hero media + desktop full-bleed backdrop + Booking Time 9 AM to 9 PM + interactive theatre seat map
+        // Public /event renders separated mobile hero media + desktop full-bleed backdrop + structured below-hero editorial statement + interactive theatre seat map
         $response = $this->get('/event');
         $response->assertOk();
         $response->assertSee('hero-stage-royal.jpg');
         $response->assertSee('id="hero_stage_media"', false);
+        $response->assertSee('id="hero_editorial_band"', false);
+        $response->assertSeeInOrder([
+            'id="event_hero_section"',
+            '</section>',
+            'id="hero_editorial_band"',
+            'An evening celebrating timeless Hindi melodies with',
+        ], false);
         $response->assertSee('w-full aspect-[16/9]', false);
         $response->assertSee('md:absolute md:inset-0 z-0 opacity-100', false);
         $response->assertSee('Booking Time: 9:00 AM &ndash; 9:00 PM IST', false);
