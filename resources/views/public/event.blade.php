@@ -9,48 +9,49 @@
      ======================================================================= --}}
 <section id="event_hero_section"
          aria-label="Joygivers Presents: Raag-E-Ishq Live Concert"
-         class="silk-wave-wrapper hero-spotlight-host relative text-[#F5F3EE] bg-[#0D141F] overflow-hidden md:min-h-[660px] lg:min-h-[750px] flex flex-col justify-between">
-    <!-- Mobile (< md): Separate Unobstructed 16:9 Stage Image | Desktop (md+): Full-Bleed Hero Background -->
+         class="silk-wave-wrapper hero-spotlight-host relative text-[#F5F3EE] bg-[#0D141F] overflow-hidden md:min-h-[680px] lg:min-h-[750px] xl:min-h-[800px] flex flex-col justify-between">
+    <!-- Hidden shader canvas kept strictly behind hero photography -->
+    <canvas class="silk-wave-canvas hidden md:block pointer-events-none" style="z-index: -1; opacity: 0;" aria-hidden="true"></canvas>
+
+    <!-- Mobile (< md): Separate Unobstructed 16:9 Stage Image | Desktop (md+): Full-Bleed High-Opacity Hero Background -->
     <div id="hero_stage_media" class="relative w-full aspect-[16/9] overflow-hidden bg-[#070E1A] md:static md:aspect-auto">
         <img id="hero_stage_image"
-             src="{{ asset('images/hero-stage-royal.jpg') }}"
-             alt="Vocalists and live concert orchestra performing under a royal blue and gold illuminated arched stage"
+             src="{{ asset('images/hero-stage-royal.jpg') }}?v={{ @filemtime(public_path('images/hero-stage-royal.jpg')) ?: '20261203' }}"
+             alt="Six vocalists and live musicians performing in ivory attire under cobalt blue concert spotlights and sheer stage drapes"
              width="2752"
              height="1536"
              fetchpriority="high"
              decoding="async"
              class="pointer-events-none w-full h-full object-cover object-center md:absolute md:inset-0 z-0 opacity-100" />
-        <div aria-hidden="true" class="md:hidden pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-b from-transparent to-[#0D141F]"></div>
+        <div aria-hidden="true" class="md:hidden pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-b from-transparent to-[#0D141F]"></div>
     </div>
 
-    <!-- Desktop-only Subtle Contrast Gradients (Mobile Image Stays Clean & Unobstructed) -->
-    <canvas class="silk-wave-canvas opacity-[0.03] hidden md:block" aria-hidden="true"></canvas>
-
+    <!-- Desktop-only Whisper-Light Title Contrast Feather + Slim Floor Blend Preserving Full Stage Brightness & Opacity -->
     <div aria-hidden="true" class="hidden md:block pointer-events-none absolute inset-0 z-[1] overflow-hidden">
         <div class="hero-spotlight-layer absolute inset-0"></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-[#070E1A]/88 via-[#0A1527]/50 to-transparent"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-[#070E1A]/45 via-transparent via-65% to-[#0D141F]/95"></div>
+        <div class="absolute inset-0" style="background: radial-gradient(ellipse 38% 36% at 50% 24%, rgba(5, 11, 24, 0.28) 0%, rgba(5, 11, 24, 0.08) 58%, rgba(5, 11, 24, 0) 100%);"></div>
+        <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0D141F]/88 via-[#0D141F]/35 to-transparent"></div>
     </div>
 
     <div class="silk-wave-content flex-1 flex flex-col justify-between bg-[#0D141F] md:bg-transparent">
-        <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 md:px-10 lg:px-12 xl:px-16 pt-4 pb-5 sm:pt-6 md:pt-16 lg:pt-24 md:pb-8">
-            <div class="max-w-2xl space-y-5 sm:space-y-6 text-left">
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 md:px-10 lg:px-12 xl:px-16 pt-4 pb-5 sm:pt-6 md:pt-8 lg:pt-10 md:pb-4">
+            <div class="max-w-2xl md:max-w-3xl md:mx-auto space-y-3.5 sm:space-y-4 text-left md:text-center">
                 <div>
-                    <span class="text-xs sm:text-sm font-semibold tracking-wide text-[#F5F3EE]">
+                    <span class="text-xs sm:text-sm font-semibold tracking-wide text-[#F5F3EE] drop-shadow-[0_2px_10px_rgba(4,9,20,0.95)]">
                         Joygivers Presents
                     </span>
                 </div>
 
-                <div class="space-y-1.5 sm:space-y-2">
-                    <h1 class="font-serif-display font-medium text-[2.65rem] sm:text-6xl lg:text-[4.25rem] xl:text-[4.75rem] tracking-tight text-[#D4AF37] leading-[1.15] sm:leading-[1.18] pt-1 pb-0.5 sm:pb-1 drop-shadow-[0_6px_24px_rgba(0,0,0,0.65)]">
+                <div class="space-y-1 sm:space-y-1.5">
+                    <h1 class="font-serif-display font-medium text-[2.65rem] sm:text-6xl lg:text-[4.25rem] xl:text-[4.75rem] tracking-tight text-[#D4AF37] leading-[1.15] sm:leading-[1.18] pt-1 pb-0.5 sm:pb-1 drop-shadow-[0_4px_22px_rgba(4,9,20,0.96)]">
                         Raag-e-ishq
                     </h1>
-                    <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#E2B96F]">
+                    <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#E2B96F] drop-shadow-[0_2px_10px_rgba(4,9,20,0.95)]">
                         Music for Education
                     </p>
                 </div>
 
-                <div class="pt-0.5 flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-[#F5F3EE]">
+                <div class="pt-0.5 flex flex-wrap items-center justify-start md:justify-center gap-x-4 sm:gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-[#F5F3EE] drop-shadow-[0_2px_10px_rgba(4,9,20,0.95)]">
                     <div class="flex items-center gap-2">
                         <svg class="w-4 h-4 text-[#D4AF37] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                             <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
@@ -63,7 +64,7 @@
                         </svg>
                         <span>Chavara Hall, Kochi</span>
                     </div>
-                    <div class="booking-time-loop inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D141F]/75 border border-[#D4AF37]/40 text-[#E2B96F] text-xs font-semibold backdrop-blur-sm">
+                    <div class="booking-time-loop inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D141F]/80 border border-[#D4AF37]/45 text-[#E2B96F] text-xs font-semibold backdrop-blur-sm">
                         <span class="relative flex h-2 w-2 flex-shrink-0" aria-hidden="true">
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E2B96F] opacity-75"></span>
                             <span class="relative inline-flex rounded-full h-2 w-2 bg-[#D4AF37]"></span>
@@ -75,7 +76,7 @@
                     </div>
                 </div>
 
-                <div class="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+                <div class="pt-1.5 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-start md:justify-center gap-3">
                     <a href="#tickets"
                         class="btn-ivory-primary w-full sm:w-auto sm:min-w-[195px] px-6 py-3 rounded-lg text-xs sm:text-sm font-semibold tracking-wide inline-flex items-center justify-center gap-2 transition shadow-lg">
                         <span>Reserve Your Seats &rarr;</span>
@@ -90,8 +91,8 @@
         </div>
 
         <!-- Clean Unboxed Editorial Statement Open on Full Hero Background -->
-        <div class="max-w-4xl mx-auto px-4 sm:px-8 md:px-10 lg:px-12 pt-3 pb-6 sm:pb-10 text-center">
-            <p class="font-serif-display text-base sm:text-2xl lg:text-[1.7rem] font-medium text-[#F5F3EE] leading-[1.65] sm:leading-[1.7] tracking-normal drop-shadow-[0_2px_16px_rgba(0,0,0,0.8)]">
+        <div class="max-w-4xl mx-auto px-4 sm:px-8 md:px-10 lg:px-12 pt-2 pb-5 sm:pb-6 text-center">
+            <p class="font-serif-display text-base sm:text-2xl lg:text-[1.7rem] font-medium text-[#F5F3EE] leading-[1.65] sm:leading-[1.7] tracking-normal drop-shadow-[0_2px_16px_rgba(4,9,20,0.98)]">
                 <span class="sm:block">An evening celebrating timeless Hindi melodies with</span>
                 <span class="sm:block sm:mt-1.5">a live orchestra, in aid of supporting education.</span>
             </p>
