@@ -22,6 +22,23 @@ class JoygiversLandingTest extends TestCase
         $this->assertFileExists(base_path('joygivers-website/images/kuldeep-sagar-stage.jpg'));
         $this->assertFileExists(base_path('joygivers-website/images/raag-e-ishq-hero.jpg'));
 
+        // New official logo and verified campaign activity images
+        $newAssets = [
+            'joygivers-official-logo.png',
+            'joygivers-founders-group.jpg',
+            'tdhs-library-team.jpg',
+            'tdhs-library-ceremony.jpg',
+            'dhyan-foundation-cheque.jpg',
+            'book-exchange-stall.jpg',
+            'book-exchange-team.jpg',
+            'joymakers-yes-batch.jpg',
+            'joymakers-jeevashraya.jpg',
+        ];
+        foreach ($newAssets as $assetFile) {
+            $this->assertFileExists(base_path('joygivers-website/images/' . $assetFile));
+            $this->get('/joygivers/images/' . $assetFile)->assertOk();
+        }
+
         $this->get('/joygivers/images/joygivers-logo.jpg')->assertOk();
         $this->get('/joygivers/images/joygivers-brand-logo.png')->assertOk();
         $this->get('/joygivers/images/joygivers-icon.jpg')->assertOk();
@@ -42,68 +59,70 @@ class JoygiversLandingTest extends TestCase
         $response->assertOk();
         $response->assertHeader('Content-Type', 'text/html; charset=UTF-8');
 
-        // Restored 8s Auto-Sliding Hero Banner + Interactive 3D Coverflow Story Deck with Supporting Education slogan
-        $response->assertSee('hero-carousel');
-        $response->assertSee('SLIDE_INTERVAL_MS = 8000', false);
-        $response->assertSee('width 8000ms linear', false);
-        $response->assertSee('>About</a>', false);
-        $response->assertDontSee('>About JoyGivers</a>', false);
-        $response->assertSee('01. Supporting Education');
-        $response->assertSee('02. Kuldeep Sagar');
-        $response->assertSee('03. Raag-E-Ishq');
-        $response->assertSee('Supporting Education');
-        $response->assertSee('joygivers-3d-stage');
-        $response->assertSee('Interactive 3D Story Deck');
-        $response->assertSee('Music, Compassion &amp; Supporting Education in Motion', false);
-        $response->assertSee('Joygivers Presents:');
-        $response->assertSee('Raag-E-Ishq');
-        $response->assertSee('Kuldeep Sagar');
-        $response->assertSee('17th January 2027');
-        $response->assertSee('7:00 PM IST');
-        $response->assertSee('Chavara Hall, Kochi');
-        $response->assertSee('Reserve Your Seats');
-        $response->assertSee('Support the Cause');
-        $response->assertSee('programme-instruments.jpg');
-        $response->assertSee('joygivers-brand-logo.png');
-        $response->assertDontSee('width="952"', false);
-        $response->assertDontSee('#121318', false);
-        $response->assertSee('#3B0A14', false);
-        $response->assertSee('#D4AF37', false);
-        $response->assertSee('#FAF6F0', false);
-        $response->assertDontSee('#64E818', false);
+        // Light white + official leaf-green palette (distinct from dark /event theme)
+        $response->assertSee('#FFFFFF', false);
+        $response->assertSee('#F4FAF0', false);
+        $response->assertSee('#60E800', false);
+        $response->assertSee('#0F3219', false);
+        $response->assertDontSee('#3B0A14', false);
 
-        // About JoyGivers exact copy & supporting education wording
-        $response->assertSee('About JoyGivers');
-        $response->assertSee('Founded in 2020, JoyGivers is a collective of ten women united by a shared passion for giving back to society and creating meaningful change.');
-        $response->assertSee('JoyMakers, a youth initiative designed to introduce young minds to community service, social responsibility and the joy of giving.');
-        $response->assertSee('At JoyGivers, we believe that even small acts of kindness, when driven by collective purpose, can create a lasting impact.');
-        $response->assertSee('supporting education', false);
+        // Header nav, official logo capsule & clean image route rewriting
+        $response->assertSee('/joygivers/images/joygivers-official-logo.png', false);
+        $response->assertSee('/joygivers/images/joygivers-founders-group.jpg', false);
+        $response->assertDontSee('./images/', false);
+        $response->assertSee('>About Us<', false);
+        $response->assertSee('>Social Initiatives<', false);
+        $response->assertSee('>JoyMakers<', false);
+        $response->assertSee('>Raag-E-Ishq<', false);
+        $response->assertSee('>Contact<', false);
 
-        // Old stats, 3 initiative cards & "girl education" references remain absent
-        $response->assertDontSee('1,200+');
-        $response->assertDontSee('Girls Educated');
-        $response->assertDontSee('Partner Schools');
-        $response->assertDontSee('Intimate Hall Seats');
-        $response->assertDontSee('Digital Literacy Kits');
-        $response->assertDontSee('Mentorship & Books');
-        $response->assertDontSee('covers 1 term kit');
-        $response->assertDontSee('Bridging the STEM divide');
-        $response->assertDontSee('girl education', false);
-        $response->assertDontSee("girls' education", false);
-        $response->assertDontSee('girls’ education', false);
-        $response->assertDontSee('3D Showcase');
-        $response->assertDontSee('Pause 3D Deck');
+        // Core Mission, History & Social Initiatives Content
+        $response->assertSee('Touching Lives,');
+        $response->assertSee('Spreading Smiles.');
+        $response->assertSee('Founded in 2019');
+        $response->assertSee('Reviving a Legacy');
+        $response->assertSee('Tirumala Devaswom High School (TDHS), Mattancherry');
+        $response->assertSee('2,000');
+        $response->assertSee('Smt. Sreedevi Shetty');
+        $response->assertSee('50 days');
+        $response->assertSee('tdhs-library-team.jpg');
+        $response->assertSee('tdhs-library-ceremony.jpg');
 
-        // Separate Raag-E-Ishq Page Links, Instagram & Tier Names
+        $response->assertSee('A Shelter of Hope');
+        $response->assertSee('Dhyan Foundation');
+        $response->assertSee('₹1,75,000');
+        $response->assertSee('Bharat Bhagya Viddhaata');
+        $response->assertSee('24 June 2026');
+        $response->assertSee('dhyan-foundation-cheque.jpg');
+
+        $response->assertSee('Turning Bookshelves into a World of Possibilities');
+        $response->assertSee('Rotary Bal Bhavan');
+        $response->assertSee('Smt. Sreekumari Ramachandran');
+        $response->assertSee('Neha Jain');
+        $response->assertSee('https://www.instagram.com/p/Cvo1muZAw85/', false);
+        $response->assertSee('book-exchange-stall.jpg');
+        $response->assertSee('book-exchange-team.jpg');
+
+        $response->assertSee('Jeevashraya');
+        $response->assertSee('250 bird families');
+        $response->assertSee('Jain Temple');
+        $response->assertSee('joymakers-jeevashraya.jpg');
+
+        // JoyMakers Youth Initiative + Featured Quote
+        $response->assertSee('4 December 2022');
+        $response->assertSee('joymakers-yes-batch.jpg');
+        $response->assertSee('Social Projects');
+        $response->assertSee('Career Development');
+        $response->assertSee('Holistic Living');
+        $response->assertSee('Outdoor Adventures');
+        $response->assertSee('Young people are not just the leaders of tomorrow. They are changemakers today.');
+
+        // Link to /event Concert + Contact Details
         $response->assertSee(route('event.show', [], false), false);
+        $response->assertSee('Music for Education');
+        $response->assertSee('events@joygivers.org');
+        $response->assertSee('+91 77366 06506');
         $response->assertSee('@joy_givers2022');
-        $response->assertSee('https://www.instagram.com/joy_givers2022/', false);
-        $response->assertSee('Gold');
-        $response->assertSee('Silver');
-        $response->assertSee('Bronze');
-        $response->assertSee('&#8377;2,500', false);
-        $response->assertSee('&#8377;1,500', false);
-        $response->assertSee('&#8377;1,000', false);
 
         // Legacy /joygivers URL redirects cleanly to root (/)
         $this->get('/joygivers')->assertRedirect(route('home'));
