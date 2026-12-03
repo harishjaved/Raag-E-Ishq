@@ -16,11 +16,12 @@
   <link rel="icon" type="image/png" href="./images/joygivers-official-logo.png" />
   <link rel="apple-touch-icon" href="./images/joygivers-icon.jpg" />
 
-  <!-- Typography: Plus Jakarta Sans (Clean Modern UI) + Fraunces (Editorial Display Serif) -->
+  <!-- Typography: Same Raag-E-Ishq Family (Kugile Display Serif, Playfair Display, Cormorant Garamond, Plus Jakarta Sans & JetBrains Mono) -->
+  <link rel="preload" href="/fonts/Kugile_Demo.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
     rel="stylesheet" />
 
   <!-- Tailwind CSS via CDN -->
@@ -50,8 +51,9 @@
             }
           },
           fontFamily: {
-            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            serif: ['"Kugile"', '"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
           }
         }
       }
@@ -59,6 +61,14 @@
   </script>
 
   <style>
+    @font-face {
+      font-family: 'Kugile';
+      src: local('Kugile'), url('/fonts/Kugile_Demo.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --jg-white: #FFFFFF;
       --jg-tint: #F4FAF0;
@@ -85,13 +95,13 @@
     }
 
     .font-editorial {
-      font-family: 'Fraunces', Georgia, serif;
+      font-family: 'Kugile', 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
     }
 
     /* WCAG-safe fluid typography (max <= 2.5x min so zoom works smoothly) */
     .hero-display-title {
       font-size: clamp(2.1rem, 1.35rem + 3.2vw, 3.5rem);
-      line-height: 1.12;
+      line-height: 1.15;
     }
 
     .stat-figure {
@@ -1053,17 +1063,33 @@
             <span class="font-semibold text-white">Contact No:</span>
             <a href="tel:+917736606506" class="text-[#60E800] font-semibold hover:underline">+91 77366 06506</a>
           </p>
-          <p class="text-white/85">
+          <p class="text-white/85 flex flex-wrap items-center gap-1.5">
             <span class="font-semibold text-white">Social Media:</span>
             <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer"
-               class="text-[#60E800] font-semibold hover:underline">Instagram (@joy_givers2022)</a>
+               class="inline-flex items-center gap-1.5 text-[#60E800] font-semibold hover:underline">
+              <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+              <span>Instagram (@joy_givers2022)</span>
+            </a>
           </p>
         </div>
       </div>
 
-      <div class="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-white/65 text-center sm:text-left">
+      <div class="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-white/65 text-center sm:text-left">
         <p>&copy; 2019&ndash;2027 JoyGivers Collective &bull; Kochi, Kerala</p>
-        <p>Touching Lives, Spreading Smiles</p>
+        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-3">
+          <span>Touching Lives, Spreading Smiles</span>
+          <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer"
+             aria-label="Follow JoyGivers on Instagram (@joy_givers2022)"
+             title="Instagram (@joy_givers2022)"
+             data-footer-instagram
+             class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-white/20 bg-white/[0.06] text-[#60E800] hover:border-[#60E800] hover:bg-[#60E800]/15 hover:text-white transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </footer>

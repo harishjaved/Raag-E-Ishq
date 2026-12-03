@@ -118,12 +118,20 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('Outdoor Adventures');
         $response->assertSee('Young people are not just the leaders of tomorrow. They are changemakers today.');
 
-        // Link to /event Concert + Contact Details
+        // Link to /event Concert, Raag-E-Ishq Matching Fonts & Contact / Footer Instagram Icon
         $response->assertSee(route('event.show', [], false), false);
         $response->assertSee('Music for Education');
+        $response->assertSee('Kugile_Demo.ttf', false);
+        $response->assertSee("'Kugile'", false);
+        $response->assertSee('Playfair Display', false);
+        $response->assertSee('Cormorant Garamond', false);
+        $response->assertSee('JetBrains Mono', false);
+        $response->assertDontSee('Fraunces', false);
         $response->assertSee('events@joygivers.org');
         $response->assertSee('+91 77366 06506');
         $response->assertSee('@joy_givers2022');
+        $response->assertSee('data-footer-instagram', false);
+        $response->assertSee('Follow JoyGivers on Instagram (@joy_givers2022)', false);
         $response->assertSee('hero-display-title', false);
         $response->assertSee('stat-figure', false);
         $response->assertSee('quote-display', false);
@@ -144,18 +152,13 @@ class JoygiversLandingTest extends TestCase
         $response->assertOk();
         $response->assertHeader('Content-Type', 'text/html; charset=UTF-8');
 
-        // 1. Header Navigation (Home, The Event, The Cause, Tickets, Gallery, Contact + Instagram)
+        // 1. Header Navigation (Home, The Event, The Cause, Gallery, Tickets, Contact + Instagram)
         $response->assertSee('Joygivers');
         $response->assertSee('href="' . route('home') . '"', false);
-        $response->assertSee('>Home<', false);
-        $response->assertSee('>The Event<', false);
+        $response->assertSeeInOrder(['>Home<', '>The Event<', '>The Cause<', '>Gallery<', '>Tickets<', '>Contact<'], false);
         $response->assertDontSee('>Artist<', false);
         $response->assertDontSee('>Artists<', false);
-        $response->assertSee('>The Cause<', false);
-        $response->assertSee('>Tickets<', false);
-        $response->assertSee('>Gallery<', false);
         $response->assertDontSee('>FAQs<', false);
-        $response->assertSee('>Contact<', false);
         $response->assertSee('id="gallery"', false);
 
         // 2-3. Exact Reference Picture Split Hero, Photos, Kugile Display Font & Subtitle (no HUD pause buttons, no Kuldeep Sagar)
@@ -239,6 +242,9 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('₹1,000');
         $response->assertSee('Booking Time: 9:00 AM &ndash; 9:00 PM IST', false);
         $response->assertSee('auditorium_seat_map', false);
+        $response->assertSee('scrollToTierSection', false);
+        $response->assertSee('data-section-banner="', false);
+        $response->assertSee('data-section-pill="', false);
         $response->assertSee('data-seat-code="SOFA-1"', false);
         $response->assertSee('data-seat-code="SOFA-5"', false);
         $response->assertSee('data-seat-code="S10"', false);

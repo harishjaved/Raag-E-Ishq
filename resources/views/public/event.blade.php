@@ -831,7 +831,7 @@
                         <button type="button"
                             data-tier-filter="{{ $cat->id }}"
                             data-tier-key="{{ $fKey }}"
-                            onclick="filterSeatMap({{ $cat->id }})"
+                            onclick="selectCategory({{ $cat->id }})"
                             class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-[#162030] text-[#F5F3EE] border-white/[0.12] hover:border-white/35">
                             {{ $cat->name }} ({{ $cat->formatted_price }})
                         </button>
@@ -917,9 +917,9 @@
                             @endphp
 
                             @if ($row['section_start'] && $row['section_title'])
-                                <div data-section-banner="{{ $row['category_id'] }}" class="seat-sticky-banner pt-3 pb-1 flex items-center gap-2 sm:gap-3">
+                                <div data-section-banner="{{ $row['category_id'] }}" class="seat-sticky-banner scroll-mt-24 pt-3 pb-1 flex items-center gap-2 sm:gap-3">
                                     <div class="h-px flex-1 bg-white/[0.08]"></div>
-                                    <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.08em] sm:tracking-[0.18em] px-2.5 sm:px-3 py-0.5 rounded-full bg-[#162030] border border-white/[0.12] text-center leading-snug sm:whitespace-nowrap {{ str_contains($rowCatName, 'platinum') ? 'text-[#93C5FD]' : (str_contains($rowCatName, 'gold') ? 'text-[#E2B96F]' : (str_contains($rowCatName, 'silver') ? 'text-[#E2E8F0]' : 'text-[#FDBA74]')) }}">
+                                    <span data-section-pill="{{ $row['category_id'] }}" class="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.08em] sm:tracking-[0.18em] px-2.5 sm:px-3 py-0.5 rounded-full bg-[#162030] border border-white/[0.12] transition-all text-center leading-snug sm:whitespace-nowrap {{ str_contains($rowCatName, 'platinum') ? 'text-[#93C5FD]' : (str_contains($rowCatName, 'gold') ? 'text-[#E2B96F]' : (str_contains($rowCatName, 'silver') ? 'text-[#E2E8F0]' : 'text-[#FDBA74]')) }}">
                                         {{ $row['section_title'] }} &bull; ₹{{ number_format($row['price_paise'] / 100, 0) }}
                                     </span>
                                     <div class="h-px flex-1 bg-white/[0.08]"></div>
@@ -928,7 +928,7 @@
 
                             <div data-seat-row="{{ $row['row_label'] }}"
                                  data-row-category="{{ $row['category_id'] }}"
-                                 class="seat-map-row transition-opacity duration-200 {{ $isSofa ? 'pt-2 pb-1' : '' }}">
+                                 class="seat-map-row scroll-mt-24 transition-all duration-200 {{ $isSofa ? 'pt-2 pb-1' : '' }}">
                                 <!-- Left Row Label -->
                                 <div class="seat-row-label seat-row-label-left">
                                     <span class="inline-flex items-center justify-center w-full py-1 rounded {{ $isSofa ? 'bg-[#3C2D12] border border-[#E2B96F]/55 text-[#FDE68A]' : 'bg-[#162030] border border-white/[0.1] text-[#E2B96F]' }} text-[9px] sm:text-[10px] font-bold tracking-wider">
@@ -1820,6 +1820,11 @@
         document.querySelectorAll('[data-section-banner]').forEach((banner) => {
             const matches = activeTierFilter === 'ALL' || banner.getAttribute('data-section-banner') === activeTierFilter;
             banner.classList.toggle('opacity-30', !matches);
+            const pill = banner.querySelector('[data-section-pill]');
+            if (pill) {
+                pill.classList.toggle('ring-1', activeTierFilter !== 'ALL' && matches);
+                pill.classList.toggle('ring-[#E2B96F]/65', activeTierFilter !== 'ALL' && matches);
+            }
         });
     }
 
@@ -2046,10 +2051,39 @@
         }
     }
 
+    function scrollToTierSection(catId) {
+        if (catId === 'ALL' || catId === undefined || catId === null) {
+            document.getElementById('auditorium_seat_map')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+        }
+        const tierId = String(catId);
+        const targetEl = document.querySelector(`[data-section-banner="${tierId}"]`)
+            || document.querySelector(`[data-row-category="${tierId}"]`)
+            || document.getElementById('auditorium_seat_map');
+        if (!targetEl) return;
+
+        const headerHeight = document.querySelector('header')?.getBoundingClientRect().height || 64;
+        const targetTop = Math.max(0, window.scrollY + targetEl.getBoundingClientRect().top - headerHeight - 20);
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({
+            top: targetTop,
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        });
+
+        const bannerPill = document.querySelector(`[data-section-pill="${tierId}"]`);
+        const matchingRows = document.querySelectorAll(`[data-row-category="${tierId}"]`);
+        bannerPill?.classList.add('ring-2', 'ring-[#E2B96F]/85', 'scale-[1.03]');
+        matchingRows.forEach((row) => row.classList.add('bg-[#E2B96F]/[0.07]', 'rounded-lg'));
+        window.setTimeout(() => {
+            bannerPill?.classList.remove('ring-2', 'ring-[#E2B96F]/85', 'scale-[1.03]');
+            matchingRows.forEach((row) => row.classList.remove('bg-[#E2B96F]/[0.07]', 'rounded-lg'));
+        }, 1200);
+    }
+
     function selectCategory(catId) {
         filterSeatMap(catId);
         renderSeatSelection();
-        document.getElementById('auditorium_seat_map')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        scrollToTierSection(catId);
     }
 
     document.getElementById('event_registration_form')?.addEventListener('submit', function (e) {
