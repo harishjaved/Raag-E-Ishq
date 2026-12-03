@@ -1423,17 +1423,17 @@
         <div class="grid lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-end border-b border-white/[0.08] pb-6 sm:pb-8">
             <div class="lg:col-span-7 space-y-3 sm:space-y-4">
                 <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">
-                    About Us &bull; Grand Music Party Night
+                    About Us &bull; Curated Musical Evening
                 </div>
                 <h2 id="about_us_heading" class="font-serif-display capitalize text-2xl sm:text-4xl lg:text-[2.6rem] font-medium text-[#F5F3EE] leading-[1.38] sm:leading-[1.42]">
-                    <span class="block">Kochi&rsquo;s Grand Live Music Party,</span>
+                    <span class="block">Kochi&rsquo;s Curated Musical Evening,</span>
                     <span class="block mt-1 sm:mt-2">Crafted With Purpose.</span>
                 </h2>
             </div>
 
             <div class="lg:col-span-5 rounded-xl bg-[#162030] border border-white/[0.08] p-4 sm:p-5 space-y-3">
                 <p class="text-xs sm:text-sm text-[#B8C0CC] leading-relaxed">
-                    An electrifying musical gala uniting nostalgic Bollywood favorites, high-energy choreography, hospitality, and community giving.
+                    A soulful live concert uniting timeless Hindi &amp; Bollywood classics, accomplished musicianship, warm hospitality, and meaningful community giving.
                 </p>
                 <div class="grid grid-cols-2 gap-3 pt-2 border-t border-white/[0.08] text-[11px]">
                     <div>
@@ -1448,7 +1448,7 @@
             </div>
         </div>
 
-        <!-- Full-Width Gala Showcase Card featuring Green Blazer Lead Vocalist -->
+        <!-- Full-Width Concert Showcase Card featuring Green Blazer Lead Vocalist -->
         <div class="relative rounded-xl overflow-hidden border border-white/[0.1] bg-[#162030] shadow-2xl">
             <img src="{{ asset('images/band-card-frontline.jpg') }}"
                  alt="Lead vocalist in green jacket singing with acoustic guitarist before a joyful live concert audience"
@@ -1457,14 +1457,14 @@
             <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex flex-wrap items-end justify-between gap-3">
                 <div class="space-y-1.5 sm:space-y-2.5">
                     <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#E2B96F] font-semibold leading-snug">JoyGivers Kochi &bull; 17 Jan 2027</div>
-                    <div class="font-serif-display text-xl sm:text-3xl font-medium text-[#F5F3EE] leading-[1.32]">An Electrifying Gala Evening</div>
+                    <div class="font-serif-display text-xl sm:text-3xl font-medium text-[#F5F3EE] leading-[1.32]">An Unforgettable Musical Evening</div>
                 </div>
                 <span class="px-3 py-1 rounded bg-[#D4AF37] text-[#0D141F] font-mono text-[10.5px] sm:text-[11px] font-bold">7:00 PM LIVE</span>
             </div>
         </div>
 
         <p class="text-xs sm:text-base text-[#9BA3B0] leading-relaxed max-w-5xl">
-            At <strong class="text-[#F5F3EE] font-semibold">JoyGivers</strong>, we turn flagship musical nights into vibrant celebrations where friends, families, and music lovers gather for an unforgettable grand music party experience. Think blazing stage lights, high-energy Hindi &amp; Bollywood party anthems, live band choreography, curated refreshments, and joyful community togetherness.
+            At <strong class="text-[#F5F3EE] font-semibold">JoyGivers</strong>, we bring together friends, families, and music lovers for an intimate, curated musical evening steeped in melody and purpose. Experience expressive lead vocals, evergreen Hindi &amp; Bollywood classics, rich live orchestration, thoughtful hospitality, and shared community impact.
         </p>
 
         <!-- 4 Horizontal Editorial Highlight Rows -->
@@ -1472,26 +1472,26 @@
             <div class="py-4 sm:py-6 grid md:grid-cols-12 gap-2 sm:gap-3.5 items-center text-xs sm:text-sm">
                 <div class="md:col-span-3 flex items-center gap-3 sm:gap-4 text-[#9BA3B0]">
                     <span class="font-mono text-[#9BA3B0] font-semibold">01</span>
-                    <span>Full Live Band</span>
+                    <span>Full Live Ensemble</span>
                 </div>
                 <div class="md:col-span-4 font-serif-display text-lg sm:text-xl font-medium text-[#F5F3EE] leading-[1.35]">
-                    Non-Stop Party Sound
+                    Soulful Stage Sound
                 </div>
                 <p class="md:col-span-5 text-[#9BA3B0]">
-                    Powerhouse vocals, electric &amp; acoustic guitars, strings, keys, and booming percussion keeping the hall energized.
+                    Expressive lead vocalists backed by guitar, violin, flute, harmonium, keys, bass, tabla, and rhythm in rich live harmony.
                 </p>
             </div>
 
             <div class="py-4 sm:py-6 grid md:grid-cols-12 gap-2 sm:gap-3.5 items-center text-xs sm:text-sm">
                 <div class="md:col-span-3 flex items-center gap-3 sm:gap-4 text-[#9BA3B0]">
                     <span class="font-mono text-[#9BA3B0] font-semibold">02</span>
-                    <span>Hospitality &amp; Vibe</span>
+                    <span>Warm Hospitality</span>
                 </div>
                 <div class="md:col-span-4 font-serif-display text-lg sm:text-xl font-medium text-[#F5F3EE] leading-[1.35]">
-                    Music, Food &amp; Lounge
+                    Curated Setting &amp; Refreshments
                 </div>
                 <p class="md:col-span-5 text-[#9BA3B0]">
-                    Festive hall lighting, curated bites during intermission, and an electric evening atmosphere at Chavara Hall.
+                    Warm auditorium lighting, curated refreshments during intermission, and a welcoming evening atmosphere at Chavara Hall.
                 </p>
             </div>
 
@@ -1504,7 +1504,7 @@
                     All Generations Welcome
                 </div>
                 <p class="md:col-span-5 text-[#9BA3B0]">
-                    Evergreen retro favorites and upbeat celebration tracks that invite the entire hall to sing along together.
+                    Evergreen classics and heartfelt melodies that invite families and generations across Kochi to experience the evening together.
                 </p>
             </div>
 
@@ -1525,7 +1525,7 @@
         <!-- White Join CTA + Champagne Gold Explore CTA -->
         <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center sm:justify-end gap-2.5 sm:gap-3 pt-1 sm:pt-2">
             <a href="#tickets" class="btn-ivory-primary inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition">
-                <span>Join the Music Party &rarr;</span>
+                <span>Join the Musical Evening &rarr;</span>
             </a>
             <a href="#the-cause" class="btn-antique-gold inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition">
                 <span>Explore Our Cause</span>

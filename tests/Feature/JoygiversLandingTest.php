@@ -256,7 +256,7 @@ class JoygiversLandingTest extends TestCase
         $response->assertDontSee('450 seats available');
         $response->assertSee('Request Reservation');
 
-        // 7. Standalone Donate Module, 3D Silk Wave Hero, Grand Music Party About Us & Sponsors on /event
+        // 7. Standalone Donate Module, 3D Silk Wave Hero, Curated Musical Evening About Us & Sponsors on /event
         $response->assertSee('silk-wave-wrapper');
         $response->assertSee('silk-wave-canvas');
         $response->assertSee('₹2,500');
@@ -266,9 +266,13 @@ class JoygiversLandingTest extends TestCase
         $response->assertDontSee('data-preset-btn="10000"', false);
         $response->assertDontSee('₹10,000');
         $response->assertSee('id="about-us"', false);
-        $response->assertSee('Grand Music Party Night');
-        $response->assertSee('Grand Live Music Party');
-        $response->assertSee('Join the Music Party');
+        $response->assertSee('Curated Musical Evening');
+        $response->assertSee('An Unforgettable Musical Evening');
+        $response->assertSee('Join the Musical Evening');
+        $response->assertDontSee('Grand Music Party', false);
+        $response->assertDontSee('Grand Live Music Party', false);
+        $response->assertDontSee('Music Party', false);
+        $response->assertDontSee('Non-Stop Party Sound', false);
         $response->assertDontSee('Founded in 2020, JoyGivers is a collective of ten women');
         $response->assertSee('Email ID:');
         $response->assertSee('Contact No:');
