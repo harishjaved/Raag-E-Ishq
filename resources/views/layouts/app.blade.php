@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Raag-E-Ishq Live Concert | Joygivers')</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/joygivers-official-logo.png') }}" />
     <meta name="description" content="@yield('meta_description', 'An evening celebrating timeless Hindi melodies with a live orchestra, in aid of supporting education. 17th January 2027, 7:00 PM IST at Chavara Hall, Kochi.')">
 
     <!-- OpenGraph & WhatsApp Rich Link Preview Meta Tags -->
@@ -463,11 +464,11 @@
     <!-- Slim Sticky Header & Navigation Bar (Midnight Navy Slate & Champagne Gold) -->
     <header class="sticky top-0 z-50 bg-[#0D141F]/[0.95] text-[#F5F3EE] border-b border-white/[0.08] backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-3.5 sm:px-8 md:px-10 lg:px-12 xl:px-16 py-2.5 sm:py-3.5 flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-2 sm:gap-4">
-            <!-- Left: Official Joygivers White Logo -->
+            <!-- Left: Official Joygivers White + Leaf-Green Logo (same as Joygivers pages) -->
             <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0 lg:justify-self-start">
                 <a href="{{ route('home') }}" class="flex items-center gap-2 group flex-shrink-0" aria-label="Joygivers Home">
-                    <img src="{{ asset('images/joygivers-brand-logo.png') }}" alt="Joygivers" width="930" height="216"
-                         class="h-4 sm:h-6 w-auto object-contain transition-transform group-hover:scale-[1.03]" />
+                    <img src="{{ asset('images/joygivers-official-logo.png') }}?v={{ @filemtime(public_path('images/joygivers-official-logo.png')) ?: '20261204' }}" alt="JoyGivers" width="1024" height="349"
+                         class="h-6 sm:h-8 lg:h-9 w-auto object-contain transition-transform group-hover:scale-[1.03]" />
                 </a>
             </div>
 
@@ -523,7 +524,7 @@
         <div class="flex flex-col h-full justify-between">
             <div class="space-y-5">
                 <div class="flex items-center justify-between pb-3 border-b border-white/[0.08]">
-                    <img src="{{ asset('images/joygivers-brand-logo.png') }}" alt="Joygivers" width="930" height="216" class="h-5 w-auto object-contain" />
+                    <img src="{{ asset('images/joygivers-official-logo.png') }}?v={{ @filemtime(public_path('images/joygivers-official-logo.png')) ?: '20261204' }}" alt="JoyGivers" width="1024" height="349" class="h-7 w-auto object-contain" />
                     <button type="button" onclick="closeMobileNav()" aria-label="Close navigation menu"
                         class="w-8 h-8 rounded-lg border border-white/[0.16] text-[#F5F3EE] flex items-center justify-center hover:border-[#D4AF37]">
                         &times;
@@ -582,9 +583,9 @@
             <div class="grid gap-10 sm:grid-cols-2 md:grid-cols-12 items-start">
                 <div class="sm:col-span-2 md:col-span-5 space-y-3">
                     <div class="space-y-1.5">
-                        <div class="flex flex-wrap items-baseline gap-2.5">
+                        <div class="flex flex-wrap items-center gap-2">
                             <a href="{{ route('home') }}" class="inline-flex items-center" aria-label="Joygivers Home">
-                                <img src="{{ asset('images/joygivers-brand-logo.png') }}" alt="Joygivers" loading="lazy" width="930" height="216" class="h-5 w-auto object-contain" />
+                                <img src="{{ asset('images/joygivers-official-logo.png') }}?v={{ @filemtime(public_path('images/joygivers-official-logo.png')) ?: '20261204' }}" alt="JoyGivers" loading="lazy" width="1024" height="349" class="h-7 sm:h-8 w-auto object-contain" />
                             </a>
                             <span class="text-xs tracking-wide text-[#9BA3B0]">Presents</span>
                         </div>

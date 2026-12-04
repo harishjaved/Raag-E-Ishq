@@ -240,6 +240,9 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
         $this->assertSame(1, substr_count($html, 'images/raag-e-ishq-logo-dark.png'));
         $response->assertSee('alt="Raag-e-ishq"', false);
         $response->assertSee('alt="Raag-E-Ishq"', false);
+        $this->assertFileExists(public_path('images/joygivers-official-logo.png'));
+        $response->assertSee('images/joygivers-official-logo.png', false);
+        $response->assertDontSee('images/joygivers-brand-logo.png', false);
 
         // Admin sidebar + WhatsApp pass preview + Payment page all render the updated logo assets
         $admin = $this->actingAs($this->superAdmin)->get(route('admin.bookings'));

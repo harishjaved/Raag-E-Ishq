@@ -1670,8 +1670,10 @@
             <!-- Card 2: JoyGivers Initiative Official Logo -->
             <div class="p-3.5 sm:p-6 rounded-xl bg-[#162030] border border-white/[0.1] flex flex-col justify-between min-h-[136px] sm:min-h-[168px] space-y-3 sm:space-y-4">
                 <div class="h-12 sm:h-16 flex items-center">
-                    <img src="{{ asset('images/joygivers-sponsor-logo.png') }}"
+                    <img src="{{ asset('images/joygivers-sponsor-logo.png') }}?v={{ @filemtime(public_path('images/joygivers-sponsor-logo.png')) ?: '20261204' }}"
                          alt="JoyGivers logo"
+                         width="948"
+                         height="209"
                          class="h-7 sm:h-10 w-auto max-w-full object-contain object-left">
                 </div>
                 <div>
