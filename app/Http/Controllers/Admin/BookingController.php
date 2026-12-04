@@ -14,6 +14,7 @@ use App\Services\RazorpayService;
 use App\Services\TicketService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -238,10 +239,20 @@ class BookingController extends Controller
             return back()->withErrors(['status' => 'Passes can only be resent after payment is verified and booking is confirmed.']);
         }
 
+        $emailWarning = null;
         if ($booking->is_attending && $booking->tickets->isEmpty()) {
             $ticketService->issueTicketsForBooking($booking);
         } elseif ($booking->contact && !empty($booking->contact->email)) {
-            \App\Jobs\SendTicketEmailJob::dispatch($booking);
+            try {
+                \App\Jobs\SendTicketEmailJob::dispatch($booking);
+            } catch (\Throwable $e) {
+                Log::warning('Manual ticket email resend failed.', [
+                    'booking_id' => $booking->id,
+                    'booking_reference' => $booking->booking_reference,
+                    'error' => $e->getMessage(),
+                ]);
+                $emailWarning = 'Email delivery failed (' . Str::limit($e->getMessage(), 90) . '). Please dispatch passes via WhatsApp.';
+            }
         }
 
         AuditLog::log(
@@ -256,10 +267,15 @@ class BookingController extends Controller
             userId: auth()->id()
         );
 
-        return back()->with([
-            'success' => "Ticket passes prepared & dispatched for {$booking->booking_reference}.",
+        $flash = [
+            'success' => "Ticket passes prepared for {$booking->booking_reference}.",
             'just_approved_booking_id' => $booking->id,
-        ]);
+        ];
+        if ($emailWarning !== null) {
+            $flash['info'] = $emailWarning;
+        }
+
+        return back()->with($flash);
     }
 
     public function acknowledgeDonation(Request $request, int $id): RedirectResponse

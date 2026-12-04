@@ -11,6 +11,24 @@ class PaymentScreenshotService
     public const MAX_DIMENSION = 1080;
 
     /**
+     * Maximum screenshot size accepted without ext-gd (3.5 MB leaves headroom under Vercel's 4.5 MB limit).
+     */
+    public const FALLBACK_MAX_BYTES = 3670016;
+
+    /**
+     * Maximum decoded binary size for browser-compressed data URI screenshots.
+     */
+    public const CLIENT_DATA_URI_MAX_BYTES = 1572864;
+
+    private const ALLOWED_MIMES = [
+        'image/jpeg' => 'image/jpeg',
+        'image/jpg' => 'image/jpeg',
+        'image/pjpeg' => 'image/jpeg',
+        'image/png' => 'image/png',
+        'image/webp' => 'image/webp',
+    ];
+
+    /**
      * Convert and compress a user-uploaded UPI payment screenshot into a compact JPEG data URI
      * suitable for stateless SQLite/PostgreSQL storage (survived across Vercel serverless instances).
      *
@@ -27,12 +45,54 @@ class PaymentScreenshotService
             ]);
         }
 
-        $safeName = Str::limit(
-            preg_replace('/[^a-zA-Z0-9._-]/', '_', (string) $file->getClientOriginalName()) ?: 'payment-screenshot.jpg',
-            150,
-            ''
+        return $this->encodeRawBytes(
+            raw: $raw,
+            safeName: $this->sanitizeFilename($file->getClientOriginalName()),
+            mimeHint: strtolower((string) $file->getMimeType()),
+            maxFallbackBytes: self::FALLBACK_MAX_BYTES
         );
+    }
 
+    /**
+     * Validate and normalize a browser-compressed data:image/...;base64 payload submitted when file upload
+     * resizing isn't available server-side or on restrictive mobile browsers.
+     *
+     * @return array{data: string, name: string}
+     *
+     * @throws ValidationException
+     */
+    public function encodeClientDataUri(string $dataUri, ?string $filename = null): array
+    {
+        if (! preg_match('/^data:(image\/(?:jpeg|jpg|png|webp));base64,([A-Za-z0-9+\/=\r\n]+)$/i', trim($dataUri), $matches)) {
+            throw ValidationException::withMessages([
+                'payment_screenshot' => 'Invalid payment screenshot image format. Please choose a JPG, PNG, or WebP screenshot.',
+            ]);
+        }
+
+        $raw = base64_decode($matches[2], true);
+        if ($raw === false || $raw === '' || strlen($raw) > self::CLIENT_DATA_URI_MAX_BYTES) {
+            throw ValidationException::withMessages([
+                'payment_screenshot' => 'Uploaded screenshot is too large or unreadable. Please retry or submit your UTR directly.',
+            ]);
+        }
+
+        $safeName = $this->sanitizeFilename($filename ?: 'payment-screenshot.jpg');
+
+        return $this->encodeRawBytes(
+            raw: $raw,
+            safeName: $safeName,
+            mimeHint: strtolower($matches[1]),
+            maxFallbackBytes: self::CLIENT_DATA_URI_MAX_BYTES
+        );
+    }
+
+    /**
+     * @return array{data: string, name: string}
+     *
+     * @throws ValidationException
+     */
+    private function encodeRawBytes(string $raw, string $safeName, ?string $mimeHint, int $maxFallbackBytes): array
+    {
         if (function_exists('imagecreatefromstring') && function_exists('imagejpeg')) {
             $src = @imagecreatefromstring($raw);
             if ($src === false) {
@@ -73,18 +133,38 @@ class PaymentScreenshotService
             }
         }
 
-        $mime = strtolower((string) $file->getMimeType());
-        $allowedMimes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
-        if (! in_array($mime, $allowedMimes, true) || strlen($raw) > 512000) {
+        // Pure-PHP validation when ext-gd is absent (e.g. serverless Linux runtimes)
+        $imageInfo = @getimagesizefromstring($raw);
+        $detectedMime = is_array($imageInfo) && ! empty($imageInfo['mime'])
+            ? strtolower((string) $imageInfo['mime'])
+            : strtolower((string) $mimeHint);
+
+        $normalizedMime = self::ALLOWED_MIMES[$detectedMime] ?? null;
+        if ($normalizedMime === null || ! is_array($imageInfo) || ($imageInfo[0] ?? 0) <= 0 || ($imageInfo[1] ?? 0) <= 0) {
             throw ValidationException::withMessages([
-                'payment_screenshot' => 'Please upload a compressed JPG or PNG payment screenshot (under 500 KB) or submit your UTR directly.',
+                'payment_screenshot' => 'Uploaded file is not a valid JPG, PNG, or WebP screenshot.',
+            ]);
+        }
+
+        if (strlen($raw) > $maxFallbackBytes) {
+            throw ValidationException::withMessages([
+                'payment_screenshot' => 'Screenshot file exceeds 3.5 MB. Please crop/compress it slightly or submit your UTR directly.',
             ]);
         }
 
         return [
-            'data' => 'data:' . $mime . ';base64,' . base64_encode($raw),
+            'data' => 'data:' . $normalizedMime . ';base64,' . base64_encode($raw),
             'name' => $safeName,
         ];
+    }
+
+    private function sanitizeFilename(?string $filename): string
+    {
+        return Str::limit(
+            preg_replace('/[^a-zA-Z0-9._-]/', '_', (string) $filename) ?: 'payment-screenshot.jpg',
+            150,
+            ''
+        );
     }
 
     /**

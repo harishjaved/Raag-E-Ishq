@@ -59,7 +59,7 @@ class ConfirmationController extends Controller
 
     protected function renderConfirmedBooking(Booking $booking, TicketService $ticketService): View|RedirectResponse
     {
-        if ($booking->status !== Booking::STATUS_CONFIRMED) {
+        if (! $booking->isConfirmed()) {
             return redirect()->route('booking.payment', ['reference' => $booking->booking_reference]);
         }
 

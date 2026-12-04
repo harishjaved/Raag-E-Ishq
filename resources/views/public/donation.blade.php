@@ -81,8 +81,10 @@
                     </div>
                 @endif
 
-                <form action="{{ route('donation.submit-payment', $donation->donation_reference) }}" method="POST" enctype="multipart/form-data" class="space-y-3 pt-2 border-t border-white/[0.08]">
+                <form id="donation_proof_form" action="{{ route('donation.submit-payment', $donation->donation_reference) }}" method="POST" enctype="multipart/form-data" class="space-y-3 pt-2 border-t border-white/[0.08]">
                     @csrf
+                    <input type="hidden" id="donation_screenshot_data_client" name="payment_screenshot_data_client" value="">
+                    <input type="hidden" id="donation_screenshot_name_client" name="payment_screenshot_name_client" value="">
                     <div class="flex flex-wrap gap-2">
                         <input type="text" id="donation_utr_input" name="utr_reference" value="{{ old('utr_reference', $donation->utr_reference) }}" required placeholder="Enter 12-digit UTR / UPI Ref"
                             class="w-full sm:w-auto sm:flex-grow sm:min-w-[200px] px-3 py-2 rounded-lg bg-[#1C283B] border border-white/[0.14] text-xs font-mono text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
@@ -91,9 +93,10 @@
                         </button>
                     </div>
                     <div class="space-y-1">
-                        <label for="donation_payment_screenshot" class="block text-[11px] font-semibold text-[#F5F3EE]">Upload UPI Screenshot (Optional &bull; JPG/PNG/WebP)</label>
+                        <label for="donation_payment_screenshot" class="block text-[11px] font-semibold text-[#F5F3EE]">Upload UPI Screenshot (Optional &bull; Auto-Optimized JPG/PNG)</label>
                         <input type="file" id="donation_payment_screenshot" name="payment_screenshot" accept="image/jpeg,image/png,image/webp"
                             class="w-full text-xs text-[#9BA3B0] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-[#D4AF37]/40 file:text-[11px] file:font-semibold file:bg-[#111927] file:text-[#E2B96F] bg-[#1C283B] border border-white/[0.14] rounded-lg p-1.5 cursor-pointer">
+                        <div id="donation_screenshot_status" class="text-[10px] text-[#9BA3B0]"></div>
                     </div>
                 </form>
             </div>
@@ -126,9 +129,14 @@
             amount: @json($donation->formatted_amount),
             statusUrl: @json(route('donation.show', ['reference' => $donation->donation_reference]))
         };
+        const proofForm = document.getElementById('donation_proof_form');
         const utrEl = document.getElementById('donation_utr_input');
         const fileEl = document.getElementById('donation_payment_screenshot');
+        const clientDataEl = document.getElementById('donation_screenshot_data_client');
+        const clientNameEl = document.getElementById('donation_screenshot_name_client');
+        const statusEl = document.getElementById('donation_screenshot_status');
         const waBtn = document.getElementById('donation_wa_screenshot_btn');
+        let compressionPromise = null;
 
         function syncWaLink() {
             if (!waBtn) return;
@@ -150,10 +158,48 @@
 
         utrEl?.addEventListener('input', syncWaLink);
         fileEl?.addEventListener('change', () => {
+            const file = fileEl.files && fileEl.files[0];
             if (utrEl) {
-                utrEl.required = !(fileEl.files && fileEl.files.length > 0);
+                utrEl.required = !file;
+            }
+            if (!file) {
+                compressionPromise = null;
+                if (clientDataEl) clientDataEl.value = '';
+                if (clientNameEl) clientNameEl.value = '';
+                if (statusEl) statusEl.textContent = '';
+                return;
+            }
+            if (statusEl) statusEl.textContent = 'Optimizing screenshot...';
+            compressionPromise = window.joygiversCompressScreenshot(file).then((result) => {
+                if (!result) return;
+                if (clientNameEl) clientNameEl.value = result.name;
+                const swapped = window.joygiversSwapInputFile(fileEl, result.file);
+                if (swapped) {
+                    if (clientDataEl) clientDataEl.value = '';
+                } else if (result.dataUrl) {
+                    if (clientDataEl) clientDataEl.value = result.dataUrl;
+                    fileEl.value = '';
+                }
+                if (statusEl) {
+                    const kb = Math.max(1, Math.round((result.file?.size || 0) / 1024));
+                    statusEl.textContent = `Ready (${kb} KB compressed)`;
+                }
+            });
+        });
+
+        proofForm?.addEventListener('submit', async (ev) => {
+            if (compressionPromise) {
+                ev.preventDefault();
+                const btn = proofForm.querySelector('button[type="submit"]');
+                if (btn) {
+                    btn.disabled = true;
+                    btn.textContent = 'Preparing screenshot...';
+                }
+                try { await compressionPromise; } finally { compressionPromise = null; }
+                proofForm.submit();
             }
         });
     })();
 </script>
+@include('public.partials.screenshot-compressor-script')
 @endsection

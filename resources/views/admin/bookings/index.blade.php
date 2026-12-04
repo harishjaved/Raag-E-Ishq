@@ -163,7 +163,7 @@
         </a>
     </div>
 
-    @if (isset($justApprovedBooking) && $justApprovedBooking && $justApprovedBooking->status === 'CONFIRMED')
+    @if (isset($justApprovedBooking) && $justApprovedBooking && $justApprovedBooking->isConfirmed())
         <!-- Just Approved Quick Dispatch Banner -->
         <div id="justApprovedBanner" class="p-5 rounded-3xl bg-gradient-to-r from-emerald-950/90 via-slate-900 to-emerald-950/70 border-2 border-emerald-500/60 shadow-2xl space-y-4 animate-fade-in">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">

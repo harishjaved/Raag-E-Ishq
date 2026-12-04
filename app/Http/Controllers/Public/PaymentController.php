@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\Booking;
 use App\Models\EventSetting;
+use App\Models\InventoryHold;
 use App\Models\PaymentAttempt;
 use App\Services\InventoryService;
 use App\Services\PaymentScreenshotService;
@@ -106,9 +107,11 @@ class PaymentController extends Controller
         $inventoryService->releaseExpiredHolds();
 
         $validated = $request->validate([
-            'utr_reference' => ['required_without:payment_screenshot', 'nullable', 'string', 'min:4', 'max:120'],
+            'utr_reference' => ['required_without_all:payment_screenshot,payment_screenshot_data_client', 'nullable', 'string', 'min:4', 'max:120'],
             'payment_screenshot_reference' => ['nullable', 'string', 'max:255'],
-            'payment_screenshot' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'payment_screenshot' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
+            'payment_screenshot_data_client' => ['nullable', 'string', 'max:2200000'],
+            'payment_screenshot_name_client' => ['nullable', 'string', 'max:160'],
         ]);
 
         $booking = Booking::where('booking_reference', $reference)->firstOrFail();
@@ -126,6 +129,11 @@ class PaymentController extends Controller
         $encodedScreenshot = null;
         if ($request->hasFile('payment_screenshot')) {
             $encodedScreenshot = $screenshotService->encodeUploadedScreenshot($request->file('payment_screenshot'));
+        } elseif (! empty($validated['payment_screenshot_data_client'])) {
+            $encodedScreenshot = $screenshotService->encodeClientDataUri(
+                $validated['payment_screenshot_data_client'],
+                $validated['payment_screenshot_name_client'] ?? null
+            );
         }
 
         $rawUtr = trim(strip_tags((string) ($validated['utr_reference'] ?? '')));
@@ -138,11 +146,18 @@ class PaymentController extends Controller
             : ($encodedScreenshot ? ('Uploaded: ' . $encodedScreenshot['name']) : $booking->payment_screenshot_reference);
 
         $oldStatus = $booking->status;
+        // Extend hold while payment proof is under manual verification so held seats are never released back to pool
+        $verificationHoldUntil = Carbon::now()->addHours(24);
+        $effectiveHoldUntil = $booking->hold_expires_at && $booking->hold_expires_at->greaterThan($verificationHoldUntil)
+            ? $booking->hold_expires_at
+            : $verificationHoldUntil;
+
         $updatePayload = [
             'status' => Booking::STATUS_PAYMENT_SUBMITTED,
             'utr_reference' => $utr,
             'payment_screenshot_reference' => $screenshotRef,
-            'payment_submitted_at' => Carbon::now(),
+            'payment_submitted_at' => $booking->payment_submitted_at ?? Carbon::now(),
+            'hold_expires_at' => $effectiveHoldUntil,
         ];
         if ($encodedScreenshot !== null) {
             $updatePayload['payment_screenshot_data'] = $encodedScreenshot['data'];
@@ -150,6 +165,10 @@ class PaymentController extends Controller
         }
 
         $booking->update($updatePayload);
+
+        InventoryHold::where('booking_id', $booking->id)
+            ->where('status', InventoryHold::STATUS_ACTIVE)
+            ->update(['expires_at' => $effectiveHoldUntil]);
 
         $paymentAttempt = $booking->paymentAttempts()->latest()->first();
         if ($paymentAttempt) {

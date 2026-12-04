@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Booking;
 use App\Models\Contact;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -11,10 +12,13 @@ class ContactController extends Controller
 {
     public function index(Request $request): View
     {
-        $query = Contact::withCount([
+        $query = Contact::with([
+            'bookings' => fn ($q) => $q->with(['items.category', 'tickets'])->latest(),
+            'donations' => fn ($q) => $q->latest(),
+        ])->withCount([
             'bookings',
             'bookings as confirmed_bookings_count' => function ($q) {
-                $q->where('status', 'CONFIRMED');
+                $q->whereIn('status', Booking::CONFIRMED_STATUSES);
             },
             'donations',
         ])->withSum('donations', 'amount_paise');

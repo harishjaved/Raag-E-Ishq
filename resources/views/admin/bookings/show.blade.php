@@ -270,7 +270,7 @@
                 <h2 class="text-lg font-bold text-slate-100 font-serif-display">Issued Admission Tickets ({{ $booking->tickets->count() }})</h2>
                 <p class="text-xs text-slate-400">Each admission ticket features a tamper-proof HMAC signature for gate verification.</p>
             </div>
-            @if ($booking->status === 'CONFIRMED' && $booking->tickets->isNotEmpty())
+            @if ($booking->isConfirmed() && $booking->tickets->isNotEmpty())
                 <div class="flex items-center gap-2">
                     <a href="{{ route('booking.confirmed', $booking->booking_reference) }}" target="_blank"
                         class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition flex items-center gap-1.5 shadow">

@@ -22,20 +22,29 @@
                     </div>
                     <h2 class="font-serif-display text-lg sm:text-xl font-semibold text-[#F5F3EE] leading-[1.38]">
                         @if ($booking->isPaymentSubmitted())
-                            UTR Reference Received — Verification Pending
+                            Payment Proof Received — Verification Pending
                         @else
                             Your seats are held for {{ $holdMinutes }} minutes while awaiting payment
                         @endif
                     </h2>
-                    <p class="text-xs text-[#9BA3B0] pt-0.5">
-                        Unpaid holds automatically release at <strong class="text-[#E2B96F]">{{ $booking->hold_expires_at?->format('h:i A') ?? 'expiry' }}</strong> back into public inventory.
+                    <p class="text-xs text-[#9BA3B0] pt-0.5 leading-relaxed">
+                        @if ($booking->isPaymentSubmitted())
+                            Your selected seats remain reserved while Joygivers Finance Desk verifies your payment. Steps 4–6 (<strong class="text-[#E2B96F]">Payment Verified &rarr; Booking Confirmed &rarr; Tickets Issued</strong>) unlock automatically once approved.
+                        @else
+                            Unpaid holds automatically release at <strong class="text-[#E2B96F]">{{ $booking->hold_expires_at?->format('h:i A') ?? 'expiry' }}</strong> back into public inventory.
+                        @endif
                     </p>
                 </div>
                 <div class="flex-shrink-0 text-left sm:text-right bg-[#111927] border border-[#D4AF37]/40 rounded-lg px-4 py-2.5 min-w-[140px]">
-                    <div class="text-[10px] uppercase tracking-wider text-[#9BA3B0]">Remaining Hold Time</div>
-                    <div id="countdown_clock" class="font-mono text-2xl font-semibold text-[#E2B96F] tracking-wider">
-                        {{ str_pad((string) floor($remainingSeconds / 60), 2, '0', STR_PAD_LEFT) }}:{{ str_pad((string) ($remainingSeconds % 60), 2, '0', STR_PAD_LEFT) }}
-                    </div>
+                    @if ($booking->isPaymentSubmitted())
+                        <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-semibold">Verification Window</div>
+                        <div class="font-mono text-lg font-semibold text-[#E2B96F] tracking-wide">Seats Held</div>
+                    @else
+                        <div class="text-[10px] uppercase tracking-wider text-[#9BA3B0]">Remaining Hold Time</div>
+                        <div id="countdown_clock" class="font-mono text-2xl font-semibold text-[#E2B96F] tracking-wider">
+                            {{ str_pad((string) floor($remainingSeconds / 60), 2, '0', STR_PAD_LEFT) }}:{{ str_pad((string) ($remainingSeconds % 60), 2, '0', STR_PAD_LEFT) }}
+                        </div>
+                    @endif
                 </div>
             </div>
         @endif
@@ -112,8 +121,10 @@
                         <p class="text-xs text-[#9BA3B0] leading-relaxed">After completing your UPI payment, enter your 12-digit UTR and optionally upload a screenshot here or share it directly with our WhatsApp Payment Desk for instant verification.</p>
                     </div>
 
-                    <form action="{{ route('booking.submit-payment', $booking->booking_reference) }}" method="POST" enctype="multipart/form-data" class="space-y-3">
+                    <form id="payment_proof_form" action="{{ route('booking.submit-payment', $booking->booking_reference) }}" method="POST" enctype="multipart/form-data" class="space-y-3">
                         @csrf
+                        <input type="hidden" id="payment_screenshot_data_client" name="payment_screenshot_data_client" value="">
+                        <input type="hidden" id="payment_screenshot_name_client" name="payment_screenshot_name_client" value="">
                         <div class="space-y-1">
                             <label for="utr_reference" class="block text-xs font-semibold text-[#F5F3EE]">UTR / Transaction Reference <span id="utr_required_star" class="text-[#D4AF37]">*</span></label>
                             <input type="text" id="utr_reference" name="utr_reference" value="{{ old('utr_reference', $booking->utr_reference) }}" required
@@ -121,7 +132,7 @@
                                 class="w-full px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-sm font-mono text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
                         </div>
                         <div class="space-y-1.5">
-                            <label for="payment_screenshot" class="block text-xs font-semibold text-[#F5F3EE]">Upload UPI Screenshot (Optional &bull; JPG/PNG/WebP)</label>
+                            <label for="payment_screenshot" class="block text-xs font-semibold text-[#F5F3EE]">Upload UPI Screenshot (Optional &bull; Auto-Optimized JPG/PNG)</label>
                             <input type="file" id="payment_screenshot" name="payment_screenshot" accept="image/jpeg,image/png,image/webp"
                                 class="w-full text-xs text-[#9BA3B0] file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border file:border-[#D4AF37]/40 file:text-xs file:font-semibold file:bg-[#111927] file:text-[#E2B96F] hover:file:bg-[#1C283B] bg-[#1C283B] border border-white/[0.14] rounded-lg p-1.5 cursor-pointer">
                             <div id="payment_screenshot_preview_wrap" class="hidden pt-1.5">
@@ -129,6 +140,7 @@
                                     <img id="payment_screenshot_preview_img" src="" alt="Selected payment screenshot" class="w-14 h-14 object-cover rounded border border-white/10">
                                     <div class="text-[11px] space-y-1">
                                         <div id="payment_screenshot_preview_name" class="font-mono text-[#E2B96F] max-w-[180px] truncate"></div>
+                                        <div id="payment_screenshot_status" class="text-[10px] text-[#9BA3B0]"></div>
                                         <button type="button" id="clear_payment_screenshot_btn" class="text-rose-300 hover:underline font-semibold">Remove</button>
                                     </div>
                                 </div>
@@ -259,14 +271,19 @@
             amount: @json('₹' . $rupeesFormatted),
             statusUrl: @json(route('booking.payment', ['reference' => $booking->booking_reference]))
         };
+        const proofForm = document.getElementById('payment_proof_form');
         const utrInput = document.getElementById('utr_reference');
         const utrStar = document.getElementById('utr_required_star');
         const fileInput = document.getElementById('payment_screenshot');
+        const clientDataInput = document.getElementById('payment_screenshot_data_client');
+        const clientNameInput = document.getElementById('payment_screenshot_name_client');
         const previewWrap = document.getElementById('payment_screenshot_preview_wrap');
         const previewImg = document.getElementById('payment_screenshot_preview_img');
         const previewName = document.getElementById('payment_screenshot_preview_name');
+        const screenshotStatusEl = document.getElementById('payment_screenshot_status');
         const clearFileBtn = document.getElementById('clear_payment_screenshot_btn');
         const waBtns = [document.getElementById('wa_screenshot_btn_left'), document.getElementById('wa_screenshot_btn_form')].filter(Boolean);
+        let compressionPromise = null;
 
         function refreshWhatsAppScreenshotUrls() {
             const liveUtr = (utrInput?.value || '').trim();
@@ -290,30 +307,67 @@
 
         fileInput?.addEventListener('change', () => {
             const file = fileInput.files && fileInput.files[0];
-            if (file) {
-                if (utrInput) utrInput.required = false;
-                if (utrStar) utrStar.classList.add('hidden');
-                if (previewName) previewName.textContent = file.name;
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    if (previewImg && ev.target?.result) previewImg.src = String(ev.target.result);
-                    previewWrap?.classList.remove('hidden');
-                };
-                reader.readAsDataURL(file);
-            } else {
+            if (!file) {
+                compressionPromise = null;
+                if (clientDataInput) clientDataInput.value = '';
+                if (clientNameInput) clientNameInput.value = '';
                 if (utrInput) utrInput.required = true;
                 if (utrStar) utrStar.classList.remove('hidden');
                 previewWrap?.classList.add('hidden');
+                return;
+            }
+
+            if (utrInput) utrInput.required = false;
+            if (utrStar) utrStar.classList.add('hidden');
+            if (previewName) previewName.textContent = file.name;
+            if (screenshotStatusEl) screenshotStatusEl.textContent = 'Optimizing screenshot for upload...';
+            previewWrap?.classList.remove('hidden');
+
+            compressionPromise = window.joygiversCompressScreenshot(file).then((result) => {
+                if (!result) return;
+                if (previewImg && result.dataUrl) previewImg.src = result.dataUrl;
+                if (clientNameInput) clientNameInput.value = result.name;
+
+                const swapped = window.joygiversSwapInputFile(fileInput, result.file);
+                if (swapped) {
+                    if (clientDataInput) clientDataInput.value = '';
+                } else if (result.dataUrl) {
+                    if (clientDataInput) clientDataInput.value = result.dataUrl;
+                    fileInput.value = '';
+                }
+
+                if (screenshotStatusEl) {
+                    const kb = Math.max(1, Math.round((result.file?.size || 0) / 1024));
+                    screenshotStatusEl.textContent = `Ready (${kb} KB compressed)`;
+                }
+            });
+        });
+
+        proofForm?.addEventListener('submit', async (ev) => {
+            if (compressionPromise) {
+                ev.preventDefault();
+                const btn = proofForm.querySelector('button[type="submit"]');
+                if (btn) {
+                    btn.disabled = true;
+                    btn.textContent = 'Preparing screenshot...';
+                }
+                try { await compressionPromise; } finally { compressionPromise = null; }
+                proofForm.submit();
             }
         });
 
         clearFileBtn?.addEventListener('click', () => {
+            compressionPromise = null;
             if (fileInput) fileInput.value = '';
+            if (clientDataInput) clientDataInput.value = '';
+            if (clientNameInput) clientNameInput.value = '';
             if (utrInput) utrInput.required = true;
             if (utrStar) utrStar.classList.remove('hidden');
+            if (screenshotStatusEl) screenshotStatusEl.textContent = '';
             previewWrap?.classList.add('hidden');
             if (previewImg) previewImg.src = '';
         });
     })();
 </script>
+@include('public.partials.screenshot-compressor-script')
 @endsection

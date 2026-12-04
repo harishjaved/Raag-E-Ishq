@@ -28,6 +28,12 @@ class Booking extends Model
     public const STATUS_HOLD_EXPIRED = 'HOLD_EXPIRED';
     public const STATUS_PAYMENT_FAILED = 'PAYMENT_FAILED';
 
+    public const CONFIRMED_STATUSES = [
+        self::STATUS_CONFIRMED,
+        self::STATUS_BOOKING_CONFIRMED,
+        self::STATUS_TICKETS_ISSUED,
+    ];
+
     protected $fillable = [
         'booking_reference',
         'event_id',
@@ -164,11 +170,7 @@ class Booking extends Model
 
     public function isConfirmed(): bool
     {
-        return in_array($this->status, [
-            self::STATUS_CONFIRMED,
-            self::STATUS_BOOKING_CONFIRMED,
-            self::STATUS_TICKETS_ISSUED,
-        ], true);
+        return in_array($this->status, self::CONFIRMED_STATUSES, true);
     }
 
     public function isCancelled(): bool

@@ -16,6 +16,7 @@ use BaconQrCode\Writer;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 class TicketService
@@ -79,8 +80,16 @@ class TicketService
                 ]
             );
 
-            // Queue transactional confirmation email with retry protection
-            \App\Jobs\SendTicketEmailJob::dispatch($booking);
+            // Queue transactional confirmation email without aborting ticket issuance if SMTP fails synchronously
+            try {
+                \App\Jobs\SendTicketEmailJob::dispatch($booking);
+            } catch (\Throwable $e) {
+                Log::warning('Ticket confirmation email failed during issuance; booking and tickets remain confirmed.', [
+                    'booking_id' => $booking->id,
+                    'booking_reference' => $booking->booking_reference,
+                    'error' => $e->getMessage(),
+                ]);
+            }
 
             return $tickets;
         });
@@ -157,7 +166,8 @@ class TicketService
     }
 
     /**
-     * Generate responsive PNG QR code for admission ticket using GD.
+     * Generate responsive PNG QR code for admission ticket using GD, with a pure-PHP PNG fallback
+     * for serverless runtimes that omit ext-gd.
      */
     public function generateAdmissionQrPng(Ticket $ticket, int $scale = 10, int $margin = 4): string
     {
@@ -166,6 +176,11 @@ class TicketService
         $matrix = $qr->getMatrix();
         $width = $matrix->getWidth();
         $height = $matrix->getHeight();
+        $bytes = $matrix->getArray();
+
+        if (! function_exists('imagecreatetruecolor') || ! function_exists('imagepng')) {
+            return $this->renderQrMatrixAsRawPng($bytes, $width, $height, $scale, $margin);
+        }
 
         $imgWidth = ($width + $margin * 2) * $scale;
         $imgHeight = ($height + $margin * 2) * $scale;
@@ -176,7 +191,6 @@ class TicketService
 
         imagefill($im, 0, 0, $white);
 
-        $bytes = $matrix->getArray();
         for ($y = 0; $y < $height; $y++) {
             for ($x = 0; $x < $width; $x++) {
                 if ($bytes[$y][$x] === 1) {
@@ -198,6 +212,52 @@ class TicketService
         imagedestroy($im);
 
         return $png;
+    }
+
+    /**
+     * Render a binary QR matrix directly as an uncompressed/deflated 24-bit RGB PNG without ext-gd.
+     *
+     * @param array<int, array<int, int>> $bytes
+     */
+    public function renderQrMatrixAsRawPng(array $bytes, int $width, int $height, int $scale = 10, int $margin = 4): string
+    {
+        $imgWidth = ($width + $margin * 2) * $scale;
+        $imgHeight = ($height + $margin * 2) * $scale;
+
+        $whitePixel = "\xFF\xFF\xFF";
+        $darkPixel = "\x0F\x17\x2A";
+        $whiteBlock = str_repeat($whitePixel, $scale);
+        $darkBlock = str_repeat($darkPixel, $scale);
+        $marginPixels = str_repeat($whitePixel, $margin * $scale);
+        $blankScanline = "\x00" . str_repeat($whitePixel, $imgWidth);
+        $marginBand = str_repeat($blankScanline, $margin * $scale);
+
+        $scanlines = $marginBand;
+        for ($y = 0; $y < $height; $y++) {
+            $row = $marginPixels;
+            for ($x = 0; $x < $width; $x++) {
+                $row .= ($bytes[$y][$x] ?? 0) === 1 ? $darkBlock : $whiteBlock;
+            }
+            $row .= $marginPixels;
+            $scanlines .= str_repeat("\x00" . $row, $scale);
+        }
+        $scanlines .= $marginBand;
+
+        $ihdr = pack('NNCCCCC', $imgWidth, $imgHeight, 8, 2, 0, 0, 0);
+        $idat = gzcompress($scanlines, 6);
+
+        return "\x89PNG\r\n\x1a\n"
+            . $this->buildPngChunk('IHDR', $ihdr)
+            . $this->buildPngChunk('IDAT', $idat)
+            . $this->buildPngChunk('IEND', '');
+    }
+
+    private function buildPngChunk(string $type, string $data): string
+    {
+        return pack('N', strlen($data))
+            . $type
+            . $data
+            . pack('N', crc32($type . $data));
     }
 
     /**

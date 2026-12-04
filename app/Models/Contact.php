@@ -75,7 +75,13 @@ class Contact extends Model
         $query->where(function (Builder $q) use ($likeOp, $like, $phoneDigits, $phoneLike) {
             $q->where('full_name', $likeOp, $like)
               ->orWhere('email', $likeOp, $like)
-              ->orWhere('phone', $likeOp, $like);
+              ->orWhere('phone', $likeOp, $like)
+              ->orWhereHas('bookings', fn (Builder $bq) => $bq
+                  ->where('booking_reference', $likeOp, $like)
+                  ->orWhere('utr_reference', $likeOp, $like))
+              ->orWhereHas('donations', fn (Builder $dq) => $dq
+                  ->where('donation_reference', $likeOp, $like)
+                  ->orWhere('utr_reference', $likeOp, $like));
 
             if ($phoneDigits !== null) {
                 $q->orWhere('phone', $likeOp, $phoneLike);

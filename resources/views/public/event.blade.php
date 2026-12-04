@@ -2670,7 +2670,15 @@
                             proofBody.append('utr_reference', utrVal);
                         }
                         if (file) {
-                            proofBody.append('payment_screenshot', file);
+                            const compressed = await window.joygiversCompressScreenshot(file);
+                            if (compressed?.file) {
+                                proofBody.append('payment_screenshot', compressed.file, compressed.name);
+                            } else if (compressed?.dataUrl) {
+                                proofBody.append('payment_screenshot_data_client', compressed.dataUrl);
+                                proofBody.append('payment_screenshot_name_client', compressed.name || 'payment-screenshot.jpg');
+                            } else {
+                                proofBody.append('payment_screenshot', file);
+                            }
                         }
                         const confirmRes = await fetch(submitUrl, {
                             method: 'POST',
@@ -2955,4 +2963,5 @@
         }
     });
 </script>
+@include('public.partials.screenshot-compressor-script')
 @endsection

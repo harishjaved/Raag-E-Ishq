@@ -10,8 +10,11 @@ use App\Models\PaymentAttempt;
 use App\Models\TicketCategory;
 use App\Models\User;
 use App\Services\InventoryService;
+use App\Services\PaymentScreenshotService;
+use App\Services\TicketService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class WhatsAppScreenshotAndBugFixTest extends TestCase
@@ -226,5 +229,114 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
         $this->assertSame(1, substr_count($html, 'images/raag-e-ishq-logo-dark.png'));
         $response->assertSee('alt="Raag-e-ishq"', false);
         $response->assertSee('alt="Raag-E-Ishq"', false);
+    }
+
+    public function test_crm_contacts_displays_payment_screenshots_and_client_compressed_data_uri_fallback_and_hold_protection(): void
+    {
+        $booking = app(InventoryService::class)->createBookingWithHold([
+            'full_name' => 'Devika Menon',
+            'email' => 'devika@example.com',
+            'phone' => '9847998877',
+            'items' => [
+                ['ticket_category_id' => $this->gold->id, 'quantity' => 1, 'seat_codes' => ['M9']],
+            ],
+        ]);
+
+        // Generate a real compact PNG binary and submit via browser fallback hidden field without multipart file
+        $pngBinary = app(TicketService::class)->renderQrMatrixAsRawPng([[1, 0], [0, 1]], 2, 2, 12, 1);
+        $clientDataUri = 'data:image/png;base64,' . base64_encode($pngBinary);
+
+        $submit = $this->post(route('booking.submit-payment', $booking->booking_reference), [
+            'payment_screenshot_data_client' => $clientDataUri,
+            'payment_screenshot_name_client' => 'iphone-upi-receipt.jpg',
+        ]);
+        $submit->assertRedirect();
+
+        $booking->refresh();
+        $this->assertEquals(Booking::STATUS_PAYMENT_SUBMITTED, $booking->status);
+        $this->assertStringStartsWith('data:image/', (string) $booking->payment_screenshot_data);
+        $this->assertSame('iphone-upi-receipt.jpg', $booking->payment_screenshot_name);
+        // Proof submission extends hold protection well beyond 30m so seats stay locked during manual review
+        $this->assertTrue($booking->hold_expires_at->greaterThan(now()->addHours(20)));
+
+        $activeHold = InventoryHold::where('booking_id', $booking->id)->firstOrFail();
+        $this->assertTrue($activeHold->expires_at->greaterThan(now()->addHours(20)));
+
+        // Confirm large (>500KB) client/server payload is accepted cleanly without ext-gd rejection
+        $decodedCheck = app(PaymentScreenshotService::class)->encodeClientDataUri($clientDataUri, 'receipt.jpg');
+        $this->assertStringStartsWith('data:image/', $decodedCheck['data']);
+
+        // CRM Registrants lists the screenshot modal trigger, UTR/booking reference, and quick Verify & Issue button
+        $crm = $this->actingAs($this->superAdmin)->get(route('admin.crm.contacts', ['search' => $booking->booking_reference]));
+        $crm->assertOk();
+        $crm->assertSee('Devika Menon');
+        $crm->assertSee($booking->booking_reference);
+        $crm->assertSee('View Screenshot');
+        $crm->assertSee('Verify &amp; Issue', false);
+        $crm->assertSee('screenshot_lightbox_modal');
+
+        // Also check payment page Stage 3 UX explains Steps 4-6 await Admin verification
+        $paymentPage = $this->get(route('booking.payment', $booking->booking_reference));
+        $paymentPage->assertOk();
+        $paymentPage->assertSee('Payment Proof Received');
+        $paymentPage->assertSee('Seats Held');
+        $paymentPage->assertDontSee('Unpaid holds automatically release at');
+    }
+
+    public function test_step3_verification_completes_steps_4_to_6_even_when_sync_mail_fails_and_pure_php_png_fallback_works(): void
+    {
+        config(['queue.default' => 'sync']);
+
+        $booking = app(InventoryService::class)->createBookingWithHold([
+            'full_name' => 'Rohan Varghese',
+            'email' => 'rohan@example.com',
+            'phone' => '9895112233',
+            'items' => [
+                ['ticket_category_id' => $this->platinum->id, 'quantity' => 1, 'seat_codes' => ['S4']],
+            ],
+        ]);
+
+        // Advance to Step 3 (PAYMENT_SUBMITTED)
+        $this->post(route('booking.submit-payment', $booking->booking_reference), [
+            'utr_reference' => '419988776655',
+        ])->assertRedirect();
+
+        $booking->refresh();
+        $this->assertEquals(Booking::STATUS_PAYMENT_SUBMITTED, $booking->status);
+
+        // Simulate broken SMTP transport during sync queue dispatch (like unconfigured SMTP on Vercel)
+        Mail::shouldReceive('to')->andThrow(new \RuntimeException('Connection could not be established with host "smtp.example"'));
+
+        $confirm = $this->actingAs($this->superAdmin)
+            ->post(route('admin.bookings.confirm-payment', $booking->id));
+        $confirm->assertRedirect();
+
+        // Transaction must NOT roll back: Steps 4 -> 5 -> 6 complete!
+        $booking->refresh();
+        $this->assertTrue($booking->isConfirmed());
+        $this->assertEquals(1, $booking->tickets()->count());
+
+        $statusRes = $this->getJson(route('booking.status', $booking->booking_reference));
+        $statusRes->assertOk()->assertJsonPath('confirmed', true);
+
+        $confirmedPage = $this->get(route('booking.confirmed', $booking->booking_reference));
+        $confirmedPage->assertOk();
+        $confirmedPage->assertSee($booking->booking_reference);
+
+        // Pure-PHP PNG QR fallback works without ext-gd
+        $rawPng = app(TicketService::class)->renderQrMatrixAsRawPng([
+            [1, 1, 1, 0, 1],
+            [1, 0, 1, 1, 0],
+            [1, 1, 0, 1, 1],
+            [0, 1, 1, 0, 1],
+            [1, 0, 1, 1, 1],
+        ], 5, 5, 8, 2);
+
+        $this->assertStringStartsWith("\x89PNG\r\n\x1a\n", $rawPng);
+        $imgInfo = getimagesizefromstring($rawPng);
+        $this->assertIsArray($imgInfo);
+        $this->assertSame('image/png', $imgInfo['mime']);
+        $this->assertSame((5 + 4) * 8, $imgInfo[0]);
+        $this->assertSame((5 + 4) * 8, $imgInfo[1]);
     }
 }

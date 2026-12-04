@@ -139,8 +139,10 @@ class DonationController extends Controller
         PaymentScreenshotService $screenshotService
     ): RedirectResponse|JsonResponse {
         $validated = $request->validate([
-            'utr_reference' => ['required_without:payment_screenshot', 'nullable', 'string', 'min:4', 'max:120'],
-            'payment_screenshot' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'utr_reference' => ['required_without_all:payment_screenshot,payment_screenshot_data_client', 'nullable', 'string', 'min:4', 'max:120'],
+            'payment_screenshot' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
+            'payment_screenshot_data_client' => ['nullable', 'string', 'max:2200000'],
+            'payment_screenshot_name_client' => ['nullable', 'string', 'max:160'],
         ]);
 
         $donation = Donation::with(['contact', 'event'])->where('donation_reference', $reference)->firstOrFail();
@@ -148,6 +150,11 @@ class DonationController extends Controller
         $encodedScreenshot = null;
         if ($request->hasFile('payment_screenshot')) {
             $encodedScreenshot = $screenshotService->encodeUploadedScreenshot($request->file('payment_screenshot'));
+        } elseif (! empty($validated['payment_screenshot_data_client'])) {
+            $encodedScreenshot = $screenshotService->encodeClientDataUri(
+                $validated['payment_screenshot_data_client'],
+                $validated['payment_screenshot_name_client'] ?? null
+            );
         }
 
         $rawUtr = trim(strip_tags((string) ($validated['utr_reference'] ?? '')));
