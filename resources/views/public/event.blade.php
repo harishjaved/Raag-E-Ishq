@@ -2171,11 +2171,145 @@
         scrollToTierSection(catId);
     }
 
-    document.getElementById('event_registration_form')?.addEventListener('submit', function (e) {
+    const SEATS_STATUS_URL = @json(route('event.seats-status', [], false));
+    let isSyncingSeats = false;
+    let isSubmittingBooking = false;
+
+    async function syncLiveSeatStatuses() {
+        if (isSyncingSeats || !SEATS_STATUS_URL) return [];
+        isSyncingSeats = true;
+        try {
+            const res = await fetch(SEATS_STATUS_URL, { headers: { 'Accept': 'application/json' }, cache: 'no-store' });
+            if (!res.ok) return [];
+            const payload = await res.json();
+            const map = payload?.seat_statuses || {};
+            const droppedSeats = [];
+
+            document.querySelectorAll('[data-seat-code]').forEach((btn) => {
+                const code = btn.getAttribute('data-seat-code');
+                if (!code || !Object.prototype.hasOwnProperty.call(map, code)) return;
+
+                const nextState = map[code];
+                const prevState = btn.getAttribute('data-seat-status');
+                if (prevState === nextState) return;
+
+                btn.setAttribute('data-seat-status', nextState);
+                const isAvail = nextState === 'AVAILABLE';
+                btn.classList.remove('seat-btn-available', 'seat-btn-occupied', 'seat-btn-reserved');
+                if (nextState === 'RESERVED') {
+                    btn.classList.add('seat-btn-reserved');
+                    btn.disabled = true;
+                    btn.removeAttribute('onclick');
+                    btn.innerHTML = '<span class="text-[8.5px] sm:text-[9px] tracking-tighter">R</span>';
+                } else if (!isAvail) {
+                    btn.classList.add('seat-btn-occupied');
+                    btn.disabled = true;
+                    btn.removeAttribute('onclick');
+                    btn.innerHTML = '<span>&times;</span>';
+                } else {
+                    btn.classList.add('seat-btn-available');
+                    btn.disabled = false;
+                    btn.setAttribute('onclick', `toggleSeatSelection('${code}')`);
+                    const num = code.replace(/^[A-Z]+-?/, '');
+                    btn.innerHTML = `<span>${escapeHtml(num)}</span>`;
+                }
+
+                if (!isAvail && selectedSeats.has(code)) {
+                    const dropped = selectedSeats.get(code);
+                    droppedSeats.push(dropped?.label || code);
+                    selectedSeats.delete(code);
+                }
+            });
+
+            if (droppedSeats.length > 0) {
+                renderSeatSelection();
+                showCartFeedback(`Seat(s) ${droppedSeats.join(', ')} were just reserved by another guest. The map has been updated — please choose another available seat.`);
+            }
+
+            return droppedSeats;
+        } catch {
+            return [];
+        } finally {
+            isSyncingSeats = false;
+        }
+    }
+
+    setInterval(() => {
+        if (!document.hidden) {
+            syncLiveSeatStatuses();
+        }
+    }, 12000);
+
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+            syncLiveSeatStatuses();
+        }
+    });
+
+    document.getElementById('event_registration_form')?.addEventListener('submit', async function (e) {
         if (selectedSeats.size < 1) {
             e.preventDefault();
             showCartFeedback('Please tap at least 1 available seat on the Chavara Auditorium seat map above before submitting.');
             document.getElementById('auditorium_seat_map')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
+
+        e.preventDefault();
+        if (isSubmittingBooking) return;
+
+        const form = this;
+        const submitBtn = document.getElementById('submit_btn');
+        const originalText = submitBtn ? submitBtn.textContent : 'Request Reservation →';
+        isSubmittingBooking = true;
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Locking Seats...';
+        }
+        showCartFeedback('');
+
+        try {
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content')
+                || form.querySelector('input[name="_token"]')?.value
+                || '';
+            const res = await fetch(form.action, {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken,
+                },
+                body: new FormData(form),
+            });
+
+            const contentType = res.headers.get('content-type') || '';
+            if (!contentType.includes('application/json')) {
+                form.submit();
+                return;
+            }
+
+            const data = await res.json();
+            if (res.ok && data?.payment_url) {
+                window.location.href = data.payment_url;
+                return;
+            }
+
+            if (res.status === 422) {
+                await syncLiveSeatStatuses();
+                const errList = data?.errors ? Object.values(data.errors).flat() : [];
+                const errMsg = errList[0] || data?.message || 'Selected seat(s) are no longer available. Please pick another seat.';
+                showCartFeedback(errMsg);
+                document.getElementById('auditorium_seat_map')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+                showCartFeedback(data?.message || 'Unable to reserve seats right now. Please try again.');
+            }
+        } catch {
+            form.submit();
+            return;
+        } finally {
+            isSubmittingBooking = false;
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }
         }
     });
 
@@ -2392,6 +2526,10 @@
                             class="btn-antique-gold px-4 py-2 rounded-lg font-semibold transition">
                             Pay ${escHtml(data.formatted_amount)} via UPI &rarr;
                         </button>
+                        <a id="donate_wa_screenshot_btn" href="${escHtml(data.whatsapp_screenshot_url || ('https://wa.me/' + encodeURIComponent(data.whatsapp_desk_phone || '917736606506')))}" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold transition">
+                            <span>Send Screenshot on WhatsApp &rarr;</span>
+                        </a>
                         <a href="${escHtml(data.acknowledgement_url)}" class="btn-obsidian-outline px-4 py-2 rounded-lg font-semibold transition">
                             Open Payment &amp; UTR Page &rarr;
                         </a>
@@ -2419,15 +2557,19 @@
                                 </div>
                                 <form id="donate_confirm_utr_form" class="space-y-2">
                                     <label for="inline_donate_utr" class="block text-[11px] font-semibold text-[#F5F3EE]">
-                                        Completed payment? Enter 12-digit UTR / Transaction ID <span class="text-[#D4AF37]">*</span>
+                                        Completed payment? Enter 12-digit UTR and/or attach UPI screenshot
                                     </label>
                                     <div class="flex flex-col sm:flex-row gap-2">
-                                        <input type="text" id="inline_donate_utr" required minlength="4" maxlength="120" placeholder="e.g. 432918273645"
+                                        <input type="text" id="inline_donate_utr" minlength="4" maxlength="120" placeholder="e.g. 432918273645"
                                             class="min-w-0 flex-1 px-3 py-2 rounded-lg bg-[#111927] border border-white/[0.16] text-xs font-mono text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
                                         <button type="submit" id="donate_confirm_utr_btn"
                                             class="btn-ivory-primary px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition">
                                             Confirm Payment &rarr;
                                         </button>
+                                    </div>
+                                    <div>
+                                        <input type="file" id="inline_donate_screenshot" accept="image/jpeg,image/png,image/webp"
+                                            class="w-full text-[11px] text-[#9BA3B0] file:mr-2 file:py-1 file:px-2.5 file:rounded file:border file:border-[#D4AF37]/40 file:text-[11px] file:font-semibold file:bg-[#162030] file:text-[#E2B96F] bg-[#111927] border border-white/[0.14] rounded-lg p-1 cursor-pointer">
                                     </div>
                                     <div id="inline_donate_utr_err" class="hidden text-[11px] text-[#FCA5A5]"></div>
                                 </form>
@@ -2441,12 +2583,36 @@
                 const upiPanel = document.getElementById('donate_upi_payment_panel');
                 const copyBtn = document.getElementById('donate_copy_vpa_btn');
                 const utrForm = document.getElementById('donate_confirm_utr_form');
+                const waDonateBtn = document.getElementById('donate_wa_screenshot_btn');
+                const inlineUtrInput = document.getElementById('inline_donate_utr');
+                const inlineScreenshotInput = document.getElementById('inline_donate_screenshot');
+
+                function syncInlineDonateWaLink() {
+                    if (!waDonateBtn) return;
+                    const liveUtr = (inlineUtrInput?.value || '').trim();
+                    const desk = data.whatsapp_desk_phone || '917736606506';
+                    const text = [
+                        '*Joygivers • Raag-E-Ishq Payment Screenshot*',
+                        '',
+                        `• *Reference:* ${data.donation_reference}`,
+                        `• *Name:* ${data.donor_name || 'Supporter'}`,
+                        '• *Details:* Cause Donation (Zero Seats)',
+                        `• *Amount Paid:* ${data.formatted_amount}`,
+                        `• *UTR / Ref:* ${liveUtr || 'Attached in screenshot below'}`,
+                        `• *Verification Link:* ${data.acknowledgement_url}`,
+                        '',
+                        'Attaching my UPI payment screenshot here for quick verification.'
+                    ].join('\n');
+                    waDonateBtn.href = `https://wa.me/${encodeURIComponent(desk)}?text=${encodeURIComponent(text)}`;
+                }
+
+                inlineUtrInput?.addEventListener('input', syncInlineDonateWaLink);
 
                 openBtn?.addEventListener('click', () => {
                     upiPanel?.classList.remove('hidden');
                     openBtn.setAttribute('aria-expanded', 'true');
                     upiPanel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                    document.getElementById('inline_donate_utr')?.focus();
+                    inlineUtrInput?.focus();
                 });
 
                 copyBtn?.addEventListener('click', async () => {
@@ -2461,11 +2627,17 @@
 
                 utrForm?.addEventListener('submit', async (ev) => {
                     ev.preventDefault();
-                    const utrInput = document.getElementById('inline_donate_utr');
                     const utrBtn = document.getElementById('donate_confirm_utr_btn');
                     const utrErr = document.getElementById('inline_donate_utr_err');
-                    const utrVal = utrInput?.value.trim() || '';
-                    if (utrVal.length < 4) return;
+                    const utrVal = inlineUtrInput?.value.trim() || '';
+                    const file = inlineScreenshotInput?.files?.[0] || null;
+                    if (utrVal.length < 4 && !file) {
+                        if (utrErr) {
+                            utrErr.textContent = 'Please enter a valid UTR reference or attach a UPI screenshot.';
+                            utrErr.classList.remove('hidden');
+                        }
+                        return;
+                    }
 
                     if (utrBtn) {
                         utrBtn.disabled = true;
@@ -2475,14 +2647,20 @@
 
                     try {
                         const submitUrl = data.submit_payment_url || `/donations/${encodeURIComponent(data.donation_reference)}/submit-payment`;
+                        const proofBody = new FormData();
+                        if (utrVal !== '') {
+                            proofBody.append('utr_reference', utrVal);
+                        }
+                        if (file) {
+                            proofBody.append('payment_screenshot', file);
+                        }
                         const confirmRes = await fetch(submitUrl, {
                             method: 'POST',
                             headers: {
                                 'Accept': 'application/json',
-                                'Content-Type': 'application/json',
                                 'X-CSRF-TOKEN': csrfToken || '',
                             },
-                            body: JSON.stringify({ utr_reference: utrVal }),
+                            body: proofBody,
                         });
                         const confirmData = await confirmRes.json();
                         if (!confirmRes.ok) {

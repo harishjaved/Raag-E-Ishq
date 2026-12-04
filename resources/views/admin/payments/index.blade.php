@@ -36,7 +36,20 @@
             <tbody class="divide-y divide-slate-800/60">
                 @forelse ($payments as $payment)
                     <tr class="hover:bg-slate-900/40 transition">
-                        <td class="py-3.5 px-3 font-mono text-slate-300">{{ $payment->provider_payment_id ?? 'N/A' }}</td>
+                        <td class="py-3.5 px-3 font-mono text-slate-300">
+                            <div>{{ $payment->provider_payment_id ?? 'N/A' }}</div>
+                            @if ($payment->booking?->payment_screenshot_data)
+                                <button type="button"
+                                    onclick="openScreenshotModal(this)"
+                                    data-screenshot-src="{{ $payment->booking->payment_screenshot_data }}"
+                                    data-screenshot-title="Payment Screenshot • {{ $payment->booking->booking_reference }}"
+                                    data-screenshot-subtitle="UTR: {{ $payment->booking->utr_reference ?? ($payment->provider_payment_id ?? 'N/A') }} • {{ $payment->booking->formatted_total }}"
+                                    data-screenshot-filename="{{ $payment->booking->payment_screenshot_name ?? ($payment->booking->booking_reference . '.jpg') }}"
+                                    class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 font-sans font-semibold text-[10px] transition">
+                                    <span>View Screenshot</span>
+                                </button>
+                            @endif
+                        </td>
                         <td class="py-3.5 px-3 font-mono font-bold text-amber-400">
                             <a href="{{ route('admin.bookings.show', $payment->booking->id) }}" class="hover:underline">
                                 {{ $payment->booking->booking_reference }}
@@ -62,9 +75,17 @@
                         <td class="py-3.5 px-3 text-slate-400 text-[11px] font-mono">{{ $payment->created_at->format('d M H:i') }}</td>
                         <td class="py-3.5 px-3 text-right">
                             @if ($payment->status === 'RECONCILIATION_REQUIRED')
-                                <form action="{{ route('admin.payments.reconcile', ['id' => $payment->id]) }}" method="POST" class="inline-flex gap-1">
+                                <form action="{{ route('admin.payments.reconcile', ['id' => $payment->id]) }}" method="POST" class="inline-flex flex-wrap items-center justify-end gap-1.5">
                                     @csrf
-                                    <input type="hidden" name="notes" value="Resolved manually by Finance officer with bank settlement proof.">
+                                    <select name="resolution_action" aria-label="Reconciliation action"
+                                        class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-slate-200 focus:border-amber-500 focus:outline-none">
+                                        <option value="FORCE_CONFIRM">Force Confirm</option>
+                                        <option value="REFUND">Mark Refunded</option>
+                                        <option value="DISMISS">Cancel Booking</option>
+                                    </select>
+                                    <input type="text" name="notes" value="Resolved manually by Finance officer with bank settlement proof." required minlength="5"
+                                        placeholder="Resolution note..."
+                                        class="w-40 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-slate-200 placeholder-slate-500 focus:border-amber-500 focus:outline-none">
                                     <button type="submit" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow">
                                         Reconcile
                                     </button>
@@ -93,4 +114,5 @@
         'subtitle' => 'Direct cause contributions from Support the Cause. Verify UTR and click Acknowledge to issue receipt.',
     ])
 </div>
+@include('admin.partials.screenshot-lightbox')
 @endsection

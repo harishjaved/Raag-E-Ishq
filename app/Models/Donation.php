@@ -21,10 +21,16 @@ class Donation extends Model
         'status',
         'payment_method',
         'utr_reference',
+        'payment_screenshot_data',
+        'payment_screenshot_name',
         'donor_note',
         'acknowledged_at',
         'verified_by_user_id',
         'ip_address',
+    ];
+
+    protected $hidden = [
+        'payment_screenshot_data',
     ];
 
     protected function casts(): array

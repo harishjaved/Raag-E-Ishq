@@ -38,7 +38,20 @@
                         @endif
                     </td>
                     <td class="py-3 px-3 font-mono font-bold text-emerald-400 whitespace-nowrap">{{ $don->formatted_amount }}</td>
-                    <td class="py-3 px-3 font-mono text-sky-300">{{ $don->utr_reference ?? '—' }}</td>
+                    <td class="py-3 px-3 font-mono text-sky-300">
+                        <div>{{ $don->utr_reference ?? '—' }}</div>
+                        @if ($don->payment_screenshot_data)
+                            <button type="button"
+                                onclick="openScreenshotModal(this)"
+                                data-screenshot-src="{{ $don->payment_screenshot_data }}"
+                                data-screenshot-title="Donation Screenshot • {{ $don->donation_reference }}"
+                                data-screenshot-subtitle="UTR: {{ $don->utr_reference ?? 'N/A' }} • {{ $don->formatted_amount }}"
+                                data-screenshot-filename="{{ $don->payment_screenshot_name ?? ($don->donation_reference . '.jpg') }}"
+                                class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 font-sans font-semibold text-[10px] transition">
+                                <span>View Screenshot</span>
+                            </button>
+                        @endif
+                    </td>
                     <td class="py-3 px-3 whitespace-nowrap">
                         @if ($don->status === 'ACKNOWLEDGED')
                             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">ACKNOWLEDGED</span>

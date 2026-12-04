@@ -60,23 +60,41 @@
                         <p class="text-[#9BA3B0]">UPI ID: <strong class="font-mono text-[#F5F3EE]">{{ $upiVpa }}</strong> ({{ $upiPayee }})</p>
                         <div class="flex flex-wrap gap-2">
                             <a href="{{ $upiUri }}" class="btn-antique-gold px-4 py-2 rounded-lg text-xs font-semibold">Open UPI App on Mobile &rarr;</a>
+                            <a id="donation_wa_screenshot_btn" href="{{ $whatsappScreenshotUrl }}" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold transition shadow-sm">
+                                <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                                <span>Send Screenshot on WhatsApp &rarr;</span>
+                            </a>
                         </div>
                     </div>
                 </div>
 
                 @if ($donation->status === 'PAYMENT_SUBMITTED')
-                    <div class="p-3 rounded-lg bg-[#162030] border border-[#D4AF37]/45 text-xs text-[#F5F3EE]">
-                        Payment UTR <span class="font-mono font-semibold text-[#E2B96F]">{{ $donation->utr_reference }}</span> recorded — thank you! Our desk will issue final verification shortly.
+                    <div class="p-3 rounded-lg bg-[#162030] border border-[#D4AF37]/45 text-xs text-[#F5F3EE] space-y-2">
+                        <div>Payment UTR <span class="font-mono font-semibold text-[#E2B96F]">{{ $donation->utr_reference }}</span> recorded — thank you! Our desk will issue final verification shortly.</div>
+                        @if ($donation->payment_screenshot_data)
+                            <div class="flex items-center gap-3 pt-1">
+                                <img src="{{ $donation->payment_screenshot_data }}" alt="Uploaded donation payment screenshot" class="w-12 h-12 object-cover rounded border border-white/10">
+                                <span class="text-[11px] text-emerald-300 font-semibold">Screenshot Uploaded &check; ({{ $donation->payment_screenshot_name ?? 'payment-screenshot.jpg' }})</span>
+                            </div>
+                        @endif
                     </div>
                 @endif
 
-                <form action="{{ route('donation.submit-payment', $donation->donation_reference) }}" method="POST" class="flex flex-wrap gap-2 pt-2 border-t border-white/[0.08]">
+                <form action="{{ route('donation.submit-payment', $donation->donation_reference) }}" method="POST" enctype="multipart/form-data" class="space-y-3 pt-2 border-t border-white/[0.08]">
                     @csrf
-                    <input type="text" name="utr_reference" value="{{ $donation->utr_reference }}" required placeholder="Enter 12-digit UTR / UPI Ref"
-                        class="w-full sm:w-auto sm:flex-grow sm:min-w-[200px] px-3 py-2 rounded-lg bg-[#1C283B] border border-white/[0.14] text-xs font-mono text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
-                    <button type="submit" class="btn-obsidian-outline px-4 py-2 rounded-lg text-xs font-semibold">
-                        {{ $donation->status === 'PAYMENT_SUBMITTED' ? 'Update UTR Reference' : 'Confirm Payment & Submit UTR' }}
-                    </button>
+                    <div class="flex flex-wrap gap-2">
+                        <input type="text" id="donation_utr_input" name="utr_reference" value="{{ old('utr_reference', $donation->utr_reference) }}" required placeholder="Enter 12-digit UTR / UPI Ref"
+                            class="w-full sm:w-auto sm:flex-grow sm:min-w-[200px] px-3 py-2 rounded-lg bg-[#1C283B] border border-white/[0.14] text-xs font-mono text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
+                        <button type="submit" class="btn-obsidian-outline px-4 py-2 rounded-lg text-xs font-semibold">
+                            {{ $donation->status === 'PAYMENT_SUBMITTED' ? 'Update Proof / Screenshot' : 'Confirm Payment & Submit Proof' }}
+                        </button>
+                    </div>
+                    <div class="space-y-1">
+                        <label for="donation_payment_screenshot" class="block text-[11px] font-semibold text-[#F5F3EE]">Upload UPI Screenshot (Optional &bull; JPG/PNG/WebP)</label>
+                        <input type="file" id="donation_payment_screenshot" name="payment_screenshot" accept="image/jpeg,image/png,image/webp"
+                            class="w-full text-xs text-[#9BA3B0] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-[#D4AF37]/40 file:text-[11px] file:font-semibold file:bg-[#111927] file:text-[#E2B96F] bg-[#1C283B] border border-white/[0.14] rounded-lg p-1.5 cursor-pointer">
+                    </div>
                 </form>
             </div>
         @else
@@ -92,11 +110,50 @@
             @if ($isPaidOrSubmitted)
                 <button onclick="window.print()" class="btn-obsidian-outline px-4 py-2 rounded-lg text-xs font-semibold">Print Acknowledgement</button>
             @else
-                <span class="text-[11px] text-[#9BA3B0]">Submit UTR above to unlock printable receipt</span>
+                <span class="text-[11px] text-[#9BA3B0]">Submit UTR or screenshot above to unlock printable receipt</span>
             @endif
             <a href="{{ route('home') }}" class="text-xs font-semibold text-[#E2B96F] hover:underline">&larr; Return to Main Page</a>
         </div>
     </div>
 </div>
 </div>
+<script>
+    (function () {
+        const meta = {
+            deskPhone: @json($whatsappDeskPhone),
+            ref: @json($donation->donation_reference),
+            name: @json($donation->contact?->full_name ?? 'Supporter'),
+            amount: @json($donation->formatted_amount),
+            statusUrl: @json(route('donation.show', ['reference' => $donation->donation_reference]))
+        };
+        const utrEl = document.getElementById('donation_utr_input');
+        const fileEl = document.getElementById('donation_payment_screenshot');
+        const waBtn = document.getElementById('donation_wa_screenshot_btn');
+
+        function syncWaLink() {
+            if (!waBtn) return;
+            const liveUtr = (utrEl?.value || '').trim();
+            const text = [
+                '*Joygivers • Raag-E-Ishq Payment Screenshot*',
+                '',
+                `• *Reference:* ${meta.ref}`,
+                `• *Name:* ${meta.name}`,
+                '• *Details:* Cause Donation (Zero Seats)',
+                `• *Amount Paid:* ${meta.amount}`,
+                `• *UTR / Ref:* ${liveUtr || 'Attached in screenshot below'}`,
+                `• *Verification Link:* ${meta.statusUrl}`,
+                '',
+                'Attaching my UPI payment screenshot here for quick verification.'
+            ].join('\n');
+            waBtn.href = `https://wa.me/${meta.deskPhone}?text=${encodeURIComponent(text)}`;
+        }
+
+        utrEl?.addEventListener('input', syncWaLink);
+        fileEl?.addEventListener('change', () => {
+            if (utrEl) {
+                utrEl.required = !(fileEl.files && fileEl.files.length > 0);
+            }
+        });
+    })();
+</script>
 @endsection

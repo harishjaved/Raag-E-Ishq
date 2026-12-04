@@ -84,4 +84,5 @@
         {{ $donations->links() }}
     </div>
 </div>
+@include('admin.partials.screenshot-lightbox')
 @endsection

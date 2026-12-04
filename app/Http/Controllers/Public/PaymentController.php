@@ -8,6 +8,7 @@ use App\Models\Booking;
 use App\Models\EventSetting;
 use App\Models\PaymentAttempt;
 use App\Services\InventoryService;
+use App\Services\PaymentScreenshotService;
 use App\Services\RazorpayService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -17,8 +18,12 @@ use Illuminate\View\View;
 
 class PaymentController extends Controller
 {
-    public function show(string $reference, RazorpayService $razorpayService, InventoryService $inventoryService): View|RedirectResponse
-    {
+    public function show(
+        string $reference,
+        RazorpayService $razorpayService,
+        InventoryService $inventoryService,
+        PaymentScreenshotService $screenshotService
+    ): View|RedirectResponse {
         $inventoryService->releaseExpiredHolds();
 
         $booking = Booking::with(['items.category', 'contact', 'tickets'])
@@ -54,6 +59,29 @@ class PaymentController extends Controller
             ? number_format($booking->total_amount_paise / 100, 0)
             : number_format($booking->total_amount_paise / 100, 2);
 
+        $itemsSummary = $booking->items->map(function ($item) {
+            $seats = is_array($item->seat_codes) && !empty($item->seat_codes)
+                ? ' (' . implode(', ', $item->seat_codes) . ')'
+                : '';
+
+            return ($item->category?->name ?? 'Ticket') . ' × ' . $item->quantity . $seats;
+        })->implode(', ');
+
+        $whatsappDeskPhone = preg_replace('/[^0-9]/', '', (string) config('services.razorpay.whatsapp_desk', '917736606506'));
+        if (strlen($whatsappDeskPhone) === 10) {
+            $whatsappDeskPhone = '91' . $whatsappDeskPhone;
+        }
+
+        $whatsappScreenshotUrl = $screenshotService->buildPaymentScreenshotWhatsAppUrl(
+            reference: $booking->booking_reference,
+            payerName: $booking->contact?->full_name ?? 'Guest',
+            formattedAmount: '₹' . $rupeesFormatted,
+            utr: $booking->utr_reference,
+            summaryLabel: $itemsSummary ?: ($booking->is_attending ? 'Concert Seats' : 'Cause Supporter'),
+            statusUrl: route('booking.payment', ['reference' => $booking->booking_reference]),
+            deskPhone: $whatsappDeskPhone
+        );
+
         return view('public.payment', [
             'booking' => $booking,
             'paymentAttempt' => $paymentAttempt,
@@ -61,18 +89,26 @@ class PaymentController extends Controller
             'remainingSeconds' => $remainingSeconds,
             'holdMinutes' => $holdMinutes,
             'rupeesFormatted' => $rupeesFormatted,
+            'itemsSummary' => $itemsSummary ?: ($booking->is_attending ? 'Concert Seats' : 'Cause Supporter'),
+            'whatsappDeskPhone' => $whatsappDeskPhone,
+            'whatsappScreenshotUrl' => $whatsappScreenshotUrl,
             'upiVpa' => config('services.razorpay.merchant_vpa', 'mujammilibrahim007@okhdfcbank'),
             'upiPayee' => config('services.razorpay.merchant_name', 'Joygivers Event Desk'),
         ]);
     }
 
-    public function submitPaymentProof(Request $request, string $reference, InventoryService $inventoryService): RedirectResponse|JsonResponse
-    {
+    public function submitPaymentProof(
+        Request $request,
+        string $reference,
+        InventoryService $inventoryService,
+        PaymentScreenshotService $screenshotService
+    ): RedirectResponse|JsonResponse {
         $inventoryService->releaseExpiredHolds();
 
         $validated = $request->validate([
-            'utr_reference' => ['required', 'string', 'min:4', 'max:120'],
+            'utr_reference' => ['required_without:payment_screenshot', 'nullable', 'string', 'min:4', 'max:120'],
             'payment_screenshot_reference' => ['nullable', 'string', 'max:255'],
+            'payment_screenshot' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ]);
 
         $booking = Booking::where('booking_reference', $reference)->firstOrFail();
@@ -87,18 +123,33 @@ class PaymentController extends Controller
             ]);
         }
 
-        $utr = trim(strip_tags($validated['utr_reference']));
+        $encodedScreenshot = null;
+        if ($request->hasFile('payment_screenshot')) {
+            $encodedScreenshot = $screenshotService->encodeUploadedScreenshot($request->file('payment_screenshot'));
+        }
+
+        $rawUtr = trim(strip_tags((string) ($validated['utr_reference'] ?? '')));
+        $utr = $rawUtr !== ''
+            ? $rawUtr
+            : ($booking->utr_reference ?: 'SCREENSHOT-' . substr(strtoupper(md5($booking->booking_reference . microtime(true))), 0, 8));
+
         $screenshotRef = !empty($validated['payment_screenshot_reference'])
-            ? trim(strip_tags($validated['payment_screenshot_reference']))
-            : null;
+            ? trim(strip_tags((string) $validated['payment_screenshot_reference']))
+            : ($encodedScreenshot ? ('Uploaded: ' . $encodedScreenshot['name']) : $booking->payment_screenshot_reference);
 
         $oldStatus = $booking->status;
-        $booking->update([
+        $updatePayload = [
             'status' => Booking::STATUS_PAYMENT_SUBMITTED,
             'utr_reference' => $utr,
             'payment_screenshot_reference' => $screenshotRef,
             'payment_submitted_at' => Carbon::now(),
-        ]);
+        ];
+        if ($encodedScreenshot !== null) {
+            $updatePayload['payment_screenshot_data'] = $encodedScreenshot['data'];
+            $updatePayload['payment_screenshot_name'] = $encodedScreenshot['name'];
+        }
+
+        $booking->update($updatePayload);
 
         $paymentAttempt = $booking->paymentAttempts()->latest()->first();
         if ($paymentAttempt) {
@@ -118,13 +169,22 @@ class PaymentController extends Controller
                 'booking_reference' => $booking->booking_reference,
                 'utr_reference' => $utr,
                 'payment_screenshot_reference' => $screenshotRef,
+                'has_screenshot' => (bool) ($encodedScreenshot || $booking->payment_screenshot_data),
             ]
         );
 
-        $msg = "Payment proof (UTR: {$utr}) submitted! Our finance desk is verifying payment before confirming and issuing your QR Entry Passes.";
+        $msg = $encodedScreenshot
+            ? "Payment proof (UTR: {$utr}) & screenshot uploaded! Our finance desk will verify and issue your QR Entry Passes shortly."
+            : "Payment proof (UTR: {$utr}) submitted! Our finance desk is verifying payment before confirming and issuing your QR Entry Passes.";
 
         if ($request->expectsJson()) {
-            return response()->json(['status' => 'success', 'booking_status' => $booking->status, 'message' => $msg]);
+            return response()->json([
+                'status' => 'success',
+                'booking_status' => $booking->status,
+                'utr_reference' => $utr,
+                'screenshot_uploaded' => (bool) $booking->payment_screenshot_data,
+                'message' => $msg,
+            ]);
         }
 
         return back()->with('success', $msg);

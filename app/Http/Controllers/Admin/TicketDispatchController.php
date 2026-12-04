@@ -44,16 +44,17 @@ class TicketDispatchController extends Controller
                 $ticket->download_url = \Illuminate\Support\Facades\URL::signedRoute('ticket.download', ['uuid' => $ticket->qr_uuid]);
                 $ticket->qr_download_url = route('ticket.qr.download', ['uuid' => $ticket->qr_uuid]);
             }
-            if ($booking->tickets->isNotEmpty() || $booking->status === Booking::STATUS_CONFIRMED) {
+            if ($booking->tickets->isNotEmpty() || $booking->isConfirmed()) {
                 $waText = $ticketService->buildWhatsAppTicketMessage($booking);
-                $booking->whatsapp_dispatch_url = $ticketService->buildWhatsAppUrl($booking->contact->phone, $waText);
+                $phone = $booking->contact?->phone;
+                $booking->whatsapp_dispatch_url = $phone ? $ticketService->buildWhatsAppUrl($phone, $waText) : null;
                 $booking->whatsapp_dispatch_text = $waText;
             }
         }
 
         $counts = [
             'total' => Booking::count(),
-            'needs_generation' => Booking::whereDoesntHave('tickets')->whereIn('status', [Booking::STATUS_CONFIRMED, Booking::STATUS_IN_PROCESS, Booking::STATUS_PAYMENT_PENDING])->count(),
+            'needs_generation' => Booking::whereDoesntHave('tickets')->whereIn('status', [Booking::STATUS_CONFIRMED, Booking::STATUS_BOOKING_CONFIRMED, Booking::STATUS_TICKETS_ISSUED, Booking::STATUS_IN_PROCESS, Booking::STATUS_PAYMENT_PENDING])->count(),
             'dispatched' => Booking::whereHas('tickets')->count(),
         ];
 
@@ -65,19 +66,24 @@ class TicketDispatchController extends Controller
         ]);
     }
 
-    public function generate(int $id, RazorpayService $razorpayService, TicketService $ticketService): RedirectResponse
+    public function generate(int $id, Request $request, RazorpayService $razorpayService, TicketService $ticketService): RedirectResponse
     {
-        $booking = Booking::with(['items.category', 'contact'])->findOrFail($id);
+        $booking = Booking::with(['items.category', 'contact', 'tickets'])->findOrFail($id);
 
-        if ($booking->status !== Booking::STATUS_CONFIRMED) {
+        if (! $booking->isConfirmed()) {
             $app = app(BookingController::class);
-            $app->confirmPayment(request(), $id, $razorpayService);
-        } else {
-            if ($booking->tickets->isEmpty()) {
-                $ticketService->issueTicketsForBooking($booking);
-            }
+            $app->confirmPayment($request, $id, $razorpayService);
+            $booking->refresh();
+        } elseif ($booking->tickets->isEmpty()) {
+            $ticketService->issueTicketsForBooking($booking);
+            $booking->refresh();
         }
 
-        return back()->with('success', "Unique QR admission tickets generated successfully for {$booking->booking_reference}!");
+        $ticketCount = $booking->tickets()->count();
+        if (! $booking->isConfirmed() || ($booking->is_attending && $ticketCount === 0)) {
+            return back()->with('error', "Could not generate passes for {$booking->booking_reference}. Ensure payment verification succeeds first.");
+        }
+
+        return back()->with('success', "Unique QR admission tickets ({$ticketCount}) generated successfully for {$booking->booking_reference}!");
     }
 }

@@ -7,6 +7,7 @@ use App\Models\Event;
 use App\Models\EventSetting;
 use App\Services\HallLayoutService;
 use App\Services\InventoryService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
@@ -47,6 +48,50 @@ class EventController extends Controller
                 'utm_campaign' => $request->query('utm_campaign'),
                 'utm_content' => $request->query('utm_content'),
             ],
+        ]);
+    }
+
+    public function seatsStatus(InventoryService $inventoryService, HallLayoutService $hallLayoutService): JsonResponse
+    {
+        $inventoryService->releaseExpiredHolds();
+
+        $event = Event::with(['categories' => function ($q) {
+            $q->where('is_active', true)->orderBy('display_order');
+        }])->where('slug', 'sagar-kinare-2026')->firstOrFail();
+
+        $snapshot = $inventoryService->getEventInventorySnapshot($event);
+        $categoriesWithAvailability = $event->categories->map(function ($category) use ($snapshot) {
+            $available = (int) ($snapshot['per_category'][$category->id]['available'] ?? 0);
+            $category->available = $available;
+            $category->low_availability = $available > 0 && $available < 20;
+            $category->is_sold_out = $available <= 0;
+
+            return $category;
+        });
+
+        $seatMap = $hallLayoutService->getPublicSeatMap($event, $categoriesWithAvailability);
+        $seatStatuses = [];
+        foreach ($seatMap['rows'] as $row) {
+            foreach (array_merge($row['left_seats'], $row['right_seats']) as $seat) {
+                $seatStatuses[$seat['code']] = $seat['status'];
+            }
+        }
+
+        $categoriesPayload = [];
+        foreach ($categoriesWithAvailability as $cat) {
+            $categoriesPayload[$cat->id] = [
+                'name' => $cat->name,
+                'available' => $cat->available,
+                'low_availability' => $cat->low_availability,
+                'is_sold_out' => $cat->is_sold_out,
+            ];
+        }
+
+        return response()->json([
+            'seat_statuses' => $seatStatuses,
+            'categories' => $categoriesPayload,
+            'global_remaining' => (int) ($snapshot['global_remaining'] ?? 0),
+            'updated_at' => now()->toIso8601String(),
         ]);
     }
 

@@ -8,6 +8,7 @@ use App\Models\AuditLog;
 use App\Models\Donation;
 use App\Models\Event;
 use App\Services\InventoryService;
+use App\Services\PaymentScreenshotService;
 use App\Services\RazorpayService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -16,8 +17,12 @@ use Illuminate\View\View;
 
 class DonationController extends Controller
 {
-    public function store(DonationRequest $request, InventoryService $inventoryService, RazorpayService $razorpayService): RedirectResponse|JsonResponse
-    {
+    public function store(
+        DonationRequest $request,
+        InventoryService $inventoryService,
+        RazorpayService $razorpayService,
+        PaymentScreenshotService $screenshotService
+    ): RedirectResponse|JsonResponse {
         $validated = $request->validated();
         if (empty($validated['email'])) {
             $validated['email'] = 'donor+' . ($validated['phone'] ?? uniqid()) . '@joygivers.local';
@@ -33,22 +38,39 @@ class DonationController extends Controller
         $upiUri = "upi://pay?pa={$vpa}&pn=" . urlencode($merchantName) . "&am={$rupees}&cu=INR&tr={$donation->donation_reference}&tn=" . urlencode("Joygivers Cause - {$donation->donation_reference}");
         $qrSvg = $razorpayService->generateQrSvgFromPayload($upiUri, 200);
 
-        $donation->loadMissing('event');
+        $donation->loadMissing(['event', 'contact']);
         $donationProgress = $inventoryService->getDonationProgress($donation->event);
 
-        $pendingNotice = "Contribution pledge for {$donation->formatted_amount} is registered under reference {$donation->donation_reference} (zero hall seats affected). Complete UPI payment below and submit your UTR reference to receive your thank-you acknowledgement.";
+        $whatsappDeskPhone = preg_replace('/[^0-9]/', '', (string) config('services.razorpay.whatsapp_desk', '917736606506'));
+        if (strlen($whatsappDeskPhone) === 10) {
+            $whatsappDeskPhone = '91' . $whatsappDeskPhone;
+        }
+        $whatsappScreenshotUrl = $screenshotService->buildPaymentScreenshotWhatsAppUrl(
+            reference: $donation->donation_reference,
+            payerName: $donation->contact?->full_name ?? 'Supporter',
+            formattedAmount: $donation->formatted_amount,
+            utr: $donation->utr_reference,
+            summaryLabel: 'Cause Donation (Zero Seats)',
+            statusUrl: route('donation.show', ['reference' => $donation->donation_reference]),
+            deskPhone: $whatsappDeskPhone
+        );
+
+        $pendingNotice = "Contribution pledge for {$donation->formatted_amount} is registered under reference {$donation->donation_reference} (zero hall seats affected). Complete UPI payment below and submit your UTR reference or screenshot to receive your thank-you acknowledgement.";
 
         if ($request->expectsJson()) {
             return response()->json([
                 'status' => 'success',
                 'donation_reference' => $donation->donation_reference,
                 'donation_status' => $donation->status,
+                'donor_name' => $donation->contact?->full_name ?? 'Supporter',
                 'formatted_amount' => $donation->formatted_amount,
                 'amount_paise' => $donation->amount_paise,
                 'upi_vpa' => $vpa,
                 'payee_name' => $merchantName,
                 'upi_uri' => $upiUri,
                 'qr_svg' => $qrSvg,
+                'whatsapp_desk_phone' => $whatsappDeskPhone,
+                'whatsapp_screenshot_url' => $whatsappScreenshotUrl,
                 'acknowledgement_url' => route('donation.show', ['reference' => $donation->donation_reference]),
                 'submit_payment_url' => route('donation.submit-payment', ['reference' => $donation->donation_reference], false),
                 'donation_progress' => $donationProgress,
@@ -60,7 +82,7 @@ class DonationController extends Controller
             ->with('success', $pendingNotice);
     }
 
-    public function show(string $reference, RazorpayService $razorpayService): View|RedirectResponse
+    public function show(string $reference, RazorpayService $razorpayService, PaymentScreenshotService $screenshotService): View|RedirectResponse
     {
         $donation = Donation::with('contact')->where('donation_reference', $reference)->first();
         if (!$donation) {
@@ -75,12 +97,28 @@ class DonationController extends Controller
         $upiUri = "upi://pay?pa={$vpa}&pn=" . urlencode($merchantName) . "&am={$rupees}&cu=INR&tr={$donation->donation_reference}&tn=" . urlencode("Joygivers Cause - {$donation->donation_reference}");
         $qrSvg = $razorpayService->generateQrSvgFromPayload($upiUri, 240);
 
+        $whatsappDeskPhone = preg_replace('/[^0-9]/', '', (string) config('services.razorpay.whatsapp_desk', '917736606506'));
+        if (strlen($whatsappDeskPhone) === 10) {
+            $whatsappDeskPhone = '91' . $whatsappDeskPhone;
+        }
+        $whatsappScreenshotUrl = $screenshotService->buildPaymentScreenshotWhatsAppUrl(
+            reference: $donation->donation_reference,
+            payerName: $donation->contact?->full_name ?? 'Supporter',
+            formattedAmount: $donation->formatted_amount,
+            utr: $donation->utr_reference,
+            summaryLabel: 'Cause Donation (Zero Seats)',
+            statusUrl: route('donation.show', ['reference' => $donation->donation_reference]),
+            deskPhone: $whatsappDeskPhone
+        );
+
         return view('public.donation', [
             'donation' => $donation,
             'upiVpa' => $vpa,
             'upiPayee' => $merchantName,
             'upiUri' => $upiUri,
             'qrSvg' => $qrSvg,
+            'whatsappDeskPhone' => $whatsappDeskPhone,
+            'whatsappScreenshotUrl' => $whatsappScreenshotUrl,
         ]);
     }
 
@@ -94,20 +132,41 @@ class DonationController extends Controller
         ]);
     }
 
-    public function submitPaymentProof(Request $request, string $reference, InventoryService $inventoryService): RedirectResponse|JsonResponse
-    {
+    public function submitPaymentProof(
+        Request $request,
+        string $reference,
+        InventoryService $inventoryService,
+        PaymentScreenshotService $screenshotService
+    ): RedirectResponse|JsonResponse {
         $validated = $request->validate([
-            'utr_reference' => ['required', 'string', 'min:4', 'max:120'],
+            'utr_reference' => ['required_without:payment_screenshot', 'nullable', 'string', 'min:4', 'max:120'],
+            'payment_screenshot' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ]);
 
         $donation = Donation::with(['contact', 'event'])->where('donation_reference', $reference)->firstOrFail();
 
-        $donation->update([
-            'utr_reference' => trim($validated['utr_reference']),
+        $encodedScreenshot = null;
+        if ($request->hasFile('payment_screenshot')) {
+            $encodedScreenshot = $screenshotService->encodeUploadedScreenshot($request->file('payment_screenshot'));
+        }
+
+        $rawUtr = trim(strip_tags((string) ($validated['utr_reference'] ?? '')));
+        $utr = $rawUtr !== ''
+            ? $rawUtr
+            : ($donation->utr_reference ?: 'SCREENSHOT-' . substr(strtoupper(md5($donation->donation_reference . microtime(true))), 0, 8));
+
+        $updatePayload = [
+            'utr_reference' => $utr,
             'status' => $donation->status === Donation::STATUS_ACKNOWLEDGED
                 ? Donation::STATUS_ACKNOWLEDGED
                 : Donation::STATUS_PAYMENT_SUBMITTED,
-        ]);
+        ];
+        if ($encodedScreenshot !== null) {
+            $updatePayload['payment_screenshot_data'] = $encodedScreenshot['data'];
+            $updatePayload['payment_screenshot_name'] = $encodedScreenshot['name'];
+        }
+
+        $donation->update($updatePayload);
 
         AuditLog::log(
             action: 'DONATION_UTR_SUBMITTED',
@@ -116,10 +175,13 @@ class DonationController extends Controller
             newValues: [
                 'donation_reference' => $donation->donation_reference,
                 'utr_reference' => $donation->utr_reference,
+                'has_screenshot' => (bool) $donation->payment_screenshot_data,
             ]
         );
 
-        $thankYouMsg = "Thank you, {$donation->contact->full_name}! Your payment of {$donation->formatted_amount} (UTR: {$donation->utr_reference}) has been received for verification.";
+        $thankYouMsg = $encodedScreenshot
+            ? "Thank you, {$donation->contact->full_name}! Your payment of {$donation->formatted_amount} (UTR: {$donation->utr_reference}) & screenshot have been received for verification."
+            : "Thank you, {$donation->contact->full_name}! Your payment of {$donation->formatted_amount} (UTR: {$donation->utr_reference}) has been received for verification.";
 
         if ($request->expectsJson()) {
             return response()->json([
@@ -128,6 +190,7 @@ class DonationController extends Controller
                 'donation_status' => $donation->status,
                 'formatted_amount' => $donation->formatted_amount,
                 'utr_reference' => $donation->utr_reference,
+                'has_screenshot' => (bool) $donation->payment_screenshot_data,
                 'acknowledgement_url' => route('donation.show', ['reference' => $donation->donation_reference]),
                 'donation_progress' => $inventoryService->getDonationProgress($donation->event),
                 'message' => $thankYouMsg,

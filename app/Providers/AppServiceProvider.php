@@ -24,13 +24,15 @@ class AppServiceProvider extends ServiceProvider
         }
 
         // Auto-initialize and upgrade managed PostgreSQL schema on cold serverless requests
-        if (config('database.default') === 'pgsql' && !app()->runningInConsole() && !file_exists('/tmp/.pg_schema_v8_seating_sofa_booked')) {
+        if (config('database.default') === 'pgsql' && !app()->runningInConsole() && !file_exists('/tmp/.pg_schema_v9_whatsapp_screenshot')) {
             try {
                 $missingFourTiers = Schema::hasTable('ticket_categories')
                     && !TicketCategory::where('name', 'Platinum')->exists();
                 $missingSeatSchema = !Schema::hasTable('hall_seats')
                     || !Schema::hasColumn('tickets', 'seat_code')
                     || !Schema::hasColumn('booking_items', 'seat_codes');
+                $missingScreenshotColumns = !Schema::hasColumn('bookings', 'payment_screenshot_data')
+                    || !Schema::hasColumn('donations', 'payment_screenshot_data');
                 $staleRowASymmetry = Schema::hasTable('hall_seats')
                     && \App\Models\HallSeat::where('seat_code', 'A7')->where('side', 'RIGHT')->exists();
                 $staleTierLayout = Schema::hasTable('hall_seats')
@@ -47,6 +49,7 @@ class AppServiceProvider extends ServiceProvider
                     || !Schema::hasColumn('bookings', 'utr_reference')
                     || $missingFourTiers
                     || $missingSeatSchema
+                    || $missingScreenshotColumns
                     || $staleRowASymmetry
                     || $staleTierLayout
                 ) {
@@ -67,7 +70,7 @@ class AppServiceProvider extends ServiceProvider
                 }
 
                 if (is_dir('/tmp')) {
-                    @file_put_contents('/tmp/.pg_schema_v8_seating_sofa_booked', '1');
+                    @file_put_contents('/tmp/.pg_schema_v9_whatsapp_screenshot', '1');
                 }
             } catch (\Throwable $e) {
                 \Illuminate\Support\Facades\Log::error('PostgreSQL auto-bootstrap failed: ' . $e->getMessage());

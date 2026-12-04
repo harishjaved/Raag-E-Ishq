@@ -212,6 +212,23 @@
                     @if ($booking->payment_screenshot_reference)
                         <div class="text-[11px] text-slate-400">Proof Note: {{ $booking->payment_screenshot_reference }}</div>
                     @endif
+                    @if ($booking->payment_screenshot_data)
+                        <div class="pt-2">
+                            <button type="button"
+                                onclick="openScreenshotModal(this)"
+                                data-screenshot-src="{{ $booking->payment_screenshot_data }}"
+                                data-screenshot-title="Payment Screenshot • {{ $booking->booking_reference }}"
+                                data-screenshot-subtitle="UTR: {{ $booking->utr_reference ?? 'N/A' }} • {{ $booking->formatted_total }}"
+                                data-screenshot-filename="{{ $booking->payment_screenshot_name ?? ($booking->booking_reference . '.jpg') }}"
+                                class="group inline-flex items-center gap-2.5 p-2 rounded-xl bg-slate-950/80 border border-amber-500/35 hover:border-amber-400 transition">
+                                <img src="{{ $booking->payment_screenshot_data }}" alt="Payment screenshot thumbnail" class="w-10 h-10 object-cover rounded-lg border border-slate-700">
+                                <div class="text-left">
+                                    <div class="text-[11px] font-bold text-amber-300 group-hover:underline">View Payment Screenshot</div>
+                                    <div class="text-[10px] font-mono text-slate-400">Click to enlarge</div>
+                                </div>
+                            </button>
+                        </div>
+                    @endif
                 </div>
             </div>
             <div class="pt-2 border-t border-slate-800/60 text-[11px] text-slate-400">
@@ -728,4 +745,5 @@ function closeWhatsAppModal() {
     if (modal) modal.classList.add('hidden');
 }
 </script>
+@include('admin.partials.screenshot-lightbox')
 @endsection

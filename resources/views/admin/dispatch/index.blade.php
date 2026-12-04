@@ -76,8 +76,8 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-800/70 gap-3">
                     <div class="space-y-1">
                         <div class="flex items-center gap-2">
-                            <span class="text-base font-bold text-slate-100">{{ $booking->contact->full_name }}</span>
-                            @if ($booking->status === 'CONFIRMED')
+                            <span class="text-base font-bold text-slate-100">{{ $booking->contact?->full_name ?? 'Guest' }}</span>
+                            @if ($booking->isConfirmed())
                                 <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold">COMPLETED</span>
                             @elseif ($booking->status === 'IN_PROCESS')
                                 <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-400 border border-sky-500/30 text-[10px] font-bold">IN PROCESS</span>
@@ -90,8 +90,8 @@
                         </div>
                         <div class="flex flex-wrap items-center gap-3 text-xs text-slate-400 font-mono">
                             <span>Ref: <strong class="text-amber-400 font-bold">{{ $booking->booking_reference }}</strong></span>
-                            <span>Phone: <a href="tel:{{ $booking->contact->phone }}" class="text-slate-300 hover:underline">{{ $booking->contact->phone }}</a></span>
-                            <span class="font-sans">Email: <span class="text-slate-300">{{ $booking->contact->email }}</span></span>
+                            <span>Phone: <a href="tel:{{ $booking->contact?->phone }}" class="text-slate-300 hover:underline">{{ $booking->contact?->phone ?? 'N/A' }}</a></span>
+                            <span class="font-sans">Email: <span class="text-slate-300">{{ $booking->contact?->email ?? 'N/A' }}</span></span>
                             <span>Amount: <strong class="text-slate-200">₹{{ number_format($booking->total_amount_paise / 100, 2) }}</strong></span>
                         </div>
                     </div>
@@ -142,8 +142,15 @@
                                     </div>
 
                                     <div class="space-y-1 text-xs flex-grow overflow-hidden">
-                                        <div class="inline-block px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 font-bold text-[10px]">
-                                            {{ $ticket->category->name }}
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <span class="inline-block px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 font-bold text-[10px]">
+                                                {{ $ticket->category->name }}
+                                            </span>
+                                            @if ($ticket->seat_code)
+                                                <span class="inline-block px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-mono font-bold text-[10px]">
+                                                    Seat {{ $ticket->seat_code }}
+                                                </span>
+                                            @endif
                                         </div>
                                         <div class="font-bold text-slate-100 truncate">{{ $ticket->attendee_name }}</div>
                                         <div class="font-mono text-[10px] text-slate-400 font-bold">{{ $ticket->ticket_number }}</div>

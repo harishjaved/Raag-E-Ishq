@@ -383,6 +383,17 @@
                             @if ($booking->utr_reference)
                                 <div class="text-[10px] font-normal text-sky-300">UTR: {{ $booking->utr_reference }}</div>
                             @endif
+                            @if ($booking->payment_screenshot_data)
+                                <button type="button"
+                                    onclick="openScreenshotModal(this)"
+                                    data-screenshot-src="{{ $booking->payment_screenshot_data }}"
+                                    data-screenshot-title="Payment Screenshot • {{ $booking->booking_reference }}"
+                                    data-screenshot-subtitle="UTR: {{ $booking->utr_reference ?? 'N/A' }} • {{ $booking->formatted_total }}"
+                                    data-screenshot-filename="{{ $booking->payment_screenshot_name ?? ($booking->booking_reference . '.jpg') }}"
+                                    class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 font-sans font-semibold text-[10px] transition">
+                                    <span>View Screenshot</span>
+                                </button>
+                            @endif
                         </td>
 
                         <!-- 6. Workflow Status -->
@@ -922,4 +933,5 @@ document.addEventListener('DOMContentLoaded', () => {
     @endif
 });
 </script>
+@include('admin.partials.screenshot-lightbox')
 @endsection

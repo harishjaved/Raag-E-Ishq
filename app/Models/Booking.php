@@ -43,6 +43,8 @@ class Booking extends Model
         'cancellation_reason',
         'utr_reference',
         'payment_screenshot_reference',
+        'payment_screenshot_data',
+        'payment_screenshot_name',
         'payment_submitted_at',
         'payment_verified_at',
         'is_offline_booking',
@@ -51,6 +53,10 @@ class Booking extends Model
         'verified_by_user_id',
         'ip_address',
         'user_agent',
+    ];
+
+    protected $hidden = [
+        'payment_screenshot_data',
     ];
 
     protected function casts(): array

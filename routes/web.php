@@ -69,6 +69,7 @@ Route::get('/', function (\App\Services\InventoryService $inventoryService) {
 
 // Separate Raag-E-Ishq Event & Ticketing Experience (Deep Burgundy & Antique Gold)
 Route::get('/event', [EventController::class, 'show'])->name('event.show');
+Route::get('/event/seats-status', [EventController::class, 'seatsStatus'])->name('event.seats-status');
 Route::get('/joygivers', fn () => redirect()->route('home', [], 301))->name('joygivers.landing');
 Route::get('/calendar/raag-e-ishq.ics', [EventController::class, 'calendarIcs'])->name('event.calendar');
 
@@ -98,15 +99,15 @@ Route::get('/joygivers/images/{file}', function (string $file) {
 
 // Ticket Reservation & Standalone Donations
 Route::get('/register', fn () => redirect()->route('event.show'))->name('register.show');
-Route::post('/register', [RegistrationController::class, 'store'])->name('register.store')->middleware('throttle:30,1');
-Route::post('/donate', [DonationController::class, 'store'])->name('donate.store')->middleware('throttle:30,1');
+Route::post('/register', [RegistrationController::class, 'store'])->name('register.store')->middleware('throttle:120,1');
+Route::post('/donate', [DonationController::class, 'store'])->name('donate.store')->middleware('throttle:120,1');
 Route::get('/donations/progress', [DonationController::class, 'progress'])->name('donation.progress');
 Route::get('/donations/{reference}', [DonationController::class, 'show'])->name('donation.show');
-Route::post('/donations/{reference}/submit-payment', [DonationController::class, 'submitPaymentProof'])->name('donation.submit-payment')->middleware('throttle:20,1');
+Route::post('/donations/{reference}/submit-payment', [DonationController::class, 'submitPaymentProof'])->name('donation.submit-payment')->middleware('throttle:60,1');
 
 // Booking Hold Timer, UTR Proof Submission, Status & Confirmed Passes
 Route::get('/booking/{reference}/payment', [PaymentController::class, 'show'])->name('booking.payment');
-Route::post('/booking/{reference}/submit-payment', [PaymentController::class, 'submitPaymentProof'])->name('booking.submit-payment')->middleware('throttle:20,1');
+Route::post('/booking/{reference}/submit-payment', [PaymentController::class, 'submitPaymentProof'])->name('booking.submit-payment')->middleware('throttle:60,1');
 Route::get('/booking/{reference}/status', [PaymentController::class, 'status'])->name('booking.status');
 Route::get('/booking/{reference}/confirmed', [ConfirmationController::class, 'show'])->name('booking.confirmed');
 Route::get('/pass/{reference}', [ConfirmationController::class, 'show'])->name('booking.pass');

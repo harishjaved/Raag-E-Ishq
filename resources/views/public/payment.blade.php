@@ -95,10 +95,11 @@
                         class="btn-antique-gold px-4 py-2 rounded-lg text-xs font-semibold transition">
                         Open UPI App to Pay &rarr;
                     </a>
-                    <a href="https://wa.me/917736606506?text={{ urlencode('Hi Joygivers, I have submitted reservation request ' . $booking->booking_reference . ' for ' . $booking->contact->full_name . ' (' . $booking->formatted_total . '). Please confirm payment details.') }}"
+                    <a id="wa_screenshot_btn_left" href="{{ $whatsappScreenshotUrl }}"
                         target="_blank" rel="noopener noreferrer"
-                        class="btn-obsidian-outline px-4 py-2 rounded-lg text-xs font-semibold transition">
-                        WhatsApp Payment Desk
+                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold transition shadow-sm">
+                        <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                        <span>Send Payment Screenshot on WhatsApp &rarr;</span>
                     </a>
                 </div>
             </div>
@@ -107,17 +108,40 @@
             <div class="md:col-span-6 space-y-5">
                 <div class="p-6 rounded-xl bg-[#162030] border border-white/[0.1] space-y-4">
                     <div class="space-y-2">
-                        <h3 class="font-serif-display text-xl font-semibold text-[#F5F3EE] leading-[1.35]">Submit UTR / Payment Proof</h3>
-                        <p class="text-xs text-[#9BA3B0] leading-relaxed">Once your UPI transfer is complete, enter your 12-digit UTR or transaction reference below so our team can verify and issue your QR Entry Passes.</p>
+                        <h3 class="font-serif-display text-xl font-semibold text-[#F5F3EE] leading-[1.35]">Submit UTR / Payment Screenshot</h3>
+                        <p class="text-xs text-[#9BA3B0] leading-relaxed">After completing your UPI payment, enter your 12-digit UTR and optionally upload a screenshot here or share it directly with our WhatsApp Payment Desk for instant verification.</p>
                     </div>
 
-                    <form action="{{ route('booking.submit-payment', $booking->booking_reference) }}" method="POST" class="space-y-3">
+                    <form action="{{ route('booking.submit-payment', $booking->booking_reference) }}" method="POST" enctype="multipart/form-data" class="space-y-3">
                         @csrf
                         <div class="space-y-1">
-                            <label for="utr_reference" class="block text-xs font-semibold text-[#F5F3EE]">UTR / Transaction Reference <span class="text-[#D4AF37]">*</span></label>
+                            <label for="utr_reference" class="block text-xs font-semibold text-[#F5F3EE]">UTR / Transaction Reference <span id="utr_required_star" class="text-[#D4AF37]">*</span></label>
                             <input type="text" id="utr_reference" name="utr_reference" value="{{ old('utr_reference', $booking->utr_reference) }}" required
                                 placeholder="e.g. 432918273645"
                                 class="w-full px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-sm font-mono text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label for="payment_screenshot" class="block text-xs font-semibold text-[#F5F3EE]">Upload UPI Screenshot (Optional &bull; JPG/PNG/WebP)</label>
+                            <input type="file" id="payment_screenshot" name="payment_screenshot" accept="image/jpeg,image/png,image/webp"
+                                class="w-full text-xs text-[#9BA3B0] file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border file:border-[#D4AF37]/40 file:text-xs file:font-semibold file:bg-[#111927] file:text-[#E2B96F] hover:file:bg-[#1C283B] bg-[#1C283B] border border-white/[0.14] rounded-lg p-1.5 cursor-pointer">
+                            <div id="payment_screenshot_preview_wrap" class="hidden pt-1.5">
+                                <div class="inline-flex items-center gap-3 p-2 rounded-lg bg-[#111927] border border-[#D4AF37]/40">
+                                    <img id="payment_screenshot_preview_img" src="" alt="Selected payment screenshot" class="w-14 h-14 object-cover rounded border border-white/10">
+                                    <div class="text-[11px] space-y-1">
+                                        <div id="payment_screenshot_preview_name" class="font-mono text-[#E2B96F] max-w-[180px] truncate"></div>
+                                        <button type="button" id="clear_payment_screenshot_btn" class="text-rose-300 hover:underline font-semibold">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                            @if ($booking->payment_screenshot_data)
+                                <div class="flex items-center gap-3 p-2.5 rounded-lg bg-[#111927] border border-emerald-500/35">
+                                    <img src="{{ $booking->payment_screenshot_data }}" alt="Uploaded payment screenshot" class="w-14 h-14 object-cover rounded border border-white/10">
+                                    <div class="text-[11px] space-y-0.5">
+                                        <div class="text-emerald-300 font-semibold">Screenshot Uploaded &check;</div>
+                                        <div class="text-[#9BA3B0] font-mono">{{ $booking->payment_screenshot_name ?? 'payment-screenshot.jpg' }}</div>
+                                    </div>
+                                </div>
+                            @endif
                         </div>
                         <div class="space-y-1">
                             <label for="payment_screenshot_reference" class="block text-xs font-semibold text-[#F5F3EE]">Payment App / Note (Optional)</label>
@@ -126,8 +150,14 @@
                                 class="w-full px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-xs text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
                         </div>
                         <button type="submit" class="btn-antique-gold w-full py-2.5 px-5 rounded-lg text-xs font-semibold transition">
-                            {{ $booking->isPaymentSubmitted() ? 'Update UTR Payment Reference' : 'Submit Payment Proof & Notify Desk' }}
+                            {{ $booking->isPaymentSubmitted() ? 'Update Payment Proof / Screenshot' : 'Submit Payment Proof & Notify Desk' }}
                         </button>
+                        <a id="wa_screenshot_btn_form" href="{{ $whatsappScreenshotUrl }}"
+                            target="_blank" rel="noopener noreferrer"
+                            class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-[#111927] hover:bg-[#16A34A]/15 border border-[#16A34A]/55 text-[#4ADE80] text-xs font-semibold transition">
+                            <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                            <span>Send Screenshot &amp; UTR on WhatsApp Desk &rarr;</span>
+                        </a>
                     </form>
                 </div>
 
@@ -220,6 +250,70 @@
                 .catch(() => {});
         }
         setInterval(checkPaymentStatus, 4500);
+
+        const waBaseMeta = {
+            deskPhone: @json($whatsappDeskPhone),
+            ref: @json($booking->booking_reference),
+            name: @json($booking->contact?->full_name ?? 'Guest'),
+            details: @json($itemsSummary),
+            amount: @json('₹' . $rupeesFormatted),
+            statusUrl: @json(route('booking.payment', ['reference' => $booking->booking_reference]))
+        };
+        const utrInput = document.getElementById('utr_reference');
+        const utrStar = document.getElementById('utr_required_star');
+        const fileInput = document.getElementById('payment_screenshot');
+        const previewWrap = document.getElementById('payment_screenshot_preview_wrap');
+        const previewImg = document.getElementById('payment_screenshot_preview_img');
+        const previewName = document.getElementById('payment_screenshot_preview_name');
+        const clearFileBtn = document.getElementById('clear_payment_screenshot_btn');
+        const waBtns = [document.getElementById('wa_screenshot_btn_left'), document.getElementById('wa_screenshot_btn_form')].filter(Boolean);
+
+        function refreshWhatsAppScreenshotUrls() {
+            const liveUtr = (utrInput?.value || '').trim();
+            const lines = [
+                '*Joygivers • Raag-E-Ishq Payment Screenshot*',
+                '',
+                `• *Reference:* ${waBaseMeta.ref}`,
+                `• *Name:* ${waBaseMeta.name}`,
+                waBaseMeta.details ? `• *Details:* ${waBaseMeta.details}` : null,
+                `• *Amount Paid:* ${waBaseMeta.amount}`,
+                `• *UTR / Ref:* ${liveUtr || 'Attached in screenshot below'}`,
+                `• *Verification Link:* ${waBaseMeta.statusUrl}`,
+                '',
+                'Attaching my UPI payment screenshot here for quick verification.'
+            ].filter((line) => line !== null);
+            const url = `https://wa.me/${waBaseMeta.deskPhone}?text=${encodeURIComponent(lines.join('\n'))}`;
+            waBtns.forEach((btn) => { btn.href = url; });
+        }
+
+        utrInput?.addEventListener('input', refreshWhatsAppScreenshotUrls);
+
+        fileInput?.addEventListener('change', () => {
+            const file = fileInput.files && fileInput.files[0];
+            if (file) {
+                if (utrInput) utrInput.required = false;
+                if (utrStar) utrStar.classList.add('hidden');
+                if (previewName) previewName.textContent = file.name;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    if (previewImg && ev.target?.result) previewImg.src = String(ev.target.result);
+                    previewWrap?.classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            } else {
+                if (utrInput) utrInput.required = true;
+                if (utrStar) utrStar.classList.remove('hidden');
+                previewWrap?.classList.add('hidden');
+            }
+        });
+
+        clearFileBtn?.addEventListener('click', () => {
+            if (fileInput) fileInput.value = '';
+            if (utrInput) utrInput.required = true;
+            if (utrStar) utrStar.classList.remove('hidden');
+            previewWrap?.classList.add('hidden');
+            if (previewImg) previewImg.src = '';
+        });
     })();
 </script>
 @endsection

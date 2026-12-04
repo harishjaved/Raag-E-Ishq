@@ -165,7 +165,7 @@ class InventoryService
 
         $isAttending = !isset($data['attending']) || in_array(strtolower((string) $data['attending']), ['yes', 'true', '1'], true);
 
-        return DB::transaction(function () use ($data, $isAttending, $holdExpiresAt, $ipAddress, $userAgent) {
+        return $this->runLockedTransaction(function () use ($data, $isAttending, $holdExpiresAt, $ipAddress, $userAgent) {
             $normalizedItems = [];
             $requestedSeatsByCat = [];
 
@@ -332,6 +332,38 @@ class InventoryService
     }
 
     /**
+     * Execute a database transaction with bounded backoff retries on transient lock/deadlock errors.
+     *
+     * @template TReturn
+     * @param callable(): TReturn $callback
+     * @return TReturn
+     */
+    protected function runLockedTransaction(callable $callback, int $maxAttempts = 5): mixed
+    {
+        $attempt = 0;
+
+        while (true) {
+            $attempt++;
+            try {
+                return DB::transaction($callback, $maxAttempts);
+            } catch (\Illuminate\Database\QueryException $e) {
+                $message = strtolower($e->getMessage());
+                $isTransientLock = str_contains($message, 'database is locked')
+                    || str_contains($message, 'database table is locked')
+                    || str_contains($message, 'deadlock')
+                    || str_contains($message, 'could not serialize')
+                    || str_contains($message, 'general error: 5');
+
+                if (! $isTransientLock || $attempt >= $maxAttempts) {
+                    throw $e;
+                }
+
+                usleep(random_int(20000, 75000));
+            }
+        }
+    }
+
+    /**
      * Allow authorized admins to enter offline / cash / bank / VIP bookings into the live 450-seat pool.
      *
      * @throws OutOfStockException
@@ -343,7 +375,7 @@ class InventoryService
         $markPaid = !empty($data['mark_paid']);
         $channel = strtoupper((string) ($data['payment_channel'] ?? 'CASH'));
 
-        return DB::transaction(function () use ($data, $adminUser, $ticketService, $holdExpiresAt, $markPaid, $channel, $ipAddress) {
+        return $this->runLockedTransaction(function () use ($data, $adminUser, $ticketService, $holdExpiresAt, $markPaid, $channel, $ipAddress) {
             $category = TicketCategory::where('id', $data['ticket_category_id'])
                 ->lockForUpdate()
                 ->firstOrFail();
@@ -466,7 +498,7 @@ class InventoryService
      */
     public function createStandaloneDonation(array $data, ?string $ipAddress = null): Donation
     {
-        return DB::transaction(function () use ($data, $ipAddress) {
+        return $this->runLockedTransaction(function () use ($data, $ipAddress) {
             $event = Event::where('slug', 'sagar-kinare-2026')->firstOrFail();
             $contact = $this->upsertContact($data);
 
@@ -506,21 +538,33 @@ class InventoryService
 
     protected function upsertContact(array $data): Contact
     {
-        return Contact::updateOrCreate(
-            [
-                'email' => strtolower(trim((string) $data['email'])),
-                'phone' => preg_replace('/[^0-9]/', '', (string) $data['phone']),
-            ],
-            [
-                'full_name' => trim((string) $data['full_name']),
-                'country_code' => $data['country_code'] ?? '+91',
-                'marketing_opt_in' => (bool) ($data['marketing_opt_in'] ?? false),
-                'utm_source' => $data['utm_source'] ?? null,
-                'utm_medium' => $data['utm_medium'] ?? null,
-                'utm_campaign' => $data['utm_campaign'] ?? null,
-                'utm_content' => $data['utm_content'] ?? null,
-            ]
-        );
+        $email = strtolower(trim((string) $data['email']));
+        $phone = preg_replace('/[^0-9]/', '', (string) $data['phone']);
+        $attributes = [
+            'full_name' => trim((string) $data['full_name']),
+            'country_code' => $data['country_code'] ?? '+91',
+            'marketing_opt_in' => (bool) ($data['marketing_opt_in'] ?? false),
+            'utm_source' => $data['utm_source'] ?? null,
+            'utm_medium' => $data['utm_medium'] ?? null,
+            'utm_campaign' => $data['utm_campaign'] ?? null,
+            'utm_content' => $data['utm_content'] ?? null,
+        ];
+
+        $contact = Contact::where('email', $email)
+            ->where('phone', $phone)
+            ->lockForUpdate()
+            ->first();
+
+        if ($contact) {
+            $contact->update($attributes);
+
+            return $contact;
+        }
+
+        return Contact::create(array_merge([
+            'email' => $email,
+            'phone' => $phone,
+        ], $attributes));
     }
 
     /**
@@ -587,10 +631,15 @@ class InventoryService
             ->get();
 
         foreach ($expiredHolds as $hold) {
-            DB::transaction(function () use ($hold, $ttlMinutes, &$count) {
-                $hold->update(['status' => InventoryHold::STATUS_RELEASED]);
+            $this->runLockedTransaction(function () use ($hold, $ttlMinutes, &$count) {
+                $lockedHold = InventoryHold::where('id', $hold->id)->lockForUpdate()->first();
+                if (! $lockedHold || $lockedHold->status !== InventoryHold::STATUS_ACTIVE) {
+                    return;
+                }
 
-                $booking = $hold->booking()->lockForUpdate()->first();
+                $lockedHold->update(['status' => InventoryHold::STATUS_RELEASED]);
+
+                $booking = $lockedHold->booking()->lockForUpdate()->first();
                 if ($booking && in_array($booking->status, [Booking::STATUS_REQUEST_SUBMITTED, Booking::STATUS_PAYMENT_PENDING, Booking::STATUS_PENDING], true)) {
                     $oldStatus = $booking->status;
                     $booking->update([
@@ -624,9 +673,18 @@ class InventoryService
             ->get();
 
         foreach ($expiredPendingBookings as $booking) {
-            DB::transaction(function () use ($booking, $ttlMinutes, &$count) {
-                $oldStatus = $booking->status;
-                $booking->update([
+            $this->runLockedTransaction(function () use ($booking, $ttlMinutes, &$count) {
+                $lockedBooking = Booking::where('id', $booking->id)->lockForUpdate()->first();
+                if (! $lockedBooking || ! in_array($lockedBooking->status, [
+                    Booking::STATUS_REQUEST_SUBMITTED,
+                    Booking::STATUS_PAYMENT_PENDING,
+                    Booking::STATUS_PENDING,
+                ], true)) {
+                    return;
+                }
+
+                $oldStatus = $lockedBooking->status;
+                $lockedBooking->update([
                     'status' => Booking::STATUS_HOLD_EXPIRED,
                     'cancellation_reason' => "Inventory hold expired after {$ttlMinutes} minutes without verified payment",
                 ]);
@@ -634,11 +692,11 @@ class InventoryService
                 AuditLog::log(
                     action: 'BOOKING_HOLD_EXPIRED',
                     targetType: 'Booking',
-                    targetId: $booking->id,
+                    targetId: $lockedBooking->id,
                     oldValues: ['status' => $oldStatus],
                     newValues: [
                         'status' => Booking::STATUS_HOLD_EXPIRED,
-                        'booking_reference' => $booking->booking_reference,
+                        'booking_reference' => $lockedBooking->booking_reference,
                         'reason' => "{$ttlMinutes}-minute hold window elapsed without payment",
                     ]
                 );

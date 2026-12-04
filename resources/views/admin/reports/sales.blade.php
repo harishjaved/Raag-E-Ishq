@@ -24,7 +24,7 @@
         <div class="p-6 rounded-2xl bg-[#0e1424] border border-slate-800/80 space-y-2">
             <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Confirmed Ticket Revenue</div>
             <div class="text-3xl font-extrabold text-amber-400 font-mono">₹{{ $metrics['ticket_collections_rupees'] }}</div>
-            <div class="text-[10px] text-slate-400">Target (450 seats): <span class="font-mono text-slate-200">₹{{ $metrics['target_full_capacity_rupees'] }}</span></div>
+            <div class="text-[10px] text-slate-400">Target ({{ $metrics['total_capacity'] }} seats): <span class="font-mono text-slate-200">₹{{ $metrics['target_full_capacity_rupees'] }}</span></div>
         </div>
 
         <div class="p-6 rounded-2xl bg-[#0e1424] border border-slate-800/80 space-y-2">
@@ -51,7 +51,7 @@
         <div class="flex items-center justify-between pb-2 border-b border-slate-800/60">
             <div>
                 <h2 class="text-lg font-bold text-slate-100 font-serif-display">Category &amp; Revenue Breakdown</h2>
-                <p class="text-xs text-slate-400">Gold (₹2,500), Silver (₹1,500), and Bronze (₹1,000) collections vs capacity.</p>
+                <p class="text-xs text-slate-400">Platinum (₹2,500), Gold (₹2,000), Silver (₹1,500), and Bronze (₹1,000) collections vs capacity.</p>
             </div>
             <span class="text-xs font-mono text-slate-400">Capacity: {{ $metrics['total_capacity'] }} seats</span>
         </div>
