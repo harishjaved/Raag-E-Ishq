@@ -15,6 +15,13 @@
             class="no-print absolute top-4 right-4 w-9 h-9 rounded-full bg-[#0D141F] hover:bg-[#D4AF37] text-[#F5F3EE] hover:text-[#0B0D10] border border-[#D4AF37]/40 flex items-center justify-center transition">
             &times;
         </a>
+        <div class="leading-none pt-1">
+            <img src="{{ asset('images/raag-e-ishq-logo.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo.png')) ?: '20261204' }}"
+                 alt="Raag-E-Ishq"
+                 width="2400"
+                 height="560"
+                 class="h-9 sm:h-11 w-auto mx-auto object-contain" />
+        </div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#111927] border border-[#D4AF37]/40 text-[#E2B96F] text-[11px] font-semibold uppercase tracking-wider">
             <span>{{ $donation->status === 'ACKNOWLEDGED' ? 'Payment Verified & Contribution Acknowledged' : ($donation->status === 'PAYMENT_SUBMITTED' ? 'Payment Reference Received — Thank You' : 'Awaiting UPI Payment') }}</span>
         </div>

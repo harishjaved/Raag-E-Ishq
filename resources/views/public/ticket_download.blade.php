@@ -47,9 +47,16 @@
         </div>
 
         <div class="printable-ticket p-7 rounded-xl bg-[#162030] border border-white/[0.1] space-y-5 text-center">
-            <div class="space-y-2.5 border-b border-white/[0.08] pb-4">
+            <div class="space-y-2 border-b border-white/[0.08] pb-4">
                 <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E2B96F]">Joygivers Presents</div>
-                <h1 class="text-3xl font-semibold text-[#D4AF37] font-serif-display leading-[1.32] pt-0.5 pb-1">Raag-E-Ishq</h1>
+                <h1 class="pt-0.5 pb-1 leading-none">
+                    <img src="{{ asset('images/raag-e-ishq-logo.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo.png')) ?: '20261204' }}"
+                         alt="Raag-E-Ishq"
+                         width="2400"
+                         height="560"
+                         class="h-11 sm:h-12 w-auto max-w-full mx-auto object-contain" />
+                    <span class="sr-only">Raag-E-Ishq</span>
+                </h1>
                 <div class="text-xs text-[#9BA3B0]">17 January 2027 (Sunday) &bull; 7:00 PM &bull; Chavara Hall, Kochi</div>
             </div>
 

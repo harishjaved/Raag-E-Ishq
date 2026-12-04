@@ -68,6 +68,13 @@
             <div class="w-11 h-11 mx-auto rounded-full bg-[#D4AF37]/20 text-[#E2B96F] flex items-center justify-center border border-[#D4AF37]/45">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
             </div>
+            <div class="leading-none pt-1">
+                <img src="{{ asset('images/raag-e-ishq-logo.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo.png')) ?: '20261204' }}"
+                     alt="Raag-E-Ishq"
+                     width="2400"
+                     height="560"
+                     class="h-10 sm:h-12 w-auto mx-auto object-contain" />
+            </div>
             <h1 class="text-2xl sm:text-3xl font-semibold text-[#F5F3EE] font-serif-display leading-[1.36] pt-1">
                 @if ($booking->is_attending)
                     Payment Verified &amp; Tickets Confirmed
@@ -115,10 +122,16 @@
                 @foreach ($tickets as $ticket)
                     <div class="printable-ticket p-6 rounded-xl bg-[#162030] border border-white/[0.1] space-y-4">
                         <!-- Print-Only Ticket Header -->
-                        <div class="print-only-header text-center pb-3 border-b-2 border-[#0D141F] space-y-0.5">
+                        <div class="print-only-header text-center pb-3 border-b-2 border-[#0D141F] space-y-1">
                             <div class="text-[11px] font-bold uppercase tracking-widest">Joygivers Presents</div>
-                            <div class="text-xl font-bold font-serif-display">RAAG-E-ISHQ — OFFICIAL ENTRY PASS</div>
-                            <div class="text-[10px]">17 January 2027 (Sunday) &bull; 7:00 PM &bull; Chavara Hall, Kochi</div>
+                            <div class="leading-none">
+                                <img src="{{ asset('images/raag-e-ishq-logo-dark.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo-dark.png')) ?: '20261204' }}"
+                                     alt="Raag-E-Ishq"
+                                     width="2400"
+                                     height="560"
+                                     class="h-9 w-auto mx-auto object-contain" />
+                            </div>
+                            <div class="text-[10px] font-bold uppercase tracking-wider">Official Entry Pass &bull; 17 January 2027 (Sunday) &bull; 7:00 PM &bull; Chavara Hall, Kochi</div>
                         </div>
 
                         <div class="flex flex-col sm:flex-row items-center gap-6 justify-between">

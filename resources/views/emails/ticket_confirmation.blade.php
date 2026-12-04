@@ -6,8 +6,8 @@
 </head>
 <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #231715; background-color: #FAF6F0; max-width: 600px; margin: 0 auto; padding: 20px;">
     <div style="background-color: #3B0A14; color: #FAF6F0; padding: 24px; border-radius: 10px; border: 1px solid #D4AF37; text-align: center;">
-        <div style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #E5C158;">Joygivers Presents</div>
-        <h1 style="color: #E5C158; margin: 6px 0 2px; font-size: 28px;">Raag-E-Ishq</h1>
+        <div style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #E5C158; margin-bottom: 6px;">Joygivers Presents</div>
+        <img src="{{ asset('images/raag-e-ishq-logo.png') }}" alt="Raag-E-Ishq" width="240" height="56" style="display: block; margin: 0 auto 8px; height: 46px; width: auto; max-width: 100%;" />
         <p style="margin: 0; font-size: 13px; color: #E8DFD3;">Live Band &amp; Acoustic Orchestra &bull; 17 January 2027, 7:00 PM &bull; Chavara Hall, Kochi</p>
     </div>
 

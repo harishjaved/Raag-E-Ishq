@@ -25,14 +25,15 @@
         <div class="p-4 sm:p-5 space-y-6">
             <!-- Brand Logo & Back Office Identity -->
             <div class="flex items-center justify-between pb-4 border-b border-slate-800/70">
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 group">
-                    <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-rose-500 via-amber-500 to-amber-400 text-slate-950 font-extrabold text-sm flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition transform">REI</span>
-                    <div>
-                        <div class="text-[10px] uppercase font-extrabold tracking-widest bg-gradient-to-r from-amber-400 to-rose-400 bg-clip-text text-transparent">Back Office Portal</div>
-                        <div class="text-sm font-bold text-slate-100 flex items-center gap-1.5">
-                            <span>Raag-E-Ishq</span>
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                        </div>
+                <a href="{{ route('admin.dashboard') }}" class="flex flex-col gap-1 group">
+                    <img src="{{ asset('images/raag-e-ishq-logo.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo.png')) ?: '20261204' }}"
+                         alt="Raag-E-Ishq"
+                         width="2400"
+                         height="560"
+                         class="h-7 w-auto max-w-[175px] object-contain object-left group-hover:opacity-90 transition" />
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        <span class="text-[10px] uppercase font-extrabold tracking-widest bg-gradient-to-r from-amber-400 to-rose-400 bg-clip-text text-transparent">Back Office Portal</span>
                     </div>
                 </a>
             </div>

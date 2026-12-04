@@ -220,6 +220,17 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
     {
         $this->assertFileExists(public_path('images/raag-e-ishq-logo.png'));
         $this->assertFileExists(public_path('images/raag-e-ishq-logo-dark.png'));
+        $this->assertFileExists(base_path('joygivers-website/images/raag-e-ishq-logo-forest.png'));
+
+        foreach ([
+            public_path('images/raag-e-ishq-logo.png'),
+            public_path('images/raag-e-ishq-logo-dark.png'),
+            base_path('joygivers-website/images/raag-e-ishq-logo-forest.png'),
+        ] as $logoFile) {
+            $dim = getimagesize($logoFile);
+            $this->assertSame(2400, $dim[0]);
+            $this->assertSame(560, $dim[1]);
+        }
 
         $response = $this->get(route('event.show'));
         $response->assertOk();
@@ -229,6 +240,12 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
         $this->assertSame(1, substr_count($html, 'images/raag-e-ishq-logo-dark.png'));
         $response->assertSee('alt="Raag-e-ishq"', false);
         $response->assertSee('alt="Raag-E-Ishq"', false);
+
+        // Admin sidebar + WhatsApp pass preview + Payment page all render the updated logo assets
+        $admin = $this->actingAs($this->superAdmin)->get(route('admin.bookings'));
+        $admin->assertOk();
+        $admin->assertSee('images/raag-e-ishq-logo.png', false);
+        $admin->assertSee('images/raag-e-ishq-logo-dark.png', false);
     }
 
     public function test_crm_contacts_displays_payment_screenshots_and_client_compressed_data_uri_fallback_and_hold_protection(): void
