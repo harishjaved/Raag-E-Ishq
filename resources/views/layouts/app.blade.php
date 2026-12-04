@@ -591,11 +591,11 @@
                         <div class="leading-none">
                             <img src="{{ asset('images/raag-e-ishq-logo.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo.png')) ?: '20261204' }}"
                                  alt="Raag-e-ishq"
-                                 width="1200"
-                                 height="280"
+                                 width="2400"
+                                 height="560"
                                  loading="lazy"
                                  decoding="async"
-                                 class="h-11 sm:h-14 w-auto max-w-full object-contain drop-shadow-[0_2px_10px_rgba(4,9,20,0.65)]" />
+                                 class="h-11 sm:h-14 w-auto max-w-full object-contain drop-shadow-[0_1px_3px_rgba(4,9,20,0.55)]" />
                         </div>
                     </div>
                     <p class="text-xs leading-relaxed text-[#9BA3B0] max-w-sm">

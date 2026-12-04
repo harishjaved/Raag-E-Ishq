@@ -29,7 +29,7 @@
     <!-- Desktop-only Light Upper-Sky Title Feather + Minimal Floor Seam Preserving Unobstructed Stage -->
     <div aria-hidden="true" class="hidden md:block pointer-events-none absolute inset-0 z-[1] overflow-hidden">
         <div class="hero-spotlight-layer absolute inset-0"></div>
-        <div class="absolute inset-0" style="background: radial-gradient(ellipse 40% 38% at 50% 24%, rgba(5, 11, 24, 0.34) 0%, rgba(5, 11, 24, 0.12) 56%, rgba(5, 11, 24, 0) 100%);"></div>
+        <div class="absolute inset-0" style="background: radial-gradient(ellipse 42% 40% at 50% 24%, rgba(5, 11, 24, 0.42) 0%, rgba(5, 11, 24, 0.16) 56%, rgba(5, 11, 24, 0) 100%);"></div>
         <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#090E16]/70 to-transparent"></div>
     </div>
 
@@ -47,10 +47,11 @@
                         <h1 class="leading-none">
                             <img src="{{ asset('images/raag-e-ishq-logo.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo.png')) ?: '20261204' }}"
                                  alt="Raag-e-ishq"
-                                 width="1200"
-                                 height="280"
-                                 decoding="async"
-                                 class="h-14 sm:h-[4.5rem] md:h-24 lg:h-28 xl:h-[7.5rem] w-auto max-w-full md:mx-auto object-contain drop-shadow-[0_4px_18px_rgba(4,9,20,0.96)]" />
+                                 width="2400"
+                                 height="560"
+                                 decoding="sync"
+                                 fetchpriority="high"
+                                 class="h-14 sm:h-[4.5rem] md:h-24 lg:h-28 xl:h-[7.5rem] w-auto max-w-full md:mx-auto object-contain drop-shadow-[0_2px_4px_rgba(4,9,20,0.72)]" />
                             <span class="sr-only">Raag-e-ishq</span>
                         </h1>
                         <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#E2B96F]" style="text-shadow: 0 2px 12px rgba(4, 9, 20, 0.96);">
@@ -1281,8 +1282,8 @@
                         <h3 class="pb-0.5 leading-none">
                             <img src="{{ asset('images/raag-e-ishq-logo-dark.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo-dark.png')) ?: '20261204' }}"
                                  alt="Raag-E-Ishq"
-                                 width="1200"
-                                 height="280"
+                                 width="2400"
+                                 height="560"
                                  loading="lazy"
                                  decoding="async"
                                  class="h-9 sm:h-12 w-auto max-w-full object-contain" />
