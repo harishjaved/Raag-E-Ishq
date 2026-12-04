@@ -35,26 +35,28 @@
 
     <div class="silk-wave-content flex-1 flex flex-col justify-start bg-[#0D141F] md:bg-transparent">
         <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 md:px-10 lg:px-12 xl:px-16 pt-4 pb-6 sm:pt-6 md:pt-10 lg:pt-12 md:pb-8">
-            <div class="max-w-2xl md:max-w-3xl md:mx-auto space-y-3.5 sm:space-y-4 text-left md:text-center">
-                <div>
-                    <span class="text-xs sm:text-sm font-semibold tracking-wide text-[#F5F3EE]" style="text-shadow: 0 2px 12px rgba(4, 9, 20, 0.96);">
-                        Joygivers Presents
-                    </span>
-                </div>
+            <div class="max-w-2xl md:max-w-4xl md:mx-auto space-y-3 sm:space-y-3.5 text-left md:text-center">
+                <div class="space-y-0.5 sm:space-y-1 md:space-y-0">
+                    <div class="leading-none md:-mb-2 lg:-mb-3 relative z-10">
+                        <span class="text-xs sm:text-sm font-semibold tracking-wide text-[#F5F3EE]" style="text-shadow: 0 2px 12px rgba(4, 9, 20, 0.96);">
+                            Joygivers Presents
+                        </span>
+                    </div>
 
-                <div class="space-y-2 sm:space-y-2.5">
-                    <h1 class="pt-1 pb-0.5 sm:pb-1">
-                        <img src="{{ asset('images/raag-e-ishq-logo.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo.png')) ?: '20261204' }}"
-                             alt="Raag-e-ishq"
-                             width="1200"
-                             height="280"
-                             decoding="async"
-                             class="h-12 sm:h-16 md:h-[4.5rem] lg:h-20 xl:h-[5.5rem] w-auto max-w-full md:mx-auto object-contain drop-shadow-[0_4px_18px_rgba(4,9,20,0.96)]" />
-                        <span class="sr-only">Raag-e-ishq</span>
-                    </h1>
-                    <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#E2B96F]" style="text-shadow: 0 2px 12px rgba(4, 9, 20, 0.96);">
-                        Music for Education
-                    </p>
+                    <div class="space-y-1 sm:space-y-1.5">
+                        <h1 class="leading-none">
+                            <img src="{{ asset('images/raag-e-ishq-logo.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo.png')) ?: '20261204' }}"
+                                 alt="Raag-e-ishq"
+                                 width="1200"
+                                 height="280"
+                                 decoding="async"
+                                 class="h-14 sm:h-[4.5rem] md:h-24 lg:h-28 xl:h-[7.5rem] w-auto max-w-full md:mx-auto object-contain drop-shadow-[0_4px_18px_rgba(4,9,20,0.96)]" />
+                            <span class="sr-only">Raag-e-ishq</span>
+                        </h1>
+                        <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#E2B96F]" style="text-shadow: 0 2px 12px rgba(4, 9, 20, 0.96);">
+                            Music for Education
+                        </p>
+                    </div>
                 </div>
 
                 <div class="pt-0.5 flex flex-wrap items-center justify-start md:justify-center gap-x-4 sm:gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-[#F5F3EE]" style="text-shadow: 0 2px 12px rgba(4, 9, 20, 0.96);">
@@ -1274,16 +1276,16 @@
             <!-- RIGHT 5 COLS: High-Contrast Ivory Reservation Card -->
             <div class="lg:col-span-5 lg:sticky lg:top-20 space-y-5">
                 <div class="rounded-2xl bg-[#F5F3EE] text-[#0D141F] p-4 sm:p-7 space-y-4 sm:space-y-5 shadow-2xl border border-[#D4AF37]/40">
-                    <div class="space-y-2 sm:space-y-2.5">
+                    <div class="space-y-1.5 sm:space-y-2">
                         <div class="text-[10px] uppercase tracking-[0.22em] font-semibold text-[#8D662A]">Your Reservation</div>
-                        <h3 class="pt-0.5 pb-1">
+                        <h3 class="pb-0.5 leading-none">
                             <img src="{{ asset('images/raag-e-ishq-logo-dark.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo-dark.png')) ?: '20261204' }}"
                                  alt="Raag-E-Ishq"
                                  width="1200"
                                  height="280"
                                  loading="lazy"
                                  decoding="async"
-                                 class="h-8 sm:h-10 w-auto max-w-full object-contain" />
+                                 class="h-9 sm:h-12 w-auto max-w-full object-contain" />
                             <span class="sr-only">Raag-E-Ishq</span>
                         </h3>
                         <p class="text-xs text-[#54524C]">17th January 2027 &bull; 7:00 PM IST &bull; Chavara Hall</p>

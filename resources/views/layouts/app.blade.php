@@ -580,21 +580,23 @@
     <footer id="contact" class="scroll-mt-16 bg-[#090E16] text-[#9BA3B0] border-t border-white/[0.08] no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-8 md:px-10 lg:px-12 xl:px-16 py-10 sm:py-16 lg:py-20">
             <div class="grid gap-10 sm:grid-cols-2 md:grid-cols-12 items-start">
-                <div class="sm:col-span-2 md:col-span-5 space-y-4">
-                    <div class="flex flex-wrap items-baseline gap-2.5">
-                        <a href="{{ route('home') }}" class="inline-flex items-center" aria-label="Joygivers Home">
-                            <img src="{{ asset('images/joygivers-brand-logo.png') }}" alt="Joygivers" loading="lazy" width="930" height="216" class="h-5 w-auto object-contain" />
-                        </a>
-                        <span class="text-xs tracking-wide text-[#9BA3B0]">Presents</span>
-                    </div>
-                    <div class="pt-1 pb-1">
-                        <img src="{{ asset('images/raag-e-ishq-logo.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo.png')) ?: '20261204' }}"
-                             alt="Raag-e-ishq"
-                             width="1200"
-                             height="280"
-                             loading="lazy"
-                             decoding="async"
-                             class="h-10 sm:h-12 w-auto max-w-full object-contain drop-shadow-[0_2px_10px_rgba(4,9,20,0.65)]" />
+                <div class="sm:col-span-2 md:col-span-5 space-y-3">
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-baseline gap-2.5">
+                            <a href="{{ route('home') }}" class="inline-flex items-center" aria-label="Joygivers Home">
+                                <img src="{{ asset('images/joygivers-brand-logo.png') }}" alt="Joygivers" loading="lazy" width="930" height="216" class="h-5 w-auto object-contain" />
+                            </a>
+                            <span class="text-xs tracking-wide text-[#9BA3B0]">Presents</span>
+                        </div>
+                        <div class="leading-none">
+                            <img src="{{ asset('images/raag-e-ishq-logo.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo.png')) ?: '20261204' }}"
+                                 alt="Raag-e-ishq"
+                                 width="1200"
+                                 height="280"
+                                 loading="lazy"
+                                 decoding="async"
+                                 class="h-11 sm:h-14 w-auto max-w-full object-contain drop-shadow-[0_2px_10px_rgba(4,9,20,0.65)]" />
+                        </div>
                     </div>
                     <p class="text-xs leading-relaxed text-[#9BA3B0] max-w-sm">
                         An evening celebrating timeless Hindi melodies with a live orchestra, in aid of supporting education across Kerala.
