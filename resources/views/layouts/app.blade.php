@@ -587,8 +587,14 @@
                         </a>
                         <span class="text-xs tracking-wide text-[#9BA3B0]">Presents</span>
                     </div>
-                    <div class="font-serif-display text-4xl sm:text-5xl font-medium text-[#D4AF37] leading-[1.3] pt-0.5 pb-1 tracking-tight">
-                        Raag-e-ishq
+                    <div class="pt-1 pb-1">
+                        <img src="{{ asset('images/raag-e-ishq-logo.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo.png')) ?: '20261204' }}"
+                             alt="Raag-e-ishq"
+                             width="1200"
+                             height="280"
+                             loading="lazy"
+                             decoding="async"
+                             class="h-10 sm:h-12 w-auto max-w-full object-contain drop-shadow-[0_2px_10px_rgba(4,9,20,0.65)]" />
                     </div>
                     <p class="text-xs leading-relaxed text-[#9BA3B0] max-w-sm">
                         An evening celebrating timeless Hindi melodies with a live orchestra, in aid of supporting education across Kerala.

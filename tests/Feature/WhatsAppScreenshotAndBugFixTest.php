@@ -212,4 +212,19 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
         $dispatchPage->assertOk();
         $dispatchPage->assertSee('Seat S1');
     }
+
+    public function test_event_page_uses_raag_e_ishq_logo_across_hero_card_and_footer(): void
+    {
+        $this->assertFileExists(public_path('images/raag-e-ishq-logo.png'));
+        $this->assertFileExists(public_path('images/raag-e-ishq-logo-dark.png'));
+
+        $response = $this->get(route('event.show'));
+        $response->assertOk();
+
+        $html = $response->getContent();
+        $this->assertGreaterThanOrEqual(2, substr_count($html, 'images/raag-e-ishq-logo.png'));
+        $this->assertSame(1, substr_count($html, 'images/raag-e-ishq-logo-dark.png'));
+        $response->assertSee('alt="Raag-e-ishq"', false);
+        $response->assertSee('alt="Raag-E-Ishq"', false);
+    }
 }

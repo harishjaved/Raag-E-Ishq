@@ -42,9 +42,15 @@
                     </span>
                 </div>
 
-                <div class="space-y-1 sm:space-y-1.5">
-                    <h1 class="font-serif-display font-medium text-[2.65rem] sm:text-6xl lg:text-[4.25rem] xl:text-[4.75rem] tracking-tight text-[#D4AF37] leading-[1.15] sm:leading-[1.18] pt-1 pb-0.5 sm:pb-1" style="text-shadow: 0 3px 18px rgba(4, 9, 20, 0.96), 0 6px 32px rgba(4, 9, 20, 0.85);">
-                        Raag-e-ishq
+                <div class="space-y-2 sm:space-y-2.5">
+                    <h1 class="pt-1 pb-0.5 sm:pb-1">
+                        <img src="{{ asset('images/raag-e-ishq-logo.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo.png')) ?: '20261204' }}"
+                             alt="Raag-e-ishq"
+                             width="1200"
+                             height="280"
+                             decoding="async"
+                             class="h-12 sm:h-16 md:h-[4.5rem] lg:h-20 xl:h-[5.5rem] w-auto max-w-full md:mx-auto object-contain drop-shadow-[0_4px_18px_rgba(4,9,20,0.96)]" />
+                        <span class="sr-only">Raag-e-ishq</span>
                     </h1>
                     <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#E2B96F]" style="text-shadow: 0 2px 12px rgba(4, 9, 20, 0.96);">
                         Music for Education
@@ -1270,7 +1276,16 @@
                 <div class="rounded-2xl bg-[#F5F3EE] text-[#0D141F] p-4 sm:p-7 space-y-4 sm:space-y-5 shadow-2xl border border-[#D4AF37]/40">
                     <div class="space-y-2 sm:space-y-2.5">
                         <div class="text-[10px] uppercase tracking-[0.22em] font-semibold text-[#8D662A]">Your Reservation</div>
-                        <h3 class="font-serif-display text-2xl sm:text-3xl font-medium text-[#0D141F] leading-[1.3] pt-0.5 pb-1">Raag-E-Ishq</h3>
+                        <h3 class="pt-0.5 pb-1">
+                            <img src="{{ asset('images/raag-e-ishq-logo-dark.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo-dark.png')) ?: '20261204' }}"
+                                 alt="Raag-E-Ishq"
+                                 width="1200"
+                                 height="280"
+                                 loading="lazy"
+                                 decoding="async"
+                                 class="h-8 sm:h-10 w-auto max-w-full object-contain" />
+                            <span class="sr-only">Raag-E-Ishq</span>
+                        </h3>
                         <p class="text-xs text-[#54524C]">17th January 2027 &bull; 7:00 PM IST &bull; Chavara Hall</p>
                         <p class="text-[11px] font-semibold text-[#8D662A]">Booking Time: 9:00 AM &ndash; 9:00 PM IST</p>
                     </div>
