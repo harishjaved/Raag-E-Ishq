@@ -35,6 +35,8 @@ class JoygiversLandingTest extends TestCase
             'joymakers-jeevashraya.jpg',
             'joygivers-nine-team.jpg',
             'jeevashraya-joymakers-ceremony.jpg',
+            'raag-e-ishq-logo-forest.png',
+            'hero-stage-royal.jpg',
         ];
         foreach ($newAssets as $assetFile) {
             $this->assertFileExists(base_path('joygivers-website/images/' . $assetFile));
@@ -132,8 +134,10 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('Outdoor Adventures');
         $response->assertSee('Young people are not just the leaders of tomorrow. They are changemakers today.');
 
-        // Link to /event Concert, Raag-E-Ishq Matching Fonts & Contact / Footer Instagram Icon
+        // Link to /event Concert, Raag-E-Ishq Logo + Hero Image, Matching Fonts & Contact / Footer Instagram Icon
         $response->assertSee(route('event.show', [], false), false);
+        $response->assertSee('/joygivers/images/raag-e-ishq-logo-forest.png', false);
+        $response->assertSee('/joygivers/images/hero-stage-royal.jpg', false);
         $response->assertSee('Music for Education');
         $response->assertSee('Kugile_Demo.ttf', false);
         $response->assertSee("'Kugile'", false);
