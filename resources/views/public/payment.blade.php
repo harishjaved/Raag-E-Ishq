@@ -57,6 +57,7 @@
                      width="1024"
                      height="237"
                      class="h-9 sm:h-11 w-auto mx-auto object-contain" />
+                <p class="text-[11px] sm:text-xs uppercase tracking-[0.2em] font-semibold text-[#E2B96F] pt-1.5">Music for Education</p>
             </div>
             <span class="inline-block px-3 py-1 rounded-lg bg-[#162030] border border-[#D4AF37]/40 text-[#E2B96F] text-xs font-semibold uppercase tracking-wider">
                 {{ $booking->isPaymentSubmitted() ? 'Payment Submitted — Awaiting Admin Verification' : 'Reservation Request — Awaiting Payment' }}

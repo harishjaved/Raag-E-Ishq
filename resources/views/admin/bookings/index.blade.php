@@ -603,6 +603,7 @@
                          width="1024"
                          height="237"
                          class="h-6 w-auto object-contain" />
+                    <div class="text-[9px] font-bold uppercase tracking-[0.18em] text-[#8D662A] mt-0.5">Music for Education</div>
                 </div>
                 <div id="modalCategoryBadge" class="px-2.5 py-1 rounded-full bg-slate-900 text-white font-bold text-[11px]">
                     Tier Pass

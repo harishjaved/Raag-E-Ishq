@@ -74,6 +74,7 @@
                      width="1024"
                      height="237"
                      class="h-10 sm:h-12 w-auto mx-auto object-contain" />
+                <p class="text-[11px] sm:text-xs uppercase tracking-[0.2em] font-semibold text-[#E2B96F] pt-1.5">Music for Education</p>
             </div>
             <h1 class="text-2xl sm:text-3xl font-semibold text-[#F5F3EE] font-serif-display leading-[1.36] pt-1">
                 @if ($booking->is_attending)
@@ -130,8 +131,9 @@
                                      width="1024"
                                      height="237"
                                      class="h-9 w-auto mx-auto object-contain" />
+                                <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8D662A] pt-1">Music for Education</div>
                             </div>
-                            <div class="text-[10px] font-bold uppercase tracking-wider">Official Entry Pass &bull; 17 January 2027 (Sunday) &bull; 7:00 PM &bull; Chavara Hall, Kochi</div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider">Official Entry Pass &bull; 17 January 2027 (Sunday) &bull; 7:00 PM &bull; Chavara Hall, Kochi</div>
                         </div>
 
                         <div class="flex flex-col sm:flex-row items-center gap-6 justify-between">

@@ -597,6 +597,7 @@
                                  loading="lazy"
                                  decoding="async"
                                  class="h-11 sm:h-14 w-auto max-w-full object-contain" />
+                            <p class="text-[11px] sm:text-xs uppercase tracking-[0.2em] font-semibold text-[#E2B96F] pt-1.5">Music for Education</p>
                         </div>
                     </div>
                     <p class="text-xs leading-relaxed text-[#9BA3B0] max-w-sm">
@@ -634,9 +635,9 @@
                 </div>
             </div>
 
-            <div class="mt-8 sm:mt-10 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-[11px] text-[#7D7A72]">
+            <div class="mt-8 sm:mt-10 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs text-[#7D7A72]">
                 <p>&copy; 2026&ndash;2027 JoyGivers Collective &bull; Kochi, Kerala</p>
-                <p>17th January 2027 &bull; 7:00 PM IST &bull; Gates Open 6:15 PM</p>
+                <p class="text-xs sm:text-sm font-medium text-[#CBD5E1]">17th January 2027 &bull; 7:00 PM IST &bull; Gates Open 6:15 PM</p>
                 <div class="flex flex-wrap items-center justify-center gap-4">
                     <a href="{{ route('tickets.resend.show') }}" class="hover:text-[#E2B96F] transition">Retrieve Passes</a>
                     <a href="{{ route('event.calendar') }}" class="hover:text-[#E2B96F] transition">Calendar (.ics)</a>

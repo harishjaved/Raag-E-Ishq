@@ -57,7 +57,8 @@
                          class="h-11 sm:h-12 w-auto max-w-full mx-auto object-contain" />
                     <span class="sr-only">Raag-E-Ishq</span>
                 </h1>
-                <div class="text-xs text-[#9BA3B0]">17 January 2027 (Sunday) &bull; 7:00 PM &bull; Chavara Hall, Kochi</div>
+                <div class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E2B96F]">Music for Education</div>
+                <div class="text-xs sm:text-sm font-medium text-[#CBD5E1]">17 January 2027 (Sunday) &bull; 7:00 PM &bull; Chavara Hall, Kochi</div>
             </div>
 
             <div class="space-y-2">

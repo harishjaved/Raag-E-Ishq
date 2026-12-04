@@ -54,26 +54,26 @@
                                  class="h-14 sm:h-[4.5rem] md:h-24 lg:h-28 xl:h-[7.5rem] w-auto max-w-full md:mx-auto object-contain" />
                             <span class="sr-only">Raag-e-ishq</span>
                         </h1>
-                        <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#E2B96F]" style="text-shadow: 0 2px 12px rgba(4, 9, 20, 0.96);">
+                        <p class="text-xs sm:text-sm md:text-[15px] uppercase tracking-[0.24em] font-semibold text-[#E2B96F]" style="text-shadow: 0 2px 12px rgba(4, 9, 20, 0.96);">
                             Music for Education
                         </p>
                     </div>
                 </div>
 
-                <div class="pt-0.5 flex flex-wrap items-center justify-start md:justify-center gap-x-4 sm:gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-[#F5F3EE]" style="text-shadow: 0 2px 12px rgba(4, 9, 20, 0.96);">
+                <div class="pt-1.5 flex flex-wrap items-center justify-start md:justify-center gap-x-5 sm:gap-x-7 gap-y-2.5 text-sm sm:text-base md:text-[17px] font-semibold text-[#F5F3EE]" style="text-shadow: 0 2px 12px rgba(4, 9, 20, 0.96);">
                     <div class="flex items-center gap-2">
-                        <svg class="w-4 h-4 text-[#D4AF37] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#D4AF37] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                             <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
                         </svg>
                         <span>17th January 2027 &bull; 7:00 PM IST</span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <svg class="w-4 h-4 text-[#D4AF37] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#D4AF37] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M12 21s-6-5.3-6-10.5A6 6 0 1118 10.5C18 15.7 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/>
                         </svg>
                         <span>Chavara Hall, Kochi</span>
                     </div>
-                    <div class="booking-time-loop inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D141F]/80 border border-[#D4AF37]/45 text-[#E2B96F] text-xs font-semibold backdrop-blur-sm">
+                    <div class="booking-time-loop inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0D141F]/80 border border-[#D4AF37]/45 text-[#E2B96F] text-xs sm:text-sm font-semibold backdrop-blur-sm">
                         <span class="relative flex h-2 w-2 flex-shrink-0" aria-hidden="true">
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E2B96F] opacity-75"></span>
                             <span class="relative inline-flex rounded-full h-2 w-2 bg-[#D4AF37]"></span>
@@ -239,18 +239,18 @@
             </div>
 
             <!-- Structured Programme Highlights Bar -->
-            <div class="rounded-xl bg-[#162030] border border-white/[0.08] p-4 sm:p-5 grid sm:grid-cols-3 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08] text-xs">
+            <div class="rounded-xl bg-[#162030] border border-white/[0.08] p-4 sm:p-6 grid sm:grid-cols-3 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08] text-sm">
                 <div class="sm:pr-4 space-y-1">
-                    <div class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#E2B96F]">Live Ensemble</div>
-                    <div class="font-medium text-[#F5F3EE]">3 Main Singers &amp; 9 Live Musicians</div>
+                    <div class="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#E2B96F]">Live Ensemble</div>
+                    <div class="text-sm sm:text-base font-semibold text-[#F5F3EE]">3 Main Singers &amp; 9 Live Musicians</div>
                 </div>
                 <div class="pt-3 sm:pt-0 sm:px-4 space-y-1">
-                    <div class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#E2B96F]">Collection</div>
-                    <div class="font-medium text-[#F5F3EE]">1970s&ndash;2000s Hindi Cinema &amp; Retro Gems</div>
+                    <div class="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#E2B96F]">Collection</div>
+                    <div class="text-sm sm:text-base font-semibold text-[#F5F3EE]">1970s&ndash;2000s Hindi Cinema &amp; Retro Gems</div>
                 </div>
                 <div class="pt-3 sm:pt-0 sm:pl-4 space-y-1">
-                    <div class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#E2B96F]">Concert Duration</div>
-                    <div class="font-medium text-[#F5F3EE]">7:00 PM &ndash; 10:00 PM at Chavara Hall</div>
+                    <div class="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#E2B96F]">Concert Duration</div>
+                    <div class="text-sm sm:text-base font-semibold text-[#F5F3EE]">7:00 PM &ndash; 10:00 PM at Chavara Hall</div>
                 </div>
             </div>
         </div>
@@ -1088,11 +1088,11 @@
                 </div>
             </div>
 
-            <div class="text-[11px] text-[#9BA3B0] text-center leading-relaxed border-t border-white/[0.06] pt-3 space-y-1">
+            <div class="text-xs text-[#9BA3B0] text-center leading-relaxed border-t border-white/[0.06] pt-3 space-y-1.5">
                 <p>
                     Front VIP Sofa (1&ndash;14) is marked <strong class="text-[#FCA5A5]">Booked</strong>, Row S seats 7&ndash;18 are marked <strong class="text-[#F5F3EE]">Reserved</strong>, and Gold (J&ndash;M), Silver (E&ndash;I), &amp; Bronze (A&ndash;D) have zero reserved seats.
                 </p>
-                <p class="text-[#C7D0DC]">
+                <p class="text-xs sm:text-sm font-medium text-[#E5E7EB]">
                     <span>Gates open at 6:15 PM IST</span>
                     <span class="mx-1.5 text-white/30" aria-hidden="true">&bull;</span>
                     <strong class="text-[#E2B96F] whitespace-nowrap">Booking Time: 9:00 AM &ndash; 9:00 PM IST</strong>
@@ -1209,7 +1209,7 @@
                         <p>
                             Every selected seat admits one guest and carries an individual QR Entry Pass printed with your exact seat number.
                         </p>
-                        <p class="text-[#C7D0DC]">
+                        <p class="text-xs sm:text-sm text-[#C7D0DC] font-medium">
                             <span>Gates open at 6:15 PM IST</span>
                             <span class="mx-1.5 text-white/30" aria-hidden="true">&bull;</span>
                             <strong class="text-[#E2B96F] whitespace-nowrap">Booking Time: 9:00 AM &ndash; 9:00 PM IST</strong>
@@ -1289,8 +1289,9 @@
                                  class="h-9 sm:h-12 w-auto max-w-full object-contain" />
                             <span class="sr-only">Raag-E-Ishq</span>
                         </h3>
-                        <p class="text-xs text-[#54524C]">17th January 2027 &bull; 7:00 PM IST &bull; Chavara Hall</p>
-                        <p class="text-[11px] font-semibold text-[#8D662A]">Booking Time: 9:00 AM &ndash; 9:00 PM IST</p>
+                        <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#8D662A]">Music for Education</p>
+                        <p class="text-sm font-semibold text-[#2E2D29]">17th January 2027 &bull; 7:00 PM IST &bull; Chavara Hall</p>
+                        <p class="text-xs sm:text-[13px] font-semibold text-[#8D662A]">Booking Time: 9:00 AM &ndash; 9:00 PM IST</p>
                     </div>
 
                     <div id="reservation_breakdown_lines" class="py-3.5 border-y border-[#D4CFC4] space-y-2.5 text-xs">
@@ -1538,14 +1539,14 @@
                 <p class="text-xs sm:text-sm text-[#B8C0CC] leading-relaxed">
                     A soulful live concert uniting timeless Hindi &amp; Bollywood classics, accomplished musicianship, warm hospitality, and meaningful community giving.
                 </p>
-                <div class="grid grid-cols-2 gap-3 pt-2 border-t border-white/[0.08] text-[11px]">
+                <div class="grid grid-cols-2 gap-4 pt-3 border-t border-white/[0.08] text-xs sm:text-sm">
                     <div>
                         <div class="text-[#9BA3B0]">Evening Timing</div>
-                        <div class="font-semibold text-[#F5F3EE]">17 Jan 2027 &bull; 7:00 PM</div>
+                        <div class="text-sm sm:text-base font-semibold text-[#F5F3EE]">17 Jan 2027 &bull; 7:00 PM IST</div>
                     </div>
                     <div>
                         <div class="text-[#9BA3B0]">Concert Hall</div>
-                        <div class="font-semibold text-[#E2B96F]">Chavara Hall, Kochi</div>
+                        <div class="text-sm sm:text-base font-semibold text-[#E2B96F]">Chavara Hall, Kochi</div>
                     </div>
                 </div>
             </div>
@@ -1716,29 +1717,29 @@
                 </a>
             </div>
 
-            <div class="rounded-xl bg-white/[0.08] border border-white/[0.1] overflow-hidden grid grid-cols-2 lg:grid-cols-4 gap-px text-xs">
-                <div class="bg-[#162030] p-3.5 sm:p-6 space-y-2 sm:space-y-3">
-                    <svg class="w-4 h-4 text-[#9BA3B0]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                    <div class="font-serif-display text-base sm:text-lg font-medium text-[#F5F3EE] leading-[1.3]">Date &amp; Gate Time</div>
-                    <div class="text-[11px] sm:text-xs text-[#9BA3B0] pt-0.5 leading-relaxed">17th January 2027 &bull; Gates 6:15 PM<br>Programme 7:00 PM IST</div>
+            <div class="rounded-xl bg-white/[0.08] border border-white/[0.1] overflow-hidden grid grid-cols-2 lg:grid-cols-4 gap-px text-sm">
+                <div class="bg-[#162030] p-4 sm:p-6 space-y-2 sm:space-y-3">
+                    <svg class="w-5 h-5 text-[#E2B96F]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    <div class="font-serif-display text-lg sm:text-xl font-medium text-[#F5F3EE] leading-[1.3]">Date &amp; Gate Time</div>
+                    <div class="text-xs sm:text-[15px] font-medium text-[#CBD5E1] pt-0.5 leading-relaxed">17th January 2027 &bull; Gates 6:15 PM<br>Programme 7:00 PM IST</div>
                 </div>
 
-                <div class="bg-[#162030] p-3.5 sm:p-6 space-y-2 sm:space-y-3">
-                    <svg class="w-4 h-4 text-[#9BA3B0]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.3-6-10.5A6 6 0 1118 10.5C18 15.7 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/></svg>
-                    <div class="font-serif-display text-base sm:text-lg font-medium text-[#F5F3EE] leading-[1.3]">Venue</div>
-                    <div class="text-[11px] sm:text-xs text-[#9BA3B0] pt-0.5 leading-relaxed">Chavara Hall, Near South Rly Stn, Kochi</div>
+                <div class="bg-[#162030] p-4 sm:p-6 space-y-2 sm:space-y-3">
+                    <svg class="w-5 h-5 text-[#E2B96F]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.3-6-10.5A6 6 0 1118 10.5C18 15.7 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/></svg>
+                    <div class="font-serif-display text-lg sm:text-xl font-medium text-[#F5F3EE] leading-[1.3]">Venue</div>
+                    <div class="text-xs sm:text-[15px] font-medium text-[#CBD5E1] pt-0.5 leading-relaxed">Chavara Hall, Near South Rly Stn, Kochi</div>
                 </div>
 
-                <div class="bg-[#162030] p-3.5 sm:p-6 space-y-2 sm:space-y-3">
-                    <svg class="w-4 h-4 text-[#9BA3B0]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                    <div class="font-serif-display text-base sm:text-lg font-medium text-[#F5F3EE] leading-[1.3]">Duration</div>
-                    <div class="text-[11px] sm:text-xs text-[#9BA3B0] pt-0.5 leading-relaxed">Approx. 2.5 &ndash; 3 Hours<br>(with brief intermission)</div>
+                <div class="bg-[#162030] p-4 sm:p-6 space-y-2 sm:space-y-3">
+                    <svg class="w-5 h-5 text-[#E2B96F]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    <div class="font-serif-display text-lg sm:text-xl font-medium text-[#F5F3EE] leading-[1.3]">Duration</div>
+                    <div class="text-xs sm:text-[15px] font-medium text-[#CBD5E1] pt-0.5 leading-relaxed">Approx. 2.5 &ndash; 3 Hours<br>(with brief intermission)</div>
                 </div>
 
-                <div class="bg-[#162030] p-3.5 sm:p-6 space-y-2 sm:space-y-3">
-                    <svg class="w-4 h-4 text-[#9BA3B0]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14M6 9l1.5-4h9L18 9m-12 0h12v6H6V9z"/></svg>
-                    <div class="font-serif-display text-base sm:text-lg font-medium text-[#F5F3EE] leading-[1.3]">Parking</div>
-                    <div class="text-[11px] sm:text-xs text-[#9BA3B0] pt-0.5 leading-relaxed">On-site parking + wheelchair accessible ground entry</div>
+                <div class="bg-[#162030] p-4 sm:p-6 space-y-2 sm:space-y-3">
+                    <svg class="w-5 h-5 text-[#E2B96F]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14M6 9l1.5-4h9L18 9m-12 0h12v6H6V9z"/></svg>
+                    <div class="font-serif-display text-lg sm:text-xl font-medium text-[#F5F3EE] leading-[1.3]">Parking</div>
+                    <div class="text-xs sm:text-[15px] font-medium text-[#CBD5E1] pt-0.5 leading-relaxed">On-site parking + wheelchair accessible ground entry</div>
                 </div>
             </div>
         </div>
@@ -1786,22 +1787,22 @@
                             src="https://www.google.com/maps?q=Chavara+Cultural+Centre+Near+South+Railway+Station+Kochi+Kerala&output=embed"
                             class="w-full h-56 border-0"
                             referrerpolicy="no-referrer-when-downgrade"></iframe>
-                        <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs border-t border-white/[0.08]">
+                        <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm border-t border-white/[0.08]">
                             <div>
-                                <div class="font-semibold text-[#F5F3EE]">Chavara Cultural Centre</div>
-                                <div class="text-[#9BA3B0]">South Railway Station Road, Kochi</div>
+                                <div class="font-semibold text-[#F5F3EE] text-base">Chavara Cultural Centre</div>
+                                <div class="text-[#CBD5E1]">South Railway Station Road, Kochi</div>
                             </div>
                             <a href="https://maps.google.com/?q=Chavara+Cultural+Centre+Kochi" target="_blank" rel="noopener noreferrer"
-                               class="btn-obsidian-outline w-full sm:w-auto text-center px-3.5 py-2 rounded-lg font-semibold whitespace-nowrap">
+                               class="btn-obsidian-outline w-full sm:w-auto text-center px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap">
                                 Directions &rarr;
                             </a>
                         </div>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-[#162030] border border-white/[0.1] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                    <div class="p-4 rounded-xl bg-[#162030] border border-white/[0.1] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
                         <div>
-                            <div class="font-semibold text-[#F5F3EE]">Need help booking?</div>
-                            <div class="text-[#9BA3B0]">Booking Time &amp; Concierge &bull; 9:00 AM &ndash; 9:00 PM IST</div>
+                            <div class="font-semibold text-[#F5F3EE] text-base">Need help booking?</div>
+                            <div class="text-[#CBD5E1]">Booking Time &amp; Concierge &bull; 9:00 AM &ndash; 9:00 PM IST</div>
                         </div>
                         <a href="https://wa.me/917736606506?text={{ urlencode('Hi Joygivers, I have an enquiry about Raag-E-Ishq tickets at Chavara Hall.') }}"
                            target="_blank" rel="noopener noreferrer"

@@ -21,6 +21,7 @@
                  width="1024"
                  height="237"
                  class="h-9 sm:h-11 w-auto mx-auto object-contain" />
+            <p class="text-[11px] sm:text-xs uppercase tracking-[0.2em] font-semibold text-[#E2B96F] pt-1.5">Music for Education</p>
         </div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#111927] border border-[#D4AF37]/40 text-[#E2B96F] text-[11px] font-semibold uppercase tracking-wider">
             <span>{{ $donation->status === 'ACKNOWLEDGED' ? 'Payment Verified & Contribution Acknowledged' : ($donation->status === 'PAYMENT_SUBMITTED' ? 'Payment Reference Received — Thank You' : 'Awaiting UPI Payment') }}</span>

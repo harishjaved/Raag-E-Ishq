@@ -238,17 +238,58 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
         $html = $response->getContent();
         $this->assertGreaterThanOrEqual(2, substr_count($html, 'images/raag-e-ishq-logo.png'));
         $this->assertSame(1, substr_count($html, 'images/raag-e-ishq-logo-dark.png'));
+        $this->assertGreaterThanOrEqual(3, substr_count($html, 'Music for Education'));
+        $response->assertSee('md:text-[17px]', false);
         $response->assertSee('alt="Raag-e-ishq"', false);
         $response->assertSee('alt="Raag-E-Ishq"', false);
         $this->assertFileExists(public_path('images/joygivers-official-logo.png'));
         $response->assertSee('images/joygivers-official-logo.png', false);
         $response->assertDontSee('images/joygivers-brand-logo.png', false);
 
-        // Admin sidebar + WhatsApp pass preview + Payment page all render the updated logo assets
+        // Payment, Donation, Confirmed Pass & Admin views all include logo + "Music for Education" tagline
+        $booking = app(InventoryService::class)->createBookingWithHold([
+            'full_name' => 'Branding Verifier',
+            'email' => 'brand@example.com',
+            'phone' => '9847001122',
+            'items' => [
+                ['ticket_category_id' => $this->gold->id, 'quantity' => 1, 'seat_codes' => ['M7']],
+            ],
+        ]);
+
+        $paymentPage = $this->get(route('booking.payment', $booking->booking_reference));
+        $paymentPage->assertOk();
+        $paymentPage->assertSee('images/raag-e-ishq-logo.png', false);
+        $paymentPage->assertSee('Music for Education');
+
+        $donationRes = $this->postJson(route('donate.store'), [
+            'full_name' => 'Tagline Donor',
+            'email' => 'tagline-donor@example.com',
+            'phone' => '9895110022',
+            'amount_rupees' => 1000,
+        ])->assertStatus(201);
+
+        $donationPage = $this->get(route('donation.show', $donationRes->json('donation_reference')));
+        $donationPage->assertOk();
+        $donationPage->assertSee('images/raag-e-ishq-logo.png', false);
+        $donationPage->assertSee('Music for Education');
+
+        $this->actingAs($this->superAdmin)->post(route('admin.bookings.confirm-payment', $booking->id))->assertRedirect();
+        $confirmedPage = $this->get(route('booking.confirmed', $booking->booking_reference));
+        $confirmedPage->assertOk();
+        $confirmedPage->assertSee('images/raag-e-ishq-logo.png', false);
+        $confirmedPage->assertSee('images/raag-e-ishq-logo-dark.png', false);
+        $this->assertGreaterThanOrEqual(2, substr_count($confirmedPage->getContent(), 'Music for Education'));
+
+        // Admin sidebar + WhatsApp pass preview all render the updated logo assets & tagline
         $admin = $this->actingAs($this->superAdmin)->get(route('admin.bookings'));
         $admin->assertOk();
         $admin->assertSee('images/raag-e-ishq-logo.png', false);
         $admin->assertSee('images/raag-e-ishq-logo-dark.png', false);
+        $this->assertGreaterThanOrEqual(2, substr_count($admin->getContent(), 'Music for Education'));
+
+        $adminDetail = $this->actingAs($this->superAdmin)->get(route('admin.bookings.show', $booking->id));
+        $adminDetail->assertOk();
+        $adminDetail->assertSee('Music for Education');
     }
 
     public function test_crm_contacts_displays_payment_screenshots_and_client_compressed_data_uri_fallback_and_hold_protection(): void
