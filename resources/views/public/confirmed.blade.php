@@ -71,8 +71,8 @@
             <div class="leading-none pt-1">
                 <img src="{{ asset('images/raag-e-ishq-logo.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo.png')) ?: '20261204' }}"
                      alt="Raag-E-Ishq"
-                     width="2400"
-                     height="560"
+                     width="1024"
+                     height="237"
                      class="h-10 sm:h-12 w-auto mx-auto object-contain" />
             </div>
             <h1 class="text-2xl sm:text-3xl font-semibold text-[#F5F3EE] font-serif-display leading-[1.36] pt-1">
@@ -127,8 +127,8 @@
                             <div class="leading-none">
                                 <img src="{{ asset('images/raag-e-ishq-logo-dark.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo-dark.png')) ?: '20261204' }}"
                                      alt="Raag-E-Ishq"
-                                     width="2400"
-                                     height="560"
+                                     width="1024"
+                                     height="237"
                                      class="h-9 w-auto mx-auto object-contain" />
                             </div>
                             <div class="text-[10px] font-bold uppercase tracking-wider">Official Entry Pass &bull; 17 January 2027 (Sunday) &bull; 7:00 PM &bull; Chavara Hall, Kochi</div>

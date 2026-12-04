@@ -47,11 +47,11 @@
                         <h1 class="leading-none">
                             <img src="{{ asset('images/raag-e-ishq-logo.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo.png')) ?: '20261204' }}"
                                  alt="Raag-e-ishq"
-                                 width="2400"
-                                 height="560"
+                                 width="1024"
+                                 height="237"
                                  decoding="sync"
                                  fetchpriority="high"
-                                 class="h-14 sm:h-[4.5rem] md:h-24 lg:h-28 xl:h-[7.5rem] w-auto max-w-full md:mx-auto object-contain drop-shadow-[0_2px_4px_rgba(4,9,20,0.72)]" />
+                                 class="h-14 sm:h-[4.5rem] md:h-24 lg:h-28 xl:h-[7.5rem] w-auto max-w-full md:mx-auto object-contain" />
                             <span class="sr-only">Raag-e-ishq</span>
                         </h1>
                         <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#E2B96F]" style="text-shadow: 0 2px 12px rgba(4, 9, 20, 0.96);">
@@ -1282,8 +1282,8 @@
                         <h3 class="pb-0.5 leading-none">
                             <img src="{{ asset('images/raag-e-ishq-logo-dark.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo-dark.png')) ?: '20261204' }}"
                                  alt="Raag-E-Ishq"
-                                 width="2400"
-                                 height="560"
+                                 width="1024"
+                                 height="237"
                                  loading="lazy"
                                  decoding="async"
                                  class="h-9 sm:h-12 w-auto max-w-full object-contain" />

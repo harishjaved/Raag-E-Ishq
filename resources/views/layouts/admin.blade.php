@@ -28,8 +28,8 @@
                 <a href="{{ route('admin.dashboard') }}" class="flex flex-col gap-1 group">
                     <img src="{{ asset('images/raag-e-ishq-logo.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo.png')) ?: '20261204' }}"
                          alt="Raag-E-Ishq"
-                         width="2400"
-                         height="560"
+                         width="1024"
+                         height="237"
                          class="h-7 w-auto max-w-[175px] object-contain object-left group-hover:opacity-90 transition" />
                     <div class="flex items-center gap-1.5">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>

@@ -18,8 +18,8 @@
         <div class="leading-none pt-1">
             <img src="{{ asset('images/raag-e-ishq-logo.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo.png')) ?: '20261204' }}"
                  alt="Raag-E-Ishq"
-                 width="2400"
-                 height="560"
+                 width="1024"
+                 height="237"
                  class="h-9 sm:h-11 w-auto mx-auto object-contain" />
         </div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#111927] border border-[#D4AF37]/40 text-[#E2B96F] text-[11px] font-semibold uppercase tracking-wider">

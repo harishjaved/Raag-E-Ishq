@@ -52,8 +52,8 @@
                 <h1 class="pt-0.5 pb-1 leading-none">
                     <img src="{{ asset('images/raag-e-ishq-logo.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo.png')) ?: '20261204' }}"
                          alt="Raag-E-Ishq"
-                         width="2400"
-                         height="560"
+                         width="1024"
+                         height="237"
                          class="h-11 sm:h-12 w-auto max-w-full mx-auto object-contain" />
                     <span class="sr-only">Raag-E-Ishq</span>
                 </h1>

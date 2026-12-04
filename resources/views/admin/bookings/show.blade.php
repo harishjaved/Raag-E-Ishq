@@ -408,8 +408,8 @@
                     <div class="text-[10px] font-bold uppercase tracking-widest text-amber-600 mb-0.5">Joygivers Presents</div>
                     <img src="{{ asset('images/raag-e-ishq-logo-dark.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo-dark.png')) ?: '20261204' }}"
                          alt="Raag-E-Ishq"
-                         width="2400"
-                         height="560"
+                         width="1024"
+                         height="237"
                          class="h-6 w-auto object-contain" />
                 </div>
                 <div id="modalCategoryBadge" class="px-2.5 py-1 rounded-full bg-slate-900 text-white font-bold text-[11px]">

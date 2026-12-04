@@ -228,8 +228,8 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
             base_path('joygivers-website/images/raag-e-ishq-logo-forest.png'),
         ] as $logoFile) {
             $dim = getimagesize($logoFile);
-            $this->assertSame(2400, $dim[0]);
-            $this->assertSame(560, $dim[1]);
+            $this->assertSame(1024, $dim[0]);
+            $this->assertSame(237, $dim[1]);
         }
 
         $response = $this->get(route('event.show'));
