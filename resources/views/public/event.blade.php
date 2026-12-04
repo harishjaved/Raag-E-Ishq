@@ -2578,7 +2578,7 @@
                                         Completed payment? Enter 12-digit UTR and/or attach UPI screenshot
                                     </label>
                                     <div class="flex flex-col sm:flex-row gap-2">
-                                        <input type="text" id="inline_donate_utr" minlength="4" maxlength="120" placeholder="e.g. 432918273645"
+                                        <input type="text" id="inline_donate_utr" minlength="6" maxlength="35" pattern="[A-Za-z0-9\-_]{6,35}" placeholder="e.g. 432918273645"
                                             class="min-w-0 flex-1 px-3 py-2 rounded-lg bg-[#111927] border border-white/[0.16] text-xs font-mono text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
                                         <button type="submit" id="donate_confirm_utr_btn"
                                             class="btn-ivory-primary px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition">
@@ -2649,9 +2649,16 @@
                     const utrErr = document.getElementById('inline_donate_utr_err');
                     const utrVal = inlineUtrInput?.value.trim() || '';
                     const file = inlineScreenshotInput?.files?.[0] || null;
-                    if (utrVal.length < 4 && !file) {
+                    if (utrVal.length > 0 && (utrVal.length < 6 || utrVal.length > 35 || !/^[A-Za-z0-9\-_]+$/.test(utrVal))) {
                         if (utrErr) {
-                            utrErr.textContent = 'Please enter a valid UTR reference or attach a UPI screenshot.';
+                            utrErr.textContent = 'UTR reference must be 6–35 alphanumeric characters or dashes (no spaces).';
+                            utrErr.classList.remove('hidden');
+                        }
+                        return;
+                    }
+                    if (utrVal.length < 6 && !file) {
+                        if (utrErr) {
+                            utrErr.textContent = 'Please enter a valid 6–35 character UTR reference or attach a UPI screenshot.';
                             utrErr.classList.remove('hidden');
                         }
                         return;

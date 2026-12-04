@@ -107,11 +107,16 @@ class PaymentController extends Controller
         $inventoryService->releaseExpiredHolds();
 
         $validated = $request->validate([
-            'utr_reference' => ['required_without_all:payment_screenshot,payment_screenshot_data_client', 'nullable', 'string', 'min:4', 'max:120'],
-            'payment_screenshot_reference' => ['nullable', 'string', 'max:255'],
+            'utr_reference' => ['required_without_all:payment_screenshot,payment_screenshot_data_client', 'nullable', 'string', 'min:6', 'max:35', 'regex:/^[A-Za-z0-9\-_]+$/'],
+            'payment_screenshot_reference' => ['nullable', 'string', 'max:80'],
             'payment_screenshot' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
             'payment_screenshot_data_client' => ['nullable', 'string', 'max:2200000'],
             'payment_screenshot_name_client' => ['nullable', 'string', 'max:160'],
+        ], [
+            'utr_reference.min' => 'UTR / Transaction Reference must be at least 6 characters.',
+            'utr_reference.max' => 'UTR / Transaction Reference must not exceed 35 characters.',
+            'utr_reference.regex' => 'UTR / Transaction Reference can only contain letters, numbers, hyphens (-), or underscores (_).',
+            'payment_screenshot_reference.max' => 'Payment App / Note must not exceed 80 characters.',
         ]);
 
         $booking = Booking::where('booking_reference', $reference)->firstOrFail();

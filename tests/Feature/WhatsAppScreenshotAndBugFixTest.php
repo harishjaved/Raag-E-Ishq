@@ -391,4 +391,86 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
         $this->assertSame((5 + 4) * 8, $imgInfo[0]);
         $this->assertSame((5 + 4) * 8, $imgInfo[1]);
     }
+
+    public function test_utr_and_proof_note_enforce_length_limits_and_card_wrapping(): void
+    {
+        $booking = app(InventoryService::class)->createBookingWithHold([
+            'full_name' => 'Limit Checker',
+            'email' => 'limits@example.com',
+            'phone' => '9895001122',
+            'items' => [
+                ['ticket_category_id' => $this->gold->id, 'quantity' => 1, 'seat_codes' => ['M5']],
+            ],
+        ]);
+
+        // Reject too short (<6), too long (>35), or spaces in UTR; reject >80 char proof note
+        $this->postJson(route('booking.submit-payment', $booking->booking_reference), [
+            'utr_reference' => '12345',
+        ])->assertStatus(422)->assertJsonValidationErrors(['utr_reference']);
+
+        $this->postJson(route('booking.submit-payment', $booking->booking_reference), [
+            'utr_reference' => str_repeat('A', 36),
+        ])->assertStatus(422)->assertJsonValidationErrors(['utr_reference']);
+
+        $this->postJson(route('booking.submit-payment', $booking->booking_reference), [
+            'utr_reference' => '1234 5678 9012',
+        ])->assertStatus(422)->assertJsonValidationErrors(['utr_reference']);
+
+        $this->postJson(route('booking.submit-payment', $booking->booking_reference), [
+            'utr_reference' => '123456789012',
+            'payment_screenshot_reference' => str_repeat('h', 81),
+        ])->assertStatus(422)->assertJsonValidationErrors(['payment_screenshot_reference']);
+
+        // Accept valid 12-digit UTR & <=80 char Proof Note
+        $this->postJson(route('booking.submit-payment', $booking->booking_reference), [
+            'utr_reference' => '123456789012',
+            'payment_screenshot_reference' => str_repeat('h', 80),
+        ])->assertOk()->assertJsonPath('utr_reference', '123456789012');
+
+        $show = $this->actingAs($this->superAdmin)->get(route('admin.bookings.show', $booking->id));
+        $show->assertOk();
+        $show->assertSee('min-w-0 overflow-hidden', false);
+        $show->assertSee('[overflow-wrap:anywhere]', false);
+    }
+
+    public function test_clear_test_backoffice_transactions_migration_removes_transactional_data_safely(): void
+    {
+        $booking = app(InventoryService::class)->createBookingWithHold([
+            'full_name' => 'Temp Test Booking',
+            'email' => 'temp@example.com',
+            'phone' => '9895223344',
+            'items' => [
+                ['ticket_category_id' => $this->gold->id, 'quantity' => 1, 'seat_codes' => ['M6']],
+            ],
+        ]);
+        $this->actingAs($this->superAdmin)->post(route('admin.bookings.confirm-payment', $booking->id))->assertRedirect();
+
+        $this->postJson(route('donate.store'), [
+            'full_name' => 'Temp Donor',
+            'email' => 'donor-temp@example.com',
+            'phone' => '9895334455',
+            'amount_rupees' => 500,
+        ])->assertStatus(201);
+
+        $this->assertGreaterThan(0, Booking::count());
+        $this->assertGreaterThan(0, Donation::count());
+        $this->assertGreaterThan(0, \App\Models\Ticket::count());
+
+        $migration = require database_path('migrations/2026_12_04_000017_clear_test_backoffice_transactions.php');
+        $migration->up();
+
+        $this->assertSame(0, Booking::count());
+        $this->assertSame(0, Donation::count());
+        $this->assertSame(0, \App\Models\Ticket::count());
+        $this->assertSame(0, \App\Models\Contact::count());
+        $this->assertSame(0, InventoryHold::count());
+        $this->assertSame(0, PaymentAttempt::count());
+        $this->assertSame(0, \App\Models\AuditLog::count());
+
+        // Static catalog, staff users & seats remain completely intact
+        $this->assertGreaterThan(0, User::count());
+        $this->assertSame(1, Event::count());
+        $this->assertSame(4, TicketCategory::count());
+        $this->assertSame(460, \App\Models\HallSeat::count());
+    }
 }

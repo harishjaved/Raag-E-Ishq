@@ -80,7 +80,8 @@
             </div>
             <div class="space-y-1">
                 <label class="font-semibold text-slate-300">UTR / Receipt Ref (Optional)</label>
-                <input type="text" name="utr_reference" placeholder="Receipt # or UTR"
+                <input type="text" name="utr_reference" placeholder="Receipt # or UTR (4–35 chars)"
+                    minlength="4" maxlength="35" pattern="[A-Za-z0-9\-_]{4,35}"
                     class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-100 font-mono focus:outline-none focus:border-amber-400">
             </div>
             <div class="flex flex-col justify-end gap-2">
@@ -384,10 +385,10 @@
                         </td>
 
                         <!-- 6. Payment Proof / Screenshot -->
-                        <td class="py-4 px-3 whitespace-nowrap">
-                            <div class="space-y-1">
+                        <td class="py-4 px-3 max-w-[200px]">
+                            <div class="space-y-1 min-w-0">
                                 @if ($booking->utr_reference)
-                                    <div class="text-[11px] font-mono text-sky-300">UTR: {{ $booking->utr_reference }}</div>
+                                    <div class="text-[11px] font-mono text-sky-300 break-words [overflow-wrap:anywhere]">UTR: {{ $booking->utr_reference }}</div>
                                 @endif
                                 @if ($booking->payment_screenshot_data)
                                     <button type="button"

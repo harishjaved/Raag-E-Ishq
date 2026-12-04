@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\Booking;
 use App\Models\Donation;
 use App\Models\TicketCategory;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
@@ -24,7 +25,7 @@ class AppServiceProvider extends ServiceProvider
         }
 
         // Auto-initialize and upgrade managed PostgreSQL schema on cold serverless requests
-        if (config('database.default') === 'pgsql' && !app()->runningInConsole() && !file_exists('/tmp/.pg_schema_v9_whatsapp_screenshot')) {
+        if (config('database.default') === 'pgsql' && !app()->runningInConsole() && !file_exists('/tmp/.pg_schema_v10_clean_launch')) {
             try {
                 $missingFourTiers = Schema::hasTable('ticket_categories')
                     && !TicketCategory::where('name', 'Platinum')->exists();
@@ -33,6 +34,8 @@ class AppServiceProvider extends ServiceProvider
                     || !Schema::hasColumn('booking_items', 'seat_codes');
                 $missingScreenshotColumns = !Schema::hasColumn('bookings', 'payment_screenshot_data')
                     || !Schema::hasColumn('donations', 'payment_screenshot_data');
+                $pendingLaunchDataReset = Schema::hasTable('migrations')
+                    && !DB::table('migrations')->where('migration', '2026_12_04_000017_clear_test_backoffice_transactions')->exists();
                 $staleRowASymmetry = Schema::hasTable('hall_seats')
                     && \App\Models\HallSeat::where('seat_code', 'A7')->where('side', 'RIGHT')->exists();
                 $staleTierLayout = Schema::hasTable('hall_seats')
@@ -50,6 +53,7 @@ class AppServiceProvider extends ServiceProvider
                     || $missingFourTiers
                     || $missingSeatSchema
                     || $missingScreenshotColumns
+                    || $pendingLaunchDataReset
                     || $staleRowASymmetry
                     || $staleTierLayout
                 ) {
@@ -70,7 +74,7 @@ class AppServiceProvider extends ServiceProvider
                 }
 
                 if (is_dir('/tmp')) {
-                    @file_put_contents('/tmp/.pg_schema_v9_whatsapp_screenshot', '1');
+                    @file_put_contents('/tmp/.pg_schema_v10_clean_launch', '1');
                 }
             } catch (\Throwable $e) {
                 \Illuminate\Support\Facades\Log::error('PostgreSQL auto-bootstrap failed: ' . $e->getMessage());

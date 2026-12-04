@@ -151,7 +151,7 @@ class BookingController extends Controller
             'ticket_category_id' => ['required', 'integer', 'exists:ticket_categories,id'],
             'quantity' => ['required', 'integer', 'min:1', 'max:25'],
             'payment_channel' => ['required', 'in:CASH,UPI_OFFLINE,BANK_TRANSFER,POS_CARD,COMPLIMENTARY'],
-            'utr_reference' => ['nullable', 'string', 'max:120'],
+            'utr_reference' => ['nullable', 'string', 'min:4', 'max:35', 'regex:/^[A-Za-z0-9\-_]+$/'],
             'mark_paid' => ['nullable', 'boolean'],
         ]);
 
@@ -184,9 +184,13 @@ class BookingController extends Controller
             return back()->with('info', 'Booking is already confirmed.');
         }
 
+        $validatedUtr = $request->validate([
+            'utr_reference' => ['nullable', 'string', 'min:4', 'max:35', 'regex:/^[A-Za-z0-9\-_]+$/'],
+        ]);
+
         if ($utr = $this->filledSanitized($request, 'utr_reference')) {
             $booking->update([
-                'utr_reference' => $utr,
+                'utr_reference' => mb_substr($utr, 0, 35),
                 'payment_submitted_at' => $booking->payment_submitted_at ?? now(),
             ]);
         }
@@ -281,6 +285,10 @@ class BookingController extends Controller
     public function acknowledgeDonation(Request $request, int $id): RedirectResponse
     {
         $donation = Donation::findOrFail($id);
+
+        $request->validate([
+            'utr_reference' => ['nullable', 'string', 'min:4', 'max:35', 'regex:/^[A-Za-z0-9\-_]+$/'],
+        ]);
 
         $utr = $this->filledSanitized($request, 'utr_reference') ?: $donation->utr_reference;
         $oldStatus = $donation->status;

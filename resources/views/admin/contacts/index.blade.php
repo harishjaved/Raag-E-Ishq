@@ -108,7 +108,7 @@
                                                         <span>View Screenshot</span>
                                                     </button>
                                                 @elseif ($booking->payment_screenshot_reference)
-                                                    <span class="text-[10px] text-slate-400 italic">{{ $booking->payment_screenshot_reference }}</span>
+                                                    <span class="text-[10px] text-slate-400 italic break-words [overflow-wrap:anywhere] max-w-[240px]">{{ $booking->payment_screenshot_reference }}</span>
                                                 @endif
 
                                                 @if ($booking->isPending() || $booking->isPaymentSubmitted() || $booking->isInProcess())

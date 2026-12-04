@@ -93,7 +93,10 @@
                     <input type="hidden" id="donation_screenshot_data_client" name="payment_screenshot_data_client" value="">
                     <input type="hidden" id="donation_screenshot_name_client" name="payment_screenshot_name_client" value="">
                     <div class="flex flex-wrap gap-2">
-                        <input type="text" id="donation_utr_input" name="utr_reference" value="{{ old('utr_reference', $donation->utr_reference) }}" required placeholder="Enter 12-digit UTR / UPI Ref"
+                        <input type="text" id="donation_utr_input" name="utr_reference" value="{{ old('utr_reference', $donation->utr_reference) }}" required
+                            minlength="6" maxlength="35" pattern="[A-Za-z0-9\-_]{6,35}"
+                            title="6–35 alphanumeric characters or dashes (e.g. 12-digit UPI UTR)"
+                            placeholder="Enter 12-digit UTR / UPI Ref (6–35 chars)"
                             class="w-full sm:w-auto sm:flex-grow sm:min-w-[200px] px-3 py-2 rounded-lg bg-[#1C283B] border border-white/[0.14] text-xs font-mono text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
                         <button type="submit" class="btn-obsidian-outline px-4 py-2 rounded-lg text-xs font-semibold">
                             {{ $donation->status === 'PAYMENT_SUBMITTED' ? 'Update Proof / Screenshot' : 'Confirm Payment & Submit Proof' }}

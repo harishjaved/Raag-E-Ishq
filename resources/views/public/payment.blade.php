@@ -135,8 +135,11 @@
                         <div class="space-y-1">
                             <label for="utr_reference" class="block text-xs font-semibold text-[#F5F3EE]">UTR / Transaction Reference <span id="utr_required_star" class="text-[#D4AF37]">*</span></label>
                             <input type="text" id="utr_reference" name="utr_reference" value="{{ old('utr_reference', $booking->utr_reference) }}" required
-                                placeholder="e.g. 432918273645"
+                                minlength="6" maxlength="35" pattern="[A-Za-z0-9\-_]{6,35}"
+                                title="6–35 alphanumeric characters or dashes (e.g. 12-digit UPI UTR)"
+                                placeholder="e.g. 432918273645 (6–35 chars)"
                                 class="w-full px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-sm font-mono text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
+                            <p class="text-[10px] text-[#9BA3B0]">Standard 12-digit UPI UTR or bank ref (6–35 chars, no spaces).</p>
                         </div>
                         <div class="space-y-1.5">
                             <label for="payment_screenshot" class="block text-xs font-semibold text-[#F5F3EE]">Upload UPI Screenshot (Optional &bull; Auto-Optimized JPG/PNG)</label>
@@ -161,8 +164,9 @@
                             </div>
                         </div>
                         <div class="space-y-1">
-                            <label for="payment_screenshot_reference" class="block text-xs font-semibold text-[#F5F3EE]">Payment App / Note (Optional)</label>
+                            <label for="payment_screenshot_reference" class="block text-xs font-semibold text-[#F5F3EE]">Payment App / Note (Optional &bull; max 80 chars)</label>
                             <input type="text" id="payment_screenshot_reference" name="payment_screenshot_reference" value="{{ old('payment_screenshot_reference', $booking->payment_screenshot_reference) }}"
+                                maxlength="80"
                                 placeholder="e.g. GPay from +91 98... or sent screenshot on WhatsApp"
                                 class="w-full px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-xs text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
                         </div>
@@ -318,10 +322,10 @@
             const csrfToken = proofForm.querySelector('input[name="_token"]')?.value || '';
             const payload = new FormData();
             const utrVal = (utrInput?.value || '').trim();
-            if (utrVal.length >= 4) {
+            if (utrVal.length >= 6 && utrVal.length <= 35 && /^[A-Za-z0-9\-_]+$/.test(utrVal)) {
                 payload.append('utr_reference', utrVal);
             }
-            const noteVal = document.getElementById('payment_screenshot_reference')?.value?.trim() || '';
+            const noteVal = (document.getElementById('payment_screenshot_reference')?.value?.trim() || '').slice(0, 80);
             if (noteVal) {
                 payload.append('payment_screenshot_reference', noteVal);
             }

@@ -66,6 +66,7 @@
                             <form action="{{ route('admin.donations.acknowledge', $don->id) }}" method="POST" class="inline-flex items-center gap-1.5">
                                 @csrf
                                 <input type="text" name="utr_reference" value="{{ $don->utr_reference }}" placeholder="UTR #"
+                                    minlength="4" maxlength="35" pattern="[A-Za-z0-9\-_]{4,35}"
                                     class="w-28 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-slate-200 font-mono text-[11px]">
                                 <button type="submit" class="px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px] transition">
                                     Acknowledge

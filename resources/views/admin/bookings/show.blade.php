@@ -88,6 +88,7 @@
                 <form action="{{ route('admin.bookings.confirm-payment', $booking->id) }}" method="POST" class="inline-flex items-center gap-1.5" onsubmit="return confirm('Verify payment and issue QR Entry Passes?');">
                     @csrf
                     <input type="text" name="utr_reference" value="{{ $booking->utr_reference }}" placeholder="UTR / Receipt #"
+                        maxlength="35" pattern="[A-Za-z0-9\-_]{4,35}" title="4–35 alphanumeric characters or dashes"
                         class="w-36 px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-200 font-mono placeholder-slate-500 focus:outline-none focus:border-amber-400">
                     <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition shadow-lg shadow-emerald-500/20">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
@@ -167,14 +168,14 @@
     <!-- Booking Summary Grid (3 Modern Cards) -->
     <div class="grid md:grid-cols-3 gap-5">
         <!-- 1. Customer Contact Profile Card -->
-        <div class="p-6 rounded-3xl bg-[#0e1424] border border-slate-800/80 shadow-xl space-y-4">
+        <div class="min-w-0 overflow-hidden p-6 rounded-3xl bg-[#0e1424] border border-slate-800/80 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
                 <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400">Customer Profile</span>
                 <span class="w-2 h-2 rounded-full bg-amber-400"></span>
             </div>
-            <div class="space-y-1">
-                <div class="text-lg font-bold text-slate-100">{{ $booking->contact->full_name }}</div>
-                <div class="text-xs text-slate-300">{{ $booking->contact->email }}</div>
+            <div class="space-y-1 min-w-0">
+                <div class="text-lg font-bold text-slate-100 break-words [overflow-wrap:anywhere]">{{ $booking->contact->full_name }}</div>
+                <div class="text-xs text-slate-300 break-words [overflow-wrap:anywhere]">{{ $booking->contact->email }}</div>
                 <div class="text-sm text-amber-400 font-mono font-bold">{{ $booking->contact->phone }}</div>
             </div>
             <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/60">
@@ -191,26 +192,26 @@
         </div>
 
         <!-- 2. Financial Amount & Method Card -->
-        <div class="p-6 rounded-3xl bg-[#0e1424] border border-slate-800/80 shadow-xl space-y-4">
+        <div class="min-w-0 overflow-hidden p-6 rounded-3xl bg-[#0e1424] border border-slate-800/80 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
                 <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400">Total Payable</span>
                 <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
             </div>
-            <div>
+            <div class="min-w-0">
                 <div class="text-3xl font-extrabold text-amber-400 font-mono">
                     {{ $booking->formatted_total }}
                 </div>
-                <div class="text-xs text-slate-400 mt-1 space-y-0.5">
+                <div class="text-xs text-slate-400 mt-1 space-y-1 min-w-0">
                     @if ($booking->is_donation)
                         <span class="text-purple-400 font-bold">Pure Supporter Donation</span> &bull; 0 seats held
                     @else
                         <span>Channel: <strong class="text-slate-200">{{ $booking->payment_channel ?? 'UPI_ONLINE' }}</strong></span>
                     @endif
                     @if ($booking->utr_reference)
-                        <div class="font-mono text-sky-300">UTR / Ref: {{ $booking->utr_reference }}</div>
+                        <div class="font-mono text-sky-300 break-words [overflow-wrap:anywhere]">UTR / Ref: {{ $booking->utr_reference }}</div>
                     @endif
                     @if ($booking->payment_screenshot_reference)
-                        <div class="text-[11px] text-slate-400">Proof Note: {{ $booking->payment_screenshot_reference }}</div>
+                        <div class="text-[11px] text-slate-400 break-words [overflow-wrap:anywhere]">Proof Note: {{ $booking->payment_screenshot_reference }}</div>
                     @endif
                     @if ($booking->payment_screenshot_data)
                         <div class="pt-2">
@@ -239,7 +240,7 @@
         </div>
 
         <!-- 3. Admission Items & Seating Card -->
-        <div class="p-6 rounded-3xl bg-[#0e1424] border border-slate-800/80 shadow-xl space-y-4">
+        <div class="min-w-0 overflow-hidden p-6 rounded-3xl bg-[#0e1424] border border-slate-800/80 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
                 <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400">Reserved Category</span>
                 <span class="w-2 h-2 rounded-full bg-sky-400"></span>
