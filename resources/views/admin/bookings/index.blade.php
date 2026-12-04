@@ -260,6 +260,7 @@
                     <th class="py-3 px-3">Category &amp; Admissions</th>
                     <th class="py-3 px-3">Type</th>
                     <th class="py-3 px-3">Amount</th>
+                    <th class="py-3 px-3">Payment Proof / Screenshot</th>
                     <th class="py-3 px-3">Workflow Status</th>
                     <th class="py-3 px-3 text-right">Team Actions</th>
                 </tr>
@@ -380,20 +381,33 @@
                         <!-- 5. Amount -->
                         <td class="py-4 px-3 font-mono font-extrabold text-slate-100 text-sm whitespace-nowrap">
                             {{ $booking->formatted_total }}
-                            @if ($booking->utr_reference)
-                                <div class="text-[10px] font-normal text-sky-300">UTR: {{ $booking->utr_reference }}</div>
-                            @endif
-                            @if ($booking->payment_screenshot_data)
-                                <button type="button"
-                                    onclick="openScreenshotModal(this)"
-                                    data-screenshot-src="{{ $booking->payment_screenshot_data }}"
-                                    data-screenshot-title="Payment Screenshot • {{ $booking->booking_reference }}"
-                                    data-screenshot-subtitle="UTR: {{ $booking->utr_reference ?? 'N/A' }} • {{ $booking->formatted_total }}"
-                                    data-screenshot-filename="{{ $booking->payment_screenshot_name ?? ($booking->booking_reference . '.jpg') }}"
-                                    class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 font-sans font-semibold text-[10px] transition">
-                                    <span>View Screenshot</span>
-                                </button>
-                            @endif
+                        </td>
+
+                        <!-- 6. Payment Proof / Screenshot -->
+                        <td class="py-4 px-3 whitespace-nowrap">
+                            <div class="space-y-1">
+                                @if ($booking->utr_reference)
+                                    <div class="text-[11px] font-mono text-sky-300">UTR: {{ $booking->utr_reference }}</div>
+                                @endif
+                                @if ($booking->payment_screenshot_data)
+                                    <button type="button"
+                                        onclick="openScreenshotModal(this)"
+                                        data-screenshot-src="{{ $booking->payment_screenshot_data }}"
+                                        data-screenshot-title="Payment Screenshot • {{ $booking->booking_reference }}"
+                                        data-screenshot-subtitle="UTR: {{ $booking->utr_reference ?? 'N/A' }} • {{ $booking->formatted_total }}"
+                                        data-screenshot-filename="{{ $booking->payment_screenshot_name ?? ($booking->booking_reference . '.jpg') }}"
+                                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-semibold text-[10px] transition">
+                                        <img src="{{ $booking->payment_screenshot_data }}" alt="Screenshot thumbnail" class="w-5 h-5 object-cover rounded border border-amber-400/40">
+                                        <span>View Screenshot</span>
+                                    </button>
+                                @elseif ($booking->payment_screenshot_reference)
+                                    <div class="text-[10px] text-slate-400 italic max-w-[160px] truncate" title="{{ $booking->payment_screenshot_reference }}">
+                                        {{ $booking->payment_screenshot_reference }}
+                                    </div>
+                                @else
+                                    <span class="text-[10px] text-slate-500">No screenshot</span>
+                                @endif
+                            </div>
                         </td>
 
                         <!-- 6. Workflow Status -->
@@ -507,7 +521,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="py-12 text-center text-slate-500">
+                        <td colspan="8" class="py-12 text-center text-slate-500">
                             <div class="space-y-2">
                                 <svg class="w-8 h-8 mx-auto text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                                 <div class="text-sm font-semibold text-slate-400">No enquiries found in this view</div>

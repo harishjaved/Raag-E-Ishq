@@ -62,15 +62,46 @@
                             <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
                                 @if (isset($log->new_values['booking_reference']))
                                     @php
-                                        $bookingObj = \App\Models\Booking::where('booking_reference', $log->new_values['booking_reference'])->first();
+                                        $bookingObj = ($bookingsByRef ?? collect())->get($log->new_values['booking_reference']);
                                     @endphp
                                     @if ($bookingObj)
                                         <a href="{{ route('admin.bookings.show', $bookingObj->id) }}" class="px-2 py-0.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/25 border border-amber-500/30 text-amber-400 font-mono font-bold transition flex items-center gap-1" title="Click to view full booking">
                                             <span>{{ $log->new_values['booking_reference'] }}</span>
                                             <span class="text-[9px]">&rarr;</span>
                                         </a>
+                                        @if ($bookingObj->payment_screenshot_data)
+                                            <button type="button"
+                                                onclick="openScreenshotModal(this)"
+                                                data-screenshot-src="{{ $bookingObj->payment_screenshot_data }}"
+                                                data-screenshot-title="Payment Screenshot • {{ $bookingObj->booking_reference }}"
+                                                data-screenshot-subtitle="UTR: {{ $bookingObj->utr_reference ?? 'N/A' }} • {{ $bookingObj->formatted_total }}"
+                                                data-screenshot-filename="{{ $bookingObj->payment_screenshot_name ?? ($bookingObj->booking_reference . '.jpg') }}"
+                                                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-semibold text-[10px] transition">
+                                                <img src="{{ $bookingObj->payment_screenshot_data }}" alt="Screenshot thumbnail" class="w-4 h-4 object-cover rounded border border-amber-400/40">
+                                                <span>View Screenshot</span>
+                                            </button>
+                                        @endif
                                     @else
                                         <span class="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 font-mono font-semibold">{{ $log->new_values['booking_reference'] }}</span>
+                                    @endif
+                                @endif
+
+                                @if (isset($log->new_values['donation_reference']))
+                                    @php
+                                        $donationObj = ($donationsByRef ?? collect())->get($log->new_values['donation_reference']);
+                                    @endphp
+                                    <span class="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-300 font-mono font-semibold">{{ $log->new_values['donation_reference'] }}</span>
+                                    @if ($donationObj?->payment_screenshot_data)
+                                        <button type="button"
+                                            onclick="openScreenshotModal(this)"
+                                            data-screenshot-src="{{ $donationObj->payment_screenshot_data }}"
+                                            data-screenshot-title="Donation Screenshot • {{ $donationObj->donation_reference }}"
+                                            data-screenshot-subtitle="UTR: {{ $donationObj->utr_reference ?? 'N/A' }} • {{ $donationObj->formatted_amount }}"
+                                            data-screenshot-filename="{{ $donationObj->payment_screenshot_name ?? ($donationObj->donation_reference . '.jpg') }}"
+                                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-semibold text-[10px] transition">
+                                            <img src="{{ $donationObj->payment_screenshot_data }}" alt="Donation screenshot thumbnail" class="w-4 h-4 object-cover rounded border border-amber-400/40">
+                                            <span>View Screenshot</span>
+                                        </button>
                                     @endif
                                 @endif
 
@@ -111,4 +142,5 @@
         </div>
     </div>
 </div>
+@include('admin.partials.screenshot-lightbox')
 @endsection

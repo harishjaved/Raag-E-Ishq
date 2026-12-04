@@ -145,15 +145,13 @@
                                     </div>
                                 </div>
                             </div>
-                            @if ($booking->payment_screenshot_data)
-                                <div class="flex items-center gap-3 p-2.5 rounded-lg bg-[#111927] border border-emerald-500/35">
-                                    <img src="{{ $booking->payment_screenshot_data }}" alt="Uploaded payment screenshot" class="w-14 h-14 object-cover rounded border border-white/10">
-                                    <div class="text-[11px] space-y-0.5">
-                                        <div class="text-emerald-300 font-semibold">Screenshot Uploaded &check;</div>
-                                        <div class="text-[#9BA3B0] font-mono">{{ $booking->payment_screenshot_name ?? 'payment-screenshot.jpg' }}</div>
-                                    </div>
+                            <div id="saved_screenshot_card" class="{{ $booking->payment_screenshot_data ? '' : 'hidden' }} flex items-center gap-3 p-2.5 rounded-lg bg-[#111927] border border-emerald-500/35">
+                                <img id="saved_screenshot_img" src="{{ $booking->payment_screenshot_data ?? '' }}" alt="Uploaded payment screenshot" class="w-14 h-14 object-cover rounded border border-white/10">
+                                <div class="text-[11px] space-y-0.5">
+                                    <div class="text-emerald-300 font-semibold">Screenshot Uploaded &amp; Saved in CRM &check;</div>
+                                    <div id="saved_screenshot_name" class="text-[#9BA3B0] font-mono">{{ $booking->payment_screenshot_name ?? 'payment-screenshot.jpg' }}</div>
                                 </div>
-                            @endif
+                            </div>
                         </div>
                         <div class="space-y-1">
                             <label for="payment_screenshot_reference" class="block text-xs font-semibold text-[#F5F3EE]">Payment App / Note (Optional)</label>
@@ -281,6 +279,9 @@
         const previewImg = document.getElementById('payment_screenshot_preview_img');
         const previewName = document.getElementById('payment_screenshot_preview_name');
         const screenshotStatusEl = document.getElementById('payment_screenshot_status');
+        const savedCard = document.getElementById('saved_screenshot_card');
+        const savedImg = document.getElementById('saved_screenshot_img');
+        const savedNameEl = document.getElementById('saved_screenshot_name');
         const clearFileBtn = document.getElementById('clear_payment_screenshot_btn');
         const waBtns = [document.getElementById('wa_screenshot_btn_left'), document.getElementById('wa_screenshot_btn_form')].filter(Boolean);
         let compressionPromise = null;
@@ -305,6 +306,72 @@
 
         utrInput?.addEventListener('input', refreshWhatsAppScreenshotUrls);
 
+        async function autoUploadPreparedScreenshot(result) {
+            if (!proofForm || !result) return;
+            const csrfToken = proofForm.querySelector('input[name="_token"]')?.value || '';
+            const payload = new FormData();
+            const utrVal = (utrInput?.value || '').trim();
+            if (utrVal.length >= 4) {
+                payload.append('utr_reference', utrVal);
+            }
+            const noteVal = document.getElementById('payment_screenshot_reference')?.value?.trim() || '';
+            if (noteVal) {
+                payload.append('payment_screenshot_reference', noteVal);
+            }
+            if (result.dataUrl && result.dataUrl.startsWith('data:image/')) {
+                payload.append('payment_screenshot_data_client', result.dataUrl);
+                payload.append('payment_screenshot_name_client', result.name || 'payment-screenshot.jpg');
+            } else if (result.file) {
+                payload.append('payment_screenshot', result.file, result.name || 'payment-screenshot.jpg');
+            } else {
+                return;
+            }
+
+            if (screenshotStatusEl) {
+                screenshotStatusEl.textContent = 'Saving screenshot to your booking...';
+                screenshotStatusEl.className = 'text-[10px] text-[#E2B96F]';
+            }
+
+            try {
+                const res = await fetch(proofForm.action, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken,
+                    },
+                    body: payload,
+                });
+                const json = await res.json().catch(() => ({}));
+                if (res.ok && json.screenshot_uploaded) {
+                    if (screenshotStatusEl) {
+                        screenshotStatusEl.textContent = 'Saved to booking & visible in CRM ✓';
+                        screenshotStatusEl.className = 'text-[10px] text-emerald-300 font-semibold';
+                    }
+                    if (savedImg && (json.screenshot_data || result.dataUrl)) {
+                        savedImg.src = json.screenshot_data || result.dataUrl;
+                    }
+                    if (savedNameEl) {
+                        savedNameEl.textContent = json.screenshot_name || result.name || 'payment-screenshot.jpg';
+                    }
+                    savedCard?.classList.remove('hidden');
+                    const statusPoll = document.getElementById('polling_status');
+                    if (statusPoll) {
+                        statusPoll.textContent = 'Screenshot received — awaiting Admin verification...';
+                    }
+                    // Keep form clean if user still enters UTR after auto-save
+                    if (clientDataInput) clientDataInput.value = json.screenshot_data || result.dataUrl || '';
+                } else if (screenshotStatusEl) {
+                    screenshotStatusEl.textContent = json?.message || 'Ready — click Submit below to upload';
+                    screenshotStatusEl.className = 'text-[10px] text-amber-300';
+                }
+            } catch {
+                if (screenshotStatusEl) {
+                    screenshotStatusEl.textContent = 'Ready — click Submit below to upload';
+                    screenshotStatusEl.className = 'text-[10px] text-amber-300';
+                }
+            }
+        }
+
         fileInput?.addEventListener('change', () => {
             const file = fileInput.files && fileInput.files[0];
             if (!file) {
@@ -320,25 +387,34 @@
             if (utrInput) utrInput.required = false;
             if (utrStar) utrStar.classList.add('hidden');
             if (previewName) previewName.textContent = file.name;
-            if (screenshotStatusEl) screenshotStatusEl.textContent = 'Optimizing screenshot for upload...';
+            if (screenshotStatusEl) {
+                screenshotStatusEl.textContent = 'Optimizing screenshot for upload...';
+                screenshotStatusEl.className = 'text-[10px] text-[#9BA3B0]';
+            }
             previewWrap?.classList.remove('hidden');
 
-            compressionPromise = window.joygiversCompressScreenshot(file).then((result) => {
+            compressionPromise = window.joygiversCompressScreenshot(file).then(async (result) => {
                 if (!result) return;
                 if (previewImg && result.dataUrl) previewImg.src = result.dataUrl;
                 if (clientNameInput) clientNameInput.value = result.name;
 
-                const swapped = window.joygiversSwapInputFile(fileInput, result.file);
-                if (swapped) {
-                    if (clientDataInput) clientDataInput.value = '';
-                } else if (result.dataUrl) {
+                if (result.dataUrl && result.dataUrl.startsWith('data:image/')) {
                     if (clientDataInput) clientDataInput.value = result.dataUrl;
+                    // Clear raw oversized file so POST relies on compact compressed payload cleanly
                     fileInput.value = '';
+                } else {
+                    window.joygiversSwapInputFile(fileInput, result.file);
+                    if (clientDataInput) clientDataInput.value = '';
                 }
 
-                if (screenshotStatusEl) {
-                    const kb = Math.max(1, Math.round((result.file?.size || 0) / 1024));
-                    screenshotStatusEl.textContent = `Ready (${kb} KB compressed)`;
+                await autoUploadPreparedScreenshot(result);
+            });
+        });
+
+        waBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                if (compressionPromise) {
+                    compressionPromise.catch(() => {});
                 }
             });
         });
@@ -361,8 +437,10 @@
             if (fileInput) fileInput.value = '';
             if (clientDataInput) clientDataInput.value = '';
             if (clientNameInput) clientNameInput.value = '';
-            if (utrInput) utrInput.required = true;
-            if (utrStar) utrStar.classList.remove('hidden');
+            if (utrInput) utrInput.required = !(savedCard && !savedCard.classList.contains('hidden'));
+            if (utrStar && !(savedCard && !savedCard.classList.contains('hidden'))) {
+                utrStar.classList.remove('hidden');
+            }
             if (screenshotStatusEl) screenshotStatusEl.textContent = '';
             previewWrap?.classList.add('hidden');
             if (previewImg) previewImg.src = '';

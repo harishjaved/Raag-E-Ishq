@@ -281,6 +281,41 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
         $paymentPage->assertSee('Payment Proof Received');
         $paymentPage->assertSee('Seats Held');
         $paymentPage->assertDontSee('Unpaid holds automatically release at');
+
+        // Bookings table shows dedicated Payment Proof / Screenshot column & modal triggers across Bookings + Audit Trail + Dashboard + Dispatch
+        $noProofBooking = app(InventoryService::class)->createBookingWithHold([
+            'full_name' => 'No Screenshot Guest',
+            'email' => 'noproof@example.com',
+            'phone' => '9847123123',
+            'items' => [
+                ['ticket_category_id' => $this->gold->id, 'quantity' => 1, 'seat_codes' => ['M10']],
+            ],
+        ]);
+
+        $bookingsPage = $this->actingAs($this->superAdmin)->get(route('admin.bookings'));
+        $bookingsPage->assertOk();
+        $bookingsPage->assertSee('Payment Proof / Screenshot');
+        $bookingsPage->assertSee('View Screenshot');
+        $bookingsPage->assertSee('No screenshot');
+
+        $auditPage = $this->actingAs($this->superAdmin)->get(route('admin.audit-logs'));
+        $auditPage->assertOk();
+        $auditPage->assertSee('View Screenshot');
+        $auditPage->assertSee('screenshot_lightbox_modal');
+
+        $dashPage = $this->actingAs($this->superAdmin)->get(route('admin.dashboard'));
+        $dashPage->assertOk();
+        $dashPage->assertSee('screenshot_lightbox_modal');
+
+        // Confirm JSON auto-upload endpoint returns persisted data URI and name
+        $jsonAutoUpload = $this->postJson(route('booking.submit-payment', $noProofBooking->booking_reference), [
+            'payment_screenshot_data_client' => $clientDataUri,
+            'payment_screenshot_name_client' => 'auto-saved.jpg',
+        ]);
+        $jsonAutoUpload->assertOk()
+            ->assertJsonPath('status', 'success')
+            ->assertJsonPath('screenshot_uploaded', true)
+            ->assertJsonPath('screenshot_name', 'auto-saved.jpg');
     }
 
     public function test_step3_verification_completes_steps_4_to_6_even_when_sync_mail_fails_and_pure_php_png_fallback_works(): void

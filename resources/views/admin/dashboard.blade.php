@@ -310,4 +310,5 @@
         </div>
     @endif
 </div>
+@include('admin.partials.screenshot-lightbox')
 @endsection

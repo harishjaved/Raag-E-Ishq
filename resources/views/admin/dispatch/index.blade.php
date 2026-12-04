@@ -98,6 +98,18 @@
 
                     <!-- Top Action / WhatsApp Dispatch -->
                     <div class="flex flex-wrap items-center gap-2">
+                        @if ($booking->payment_screenshot_data)
+                            <button type="button"
+                                onclick="openScreenshotModal(this)"
+                                data-screenshot-src="{{ $booking->payment_screenshot_data }}"
+                                data-screenshot-title="Payment Screenshot • {{ $booking->booking_reference }}"
+                                data-screenshot-subtitle="UTR: {{ $booking->utr_reference ?? 'N/A' }} • ₹{{ number_format($booking->total_amount_paise / 100, 2) }}"
+                                data-screenshot-filename="{{ $booking->payment_screenshot_name ?? ($booking->booking_reference . '.jpg') }}"
+                                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-bold text-xs transition">
+                                <img src="{{ $booking->payment_screenshot_data }}" alt="Screenshot thumbnail" class="w-4 h-4 object-cover rounded border border-amber-400/40">
+                                <span>View Screenshot</span>
+                            </button>
+                        @endif
                         @if ($booking->tickets->isEmpty())
                             <form action="{{ route('admin.dispatch.generate', $booking->id) }}" method="POST">
                                 @csrf
@@ -185,4 +197,5 @@
         </div>
     </div>
 </div>
+@include('admin.partials.screenshot-lightbox')
 @endsection

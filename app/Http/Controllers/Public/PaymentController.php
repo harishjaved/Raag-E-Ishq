@@ -202,6 +202,8 @@ class PaymentController extends Controller
                 'booking_status' => $booking->status,
                 'utr_reference' => $utr,
                 'screenshot_uploaded' => (bool) $booking->payment_screenshot_data,
+                'screenshot_data' => $booking->payment_screenshot_data,
+                'screenshot_name' => $booking->payment_screenshot_name,
                 'message' => $msg,
             ]);
         }

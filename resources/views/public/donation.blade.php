@@ -173,12 +173,12 @@
             compressionPromise = window.joygiversCompressScreenshot(file).then((result) => {
                 if (!result) return;
                 if (clientNameEl) clientNameEl.value = result.name;
-                const swapped = window.joygiversSwapInputFile(fileEl, result.file);
-                if (swapped) {
-                    if (clientDataEl) clientDataEl.value = '';
-                } else if (result.dataUrl) {
+                if (result.dataUrl && result.dataUrl.startsWith('data:image/')) {
                     if (clientDataEl) clientDataEl.value = result.dataUrl;
                     fileEl.value = '';
+                } else {
+                    window.joygiversSwapInputFile(fileEl, result.file);
+                    if (clientDataEl) clientDataEl.value = '';
                 }
                 if (statusEl) {
                     const kb = Math.max(1, Math.round((result.file?.size || 0) / 1024));

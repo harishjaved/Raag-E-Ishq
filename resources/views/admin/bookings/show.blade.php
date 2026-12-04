@@ -228,6 +228,8 @@
                                 </div>
                             </button>
                         </div>
+                    @else
+                        <div class="text-[11px] text-slate-500 pt-1">UPI Screenshot: Not uploaded by patron</div>
                     @endif
                 </div>
             </div>
