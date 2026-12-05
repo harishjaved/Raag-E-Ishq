@@ -97,6 +97,42 @@ Route::get('/joygivers/images/{file}', function (string $file) {
     ]);
 })->name('joygivers.asset');
 
+// JoyGivers × Raag-e-Ishq Sponsorship Pitch Deck & Downloadables
+Route::get('/pitch-deck', function () {
+    $html = file_get_contents(base_path('joygivers-website/pitch-deck.html'));
+    $html = str_replace(
+        ['src="./images/', 'href="./images/', 'href="./downloads/', 'href="./"'],
+        ['src="/joygivers/images/', 'href="/joygivers/images/', 'href="/downloads/', 'href="/"'],
+        $html
+    );
+
+    return response($html, 200, [
+        'Content-Type' => 'text/html; charset=UTF-8',
+    ]);
+})->name('pitch-deck');
+
+Route::get('/downloads/{file}', function (string $file) {
+    if (!preg_match('/^[a-zA-Z0-9._-]+$/', $file)) {
+        abort(404);
+    }
+    $path = public_path('downloads/' . $file);
+    if (!is_file($path)) {
+        abort(404);
+    }
+
+    $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+    $mimeTypes = [
+        'pdf' => 'application/pdf',
+        'pptx' => 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+    ];
+
+    return response(file_get_contents($path), 200, [
+        'Content-Type' => $mimeTypes[$ext] ?? 'application/octet-stream',
+        'Content-Disposition' => 'attachment; filename="' . $file . '"',
+        'Cache-Control' => 'public, max-age=86400',
+    ]);
+})->name('downloads.file');
+
 // Ticket Reservation & Standalone Donations
 Route::get('/register', fn () => redirect()->route('event.show'))->name('register.show');
 Route::post('/register', [RegistrationController::class, 'store'])->name('register.store')->middleware('throttle:120,1');

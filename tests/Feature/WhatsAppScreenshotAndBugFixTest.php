@@ -517,4 +517,49 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
         $this->assertSame(4, TicketCategory::count());
         $this->assertSame(460, \App\Models\HallSeat::count());
     }
+
+    public function test_pitch_deck_route_pdf_and_pptx_deliverables_match_brief(): void
+    {
+        $this->assertFileExists(base_path('JoyGivers_x_Raag-e-Ishq_Pitch_Deck.pdf'));
+        $this->assertFileExists(base_path('JoyGivers_x_Raag-e-Ishq_Pitch_Deck.pptx'));
+        $this->assertFileExists(public_path('downloads/JoyGivers-Raag-e-Ishq-Pitch-Deck.pdf'));
+        $this->assertFileExists(public_path('downloads/JoyGivers-Raag-e-Ishq-Pitch-Deck.pptx'));
+
+        $response = $this->get(route('pitch-deck'));
+        $response->assertOk();
+        $html = $response->getContent();
+
+        $response->assertSee('/joygivers/images/joygivers-official-logo.png', false);
+        $response->assertSee('/joygivers/images/raag-e-ishq-logo-forest.png', false);
+        $response->assertSee('/joygivers/images/raag-e-ishq-logo.png', false);
+        $response->assertSee('/downloads/JoyGivers-Raag-e-Ishq-Pitch-Deck.pdf', false);
+        $response->assertSee('/downloads/JoyGivers-Raag-e-Ishq-Pitch-Deck.pptx', false);
+
+        // Exactly 8 slides with ₹15 Lakh target, legacy first, real projects, artists & tiers
+        for ($i = 1; $i <= 8; $i++) {
+            $response->assertSee(sprintf('%02d / 08', $i));
+        }
+        $response->assertSee('₹15 Lakh');
+        $response->assertSee('₹15,00,000');
+        $response->assertDontSee('₹10 Lakh');
+        $response->assertDontSee('inspire a thousand tomorrows');
+        $response->assertSee('Grassroots Action in Kochi Since 2019');
+        $response->assertSee('TDHS Mattancherry Library Revival');
+        $response->assertSee('Jeevashraya Bird Sanctuary');
+        $response->assertSee('Dhyan Foundation Shelter Support');
+        $response->assertSee('Kuldeep Sagar');
+        $response->assertSee('Namratha Othayoth');
+        $response->assertSee('Josu');
+        $response->assertSee('Title / Lead Sponsor');
+        $response->assertSee('Education Impact Partner');
+        $response->assertSee('Hospitality Partner');
+        $response->assertSee('Supporting Partner');
+        $response->assertSee('events@joygivers.org');
+        $response->assertSee('+91 77366 06506');
+        $response->assertSee('@joy_givers2022');
+        $this->assertGreaterThanOrEqual(4, substr_count($html, 'Music for Education'));
+
+        $this->get(route('downloads.file', 'JoyGivers-Raag-e-Ishq-Pitch-Deck.pdf'))->assertOk();
+        $this->get(route('downloads.file', 'JoyGivers-Raag-e-Ishq-Pitch-Deck.pptx'))->assertOk();
+    }
 }

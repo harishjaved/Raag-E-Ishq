@@ -13,7 +13,7 @@
   },
   "routes": [
     {
-      "src": "/(build|css|js|images|videos|fonts)/(.*)",
+      "src": "/(build|css|js|images|videos|fonts|downloads)/(.*)",
       "dest": "/$1/$2",
       "check": true
     },
