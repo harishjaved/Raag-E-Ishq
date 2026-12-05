@@ -138,8 +138,9 @@ class DatabaseSeeder extends Seeder
 
         // 4. Seed Event Settings (30-minute hold countdown window)
         EventSetting::set('hold_duration_minutes', '30', 'Temporary seat hold window in minutes while awaiting payment');
-        EventSetting::set('support_email', 'events@joygivers.org', 'Support contact for ticket enquiries');
-        EventSetting::set('support_phone', '+91 7736606506', 'Support phone line');
+        EventSetting::set('support_email', 'Joygivers2022@gmail.com', 'Support contact for ticket enquiries');
+        EventSetting::set('support_phone', '+91 98951 26810', 'Support phone line');
+        EventSetting::set('donation_target_paise', '150000000', 'Fundraising target in paise (₹15,00,000 / 15 Lakh)');
         EventSetting::set('razorpay_mode', 'test', 'Gateway mode: test or live');
         EventSetting::set('ticket_hmac_secret', 'sagar_kinare_hmac_production_key_nonce_secret_2026', 'HMAC admission QR signing secret');
     }

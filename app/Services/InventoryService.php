@@ -831,7 +831,7 @@ class InventoryService
     }
 
     /**
-     * Format an amount in paise using Indian numbering commas (e.g. ₹10,00,000).
+     * Format an amount in paise using Indian numbering commas (e.g. ₹15,00,000).
      */
     public static function formatInr(int $paise): string
     {
@@ -847,11 +847,11 @@ class InventoryService
     }
 
     /**
-     * Compute live web donation progress toward the ₹10,00,000 (10 Lakh) Science Lab goal.
+     * Compute live web donation progress toward the ₹15,00,000 (15 Lakh) Science Lab goal.
      */
     public function getDonationProgress(Event $event): array
     {
-        $targetPaise = max(100, (int) EventSetting::get('donation_target_paise', 100_000_000));
+        $targetPaise = max(100, (int) EventSetting::get('donation_target_paise', 150_000_000));
 
         $standaloneStats = Donation::query()
             ->where('event_id', $event->id)

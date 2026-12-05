@@ -41,7 +41,7 @@ class DonationController extends Controller
         $donation->loadMissing(['event', 'contact']);
         $donationProgress = $inventoryService->getDonationProgress($donation->event);
 
-        $whatsappDeskPhone = preg_replace('/[^0-9]/', '', (string) config('services.razorpay.whatsapp_desk', '917736606506'));
+        $whatsappDeskPhone = preg_replace('/[^0-9]/', '', (string) config('services.razorpay.whatsapp_desk', '919895126810'));
         if (strlen($whatsappDeskPhone) === 10) {
             $whatsappDeskPhone = '91' . $whatsappDeskPhone;
         }
@@ -97,7 +97,7 @@ class DonationController extends Controller
         $upiUri = "upi://pay?pa={$vpa}&pn=" . urlencode($merchantName) . "&am={$rupees}&cu=INR&tr={$donation->donation_reference}&tn=" . urlencode("Joygivers Cause - {$donation->donation_reference}");
         $qrSvg = $razorpayService->generateQrSvgFromPayload($upiUri, 240);
 
-        $whatsappDeskPhone = preg_replace('/[^0-9]/', '', (string) config('services.razorpay.whatsapp_desk', '917736606506'));
+        $whatsappDeskPhone = preg_replace('/[^0-9]/', '', (string) config('services.razorpay.whatsapp_desk', '919895126810'));
         if (strlen($whatsappDeskPhone) === 10) {
             $whatsappDeskPhone = '91' . $whatsappDeskPhone;
         }

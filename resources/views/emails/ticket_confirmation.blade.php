@@ -56,7 +56,7 @@
     </div>
 
     <div style="padding: 16px 0; font-size: 12px; color: #5A4640; text-align: center;">
-        <p style="margin: 0;">Joygivers Charitable Initiative &bull; WhatsApp Support: +91 77366 06506 &bull; events@joygivers.org</p>
+        <p style="margin: 0;">Joygivers Charitable Initiative &bull; WhatsApp Support: +91 98951 26810 &bull; Joygivers2022@gmail.com</p>
     </div>
 </body>
 </html>

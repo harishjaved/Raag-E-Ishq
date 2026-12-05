@@ -120,7 +120,9 @@ class Phase1FoundationTest extends TestCase
     public function test_event_settings_seeded(): void
     {
         $this->assertEquals('30', EventSetting::get('hold_duration_minutes'));
-        $this->assertEquals('events@joygivers.org', EventSetting::get('support_email'));
+        $this->assertEquals('Joygivers2022@gmail.com', EventSetting::get('support_email'));
+        $this->assertEquals('+91 98951 26810', EventSetting::get('support_phone'));
+        $this->assertEquals('150000000', EventSetting::get('donation_target_paise'));
         $this->assertEquals('test', EventSetting::get('razorpay_mode'));
     }
 }

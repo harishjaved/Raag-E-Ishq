@@ -51,7 +51,7 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
         $page = $this->get(route('booking.payment', $booking->booking_reference));
         $page->assertOk();
         $page->assertSee('Send Payment Screenshot on WhatsApp');
-        $page->assertSee('https://wa.me/917736606506?text=', false);
+        $page->assertSee('https://wa.me/919895126810?text=', false);
         $page->assertSee('payment_screenshot');
 
         $fakePng = UploadedFile::fake()->image('gpay-receipt.png', 1400, 900);
@@ -91,7 +91,7 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
         $createRes->assertStatus(201);
         $createRes->assertJsonPath('status', 'success');
         $ref = $createRes->json('donation_reference');
-        $this->assertStringContainsString('https://wa.me/917736606506?text=', (string) $createRes->json('whatsapp_screenshot_url'));
+        $this->assertStringContainsString('https://wa.me/919895126810?text=', (string) $createRes->json('whatsapp_screenshot_url'));
 
         $show = $this->get(route('donation.show', $ref));
         $show->assertOk();

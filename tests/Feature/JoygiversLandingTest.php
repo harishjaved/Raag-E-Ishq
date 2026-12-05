@@ -147,8 +147,10 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('font-synthesis: none', false);
         $response->assertSee('leading-[1.62]', false);
         $response->assertDontSee('Fraunces', false);
-        $response->assertSee('events@joygivers.org');
-        $response->assertSee('+91 77366 06506');
+        $response->assertSee('Joygivers2022@gmail.com');
+        $response->assertSee('+91 98951 26810');
+        $response->assertDontSee('events@joygivers.org');
+        $response->assertDontSee('77366');
         $response->assertSee('@joy_givers2022');
         $response->assertSee('data-footer-instagram', false);
         $response->assertSee('Follow JoyGivers on Instagram (@joy_givers2022)', false);
@@ -278,13 +280,19 @@ class JoygiversLandingTest extends TestCase
         $response->assertDontSee('450 seats available');
         $response->assertSee('Request Reservation');
 
-        // 7. Standalone Donate Module (₹10,00,000 Target Bar), 3D Silk Wave Hero, Curated Musical Evening About Us & Sponsors on /event
+        // 7. Standalone Donate Module (₹15,00,000 Target Bar), 3D Silk Wave Hero, Curated Musical Evening About Us & Sponsors on /event
         $response->assertSee('silk-wave-wrapper');
         $response->assertSee('silk-wave-canvas');
         $response->assertSee('donation_goal_card', false);
         $response->assertSee('donation_progress_bar', false);
-        $response->assertSee('₹10,00,000');
-        $response->assertSee('10 Lakh');
+        $response->assertSee('₹15,00,000');
+        $response->assertSee('15 Lakh');
+        $response->assertDontSee('₹10,00,000');
+        $response->assertDontSee('10 Lakh');
+        $response->assertSee('Joygivers2022@gmail.com');
+        $response->assertSee('+91 98951 26810');
+        $response->assertDontSee('events@joygivers.org');
+        $response->assertDontSee('77366');
         $response->assertSee('renderDonationProgress', false);
         $response->assertSee('₹2,500');
         $response->assertSee('₹5,000');
@@ -432,14 +440,14 @@ class JoygiversLandingTest extends TestCase
         $this->assertEquals(3, $booking->tickets->where('ticket_category_id', $bronze->id)->count());
     }
 
-    public function test_event_page_donation_bar_tracks_ten_lakh_target_and_updates_via_web_donations(): void
+    public function test_event_page_donation_bar_tracks_fifteen_lakh_target_and_updates_via_web_donations(): void
     {
         $this->seed(DatabaseSeeder::class);
 
         $initial = $this->get('/event');
         $initial->assertOk();
         $initial->assertSee('donation_goal_card', false);
-        $initial->assertSee('₹10,00,000');
+        $initial->assertSee('₹15,00,000');
         $initial->assertSee('0 Contributions');
         $initial->assertSee('0.0%');
 
@@ -447,16 +455,16 @@ class JoygiversLandingTest extends TestCase
             'full_name' => 'Ananya Menon',
             'phone' => '9876543211',
             'email' => 'ananya@example.com',
-            'amount_rupees' => 250000,
+            'amount_rupees' => 300000,
         ]);
 
         $donateRes->assertCreated();
-        $donateRes->assertJsonPath('donation_progress.target_rupees', 1000000);
-        $donateRes->assertJsonPath('donation_progress.raised_rupees', 250000);
-        $donateRes->assertJsonPath('donation_progress.formatted_target', '₹10,00,000');
-        $donateRes->assertJsonPath('donation_progress.formatted_raised', '₹2,50,000');
-        $donateRes->assertJsonPath('donation_progress.formatted_remaining', '₹7,50,000');
-        $donateRes->assertJsonPath('donation_progress.percentage', 25);
+        $donateRes->assertJsonPath('donation_progress.target_rupees', 1500000);
+        $donateRes->assertJsonPath('donation_progress.raised_rupees', 300000);
+        $donateRes->assertJsonPath('donation_progress.formatted_target', '₹15,00,000');
+        $donateRes->assertJsonPath('donation_progress.formatted_raised', '₹3,00,000');
+        $donateRes->assertJsonPath('donation_progress.formatted_remaining', '₹12,00,000');
+        $donateRes->assertJsonPath('donation_progress.percentage', 20);
         $donateRes->assertJsonPath('donation_progress.contributors_count', 1);
 
         $ref = $donateRes->json('donation_reference');
@@ -465,19 +473,19 @@ class JoygiversLandingTest extends TestCase
             'utr_reference' => '432918273645',
         ]);
         $utrRes->assertOk();
-        $utrRes->assertJsonPath('donation_progress.raised_rupees', 250000);
+        $utrRes->assertJsonPath('donation_progress.raised_rupees', 300000);
         $utrRes->assertJsonPath('donation_progress.contributors_count', 1);
 
         $progressRes = $this->getJson(route('donation.progress'));
         $progressRes->assertOk();
-        $progressRes->assertJsonPath('donation_progress.formatted_raised', '₹2,50,000');
-        $progressRes->assertJsonPath('donation_progress.percentage', 25);
+        $progressRes->assertJsonPath('donation_progress.formatted_raised', '₹3,00,000');
+        $progressRes->assertJsonPath('donation_progress.percentage', 20);
 
         $updatedPage = $this->get('/event');
         $updatedPage->assertOk();
-        $updatedPage->assertSee('₹2,50,000');
-        $updatedPage->assertSee('₹7,50,000 left to reach goal');
+        $updatedPage->assertSee('₹3,00,000');
+        $updatedPage->assertSee('₹12,00,000 left to reach goal');
         $updatedPage->assertSee('1 Contribution');
-        $updatedPage->assertSee('25.0%');
+        $updatedPage->assertSee('20.0%');
     }
 }

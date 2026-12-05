@@ -179,7 +179,7 @@ class PaymentScreenshotService
         ?string $statusUrl = null,
         ?string $deskPhone = null
     ): string {
-        $phoneClean = preg_replace('/[^0-9]/', '', (string) ($deskPhone ?: config('services.razorpay.whatsapp_desk', '917736606506')));
+        $phoneClean = preg_replace('/[^0-9]/', '', (string) ($deskPhone ?: config('services.razorpay.whatsapp_desk', '919895126810')));
         if (strlen($phoneClean) === 10) {
             $phoneClean = '91' . $phoneClean;
         }

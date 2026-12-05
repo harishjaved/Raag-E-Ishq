@@ -621,11 +621,11 @@
                     <h3 class="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#F5F3EE]">Contact</h3>
                     <p>
                         Email ID:
-                        <a href="mailto:events@joygivers.org" class="text-[#F5F3EE] hover:text-[#E2B96F] underline-offset-2 hover:underline">events@joygivers.org</a>
+                        <a href="mailto:Joygivers2022@gmail.com" class="text-[#F5F3EE] hover:text-[#E2B96F] underline-offset-2 hover:underline">Joygivers2022@gmail.com</a>
                     </p>
                     <p>
                         Contact No:
-                        <a href="tel:+917736606506" class="text-[#E2B96F] font-semibold hover:underline">+91 77366 06506</a>
+                        <a href="tel:+919895126810" class="text-[#E2B96F] font-semibold hover:underline">+91 98951 26810</a>
                     </p>
                     <p>
                         Social Media:

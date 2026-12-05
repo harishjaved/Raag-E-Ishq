@@ -68,7 +68,7 @@ class PaymentController extends Controller
             return ($item->category?->name ?? 'Ticket') . ' × ' . $item->quantity . $seats;
         })->implode(', ');
 
-        $whatsappDeskPhone = preg_replace('/[^0-9]/', '', (string) config('services.razorpay.whatsapp_desk', '917736606506'));
+        $whatsappDeskPhone = preg_replace('/[^0-9]/', '', (string) config('services.razorpay.whatsapp_desk', '919895126810'));
         if (strlen($whatsappDeskPhone) === 10) {
             $whatsappDeskPhone = '91' . $whatsappDeskPhone;
         }

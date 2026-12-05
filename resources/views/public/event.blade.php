@@ -1317,17 +1317,17 @@
             </div>
         </form>
 
-        <!-- Direct Contribution Module (#donate) — Structured Balanced Cards + Live 10 Lakh Target Bar -->
+        <!-- Direct Contribution Module (#donate) — Structured Balanced Cards + Live 15 Lakh Target Bar -->
         @php
             $donPct = (float) ($donationProgress['percentage'] ?? 0);
             $donRaisedPaise = (int) ($donationProgress['raised_paise'] ?? 0);
-            $donTargetPaise = (int) ($donationProgress['target_paise'] ?? 100000000);
+            $donTargetPaise = (int) ($donationProgress['target_paise'] ?? 150000000);
             $donRemainingPaise = (int) ($donationProgress['remaining_paise'] ?? $donTargetPaise);
             $donCount = (int) ($donationProgress['contributors_count'] ?? 0);
             $barWidthStyle = $donRaisedPaise > 0 ? max(1.5, min(100, $donPct)) . '%' : '0%';
         @endphp
         <div id="donate" class="scroll-mt-16 pt-10 sm:pt-16 border-t border-white/[0.08] grid lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 xl:gap-10 items-stretch">
-            <!-- Full-Width ₹10,00,000 (10 Lakh) Science Lab Fundraising Target Bar -->
+            <!-- Full-Width ₹15,00,000 (15 Lakh) Science Lab Fundraising Target Bar -->
             <div id="donation_goal_card"
                  data-progress-url="{{ route('donation.progress', [], false) }}"
                  class="lg:col-span-12 rounded-2xl bg-gradient-to-br from-[#162030] via-[#131C2B] to-[#0D141F] border border-[#D4AF37]/30 p-4 sm:p-6 lg:p-7 space-y-4 shadow-xl transition-all duration-300">
@@ -1341,7 +1341,7 @@
                                 {{ $donationProgress['formatted_raised'] }}
                             </span>
                             <span class="text-xs sm:text-sm text-[#9BA3B0]">
-                                raised of <strong id="donation_target_amount" class="text-[#E2B96F] font-semibold">{{ $donationProgress['formatted_target'] }}</strong> (10 Lakh) goal
+                                raised of <strong id="donation_target_amount" class="text-[#E2B96F] font-semibold">{{ $donationProgress['formatted_target'] }}</strong> (15 Lakh) goal
                             </span>
                         </div>
                     </div>
@@ -1361,7 +1361,7 @@
                 <div class="space-y-2">
                     <div id="donation_progress_bar"
                          role="progressbar"
-                         aria-label="Vyasa Vidyalaya Science Lab ₹10,00,000 Fundraising Progress"
+                         aria-label="Vyasa Vidyalaya Science Lab ₹15,00,000 Fundraising Progress"
                          aria-valuemin="0"
                          aria-valuemax="{{ $donationProgress['target_rupees'] }}"
                          aria-valuenow="{{ $donationProgress['raised_rupees'] }}"
@@ -1373,16 +1373,16 @@
 
                     <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-[#9BA3B0]">
                         <span>₹0</span>
-                        <span class="hidden sm:inline">₹2.5 Lakh</span>
-                        <span>₹5 Lakh</span>
-                        <span class="hidden sm:inline">₹7.5 Lakh</span>
-                        <span class="text-[#E2B96F] font-semibold">₹10 Lakh Target</span>
+                        <span class="hidden sm:inline">₹3.75 Lakh</span>
+                        <span>₹7.5 Lakh</span>
+                        <span class="hidden sm:inline">₹11.25 Lakh</span>
+                        <span class="text-[#E2B96F] font-semibold">₹15 Lakh Target</span>
                     </div>
 
                     <div class="pt-1 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#9BA3B0] border-t border-white/[0.06]">
                         <span>Every direct Science Lab contribution updates this live goal tracker.</span>
                         <span id="donation_remaining_amount" class="font-medium text-[#F5F3EE]">
-                            {{ $donRemainingPaise > 0 ? $donationProgress['formatted_remaining'] . ' left to reach goal' : '₹10 Lakh Goal Reached!' }}
+                            {{ $donRemainingPaise > 0 ? $donationProgress['formatted_remaining'] . ' left to reach goal' : '₹15 Lakh Goal Reached!' }}
                         </span>
                     </div>
                 </div>
@@ -1810,7 +1810,7 @@
                             <div class="font-semibold text-[#F5F3EE] text-base">Need help booking?</div>
                             <div class="text-[#CBD5E1]">Booking Time &amp; Concierge &bull; 9:00 AM &ndash; 9:00 PM IST</div>
                         </div>
-                        <a href="https://wa.me/917736606506?text={{ urlencode('Hi Joygivers, I have an enquiry about Raag-E-Ishq tickets at Chavara Hall.') }}"
+                        <a href="https://wa.me/919895126810?text={{ urlencode('Hi Joygivers, I have an enquiry about Raag-E-Ishq tickets at Chavara Hall.') }}"
                            target="_blank" rel="noopener noreferrer"
                            class="btn-antique-gold w-full sm:w-auto text-center px-4 py-2 rounded-lg font-semibold whitespace-nowrap">
                             WhatsApp Support
@@ -2464,10 +2464,10 @@
         if (remainingEl) {
             remainingEl.textContent = remainingPaise > 0 && progress.formatted_remaining
                 ? `${progress.formatted_remaining} left to reach goal`
-                : '₹10 Lakh Goal Reached!';
+                : '₹15 Lakh Goal Reached!';
         }
         if (barEl) {
-            barEl.setAttribute('aria-valuemax', String(progress.target_rupees ?? 1000000));
+            barEl.setAttribute('aria-valuemax', String(progress.target_rupees ?? 1500000));
             barEl.setAttribute('aria-valuenow', String(progress.raised_rupees ?? 0));
         }
         if (fillEl) {
@@ -2553,7 +2553,7 @@
                             class="btn-antique-gold px-4 py-2 rounded-lg font-semibold transition">
                             Pay ${escHtml(data.formatted_amount)} via UPI &rarr;
                         </button>
-                        <a id="donate_wa_screenshot_btn" href="${escHtml(data.whatsapp_screenshot_url || ('https://wa.me/' + encodeURIComponent(data.whatsapp_desk_phone || '917736606506')))}" target="_blank" rel="noopener noreferrer"
+                        <a id="donate_wa_screenshot_btn" href="${escHtml(data.whatsapp_screenshot_url || ('https://wa.me/' + encodeURIComponent(data.whatsapp_desk_phone || '919895126810')))}" target="_blank" rel="noopener noreferrer"
                             class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold transition">
                             <span>Send Screenshot on WhatsApp &rarr;</span>
                         </a>
@@ -2617,7 +2617,7 @@
                 function syncInlineDonateWaLink() {
                     if (!waDonateBtn) return;
                     const liveUtr = (inlineUtrInput?.value || '').trim();
-                    const desk = data.whatsapp_desk_phone || '917736606506';
+                    const desk = data.whatsapp_desk_phone || '919895126810';
                     const text = [
                         '*Joygivers • Raag-E-Ishq Payment Screenshot*',
                         '',

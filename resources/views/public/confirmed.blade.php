@@ -230,13 +230,13 @@
                 As this is a charitable fundraising event, all confirmed and paid bookings are non-refundable. Ticket transfers to another guest are permitted prior to the event; in the unlikely event of cancellation or postponement, full refunds or rescheduled dates will be offered.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-                <a href="https://wa.me/917736606506?text={{ urlencode('Hi Joygivers, I have an enquiry regarding my confirmed booking ' . $booking->booking_reference) }}"
+                <a href="https://wa.me/919895126810?text={{ urlencode('Hi Joygivers, I have an enquiry regarding my confirmed booking ' . $booking->booking_reference) }}"
                     target="_blank" class="btn-antique-gold px-4 py-2 rounded-lg text-xs font-semibold transition">
                     WhatsApp Support
                 </a>
-                <a href="mailto:events@joygivers.org?subject={{ urlencode('Enquiry: Booking ' . $booking->booking_reference) }}"
+                <a href="mailto:Joygivers2022@gmail.com?subject={{ urlencode('Enquiry: Booking ' . $booking->booking_reference) }}"
                     class="btn-obsidian-outline px-4 py-2 rounded-lg text-xs font-semibold transition">
-                    events@joygivers.org
+                    Joygivers2022@gmail.com
                 </a>
             </div>
         </div>
