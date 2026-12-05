@@ -534,6 +534,8 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
         $response->assertSee('/joygivers/images/raag-e-ishq-logo.png', false);
         $response->assertSee('/downloads/JoyGivers-Raag-e-Ishq-Pitch-Deck.pdf', false);
         $response->assertSee('/downloads/JoyGivers-Raag-e-Ishq-Pitch-Deck.pptx', false);
+        $response->assertSee('href="/gallery"', false);
+        $response->assertSee('Explore Gallery');
 
         // Exactly 8 slides with ₹15 Lakh target, legacy first, real projects, artists & tiers
         for ($i = 1; $i <= 8; $i++) {

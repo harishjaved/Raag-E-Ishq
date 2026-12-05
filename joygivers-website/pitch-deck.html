@@ -1248,6 +1248,7 @@
         <button type="button" class="nav-pill" data-goto="5">Raag-e-Ishq</button>
         <button type="button" class="nav-pill" data-goto="7">Partner</button>
         <button type="button" class="nav-pill" data-goto="8">Join Us</button>
+        <a href="/gallery" data-gallery-link class="event-top-link">Gallery &nearr;</a>
         <a href="/event" data-event-link class="event-top-link">The Event &nearr;</a>
       </nav>
       <button id="fullscreen" type="button" aria-label="Toggle fullscreen">&#x26F6;</button>
@@ -1535,6 +1536,7 @@
                 Chavara Cultural Centre (Near South Railway Station), Kochi</p>
               <div class="action-row" style="margin-top: 2cqh;">
                 <a href="/event" data-event-link class="btn-gold-outline">Visit Event &amp; Ticket Page &nearr;</a>
+                <a href="/gallery" data-gallery-link class="btn-ghost-link">Explore Gallery &nearr;</a>
               </div>
             </div>
             <div class="conn-col">
@@ -1556,6 +1558,7 @@
     <footer>
       <div class="deck-nav">
         <button id="explore" type="button" aria-pressed="false">Explore</button>
+        <a href="/gallery" data-gallery-link>Gallery</a>
         <a href="./downloads/JoyGivers-Raag-e-Ishq-Pitch-Deck.pdf" download>PDF</a>
         <a href="./downloads/JoyGivers-Raag-e-Ishq-Pitch-Deck.pptx" download>PPTX</a>
       </div>
@@ -1577,6 +1580,9 @@
       if (window.location.protocol === 'file:') {
         document.querySelectorAll('[data-event-link]').forEach((el) => {
           el.setAttribute('href', 'https://raag-e-ishq.vercel.app/event');
+        });
+        document.querySelectorAll('[data-gallery-link]').forEach((el) => {
+          el.setAttribute('href', './gallery.html');
         });
       }
 
