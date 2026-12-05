@@ -527,6 +527,7 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
 
         $response = $this->get(route('pitch-deck'));
         $response->assertOk();
+        $this->get(route('pitch-deck.html'))->assertOk();
         $html = $response->getContent();
 
         $response->assertSee('/joygivers/images/joygivers-official-logo.png', false);

@@ -98,7 +98,7 @@ Route::get('/joygivers/images/{file}', function (string $file) {
 })->name('joygivers.asset');
 
 // JoyGivers × Raag-e-Ishq Sponsorship Pitch Deck & Downloadables
-Route::get('/pitch-deck', function () {
+$servePitchDeck = function () {
     $html = file_get_contents(base_path('joygivers-website/pitch-deck.html'));
     $html = str_replace(
         ['src="./images/', 'href="./images/', 'href="./downloads/', 'href="./"'],
@@ -109,7 +109,10 @@ Route::get('/pitch-deck', function () {
     return response($html, 200, [
         'Content-Type' => 'text/html; charset=UTF-8',
     ]);
-})->name('pitch-deck');
+};
+
+Route::get('/pitch-deck', $servePitchDeck)->name('pitch-deck');
+Route::get('/pitch-deck.html', $servePitchDeck)->name('pitch-deck.html');
 
 Route::get('/downloads/{file}', function (string $file) {
     if (!preg_match('/^[a-zA-Z0-9._-]+$/', $file)) {
