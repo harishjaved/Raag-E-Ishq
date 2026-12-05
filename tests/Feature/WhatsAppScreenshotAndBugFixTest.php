@@ -635,4 +635,108 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
         $afterUtr->assertJsonPath('sidebar_in_process_count', 1);
         $this->assertNotSame($enquiryFingerprint, (string) $afterUtr->json('fingerprint'));
     }
+
+    public function test_backoffice_can_safely_delete_bookings_including_tickets_and_donations(): void
+    {
+        $booking = app(InventoryService::class)->createBookingWithHold([
+            'full_name' => 'Mohammed Harish Javed',
+            'email' => 'harish@example.com',
+            'phone' => '6282130150',
+            'items' => [
+                ['ticket_category_id' => $this->gold->id, 'quantity' => 1, 'seat_codes' => ['M3']],
+            ],
+        ]);
+
+        // Unauthenticated and gate staff users cannot delete bookings or donations
+        $this->delete(route('admin.bookings.destroy', $booking->id))->assertRedirect(route('login'));
+        $gateStaff = User::where('email', 'gate@joygivers.org')->firstOrFail();
+        $this->actingAs($gateStaff)->delete(route('admin.bookings.destroy', $booking->id))->assertForbidden();
+
+        // Confirm payment, issue QR ticket, log checkin & email delivery to verify FK-safe deletion
+        $booking->update([
+            'status' => Booking::STATUS_CONFIRMED,
+            'payment_verified_at' => now(),
+            'confirmed_at' => now(),
+        ]);
+        app(TicketService::class)->issueTicketsForBooking($booking);
+        $ticket = $booking->tickets()->firstOrFail();
+
+        \App\Models\Checkin::create([
+            'ticket_id' => $ticket->id,
+            'scanned_by_user_id' => $this->superAdmin->id,
+            'checked_in_at' => now(),
+            'gate_identifier' => 'Main Gate',
+            'verification_method' => \App\Models\Checkin::METHOD_QR_SCAN,
+        ]);
+        \App\Models\EmailDelivery::create([
+            'booking_id' => $booking->id,
+            'ticket_id' => $ticket->id,
+            'recipient_email' => 'harish@example.com',
+            'email_type' => 'TICKET_CONFIRMATION',
+            'status' => \App\Models\EmailDelivery::STATUS_SENT,
+            'attempts' => 1,
+            'sent_at' => now(),
+        ]);
+
+        // Admin index and detail views both show Delete button
+        $index = $this->actingAs($this->superAdmin)->get(route('admin.bookings'));
+        $index->assertOk();
+        $index->assertSee(route('admin.bookings.destroy', $booking->id), false);
+        $index->assertSee('Delete Booking', false); // or "Delete" button text cleanly present
+        $index->assertSee('Delete');
+
+        $detail = $this->actingAs($this->superAdmin)->get(route('admin.bookings.show', $booking->id));
+        $detail->assertOk();
+        $detail->assertSee(route('admin.bookings.destroy', $booking->id), false);
+        $detail->assertSee('Delete Booking');
+
+        // Seat M3 is occupied while ticket is active
+        $occupiedBefore = app(\App\Services\HallLayoutService::class)->getOccupiedSeatMap($this->event);
+        $this->assertArrayHasKey('M3', $occupiedBefore);
+
+        // Delete from detail page -> redirects to index, frees seat M3, writes AuditLog
+        $del = $this->actingAs($this->superAdmin)->delete(route('admin.bookings.destroy', $booking->id), [
+            'redirect_to' => 'index',
+        ]);
+        $del->assertRedirect(route('admin.bookings'));
+        $del->assertSessionHas('success');
+
+        $this->assertDatabaseMissing('bookings', ['id' => $booking->id]);
+        $this->assertDatabaseMissing('tickets', ['id' => $ticket->id]);
+        $this->assertDatabaseMissing('checkins', ['ticket_id' => $ticket->id]);
+        $this->assertDatabaseMissing('email_deliveries', ['booking_id' => $booking->id]);
+
+        $occupiedAfter = app(\App\Services\HallLayoutService::class)->getOccupiedSeatMap($this->event);
+        $this->assertArrayNotHasKey('M3', $occupiedAfter);
+
+        $this->assertDatabaseHas('audit_logs', [
+            'action' => 'BOOKING_DELETED',
+            'target_type' => 'Booking',
+            'target_id' => $booking->id,
+        ]);
+
+        // Cause donation deletion also works safely
+        $donation = Donation::create([
+            'event_id' => $this->event->id,
+            'contact_id' => $booking->contact_id,
+            'donation_reference' => 'DON-DEL-' . uniqid(),
+            'amount_paise' => 100000,
+            'status' => Donation::STATUS_PENDING_PAYMENT,
+        ]);
+
+        $this->actingAs($gateStaff)->delete(route('admin.donations.destroy', $donation->id))->assertForbidden();
+
+        $donationsPage = $this->actingAs($this->superAdmin)->get(route('admin.donations'));
+        $donationsPage->assertOk();
+        $donationsPage->assertSee(route('admin.donations.destroy', $donation->id), false);
+
+        $delDon = $this->actingAs($this->superAdmin)->delete(route('admin.donations.destroy', $donation->id));
+        $delDon->assertRedirect();
+        $this->assertDatabaseMissing('donations', ['id' => $donation->id]);
+        $this->assertDatabaseHas('audit_logs', [
+            'action' => 'CAUSE_DONATION_DELETED',
+            'target_type' => 'Donation',
+            'target_id' => $donation->id,
+        ]);
+    }
 }

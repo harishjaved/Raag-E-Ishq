@@ -191,8 +191,10 @@ Route::prefix('admin')->middleware(['auth', 'role:admin'])->name('admin.')->grou
     Route::post('/bookings/{id}/confirm-payment', [BookingController::class, 'confirmPayment'])->name('bookings.confirm-payment');
     Route::post('/bookings/{id}/resend', [BookingController::class, 'resendPasses'])->name('bookings.resend');
     Route::post('/bookings/{id}/status', [BookingController::class, 'updateStatus'])->name('bookings.update-status');
+    Route::delete('/bookings/{id}', [BookingController::class, 'destroy'])->name('bookings.destroy');
     Route::get('/donations', [AdminDonationController::class, 'index'])->name('donations');
     Route::post('/donations/{id}/acknowledge', [BookingController::class, 'acknowledgeDonation'])->name('donations.acknowledge');
+    Route::delete('/donations/{id}', [BookingController::class, 'destroyDonation'])->name('donations.destroy');
 
     // Ticket Generator & Dispatch Desk
     Route::get('/dispatch', [TicketDispatchController::class, 'index'])->name('dispatch');

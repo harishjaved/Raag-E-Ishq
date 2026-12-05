@@ -7,13 +7,22 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Concerns\SanitizesInputs;
 use App\Models\AuditLog;
 use App\Models\Booking;
+use App\Models\BookingItem;
+use App\Models\Checkin;
 use App\Models\Donation;
+use App\Models\EmailDelivery;
+use App\Models\InventoryHold;
+use App\Models\PaymentAttempt;
+use App\Models\Refund;
+use App\Models\Ticket;
+use App\Models\TicketAllocation;
 use App\Models\TicketCategory;
 use App\Services\InventoryService;
 use App\Services\RazorpayService;
 use App\Services\TicketService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -353,6 +362,95 @@ class BookingController extends Controller
         }
 
         return back()->withErrors(['status' => 'Invalid status transition requested.']);
+    }
+
+    /**
+     * Permanently delete a booking and all dependent records in FK-safe order,
+     * releasing any held or assigned seats immediately.
+     */
+    public function destroy(Request $request, int $id): RedirectResponse
+    {
+        $snapshot = [];
+        $reference = '';
+
+        DB::transaction(function () use ($id, &$snapshot, &$reference) {
+            $booking = Booking::with(['contact'])->lockForUpdate()->findOrFail($id);
+            $reference = (string) $booking->booking_reference;
+
+            $ticketIds = Ticket::where('booking_id', $booking->id)->pluck('id');
+
+            $snapshot = [
+                'booking_reference' => $reference,
+                'customer_name' => $booking->contact?->full_name,
+                'customer_email' => $booking->contact?->email,
+                'status' => $booking->status,
+                'total_amount_paise' => (int) $booking->total_amount_paise,
+                'tickets_count' => $ticketIds->count(),
+            ];
+
+            if ($ticketIds->isNotEmpty()) {
+                Checkin::whereIn('ticket_id', $ticketIds)->delete();
+                EmailDelivery::whereIn('ticket_id', $ticketIds)->delete();
+            }
+
+            EmailDelivery::where('booking_id', $booking->id)->delete();
+            Refund::where('booking_id', $booking->id)->delete();
+            Ticket::where('booking_id', $booking->id)->delete();
+            TicketAllocation::where('booking_id', $booking->id)->delete();
+            InventoryHold::where('booking_id', $booking->id)->delete();
+            PaymentAttempt::where('booking_id', $booking->id)->delete();
+            BookingItem::where('booking_id', $booking->id)->delete();
+
+            $booking->delete();
+
+            AuditLog::log(
+                action: 'BOOKING_DELETED',
+                targetType: 'Booking',
+                targetId: $id,
+                oldValues: $snapshot,
+                userId: auth()->id()
+            );
+        });
+
+        $message = "Booking {$reference} deleted permanently.";
+
+        if ($request->input('redirect_to') === 'index' || str_contains((string) url()->previous(), '/admin/bookings/' . $id)) {
+            return redirect()->route('admin.bookings')->with('success', $message);
+        }
+
+        return back()->with('success', $message);
+    }
+
+    /**
+     * Permanently delete a standalone Cause Donation record.
+     */
+    public function destroyDonation(int $id): RedirectResponse
+    {
+        $reference = '';
+
+        DB::transaction(function () use ($id, &$reference) {
+            $donation = Donation::with('contact')->lockForUpdate()->findOrFail($id);
+            $reference = (string) $donation->donation_reference;
+
+            $snapshot = [
+                'donation_reference' => $reference,
+                'donor_name' => $donation->contact?->full_name,
+                'status' => $donation->status,
+                'amount_paise' => (int) $donation->amount_paise,
+            ];
+
+            $donation->delete();
+
+            AuditLog::log(
+                action: 'CAUSE_DONATION_DELETED',
+                targetType: 'Donation',
+                targetId: $id,
+                oldValues: $snapshot,
+                userId: auth()->id()
+            );
+        });
+
+        return back()->with('success', "Donation {$reference} deleted permanently.");
     }
 
     protected function hydrateBookingDispatchMeta(Booking $booking, TicketService $ticketService): void

@@ -62,20 +62,36 @@
                         @endif
                     </td>
                     <td class="py-3 px-3 text-right whitespace-nowrap">
-                        @if ($don->status !== 'ACKNOWLEDGED')
-                            <form action="{{ route('admin.donations.acknowledge', $don->id) }}" method="POST" class="inline-flex items-center gap-1.5">
+                        <div class="inline-flex items-center justify-end gap-1.5">
+                            @if ($don->status !== 'ACKNOWLEDGED')
+                                <form action="{{ route('admin.donations.acknowledge', $don->id) }}" method="POST" class="inline-flex items-center gap-1.5">
+                                    @csrf
+                                    <input type="text" name="utr_reference" value="{{ $don->utr_reference }}" placeholder="UTR #"
+                                        minlength="4" maxlength="35" pattern="[A-Za-z0-9\-_]{4,35}"
+                                        class="w-28 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-slate-200 font-mono text-[11px]">
+                                    <button type="submit" class="px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px] transition">
+                                        Acknowledge
+                                    </button>
+                                </form>
+                            @else
+                                <a href="{{ route('donation.show', $don->donation_reference) }}" target="_blank"
+                                   class="text-[11px] text-emerald-400 font-semibold hover:underline">Acknowledged ✓</a>
+                            @endif
+
+                            <form action="{{ route('admin.donations.destroy', $don->id) }}" method="POST" class="inline"
+                                onsubmit="return confirm({{ \Illuminate\Support\Js::from('Permanently delete donation ' . $don->donation_reference . ' (' . ($don->contact?->full_name ?? 'Guest Donor') . ')? This cannot be undone.') }});">
                                 @csrf
-                                <input type="text" name="utr_reference" value="{{ $don->utr_reference }}" placeholder="UTR #"
-                                    minlength="4" maxlength="35" pattern="[A-Za-z0-9\-_]{4,35}"
-                                    class="w-28 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-slate-200 font-mono text-[11px]">
-                                <button type="submit" class="px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px] transition">
-                                    Acknowledge
+                                @method('DELETE')
+                                <button type="submit" title="Delete Donation"
+                                    aria-label="Delete donation {{ $don->donation_reference }}"
+                                    class="inline-flex items-center gap-1 px-2 py-1 rounded bg-rose-500/10 hover:bg-rose-500/25 border border-rose-500/25 hover:border-rose-500/50 text-rose-400 hover:text-rose-200 text-[11px] font-semibold transition">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                    </svg>
+                                    <span>Delete</span>
                                 </button>
                             </form>
-                        @else
-                            <a href="{{ route('donation.show', $don->donation_reference) }}" target="_blank"
-                               class="text-[11px] text-emerald-400 font-semibold hover:underline">Acknowledged ✓</a>
-                        @endif
+                        </div>
                     </td>
                 </tr>
             @empty
