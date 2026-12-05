@@ -531,20 +531,20 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
         $html = $response->getContent();
 
         $response->assertSee('/joygivers/images/joygivers-official-logo.png', false);
-        $response->assertSee('/joygivers/images/raag-e-ishq-logo-forest.png', false);
         $response->assertSee('/joygivers/images/raag-e-ishq-logo.png', false);
         $response->assertSee('/downloads/JoyGivers-Raag-e-Ishq-Pitch-Deck.pdf', false);
         $response->assertSee('/downloads/JoyGivers-Raag-e-Ishq-Pitch-Deck.pptx', false);
 
         // Exactly 8 slides with ₹15 Lakh target, legacy first, real projects, artists & tiers
         for ($i = 1; $i <= 8; $i++) {
-            $response->assertSee(sprintf('%02d / 08', $i));
+            $response->assertSee(sprintf('%02d &mdash;', $i), false);
         }
         $response->assertSee('₹15 Lakh');
         $response->assertSee('₹15,00,000');
         $response->assertDontSee('₹10 Lakh');
         $response->assertDontSee('inspire a thousand tomorrows');
-        $response->assertSee('Grassroots Action in Kochi Since 2019');
+        $response->assertSee('Grassroots action');
+        $response->assertSee('since 2019.');
         $response->assertSee('TDHS Mattancherry Library Revival');
         $response->assertSee('Jeevashraya Bird Sanctuary');
         $response->assertSee('Dhyan Foundation Shelter Support');

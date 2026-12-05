@@ -1,1347 +1,1420 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JoyGivers × Raag-e-Ishq — Sponsorship Pitch Deck</title>
-  <meta name="description" content="JoyGivers (A Kochi-based social collective, est. 2019) presents Raag-e-Ishq: Music for Education — raising ₹15 Lakh to build a complete Science Lab for Vyasa Vidyalaya." />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#061510" />
+  <title>JoyGivers × Raag-e-Ishq · Music for Education — Pitch Deck</title>
+  <meta name="description" content="JoyGivers (est. 2019, Kochi) presents Raag-e-Ishq: Music for Education — raising ₹15 Lakh to equip a complete Science Lab for Vyasa Vidyalaya." />
   <link rel="icon" type="image/png" href="./images/joygivers-official-logo.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" />
 
   <style>
     :root {
-      --forest: #0F3219;
-      --ink: #112918;
-      --leaf: #1D6B0C;
-      --lime: #60E800;
-      --tint: #F7FAF4;
-      --paper: #FFFFFF;
-      --line: rgba(15, 50, 25, 0.11);
-      --body: #3D5444;
-      --muted: #627868;
-      --gold: #9E7324;
-      --gold-soft: #FAF5EA;
-      --gold-bright: #E2B96F;
+      --bg: #040b08;
+      --stage: #091810;
+      --panel: #0c2118;
+      --panel2: #0f2619;
+      --cream: #f4edda;
+      --gold: #c9a86a;
+      --gold-soft: #d9c08c;
+      --leaf-bright: #60e800;
+      --muted: #9aa79a;
+      --muted2: #768779;
+      --line: rgba(255, 255, 255, 0.11);
+      --line2: rgba(201, 168, 106, 0.30);
+      --serif: "Fraunces", Georgia, "Times New Roman", serif;
+      --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color-scheme: dark;
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--cream);
+      font-family: var(--sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      color: var(--ink);
-      background: var(--paper);
     }
 
     body {
-      overflow-x: clip;
-      background: var(--paper);
-      color: var(--ink);
-      line-height: 1.6;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
     }
 
     img {
-      display: block;
       max-width: 100%;
+      display: block;
     }
 
-    a, button {
-      font-family: inherit;
-    }
-
-    .serif {
-      font-family: "Playfair Display", Georgia, serif;
-      text-wrap: balance;
-    }
-
-    .pretty {
-      text-wrap: pretty;
-    }
-
-    /* ===============================================================
-       SINGLE QUIET TOP BAR
-       =============================================================== */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      height: 58px;
-      padding-inline: clamp(16px, 4vw, 48px);
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand-lock {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-      min-width: 0;
-    }
-
-    .brand-pill {
-      display: inline-flex;
-      align-items: center;
-      background: var(--forest);
-      padding: 5px 10px;
-      border-radius: 7px;
-      flex-shrink: 0;
-    }
-
-    .brand-pill img {
-      height: 17px;
-      width: auto;
-    }
-
-    .brand-sub {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    @media (max-width: 520px) {
-      .brand-sub {
-        display: none;
-      }
-      .presenter-line > span:last-child {
-        flex: 1 1 200px;
-        min-width: 0;
-      }
-    }
-
-    .slide-dots {
-      display: none;
-      align-items: center;
-      gap: 4px;
-    }
-
-    @media (min-width: 820px) {
-      .slide-dots {
-        display: inline-flex;
-      }
-    }
-
-    .dot-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .dot-btn:hover {
-      background: var(--tint);
-      color: var(--ink);
-    }
-
-    .dot-btn[aria-current="true"] {
-      background: var(--forest);
-      color: var(--lime);
-    }
-
-    .top-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .btn-lite {
-      appearance: none;
-      border: 1px solid var(--line);
-      background: var(--paper);
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 8px;
-      text-decoration: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-      transition: border-color 0.16s ease, background 0.16s ease;
-    }
-
-    .btn-lite:hover {
-      border-color: var(--leaf);
-      background: var(--tint);
-    }
-
-    .btn-forest {
-      background: var(--forest);
-      border-color: var(--forest);
-      color: #FFFFFF;
-    }
-
-    .btn-forest:hover {
-      background: #174924;
-      border-color: #174924;
-    }
-
-    /* ===============================================================
-       SLIDE SECTIONS (AIRY, CLEAN, LIGHTWEIGHT)
-       =============================================================== */
-    .slide {
-      padding: clamp(44px, 7vh, 78px) clamp(18px, 5vw, 64px);
-      border-bottom: 1px solid var(--line);
-      background: var(--paper);
-    }
-
-    .slide.alt {
-      background: var(--tint);
-    }
-
-    .slide.dark {
-      background: linear-gradient(155deg, #0B2513 0%, #11381C 100%);
-      color: #FFFFFF;
-      border-bottom: none;
-    }
-
-    .container {
-      max-width: 1120px;
-      margin-inline: auto;
-    }
-
-    .kicker-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--leaf);
-    }
-
-    .slide.dark .kicker-row {
-      color: var(--gold-bright);
-    }
-
-    .slide-count {
-      color: var(--muted);
-      letter-spacing: 0.08em;
-    }
-
-    .slide.dark .slide-count {
-      color: rgba(255, 255, 255, 0.65);
-    }
-
-    h1, h2 {
-      font-weight: 600;
-      line-height: 1.18;
-      letter-spacing: -0.015em;
-    }
-
-    .title-xl {
-      font-size: clamp(1.9rem, 1.3rem + 2vw, 2.75rem);
-    }
-
-    .title-lg {
-      font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.25rem);
-    }
-
-    .lead {
-      font-size: clamp(0.96rem, 0.9rem + 0.25vw, 1.06rem);
-      color: var(--body);
-      margin-top: 10px;
-      max-width: 62ch;
-    }
-
-    .split {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: clamp(28px, 4vw, 56px);
-      align-items: center;
-    }
-
-    @media (min-width: 880px) {
-      .split {
-        grid-template-columns: 1.05fr 0.95fr;
-      }
-    }
-
-    .split > *, .grid-3 > *, .grid-2 > *, .artist-grid > * {
-      min-width: 0;
-    }
-
-    /* Clean Rounded Photo */
-    figure.photo {
+    p {
       margin: 0;
     }
 
-    figure.photo img {
-      width: 100%;
-      aspect-ratio: 16 / 10.5;
-      object-fit: cover;
-      border-radius: 16px;
-      background: #E8F1E2;
+    button {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--cream);
+      cursor: pointer;
+      font: inherit;
+      padding: 0.45em 0.65em;
+      min-width: 40px;
+      min-height: 40px;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
     }
 
-    figure.photo figcaption {
-      margin-top: 9px;
-      font-size: 12px;
-      font-weight: 500;
+    button:hover:not(:disabled) {
+      color: var(--gold);
+      border-color: rgba(201, 168, 106, 0.38);
+    }
+
+    button:disabled {
+      opacity: 0.28;
+      cursor: default;
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    /* =================================================================
+       16:9 TRANQUIL STAGE CANVAS (MIRRORING KR BAKES PRESENTATION STAGE)
+       ================================================================= */
+    .stage {
+      width: min(100vw, 177.7778vh);
+      height: min(100vh, 56.25vw);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(120% 80% at 85% -10%, #12301f, transparent 55%),
+        radial-gradient(90% 60% at 0% 0%, #0d2417, transparent 50%),
+        var(--stage);
+      container-type: size;
+    }
+
+    header, footer {
+      position: absolute;
+      z-index: 20;
+      left: 4%;
+      right: 4%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2cqw;
+    }
+
+    header {
+      top: 3.4%;
+    }
+
+    footer {
+      bottom: 2.8%;
+      font-size: 0.68cqw;
+      letter-spacing: 0.12em;
       color: var(--muted);
     }
 
-    /* Slide 1 Specific */
-    .presenter-line {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px 12px;
-      margin-bottom: 22px;
-      font-size: 13px;
-      color: var(--body);
-    }
-
-    .rei-lockup {
+    .logo {
       display: inline-flex;
-      flex-direction: column;
-      align-items: flex-start;
-      margin-bottom: 18px;
+      align-items: center;
+      gap: 0.8cqw;
+      text-decoration: none;
+      color: var(--cream);
+      flex: none;
     }
 
-    .rei-lockup img {
-      height: clamp(50px, 5.5vw, 72px);
+    .logo img {
+      width: 6.4cqw;
+      height: auto;
+    }
+
+    .deck-sections {
+      display: flex;
+      gap: 1.35cqw;
+      align-items: center;
+      margin-left: auto;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .deck-sections::-webkit-scrollbar {
+      display: none;
+    }
+
+    .deck-sections a,
+    .deck-sections button.nav-pill {
+      border: none;
+      background: none;
+      padding: 0.3em 0;
+      min-width: auto;
+      min-height: auto;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      font-size: 0.88cqw;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .deck-sections a:hover,
+    .deck-sections button.nav-pill:hover {
+      color: var(--cream);
+    }
+
+    .deck-sections button.nav-pill[aria-current="true"] {
+      color: var(--gold);
+    }
+
+    .deck-sections a.event-top-link {
+      color: var(--gold);
+      border: 1px solid var(--line2);
+      padding: 0.35em 0.85em;
+      border-radius: 100px;
+      font-weight: 600;
+    }
+
+    .deck-sections a.event-top-link:hover {
+      background: var(--gold);
+      color: #08150e;
+    }
+
+    #fullscreen {
+      font-size: 1.45cqw;
+      min-width: 2.4cqw;
+      min-height: 2.4cqw;
+      padding: 0;
+      flex: none;
+    }
+
+    /* Main Slide Stack */
+    main, .slide {
+      position: absolute;
+      inset: 0;
+    }
+
+    .slide {
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.85s ease, visibility 0.85s;
+      background:
+        radial-gradient(120% 80% at 85% -10%, #12301f, transparent 55%),
+        radial-gradient(90% 60% at 0% 0%, #0d2417, transparent 50%),
+        var(--stage);
+    }
+
+    .slide.active {
+      visibility: visible;
+      opacity: 1;
+      z-index: 1;
+    }
+
+    .backdrop, .shade, .ring-veil {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .backdrop {
+      object-fit: cover;
+      object-position: center 22%;
+    }
+
+    .shade {
+      background:
+        linear-gradient(180deg, rgba(4, 16, 10, 0.78) 0%, rgba(4, 16, 10, 0.25) 14%, transparent 24%),
+        linear-gradient(90deg, rgba(4, 16, 10, 0.96) 0%, rgba(4, 16, 10, 0.86) 38%, rgba(4, 16, 10, 0.36) 72%, rgba(4, 16, 10, 0.14) 100%),
+        linear-gradient(0deg, rgba(5, 16, 10, 0.84) 0%, transparent 32%);
+    }
+
+    .ring-veil {
+      pointer-events: none;
+      opacity: 0.13;
+    }
+
+    .content {
+      position: absolute;
+      top: 14.5%;
+      left: 7%;
+      right: 7%;
+      bottom: 11.5%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      font-size: 0.72cqw;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 2.1cqh;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: 3.9cqw;
+      line-height: 1.04;
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold);
+    }
+
+    .lead {
+      font-size: 1.18cqw;
+      line-height: 1.68;
+      margin-top: 2.4cqh;
+      color: #dfe6da;
+      max-width: 52ch;
+      text-wrap: pretty;
+    }
+
+    /* Gentle Stagger Reveals (KR Signature Timing) */
+    .active .backdrop {
+      animation: drift 16s ease-out both;
+    }
+
+    .active .eyebrow {
+      animation: reveal 0.9s both;
+    }
+
+    .active .reveal {
+      animation: reveal 1.25s both;
+      animation-delay: var(--d, 0s);
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @keyframes drift {
+      from { transform: scale(1); }
+      to { transform: scale(1.035); }
+    }
+
+    /* Slide Footer & Progress Line */
+    .deck-nav {
+      display: flex;
+      gap: 1.3cqw;
+      align-items: center;
+      font-size: 0.74cqw;
+      letter-spacing: 0.08em;
+    }
+
+    .deck-nav button, .deck-nav a {
+      border: none;
+      background: none;
+      padding: 0.35em 0.4em;
+      min-width: auto;
+      min-height: 36px;
+      color: #aeb8a8;
+      font: inherit;
+      letter-spacing: inherit;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .deck-nav button:hover, .deck-nav a:hover {
+      color: var(--gold);
+    }
+
+    .deck-nav #explore[aria-pressed="true"] {
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 0.4em;
+    }
+
+    nav.slide-arrows {
+      display: flex;
+      gap: 1.1cqw;
+      align-items: center;
+    }
+
+    nav.slide-arrows button {
+      font-size: 1.3cqw;
+      min-width: 2.6cqw;
+      min-height: 2.4cqw;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    #counter {
+      font-size: 0.72cqw;
+      min-width: 4.5cqw;
+      text-align: center;
+      color: var(--cream);
+    }
+
+    .progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .progress i {
+      display: block;
+      height: 100%;
+      background: var(--gold);
+      width: 12.5%;
+      transition: width 0.65s ease;
+    }
+
+    /* =================================================================
+       SLIDE-SPECIFIC COMPOSITIONS (1..8)
+       ================================================================= */
+
+    /* SLIDE 1: COVER */
+    .cover-rei {
+      margin-bottom: 2.2cqh;
+    }
+
+    .cover-rei img {
+      height: 6.2cqh;
       width: auto;
-      max-width: 100%;
       object-fit: contain;
     }
 
-    .rei-tagline {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.28em;
+    .cover-tagline {
+      font-size: 0.78cqw;
+      letter-spacing: 0.32em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-top: 6px;
-    }
-
-    .hero-target {
-      color: var(--leaf);
-      text-decoration: underline;
-      text-decoration-color: var(--gold-bright);
-      text-decoration-thickness: 2.5px;
-      text-underline-offset: 5px;
-    }
-
-    .event-meta-line {
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 24px;
-      font-size: 14px;
+      margin-top: 0.9cqh;
       font-weight: 600;
-      color: var(--ink);
     }
 
-    .hero-cta-row {
-      margin-top: 22px;
+    .cover-meta {
+      margin-top: 3cqh;
+      font-size: 0.96cqw;
+      color: #d6ded2;
+      letter-spacing: 0.04em;
+    }
+
+    .cover-meta i {
+      color: var(--gold);
+      font-style: normal;
+      margin: 0 0.7em;
+    }
+
+    .action-row {
+      margin-top: 3.2cqh;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 1cqw;
+      align-items: center;
     }
 
-    .btn-primary {
+    .btn-gold-outline {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      background: var(--forest);
-      color: #FFFFFF;
+      gap: 0.6em;
+      border: 1px solid var(--gold);
+      color: var(--gold);
       text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 10px;
-      transition: background 0.16s ease;
+      padding: 0.72em 1.35em;
+      border-radius: 3px;
+      font-size: 0.85cqw;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: background 0.25s, color 0.25s;
     }
 
-    .btn-primary:hover {
-      background: var(--leaf);
+    .btn-gold-outline:hover {
+      background: var(--gold);
+      color: #08150e;
     }
 
-    .btn-secondary {
+    .btn-ghost-link {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      background: transparent;
-      color: var(--ink);
+      gap: 0.5em;
       border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--cream);
       text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 10px 18px;
-      border-radius: 10px;
+      padding: 0.72em 1.3em;
+      border-radius: 3px;
+      font-size: 0.85cqw;
+      letter-spacing: 0.08em;
     }
 
-    .btn-secondary:hover {
-      border-color: var(--forest);
-      background: rgba(15, 50, 25, 0.04);
-    }
-
-    /* Hairline Editorial List (Slide 2, 4, 6) */
-    .item-list {
-      margin-top: 22px;
-      border-top: 1px solid var(--line);
-    }
-
-    .item-row {
-      padding: 16px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .item-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--leaf);
-      margin-bottom: 4px;
-    }
-
-    .item-label.gold {
+    .btn-ghost-link:hover {
+      border-color: var(--gold);
       color: var(--gold);
     }
 
-    .item-copy {
-      font-size: 15px;
-      color: var(--ink);
+    /* SLIDE 2: WHO WE ARE & SLIDE 6: PILLAR LINES */
+    .fm-points {
+      margin-top: 3cqh;
+      display: grid;
+      gap: 1.5cqh;
+      max-width: 54%;
+    }
+
+    .fm-point {
+      border-left: 1px solid var(--gold);
+      padding-left: 1.4cqw;
+    }
+
+    .fm-point strong {
+      display: block;
+      font-size: 0.72cqw;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4cqh;
+      font-weight: 600;
+    }
+
+    .fm-point p {
+      font-size: 1.02cqw;
       line-height: 1.55;
+      color: #e6e9dd;
     }
 
-    /* Slide 2 2-photo clean stack */
-    .photo-stack-2 {
+    /* SLIDE 3: OUR TRACK RECORD (KR TRIPTYCH) */
+    .triptych {
       display: grid;
-      gap: 16px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5cqw;
+      margin-top: 3.4cqh;
     }
 
-    .photo-stack-2 figure.photo img {
-      aspect-ratio: 16 / 9;
-    }
-
-    /* Slide 3 Track Record 3-Column */
-    .grid-3 {
-      margin-top: 28px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-
-    @media (min-width: 820px) {
-      .grid-3 {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .track-card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 16px;
+    .triptych figure {
+      margin: 0;
+      position: relative;
+      height: 41cqh;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      border-radius: 6px;
+      border: 1px solid var(--line);
     }
 
-    .track-card img {
+    .triptych img {
       width: 100%;
-      aspect-ratio: 16 / 10.5;
+      height: 100%;
       object-fit: cover;
+      object-position: center 20%;
+      transition: transform 0.8s ease;
     }
 
-    .track-card-body {
-      padding: 18px 20px 20px;
+    .triptych figure:hover img {
+      transform: scale(1.04);
     }
 
-    .track-stat {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--leaf);
-      margin-bottom: 4px;
+    .triptych figure::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(5, 16, 10, 0.96) 0%, rgba(5, 16, 10, 0.45) 45%, transparent 100%);
     }
 
-    .track-card h3 {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 6px;
+    .triptych figcaption {
+      position: absolute;
+      bottom: 2cqh;
+      left: 1.5cqw;
+      right: 1.4cqw;
+      z-index: 2;
     }
 
-    .track-card p {
-      font-size: 13.5px;
-      color: var(--body);
-      line-height: 1.52;
+    .triptych figcaption .tr-stat {
+      font-family: var(--serif);
+      font-size: 1.45cqw;
+      color: var(--gold);
+      margin-bottom: 0.5cqh;
+      display: block;
     }
 
-    /* Slide 4 Target Highlight */
-    .target-callout {
-      margin-top: 18px;
-      padding: 18px 22px;
-      border-radius: 14px;
-      background: var(--forest);
-      color: #FFFFFF;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px 18px;
+    .triptych figcaption h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.35cqw;
+      color: var(--cream);
+      line-height: 1.2;
     }
 
-    .target-callout .lbl {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
+    .triptych figcaption p {
+      font-size: 0.82cqw;
+      line-height: 1.5;
+      margin-top: 0.9cqh;
+      color: #d6dcd1;
+    }
+
+    /* SLIDE 4: THE CAUSE & GOAL */
+    .big-figure {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 5.2cqw;
+      line-height: 0.95;
+      color: var(--gold);
+      letter-spacing: -0.03em;
+      margin: 1.6cqh 0 1.2cqh;
+    }
+
+    .big-figure span {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: 0.82cqw;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--gold-bright);
+      color: #cbd5c7;
+      margin-left: 1cqw;
+      vertical-align: middle;
     }
 
-    .target-callout .amount {
-      font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.3rem);
-      font-weight: 700;
-      color: var(--lime);
-      line-height: 1.1;
-    }
-
-    /* Slide 5 Concert Head & Clean Portraits */
-    .concert-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px 28px;
-      margin-bottom: 24px;
-    }
-
-    .concert-head .rei-lockup {
-      margin-bottom: 0;
-    }
-
-    .concert-head .rei-lockup img {
-      height: 44px;
-    }
-
-    .artist-grid {
+    /* SLIDE 5: WHAT IS RAAG-E-ISHQ? (EVENT LAYOUT + 6-PHOTO GALLERY) */
+    .concert-split {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      grid-template-columns: 38% 58%;
+      gap: 4%;
+      align-items: center;
+      height: 100%;
     }
 
-    @media (min-width: 600px) {
-      .artist-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
+    .concert-logo-pair {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 1.8cqh;
     }
 
-    .artist-item img {
+    .concert-logo-pair img {
+      height: 4.5cqh;
+      width: auto;
+    }
+
+    .concert-logo-pair span {
+      font-size: 0.65cqw;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 0.5cqh;
+    }
+
+    .concert-points {
+      margin-top: 2cqh;
+      display: grid;
+      gap: 1.3cqh;
+    }
+
+    .artist-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9cqw;
+      height: 55cqh;
+    }
+
+    .artist-gallery figure {
+      margin: 0;
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      min-height: 0;
+    }
+
+    .artist-gallery img {
       width: 100%;
-      aspect-ratio: 4 / 3.8;
+      height: 100%;
       object-fit: cover;
       object-position: center 16%;
-      border-radius: 12px;
-      background: #E8F1E2;
+      transition: transform 0.8s ease;
     }
 
-    .artist-item .nm {
-      margin-top: 7px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink);
+    .artist-gallery figure:hover img {
+      transform: scale(1.05);
+    }
+
+    .artist-gallery figure::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(5, 16, 10, 0.92) 0%, transparent 56%);
+    }
+
+    .artist-gallery figcaption {
+      position: absolute;
+      left: 0.9cqw;
+      right: 0.9cqw;
+      bottom: 0.9cqh;
+      z-index: 2;
+      font-size: 0.82cqw;
+      color: var(--cream);
       line-height: 1.25;
     }
 
-    .artist-item .rl {
-      font-size: 11.5px;
-      color: var(--muted);
+    .artist-gallery figcaption small {
+      display: block;
+      font-size: 0.64cqw;
+      color: var(--gold);
+      margin-top: 0.25cqh;
     }
 
-    /* Slide 6 Pillar Row Numbers */
-    .pillar-simple {
+    /* SLIDE 7: HOW YOU CAN HELP (KR LIBRARY CARD GRID) */
+    .cards-4 {
       display: grid;
-      grid-template-columns: 36px 1fr;
-      gap: 14px;
-      align-items: start;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--line);
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15cqw;
+      margin-top: 2.6cqh;
     }
 
-    .pillar-simple .num {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--leaf);
-    }
-
-    .pillar-simple h3 {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-
-    .pillar-simple p {
-      font-size: 14px;
-      color: var(--body);
-    }
-
-    .venue-line {
-      margin-top: 14px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--body);
-    }
-
-    .venue-line img {
-      height: 42px;
-      width: auto;
-    }
-
-    /* Slide 7 Partnership Grid */
-    .grid-2 {
-      margin-top: 26px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    @media (min-width: 720px) {
-      .grid-2 {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-      }
-    }
-
-    .tier-simple {
-      padding: 24px 26px;
-      border-radius: 16px;
+    .gentle-card {
+      position: relative;
+      overflow: hidden;
       border: 1px solid var(--line);
-      background: var(--paper);
+      border-radius: 14px;
+      background: linear-gradient(170deg, var(--panel), var(--panel2));
+      padding: 2.2cqh 1.8cqw;
+      transition: border-color 0.25s, transform 0.25s;
     }
 
-    .tier-simple.primary {
-      background: var(--forest);
-      color: #FFFFFF;
-      border-color: var(--forest);
+    .gentle-card:hover {
+      border-color: var(--line2);
+      transform: translateY(-2px);
     }
 
-    .tier-simple h3 {
-      font-size: 21px;
-      font-weight: 700;
-      margin-bottom: 8px;
+    .gentle-card.featured {
+      border-color: var(--line2);
     }
 
-    .tier-simple p {
-      font-size: 14.5px;
-      line-height: 1.58;
-      color: var(--body);
+    .gentle-card h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.65cqw;
+      margin: 0 0 0.8cqh;
+      color: var(--cream);
     }
 
-    .tier-simple.primary p {
-      color: #DDF0D8;
+    .gentle-card.featured h2 {
+      color: var(--gold-soft);
     }
 
-    .custom-note {
-      margin-top: 20px;
-      padding: 14px 18px;
-      border-radius: 12px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(158, 115, 36, 0.22);
-      font-size: 13.5px;
-      color: var(--ink);
+    .gentle-card p {
+      font-size: 0.9cqw;
+      line-height: 1.56;
+      color: #d3dbd0;
     }
 
-    /* Slide 8 Join Us (Dark Forest Finale) */
-    .closing-brand {
+    .kr-note {
       display: flex;
-      flex-wrap: wrap;
+      gap: 0.8cqw;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 22px;
-      margin-bottom: 24px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      margin-top: 2.2cqh;
+      padding: 1.2cqh 1.3cqw;
+      border: 1px solid var(--line2);
+      border-radius: 10px;
+      background: rgba(201, 168, 106, 0.06);
+      font-size: 0.86cqw;
+      color: #e7e0cb;
     }
 
-    .closing-brand .jg {
-      height: 30px;
+    .kr-note .dot {
+      flex: none;
+      width: 0.55cqw;
+      height: 0.55cqw;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    /* SLIDE 8: JOIN US (CLOSING FINALE) */
+    .closing-lockup {
+      display: flex;
+      align-items: center;
+      gap: 2cqw;
+      margin-bottom: 2.8cqh;
+    }
+
+    .closing-lockup .jg-w {
+      height: 2.6cqh;
       width: auto;
     }
 
-    .closing-brand .rei {
+    .closing-lockup .sep {
+      width: 1px;
+      height: 3.4cqh;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .closing-lockup .rei-col {
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
+      align-items: flex-start;
     }
 
-    .closing-brand .rei img {
-      height: 40px;
+    .closing-lockup .rei-col img {
+      height: 4.2cqh;
       width: auto;
     }
 
-    .closing-brand .rei span {
-      font-size: 10px;
-      font-weight: 700;
+    .closing-lockup .rei-col span {
+      font-size: 0.62cqw;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 0.4cqh;
+    }
+
+    .connections {
+      margin-top: 3.4cqh;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3cqw;
+      max-width: 82%;
+    }
+
+    .conn-col {
+      border-left: 1px solid var(--gold);
+      padding-left: 1.6cqw;
+    }
+
+    .conn-col h3 {
+      margin: 0 0 1.4cqh;
+      font-size: 0.72cqw;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--gold-bright);
-      margin-top: 3px;
+      color: var(--gold);
+      font-weight: 600;
     }
 
-    .closing-cols {
-      margin-top: 26px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
+    .conn-col p {
+      font-size: 1.05cqw;
+      line-height: 1.65;
+      color: #e4e8dc;
+      margin-bottom: 1cqh;
     }
 
-    @media (min-width: 780px) {
-      .closing-cols {
-        grid-template-columns: 1fr 1fr;
-        gap: 40px;
-      }
-    }
-
-    .closing-card {
-      padding: 24px 26px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .closing-card.white {
-      background: #FFFFFF;
-      color: var(--ink);
-      border-color: transparent;
-    }
-
-    .closing-card h3 {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold-bright);
-      margin-bottom: 14px;
-    }
-
-    .closing-card.white h3 {
-      color: var(--leaf);
-    }
-
-    .closing-row {
-      margin-bottom: 14px;
-    }
-
-    .closing-row .k {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      opacity: 0.72;
-    }
-
-    .closing-row .v {
-      font-size: 16px;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .closing-row a {
-      color: #FFFFFF;
+    .conn-col a {
+      color: var(--cream);
       text-decoration: none;
     }
 
-    .closing-row a:hover {
-      color: var(--lime);
+    .conn-col a:hover {
+      color: var(--gold);
       text-decoration: underline;
     }
 
-    /* ===============================================================
-       PRINT TO 16:9 PDF RULES (ONE CLEAN SLIDE PER PAGE)
-       =============================================================== */
+    /* =================================================================
+       EXPLORE (GENTLE SCROLL MODE) — MATCHING KR FOREST.CSS
+       ================================================================= */
+    body.exploring {
+      overflow: auto;
+      display: block;
+    }
+
+    .exploring .stage {
+      height: auto;
+      min-height: 100vh;
+      width: 100%;
+      overflow: visible;
+      container-type: inline-size;
+    }
+
+    .exploring header, .exploring footer {
+      position: fixed;
+      background: rgba(9, 24, 16, 0.94);
+      backdrop-filter: blur(8px);
+      left: 0;
+      right: 0;
+      padding: 12px 4%;
+      z-index: 60;
+    }
+
+    .exploring header { top: 0; border-bottom: 1px solid var(--line); }
+    .exploring footer { bottom: 0; border-top: 1px solid var(--line); }
+    .exploring main { position: relative; inset: auto; padding: 64px 0 56px; }
+    .exploring .slide {
+      position: relative;
+      inset: auto;
+      display: block;
+      height: 56.25vw;
+      visibility: visible;
+      opacity: 1;
+      container-type: size;
+      border-bottom: 1px solid var(--line);
+    }
+    .exploring .reveal, .exploring .backdrop {
+      animation: none !important;
+      opacity: 1;
+    }
+    .exploring .progress { display: none; }
+
+    /* =================================================================
+       PORTRAIT / MOBILE ADAPTATION (SCREEN ONLY)
+       ================================================================= */
+    @media screen and (max-aspect-ratio: 1/1) {
+      .stage { width: 100vw; height: 100dvh; }
+      .exploring .slide { height: auto; min-height: 100svh; padding-block: 70px 60px; }
+      .exploring .slide .content { position: relative; top: auto; bottom: auto; left: auto; right: auto; padding-inline: 6%; }
+      header { top: 2.8%; gap: 2cqw; }
+      .logo img { width: 22cqw; }
+      .deck-sections a:not(.event-top-link), .deck-sections button.nav-pill { display: none; }
+      .deck-sections a.event-top-link { font-size: 3cqw; padding: 0.4em 0.9em; }
+      #fullscreen { font-size: 5cqw; min-width: 9cqw; min-height: 9cqw; }
+      .content { top: 12%; left: 6%; right: 6%; bottom: 13%; }
+      .eyebrow { font-size: 2.4cqw; margin-bottom: 1.8cqh; }
+      h1 { font-size: 8.4cqw; }
+      .lead { font-size: 3.4cqw; max-width: 100%; }
+      .cover-rei img { height: 5cqh; }
+      .cover-tagline { font-size: 2.4cqw; }
+      .cover-meta { font-size: 2.8cqw; }
+      .btn-gold-outline, .btn-ghost-link { font-size: 2.8cqw; }
+      .fm-points { max-width: 100%; gap: 1.5cqh; }
+      .fm-point { padding-left: 3cqw; }
+      .fm-point strong { font-size: 2.4cqw; }
+      .fm-point p { font-size: 3.2cqw; }
+      .triptych { grid-template-columns: 1fr; gap: 1.4cqh; margin-top: 2cqh; }
+      .triptych figure { height: 18cqh; }
+      .triptych figcaption .tr-stat { font-size: 3.6cqw; }
+      .triptych figcaption h3 { font-size: 3.4cqw; }
+      .triptych figcaption p { font-size: 2.5cqw; }
+      .big-figure { font-size: 13cqw; }
+      .big-figure span { font-size: 2.4cqw; display: block; margin: 1cqh 0 0; }
+      .concert-split { grid-template-columns: 1fr; height: auto; gap: 2.2cqh; }
+      .concert-logo-pair img { height: 4cqh; }
+      .concert-logo-pair span { font-size: 2cqw; }
+      .artist-gallery { height: 32cqh; gap: 1.4cqw; }
+      .artist-gallery figcaption { font-size: 2.4cqw; }
+      .artist-gallery figcaption small { font-size: 1.8cqw; }
+      .cards-4 { grid-template-columns: 1fr; gap: 1.2cqh; }
+      .gentle-card { padding: 1.6cqh 3.4cqw; }
+      .gentle-card h2 { font-size: 4.2cqw; }
+      .gentle-card p { font-size: 2.7cqw; }
+      .kr-note { font-size: 2.5cqw; padding: 1.4cqh 3cqw; }
+      .closing-lockup .jg-w { height: 3cqh; }
+      .closing-lockup .rei-col img { height: 3.8cqh; }
+      .closing-lockup .rei-col span { font-size: 2cqw; }
+      .connections { grid-template-columns: 1fr; max-width: 100%; gap: 2.2cqh; margin-top: 2.5cqh; }
+      .conn-col { padding-left: 3.5cqw; }
+      .conn-col h3 { font-size: 2.4cqw; }
+      .conn-col p { font-size: 3.2cqw; }
+      footer { bottom: 2.2%; font-size: 2.3cqw; }
+      .deck-nav { font-size: 2.4cqw; gap: 2.8cqw; }
+      #counter { font-size: 2.5cqw; min-width: 12cqw; }
+      nav.slide-arrows button { font-size: 4.8cqw; min-width: 8cqw; min-height: 8cqw; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* =================================================================
+       PRINT 16:9 BROCHURE EXPORT
+       ================================================================= */
     @page {
       size: 13.333in 7.5in;
       margin: 0;
     }
 
     @media print {
-      .topbar {
+      html, body {
+        width: 13.333in;
+        height: auto;
+        display: block !important;
+        overflow: visible !important;
+        background: var(--stage) !important;
+      }
+      header, footer, .progress {
         display: none !important;
       }
-
+      .stage {
+        width: 13.333in !important;
+        height: auto !important;
+        overflow: visible !important;
+        container-type: normal !important;
+      }
+      main {
+        position: relative !important;
+        inset: auto !important;
+      }
       .slide {
+        position: relative !important;
+        inset: auto !important;
         width: 13.333in !important;
         height: 7.5in !important;
-        min-height: 7.5in !important;
-        padding: 0.42in 0.58in !important;
-        display: flex !important;
-        flex-direction: column;
-        justify-content: center;
+        visibility: visible !important;
+        opacity: 1 !important;
+        container-type: size !important;
         page-break-after: always !important;
         break-after: page !important;
         overflow: hidden !important;
-        border-bottom: none !important;
       }
-
+      .slide::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: rgba(201, 168, 106, 0.45);
+      }
       .slide:last-child {
         page-break-after: auto !important;
         break-after: auto !important;
       }
-
-      .container {
-        width: 100%;
-        max-width: 100% !important;
-      }
-
-      .split {
-        grid-template-columns: 1.05fr 0.95fr !important;
-        gap: 36px !important;
-      }
-
-      .grid-3 {
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 20px !important;
-      }
-
-      .grid-2 {
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 16px !important;
-      }
-
-      .closing-cols {
-        grid-template-columns: 1fr 1fr !important;
-        gap: 28px !important;
-      }
-
-      .artist-grid {
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 10px !important;
+      .reveal, .backdrop, .eyebrow {
+        animation: none !important;
+        opacity: 1 !important;
       }
     }
   </style>
 </head>
 
 <body>
-  <!-- Single Clean Navigation Header -->
-  <header class="topbar" aria-label="Pitch deck navigation">
-    <a href="./" data-home-link class="brand-lock">
-      <span class="brand-pill">
+  <div class="stage">
+    <!-- Minimal KR-Style Single Header -->
+    <header>
+      <a href="#1" class="logo" data-goto="1" aria-label="JoyGivers Collective">
         <img src="./images/joygivers-official-logo.png" alt="JoyGivers" width="1024" height="349" />
-      </span>
-      <span class="brand-sub">&times; Raag-e-Ishq</span>
-    </a>
+      </a>
+      <nav class="deck-sections" aria-label="Pitch deck sections">
+        <button type="button" class="nav-pill" data-goto="1" aria-current="true">Cover</button>
+        <button type="button" class="nav-pill" data-goto="2">Who We Are</button>
+        <button type="button" class="nav-pill" data-goto="3">Track Record</button>
+        <button type="button" class="nav-pill" data-goto="4">The Cause</button>
+        <button type="button" class="nav-pill" data-goto="5">Raag-e-Ishq</button>
+        <button type="button" class="nav-pill" data-goto="7">Partner</button>
+        <button type="button" class="nav-pill" data-goto="8">Join Us</button>
+        <a href="/event" data-event-link class="event-top-link">The Event &nearr;</a>
+      </nav>
+      <button id="fullscreen" type="button" aria-label="Toggle fullscreen">&#x26F6;</button>
+    </header>
 
-    <nav class="slide-dots" aria-label="Slide selector">
-      <button type="button" class="dot-btn" data-slide-jump="0" aria-current="true" title="1. Cover">1</button>
-      <button type="button" class="dot-btn" data-slide-jump="1" aria-current="false" title="2. Who We Are">2</button>
-      <button type="button" class="dot-btn" data-slide-jump="2" aria-current="false" title="3. Track Record">3</button>
-      <button type="button" class="dot-btn" data-slide-jump="3" aria-current="false" title="4. The Cause &amp; Goal">4</button>
-      <button type="button" class="dot-btn" data-slide-jump="4" aria-current="false" title="5. What is Raag-e-Ishq?">5</button>
-      <button type="button" class="dot-btn" data-slide-jump="5" aria-current="false" title="6. Why Partner With Us?">6</button>
-      <button type="button" class="dot-btn" data-slide-jump="6" aria-current="false" title="7. How You Can Help">7</button>
-      <button type="button" class="dot-btn" data-slide-jump="7" aria-current="false" title="8. Join Us">8</button>
-    </nav>
-
-    <div class="top-actions">
-      <button type="button" id="btn-prev" class="btn-lite" aria-label="Previous slide">&larr;</button>
-      <button type="button" id="btn-next" class="btn-lite" aria-label="Next slide">&rarr;</button>
-      <a href="/event" data-event-link class="btn-lite btn-forest">Event Page &nearr;</a>
-      <a href="./downloads/JoyGivers-Raag-e-Ishq-Pitch-Deck.pdf" download class="btn-lite">PDF</a>
-    </div>
-  </header>
-
-  <main>
-
-    <!-- SLIDE 1: COVER -->
-    <section id="slide-1" class="slide alt" data-slide="0" aria-label="Slide 1: Cover">
-      <div class="container">
-        <div class="kicker-row">
-          <span>Sponsorship Pitch Deck</span>
-          <span class="slide-count">01 / 08</span>
-        </div>
-
-        <div class="split">
-          <div>
-            <div class="presenter-line">
-              <span class="brand-pill">
-                <img src="./images/joygivers-official-logo.png" alt="JoyGivers" width="1024" height="349" style="height: 20px;" />
-              </span>
-              <span><strong>JoyGivers</strong> (A Kochi-based social collective, est. 2019) presents</span>
-            </div>
-
-            <div class="rei-lockup">
-              <img src="./images/raag-e-ishq-logo-forest.png" alt="Raag-e-Ishq" width="1024" height="237" />
-              <span class="rei-tagline">Music for Education</span>
-            </div>
-
-            <h1 class="serif title-xl">
-              Raising <span class="hero-target">₹15 Lakh</span> to build a complete Science Lab for Vyasa Vidyalaya.
-            </h1>
-
-            <div class="event-meta-line">
-              <span>Sunday, 17 January 2027</span>
-              <span>7:00 PM IST</span>
-              <span>Chavara Cultural Centre, Kochi</span>
-            </div>
-
-            <div class="hero-cta-row">
-              <a href="#slide-2" class="btn-primary">Read Overview &darr;</a>
-              <a href="/event" data-event-link class="btn-secondary">Open Event &amp; Ticket Page &nearr;</a>
-            </div>
-          </div>
-
-          <figure class="photo">
-            <img src="./images/joygivers-founders-group.jpg" alt="JoyGivers founders and volunteers outdoors in Kochi" style="object-position: center 35%;" />
-            <figcaption>JoyGivers volunteers uniting community action in Kochi since 2019.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 2: WHO WE ARE -->
-    <section id="slide-2" class="slide" data-slide="1" aria-label="Slide 2: Who We Are">
-      <div class="container">
-        <div class="kicker-row">
-          <span>Who We Are</span>
-          <span class="slide-count">02 / 08</span>
-        </div>
-
-        <div class="split">
-          <div>
-            <h2 class="serif title-lg">Grassroots Action in Kochi Since 2019</h2>
-            <p class="lead pretty">
-              JoyGivers is a women-led social collective bringing ordinary citizens together to solve practical local needs across education, literacy, animal welfare, and sustainability.
-            </p>
-
-            <div class="item-list">
-              <div class="item-row">
-                <div class="item-label">JoyMakers (Youth Wing)</div>
-                <p class="item-copy pretty">45+ active young volunteers driving our on-ground execution.</p>
-              </div>
-              <div class="item-row" style="border-bottom: none;">
-                <div class="item-label gold">How We Work</div>
-                <p class="item-copy pretty">We don&rsquo;t just raise funds; we plan, execute, and deliver community projects end-to-end.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="photo-stack-2">
-            <figure class="photo">
-              <img src="./images/joymakers-yes-batch.jpg" alt="JoyMakers Youth Wing 45+ volunteers gathered in Kochi" style="object-position: center 22%;" />
-              <figcaption>JoyMakers Youth Wing &mdash; 45+ active volunteers in action.</figcaption>
-            </figure>
-            <figure class="photo">
-              <img src="./images/book-exchange-team.jpg" alt="JoyGivers women organizing collective at community event" style="object-position: center 18%;" />
-              <figcaption>Women-led JoyGivers organizing team in Kochi.</figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 3: OUR TRACK RECORD -->
-    <section id="slide-3" class="slide alt" data-slide="2" aria-label="Slide 3: Our Track Record">
-      <div class="container">
-        <div class="kicker-row">
-          <span>Our Track Record</span>
-          <span class="slide-count">03 / 08</span>
-        </div>
-
-        <h2 class="serif title-lg">Projects We Have Delivered Together</h2>
-        <p class="lead">Verified local initiatives planned, funded, and completed hands-on across Kochi.</p>
-
-        <div class="grid-3">
-          <article class="track-card">
-            <img src="./images/tdhs-library-team.jpg" alt="JoyGivers team inside restored TDHS Mattancherry library" style="object-position: center 15%;" />
-            <div class="track-card-body">
-              <div class="serif track-stat">~2,000 Books &bull; 50 Days</div>
-              <h3>TDHS Mattancherry Library Revival</h3>
-              <p class="pretty">~2,000 books contributed; library restored and digitalized in 50 days.</p>
-            </div>
-          </article>
-
-          <article class="track-card">
-            <img src="./images/jeevashraya-joymakers-ceremony.jpg" alt="JoyMakers and JoyGivers volunteers at Jeevashraya sanctuary launch" style="object-position: center 20%;" />
-            <div class="track-card-body">
-              <div class="serif track-stat">250+ Bird Families</div>
-              <h3>Jeevashraya Bird Sanctuary</h3>
-              <p class="pretty">Established and sustained a safe habitat for 250+ bird families at the historic Jain Temple, Mattancherry.</p>
-            </div>
-          </article>
-
-          <article class="track-card">
-            <img src="./images/dhyan-foundation-cheque.jpg" alt="JoyGivers presenting ₹1,75,000 cheque to Dhyan Foundation" style="object-position: center 25%;" />
-            <div class="track-card-body">
-              <div class="serif track-stat">₹1,75,000 Raised</div>
-              <h3>Dhyan Foundation Shelter Support</h3>
-              <p class="pretty">Raised ₹1,75,000 through a sold-out community screening to support animal welfare.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 4: THE CAUSE & GOAL -->
-    <section id="slide-4" class="slide" data-slide="3" aria-label="Slide 4: The Cause and Goal">
-      <div class="container">
-        <div class="kicker-row">
-          <span>The Cause &amp; Goal</span>
-          <span class="slide-count">04 / 08</span>
-        </div>
-
-        <div class="split">
-          <div>
-            <h2 class="serif title-lg">Equipping a Complete Science Lab for Vyasa Vidyalaya</h2>
-
-            <div class="target-callout">
-              <span class="lbl">Fundraising Target</span>
-              <span class="serif amount">₹15,00,000</span>
-            </div>
-
-            <div class="item-list">
-              <div class="item-row">
-                <div class="item-label">Why It Matters</div>
-                <p class="item-copy pretty">
-                  Textbooks alone cannot teach science. Students at Vyasa Vidyalaya need hands-on lab equipment, instruments, and a dedicated space to experiment and learn.
-                </p>
-              </div>
-              <div class="item-row" style="border-bottom: none;">
-                <div class="item-label gold">Sponsor Impact</div>
-                <p class="item-copy pretty">
-                  Sponsoring event production costs ensures maximum proceeds from ticket sales and donations go directly into setting up the lab.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <figure class="photo">
-            <img src="./images/girl-education-hero.jpg" alt="Students learning together in a classroom beside sunlit wooden windows" style="object-position: center 30%;" />
-            <figcaption>Equipping students at Vyasa Vidyalaya with real lab benches, microscopes &amp; science instruments.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 5: WHAT IS RAAG-E-ISHQ? -->
-    <section id="slide-5" class="slide alt" data-slide="4" aria-label="Slide 5: What is Raag-e-Ishq?">
-      <div class="container">
-        <div class="kicker-row">
-          <span>What is Raag-e-Ishq?</span>
-          <span class="slide-count">05 / 08</span>
-        </div>
-
-        <div class="concert-head">
-          <h2 class="serif title-lg" style="max-width: 680px;">An Evening of Evergreen Hindi Classics for a Cause</h2>
-          <div class="rei-lockup">
-            <img src="./images/raag-e-ishq-logo-forest.png" alt="Raag-e-Ishq" width="1024" height="237" />
-            <span class="rei-tagline" style="font-size: 9.5px; margin-top: 3px;">Music for Education</span>
-          </div>
-        </div>
-
-        <div class="split">
-          <div class="item-list" style="margin-top: 0;">
-            <div class="item-row">
-              <div class="item-label gold">The Program</div>
-              <p class="item-copy pretty">
-                A 3-hour live musical concert celebrating timeless Hindi cinema melodies from the 1970s through the 2000s.
-              </p>
-            </div>
-            <div class="item-row">
-              <div class="item-label">The Artists (12 Live Performers)</div>
-              <p class="item-copy pretty">
-                <strong>3 lead vocalists</strong> (Kuldeep Sagar, Namratha Othayoth, Josu) accompanied by a <strong>9-piece ensemble</strong> (Sitar, Bansuri, Tabla, Dholak, Harmonium, Electric &amp; Bass Guitars, Keys, Rhythm Pad).
-              </p>
-            </div>
-            <div class="item-row" style="border-bottom: none;">
-              <div class="item-label">Venue &amp; Audience</div>
-              <p class="item-copy pretty">
-                460-seat auditorium at Chavara Cultural Centre, Kochi &mdash; bringing together 400+ local families, music lovers, and JoyGivers supporters.
-              </p>
-            </div>
-          </div>
-
-          <div class="artist-grid">
-            <div class="artist-item">
-              <img src="./images/artist-singer-1.jpg" alt="Kuldeep Sagar performing live" />
-              <div class="nm">Kuldeep Sagar</div>
-              <div class="rl">Lead Vocalist</div>
-            </div>
-            <div class="artist-item">
-              <img src="./images/artist-singer-2.jpg" alt="Namratha Othayoth performing live" />
-              <div class="nm">Namratha Othayoth</div>
-              <div class="rl">Lead Vocalist</div>
-            </div>
-            <div class="artist-item">
-              <img src="./images/artist-singer-3.jpg" alt="Josu performing live" />
-              <div class="nm">Josu</div>
-              <div class="rl">Lead Vocalist</div>
-            </div>
-            <div class="artist-item">
-              <img src="./images/artist-musician-sitar.jpg" alt="Live Classical Sitar" />
-              <div class="nm">Live Sitar</div>
-              <div class="rl">Classical Strings</div>
-            </div>
-            <div class="artist-item">
-              <img src="./images/artist-musician-flute.jpg" alt="Live Bansuri Flute" />
-              <div class="nm">Bansuri Flute</div>
-              <div class="rl">Live Acoustic</div>
-            </div>
-            <div class="artist-item">
-              <img src="./images/artist-musician-tabla.jpg" alt="Live Tabla & Percussion" />
-              <div class="nm">Tabla &amp; Percussion</div>
-              <div class="rl">9-Piece Ensemble</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 6: WHY PARTNER WITH US? -->
-    <section id="slide-6" class="slide" data-slide="5" aria-label="Slide 6: Why Partner With Us?">
-      <div class="container">
-        <div class="kicker-row">
-          <span>Why Partner With Us?</span>
-          <span class="slide-count">06 / 08</span>
-        </div>
-
-        <div class="split">
-          <div>
-            <h2 class="serif title-lg">Tangible Community Impact &amp; Genuine Goodwill</h2>
-
-            <div class="item-list">
-              <div class="pillar-simple">
-                <div class="serif num">01</div>
-                <div>
-                  <h3>Visible Educational Asset</h3>
-                  <p class="pretty">Your support directly builds a lasting science facility for local school children, backed by transparent post-event reporting.</p>
-                </div>
-              </div>
-              <div class="pillar-simple">
-                <div class="serif num" style="color: var(--gold);">02</div>
-                <div>
-                  <h3>Trusted Local Execution</h3>
-                  <p class="pretty">Partner with a women-led Kochi collective with a 7-year track record of completing projects on schedule.</p>
-                </div>
-              </div>
-              <div class="pillar-simple" style="border-bottom: none;">
-                <div class="serif num">03</div>
-                <div>
-                  <h3>Engaged Community Reach</h3>
-                  <p class="pretty">Direct, meaningful visibility among 400+ culturally engaged Kochi families and JoyGivers&rsquo; active digital community.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <figure class="photo">
-              <img src="./images/book-exchange-stall.jpg" alt="Families and readers at JoyGivers community gathering in Kochi" style="object-position: center 42%;" />
-              <figcaption>Strong family turnout and authentic local goodwill at JoyGivers community events.</figcaption>
-            </figure>
-            <div class="venue-line">
-              <img src="./images/chavara-cultural-logo.png" alt="Chavara Cultural Centre Kochi" />
-              <span>Hosted at Chavara Cultural Centre &bull; 460-Seat Auditorium, Kochi</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 7: HOW YOU CAN HELP -->
-    <section id="slide-7" class="slide alt" data-slide="6" aria-label="Slide 7: How You Can Help">
-      <div class="container">
-        <div class="kicker-row">
-          <span>How You Can Help</span>
-          <span class="slide-count">07 / 08</span>
-        </div>
-
-        <h2 class="serif title-lg">Partnership Opportunities</h2>
-        <p class="lead">Straightforward ways your organization can support the evening and equip the Vyasa Vidyalaya Science Lab.</p>
-
-        <div class="grid-2">
-          <article class="tier-simple primary">
-            <h3 class="serif">Title / Lead Sponsor</h3>
-            <p class="pretty">
-              Principal association with the concert, prime stage and screen branding, VIP seating, and featured recognition across all event communications.
-            </p>
-          </article>
-
-          <article class="tier-simple">
-            <h3 class="serif">Education Impact Partner</h3>
-            <p class="pretty">
-              Direct contribution toward the Vyasa Vidyalaya Science Lab equipment, with dedicated recognition as a Lab Benefactor.
-            </p>
-          </article>
-
-          <article class="tier-simple">
-            <h3 class="serif">Hospitality Partner</h3>
-            <p class="pretty">
-              Support artist and guest hospitality, with on-ground lounge/dining branding and program acknowledgement.
-            </p>
-          </article>
-
-          <article class="tier-simple">
-            <h3 class="serif">Supporting Partner</h3>
-            <p class="pretty">
-              Co-fund specific event production requirements (venue, sound, lighting) with logo presence on event creatives.
-            </p>
-          </article>
-        </div>
-
-        <p class="custom-note pretty">
-          <strong>Note:</strong> Sponsorship tiers, deliverables, and CSR documentation can be customized in discussion with JoyGivers.
-        </p>
-      </div>
-    </section>
-
-    <!-- SLIDE 8: JOIN US -->
-    <section id="slide-8" class="slide dark" data-slide="7" aria-label="Slide 8: Join Us">
-      <div class="container">
-        <div class="kicker-row">
-          <span>Join Us</span>
-          <span class="slide-count">08 / 08</span>
-        </div>
-
-        <div class="closing-brand">
-          <img class="jg" src="./images/joygivers-official-logo.png" alt="JoyGivers" width="1024" height="349" />
-          <div class="rei">
+    <main>
+      <!-- SLIDE 1 · COVER -->
+      <section class="slide active" aria-label="Slide 1: Cover">
+        <img class="backdrop" src="./images/joygivers-founders-group.jpg" alt="JoyGivers founders and volunteers outdoors in Kochi" style="object-position: center 35%;" />
+        <div class="shade"></div>
+        <svg class="ring-veil" viewBox="0 0 800 800" fill="none" stroke="#c9a86a" aria-hidden="true">
+          <circle cx="120" cy="400" r="140" /><circle cx="120" cy="400" r="240" /><circle cx="120" cy="400" r="340" /><circle cx="120" cy="400" r="440" />
+        </svg>
+        <div class="content">
+          <p class="eyebrow">01 &mdash; JOYGIVERS (EST. 2019, KOCHI) PRESENTS</p>
+          <div class="cover-rei reveal" style="--d: 0.15s">
             <img src="./images/raag-e-ishq-logo.png" alt="Raag-e-Ishq" width="1024" height="237" />
-            <span>Music for Education</span>
+            <p class="cover-tagline">Music for Education</p>
+          </div>
+          <h1 class="reveal" style="--d: 0.35s">Raising ₹15 Lakh<br />for a <em>Science Lab</em><br />at Vyasa Vidyalaya.</h1>
+          <p class="cover-meta reveal" style="--d: 0.6s">
+            Sunday, 17 January 2027 <i>&bull;</i> 7:00 PM IST <i>&bull;</i> Chavara Cultural Centre, Kochi
+          </p>
+          <div class="action-row reveal" style="--d: 0.8s">
+            <button type="button" class="btn-gold-outline" data-goto="2">Begin Presentation &rarr;</button>
+            <a href="/event" data-event-link class="btn-ghost-link">Open Event Page &nearr;</a>
           </div>
         </div>
+      </section>
 
-        <h2 class="serif title-xl" style="color: #FFFFFF;">
-          Let&rsquo;s Build This <span style="color: var(--lime);">Science Lab</span> Together
-        </h2>
-
-        <div class="closing-cols">
-          <div class="closing-card white">
-            <h3>Event Details</h3>
-            <div class="closing-row">
-              <div class="k">Date &amp; Time</div>
-              <div class="v">Sunday, 17 January 2027 &bull; 7:00 PM &ndash; 10:00 PM IST</div>
+      <!-- SLIDE 2 · WHO WE ARE -->
+      <section class="slide" aria-label="Slide 2: Who We Are">
+        <img class="backdrop" src="./images/joymakers-yes-batch.jpg" alt="JoyMakers Youth Wing 45+ volunteers gathered in Kochi" style="object-position: 62% 24%;" />
+        <div class="shade"></div>
+        <div class="content">
+          <p class="eyebrow">02 &mdash; WHO WE ARE</p>
+          <h1>Grassroots action<br />in Kochi <em>since 2019.</em></h1>
+          <p class="lead reveal" style="--d: 0.25s">
+            JoyGivers is a women-led social collective bringing ordinary citizens together to solve practical local needs across education, literacy, animal welfare, and sustainability.
+          </p>
+          <div class="fm-points">
+            <div class="fm-point reveal" style="--d: 0.5s">
+              <strong>JoyMakers (Youth Wing)</strong>
+              <p>45+ active young volunteers driving our on-ground execution.</p>
             </div>
-            <div class="closing-row">
-              <div class="k">Venue</div>
-              <div class="v">Chavara Cultural Centre (Near South Railway Station), Kochi</div>
-            </div>
-            <div class="closing-row" style="margin-bottom: 18px;">
-              <div class="k">Target Goal</div>
-              <div class="v">₹15,00,000 &bull; Vyasa Vidyalaya Science Lab</div>
-            </div>
-            <a href="/event" data-event-link class="btn-primary">Open Event &amp; Ticket Page &rarr;</a>
-          </div>
-
-          <div class="closing-card">
-            <h3>Connect With Us</h3>
-            <div class="closing-row">
-              <div class="k">Email</div>
-              <div class="v"><a href="mailto:events@joygivers.org">events@joygivers.org</a></div>
-            </div>
-            <div class="closing-row">
-              <div class="k">Phone / WhatsApp</div>
-              <div class="v"><a href="https://wa.me/917736606506" target="_blank" rel="noopener noreferrer">+91 77366 06506</a></div>
-            </div>
-            <div class="closing-row" style="margin-bottom: 16px;">
-              <div class="k">Instagram</div>
-              <div class="v"><a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer">@joy_givers2022</a></div>
-            </div>
-            <div style="font-size: 12px; color: rgba(255,255,255,0.72); border-top: 1px solid rgba(255,255,255,0.14); padding-top: 12px; display: flex; flex-wrap: wrap; gap: 14px;">
-              <a href="./downloads/JoyGivers-Raag-e-Ishq-Pitch-Deck.pdf" download style="color: var(--gold-bright); text-decoration: none; font-weight: 600;">Download PDF Deck &darr;</a>
-              <a href="./downloads/JoyGivers-Raag-e-Ishq-Pitch-Deck.pptx" download style="color: var(--lime); text-decoration: none; font-weight: 600;">Download PowerPoint (.pptx) &darr;</a>
+            <div class="fm-point reveal" style="--d: 0.75s">
+              <strong>How We Work</strong>
+              <p>We don&rsquo;t just raise funds; we plan, execute, and deliver community projects end-to-end.</p>
             </div>
           </div>
         </div>
+      </section>
+
+      <!-- SLIDE 3 · OUR TRACK RECORD (KR TRIPTYCH) -->
+      <section class="slide" aria-label="Slide 3: Our Track Record">
+        <svg class="ring-veil" viewBox="0 0 800 800" fill="none" stroke="#c9a86a" aria-hidden="true">
+          <circle cx="400" cy="400" r="180" /><circle cx="400" cy="400" r="300" /><circle cx="400" cy="400" r="420" />
+        </svg>
+        <div class="content">
+          <p class="eyebrow">03 &mdash; OUR TRACK RECORD</p>
+          <h1>Projects we have<br />delivered <em>together.</em></h1>
+          <div class="triptych">
+            <figure class="reveal" style="--d: 0.15s">
+              <img src="./images/tdhs-library-team.jpg" alt="Restored TDHS Mattancherry Library" />
+              <figcaption>
+                <span class="tr-stat">~2,000 Books &bull; 50 Days</span>
+                <h3>TDHS Mattancherry Library Revival</h3>
+                <p>~2,000 books contributed; library restored and digitalized in 50 days.</p>
+              </figcaption>
+            </figure>
+            <figure class="reveal" style="--d: 0.35s">
+              <img src="./images/jeevashraya-joymakers-ceremony.jpg" alt="Jeevashraya Bird Sanctuary" />
+              <figcaption>
+                <span class="tr-stat">250+ Bird Families</span>
+                <h3>Jeevashraya Bird Sanctuary</h3>
+                <p>Established and sustained a safe habitat for 250+ bird families at the historic Jain Temple, Mattancherry.</p>
+              </figcaption>
+            </figure>
+            <figure class="reveal" style="--d: 0.55s">
+              <img src="./images/dhyan-foundation-cheque.jpg" alt="Dhyan Foundation Shelter Support cheque handover" />
+              <figcaption>
+                <span class="tr-stat">₹1,75,000 Raised</span>
+                <h3>Dhyan Foundation Shelter Support</h3>
+                <p>Raised ₹1,75,000 through a sold-out community screening to support animal welfare.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4 · THE CAUSE & GOAL -->
+      <section class="slide" aria-label="Slide 4: The Cause & Goal">
+        <img class="backdrop" src="./images/girl-education-hero.jpg" alt="Students learning together in a classroom beside sunlit windows" style="object-position: 65% 32%;" />
+        <div class="shade"></div>
+        <div class="content">
+          <p class="eyebrow">04 &mdash; THE CAUSE &amp; GOAL</p>
+          <h1>Equipping a complete<br />Science Lab for <em>Vyasa Vidyalaya.</em></h1>
+          <p class="big-figure reveal" style="--d: 0.25s">₹15 Lakh <span>TARGET &bull; ₹15,00,000</span></p>
+          <div class="fm-points">
+            <div class="fm-point reveal" style="--d: 0.45s">
+              <strong>Why It Matters</strong>
+              <p>Textbooks alone cannot teach science. Students at Vyasa Vidyalaya need hands-on lab equipment, instruments, and a dedicated space to experiment and learn.</p>
+            </div>
+            <div class="fm-point reveal" style="--d: 0.65s">
+              <strong>Sponsor Impact</strong>
+              <p>Sponsoring event production costs ensures maximum proceeds from ticket sales and donations go directly into setting up the lab.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5 · WHAT IS RAAG-E-ISHQ? -->
+      <section class="slide" aria-label="Slide 5: What is Raag-e-Ishq?">
+        <svg class="ring-veil" viewBox="0 0 800 800" fill="none" stroke="#c9a86a" aria-hidden="true">
+          <circle cx="80" cy="400" r="180" /><circle cx="80" cy="400" r="300" />
+        </svg>
+        <div class="content">
+          <div class="concert-split">
+            <div>
+              <p class="eyebrow">05 &mdash; WHAT IS RAAG-E-ISHQ?</p>
+              <div class="concert-logo-pair reveal" style="--d: 0.1s">
+                <img src="./images/raag-e-ishq-logo.png" alt="Raag-e-Ishq" width="1024" height="237" />
+                <span>Music for Education</span>
+              </div>
+              <h1 style="font-size: 2.9cqw;">Evergreen Hindi classics <em>for a cause.</em></h1>
+              <div class="concert-points">
+                <div class="fm-point" style="max-width: 100%;">
+                  <strong>The Program</strong>
+                  <p>A 3-hour live musical concert celebrating timeless Hindi cinema melodies from the 1970s through the 2000s.</p>
+                </div>
+                <div class="fm-point" style="max-width: 100%;">
+                  <strong>12 Live Performers</strong>
+                  <p>3 lead vocalists (Kuldeep Sagar, Namratha Othayoth, Josu) with a 9-piece ensemble (Sitar, Bansuri, Tabla, Dholak, Harmonium, Guitars, Keys, Rhythm Pad).</p>
+                </div>
+                <div class="fm-point" style="max-width: 100%;">
+                  <strong>460-Seat Auditorium</strong>
+                  <p>Chavara Cultural Centre, Kochi &mdash; bringing together 400+ local families &amp; music lovers.</p>
+                </div>
+              </div>
+              <div class="action-row" style="margin-top: 2.2cqh;">
+                <a href="/event" data-event-link class="btn-gold-outline">Explore Concert Lineup &amp; Seats &nearr;</a>
+              </div>
+            </div>
+
+            <div class="artist-gallery">
+              <figure class="reveal" style="--d: 0.15s">
+                <img src="./images/artist-singer-1.jpg" alt="Kuldeep Sagar performing live" />
+                <figcaption>Kuldeep Sagar<small>Lead Vocalist</small></figcaption>
+              </figure>
+              <figure class="reveal" style="--d: 0.25s">
+                <img src="./images/artist-singer-2.jpg" alt="Namratha Othayoth singing live" />
+                <figcaption>Namratha Othayoth<small>Lead Vocalist</small></figcaption>
+              </figure>
+              <figure class="reveal" style="--d: 0.35s">
+                <img src="./images/artist-singer-3.jpg" alt="Josu performing on stage" />
+                <figcaption>Josu<small>Lead Vocalist</small></figcaption>
+              </figure>
+              <figure class="reveal" style="--d: 0.45s">
+                <img src="./images/artist-musician-sitar.jpg" alt="Live Sitar artist" />
+                <figcaption>Live Sitar<small>Classical Strings</small></figcaption>
+              </figure>
+              <figure class="reveal" style="--d: 0.55s">
+                <img src="./images/artist-musician-flute.jpg" alt="Live Bansuri flutist" />
+                <figcaption>Bansuri Flute<small>Acoustic Woodwind</small></figcaption>
+              </figure>
+              <figure class="reveal" style="--d: 0.65s">
+                <img src="./images/artist-musician-tabla.jpg" alt="Live Tabla & Percussion" />
+                <figcaption>Tabla &amp; Rhythm<small>9-Piece Ensemble</small></figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6 · WHY PARTNER WITH US? -->
+      <section class="slide" aria-label="Slide 6: Why Partner With Us?">
+        <img class="backdrop" src="./images/book-exchange-stall.jpg" alt="JoyGivers community engagement gathering at Rotary Bal Bhavan, Kochi" style="object-position: 65% 42%;" />
+        <div class="shade"></div>
+        <div class="content">
+          <p class="eyebrow">06 &mdash; WHY PARTNER WITH US?</p>
+          <h1>Tangible impact<br />&amp; genuine <em>goodwill.</em></h1>
+          <div class="fm-points">
+            <div class="fm-point reveal" style="--d: 0.2s">
+              <strong>01 &bull; Visible Educational Asset</strong>
+              <p>Your support directly builds a lasting science facility for local school children, backed by transparent post-event reporting.</p>
+            </div>
+            <div class="fm-point reveal" style="--d: 0.4s">
+              <strong>02 &bull; Trusted Local Execution</strong>
+              <p>Partner with a women-led Kochi collective with a 7-year track record of completing projects on schedule.</p>
+            </div>
+            <div class="fm-point reveal" style="--d: 0.6s">
+              <strong>03 &bull; Engaged Community Reach</strong>
+              <p>Direct, meaningful visibility among 400+ culturally engaged Kochi families and JoyGivers&rsquo; active digital community.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7 · HOW YOU CAN HELP (KR CARDS) -->
+      <section class="slide" aria-label="Slide 7: How You Can Help">
+        <svg class="ring-veil" viewBox="0 0 800 800" fill="none" stroke="#c9a86a" aria-hidden="true">
+          <circle cx="680" cy="400" r="180" /><circle cx="680" cy="400" r="300" />
+        </svg>
+        <div class="content">
+          <p class="eyebrow">07 &mdash; HOW YOU CAN HELP</p>
+          <h1>Partnership <em>opportunities.</em></h1>
+          <div class="cards-4">
+            <article class="gentle-card featured reveal" style="--d: 0.15s">
+              <h2>Title / Lead Sponsor</h2>
+              <p>Principal association with the concert, prime stage and screen branding, VIP seating, and featured recognition across all event communications.</p>
+            </article>
+            <article class="gentle-card reveal" style="--d: 0.3s">
+              <h2>Education Impact Partner</h2>
+              <p>Direct contribution toward the Vyasa Vidyalaya Science Lab equipment, with dedicated recognition as a Lab Benefactor.</p>
+            </article>
+            <article class="gentle-card reveal" style="--d: 0.45s">
+              <h2>Hospitality Partner</h2>
+              <p>Support artist and guest hospitality, with on-ground lounge/dining branding and program acknowledgement.</p>
+            </article>
+            <article class="gentle-card reveal" style="--d: 0.6s">
+              <h2>Supporting Partner</h2>
+              <p>Co-fund specific event production requirements (venue, sound, lighting) with logo presence on event creatives.</p>
+            </article>
+          </div>
+          <div class="kr-note reveal" style="--d: 0.75s">
+            <span class="dot" aria-hidden="true"></span>
+            <p><strong>Note:</strong> Sponsorship tiers, deliverables, and CSR documentation can be customized in discussion with JoyGivers.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8 · JOIN US (FINALE) -->
+      <section class="slide" aria-label="Slide 8: Join Us">
+        <svg class="ring-veil" viewBox="0 0 800 800" fill="none" stroke="#c9a86a" aria-hidden="true">
+          <circle cx="140" cy="420" r="160" /><circle cx="140" cy="420" r="280" /><circle cx="140" cy="420" r="400" />
+        </svg>
+        <div class="content">
+          <p class="eyebrow">08 &mdash; JOIN US</p>
+          <div class="closing-lockup reveal" style="--d: 0.15s">
+            <img class="jg-w" src="./images/joygivers-official-logo.png" alt="JoyGivers" width="1024" height="349" />
+            <span class="sep" aria-hidden="true"></span>
+            <div class="rei-col">
+              <img src="./images/raag-e-ishq-logo.png" alt="Raag-e-Ishq" width="1024" height="237" />
+              <span>Music for Education</span>
+            </div>
+          </div>
+          <h1 class="reveal" style="--d: 0.3s">Let&rsquo;s build this<br /><em>Science Lab</em> together.</h1>
+          <div class="connections reveal" style="--d: 0.5s">
+            <div class="conn-col">
+              <h3>Event Details</h3>
+              <p><strong>Sunday, 17 January 2027 &bull; 7:00 PM &ndash; 10:00 PM IST</strong><br />
+                 Chavara Cultural Centre (Near South Railway Station), Kochi</p>
+              <div class="action-row" style="margin-top: 2cqh;">
+                <a href="/event" data-event-link class="btn-gold-outline">Visit Event &amp; Ticket Page &nearr;</a>
+              </div>
+            </div>
+            <div class="conn-col">
+              <h3>Connect With Us</h3>
+              <p>
+                Email: <a href="mailto:events@joygivers.org">events@joygivers.org</a><br />
+                Phone / WhatsApp: <a href="https://wa.me/917736606506" target="_blank" rel="noopener noreferrer">+91 77366 06506</a><br />
+                Instagram: <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer">@joy_givers2022</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Quiet KR-Style Footer -->
+    <footer>
+      <div class="deck-nav">
+        <button id="explore" type="button" aria-pressed="false">Explore</button>
+        <a href="./downloads/JoyGivers-Raag-e-Ishq-Pitch-Deck.pdf" download>PDF</a>
+        <a href="./downloads/JoyGivers-Raag-e-Ishq-Pitch-Deck.pptx" download>PPTX</a>
       </div>
-    </section>
 
-  </main>
+      <nav class="slide-arrows" aria-label="Slide navigation">
+        <button id="prev" type="button" aria-label="Previous slide">&larr;</button>
+        <span id="counter" aria-live="polite">01 / 08</span>
+        <button id="next" type="button" aria-label="Next slide">&rarr;</button>
+      </nav>
+
+      <span>JoyGivers &times; Raag-e-Ishq &middot; Music for Education</span>
+    </footer>
+
+    <div class="progress" aria-hidden="true"><i></i></div>
+  </div>
 
   <script>
     (() => {
-      // Fix relative event links when opened directly from local disk (file://)
       if (window.location.protocol === 'file:') {
-        document.querySelectorAll('[data-event-link]').forEach((a) => {
-          a.setAttribute('href', 'https://raag-e-ishq.vercel.app/event');
+        document.querySelectorAll('[data-event-link]').forEach((el) => {
+          el.setAttribute('href', 'https://raag-e-ishq.vercel.app/event');
         });
       }
 
-      const sections = Array.from(document.querySelectorAll('.slide[data-slide]'));
-      const dots = Array.from(document.querySelectorAll('[data-slide-jump]'));
-      const btnPrev = document.getElementById('btn-prev');
-      const btnNext = document.getElementById('btn-next');
+      const slides = [...document.querySelectorAll('.slide')];
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => [...document.querySelectorAll(sel)];
+      const exploreBtn = $('#explore');
       let current = 0;
+      let exploring = false;
 
-      function setCurrent(idx) {
-        current = Math.max(0, Math.min(sections.length - 1, idx));
-        dots.forEach((d, i) => d.setAttribute('aria-current', i === current ? 'true' : 'false'));
+      function update() {
+        slides.forEach((s, i) => {
+          s.classList.toggle('active', i === current);
+          s.inert = !exploring && i !== current;
+        });
+        $('#counter').textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+        $('.progress i').style.width = `${((current + 1) / slides.length) * 100}%`;
+        $('#prev').disabled = current === 0;
+        $('#next').disabled = current === slides.length - 1;
+        $$('[data-goto]').forEach((b) => {
+          b.setAttribute('aria-current', Number(b.dataset.goto) - 1 === current ? 'true' : 'false');
+        });
+        if (history.replaceState) {
+          history.replaceState(null, '', `#${current + 1}`);
+        }
       }
 
-      function jumpTo(idx) {
-        const target = sections[Math.max(0, Math.min(sections.length - 1, idx))];
-        if (!target) return;
-        setCurrent(idx);
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      function go(i) {
+        current = Math.max(0, Math.min(slides.length - 1, i));
+        update();
+        if (exploring) {
+          slides[current]?.scrollIntoView({
+            behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+          });
+        }
       }
 
-      dots.forEach((d) => {
-        d.addEventListener('click', () => jumpTo(Number(d.getAttribute('data-slide-jump') || 0)));
+      $('#prev').onclick = () => go(current - 1);
+      $('#next').onclick = () => go(current + 1);
+      $$('[data-goto]').forEach((b) => {
+        b.onclick = () => go(Number(b.dataset.goto) - 1);
       });
-      btnPrev?.addEventListener('click', () => jumpTo(current - 1));
-      btnNext?.addEventListener('click', () => jumpTo(current + 1));
+
+      function setExplore(on) {
+        exploring = on;
+        document.body.classList.toggle('exploring', on);
+        if (exploreBtn) {
+          exploreBtn.setAttribute('aria-pressed', String(on));
+          exploreBtn.textContent = on ? 'Present' : 'Explore';
+        }
+        slides.forEach((s) => { s.inert = false; });
+        if (on) {
+          requestAnimationFrame(() => slides[current]?.scrollIntoView({ behavior: 'instant' }));
+        } else {
+          window.scrollTo(0, 0);
+          update();
+        }
+      }
+
+      if (exploreBtn) {
+        exploreBtn.onclick = () => setExplore(!exploring);
+      }
+
+      const io = new IntersectionObserver((entries) => {
+        if (!exploring) return;
+        const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (vis.length) {
+          current = slides.indexOf(vis[0].target);
+          update();
+        }
+      }, { threshold: [0.4, 0.7] });
+      slides.forEach((s) => io.observe(s));
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        if (exploring || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key) && !e.target.closest('button, a')) {
           e.preventDefault();
-          jumpTo(current + 1);
-        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          go(current + 1);
+        } else if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key)) {
           e.preventDefault();
-          jumpTo(current - 1);
+          go(current + 1);
+        } else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) {
+          e.preventDefault();
+          go(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          go(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          go(slides.length - 1);
         }
       });
 
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
-            setCurrent(Number(entry.target.getAttribute('data-slide') || 0));
-          }
-        });
-      }, { threshold: [0.45] });
-      sections.forEach((s) => observer.observe(s));
-
-      const hashMatch = window.location.hash.match(/slide-(\d+)/i);
-      if (hashMatch) {
-        const idx = Math.max(0, Math.min(sections.length - 1, Number(hashMatch[1]) - 1));
-        setCurrent(idx);
-        sections[idx]?.scrollIntoView({ behavior: 'instant', block: 'start' });
+      const fs = $('#fullscreen');
+      if (fs) {
+        fs.onclick = () => {
+          document.fullscreenElement
+            ? document.exitFullscreen()
+            : document.documentElement.requestFullscreen().catch(() => {});
+        };
       }
+
+      window.addEventListener('hashchange', () => {
+        const n = (parseInt(location.hash.slice(1), 10) || 1) - 1;
+        if (n !== current) go(n);
+      });
+
+      const initialHash = parseInt(location.hash.replace(/\D/g, ''), 10);
+      current = Math.max(0, Math.min(slides.length - 1, (initialHash || 1) - 1));
+      update();
     })();
   </script>
 </body>
