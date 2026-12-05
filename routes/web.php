@@ -67,18 +67,47 @@ Route::get('/', function (\App\Services\InventoryService $inventoryService) {
     ]);
 })->name('home');
 
+// Dedicated JoyGivers Gallery Page (Photos, Press Clippings & Inauguration Film)
+$serveJoygiversGallery = function () {
+    $html = file_get_contents(base_path('joygivers-website/gallery.html'));
+    $html = str_replace(
+        ['src="./images/', 'content="./images/', 'href="./images/', 'poster="./images/', 'href="./#', 'href="./"'],
+        ['src="/joygivers/images/', 'content="/joygivers/images/', 'href="/joygivers/images/', 'poster="/joygivers/images/', 'href="/#', 'href="/"'],
+        $html
+    );
+
+    $runtimeInjection = '<meta name="csrf-token" content="' . csrf_token() . '" />' . "\n"
+        . '  <script>window.JOYGIVERS_LIVE = ' . json_encode([
+            'enabled' => true,
+            'eventPageUrl' => route('event.show', [], false),
+        ]) . ';</script>' . "\n</head>";
+
+    $html = str_replace('</head>', $runtimeInjection, $html);
+
+    return response($html, 200, [
+        'Content-Type' => 'text/html; charset=UTF-8',
+    ]);
+};
+
+Route::get('/gallery', $serveJoygiversGallery)->name('gallery.show');
+Route::get('/gallery.html', $serveJoygiversGallery)->name('gallery.html');
+
 // Separate Raag-E-Ishq Event & Ticketing Experience (Deep Burgundy & Antique Gold)
 Route::get('/event', [EventController::class, 'show'])->name('event.show');
+Route::get('/event/gallery', [EventController::class, 'gallery'])->name('event.gallery');
 Route::get('/event/seats-status', [EventController::class, 'seatsStatus'])->name('event.seats-status');
 Route::get('/joygivers', fn () => redirect()->route('home', [], 301))->name('joygivers.landing');
 Route::get('/calendar/raag-e-ishq.ics', [EventController::class, 'calendarIcs'])->name('event.calendar');
 
 Route::get('/joygivers/images/{file}', function (string $file) {
-    if (!preg_match('/^[a-zA-Z0-9._-]+$/', $file)) {
+    $normalized = trim(str_replace('\\', '/', $file), '/');
+    if ($normalized === '' || str_contains($normalized, '..') || !preg_match('/^[a-zA-Z0-9._\/-]+$/', $normalized)) {
         abort(404);
     }
-    $path = base_path('joygivers-website/images/' . $file);
-    if (!is_file($path)) {
+
+    $baseDir = realpath(base_path('joygivers-website/images'));
+    $path = $baseDir ? realpath($baseDir . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $normalized)) : false;
+    if (!$baseDir || !$path || !str_starts_with($path, $baseDir) || !is_file($path)) {
         abort(404);
     }
 
@@ -89,13 +118,63 @@ Route::get('/joygivers/images/{file}', function (string $file) {
         'png' => 'image/png',
         'webp' => 'image/webp',
         'svg' => 'image/svg+xml',
+        'mp4' => 'video/mp4',
     ];
+
+    if ($ext === 'mp4') {
+        $size = filesize($path) ?: 0;
+        $range = request()->header('Range');
+        $start = 0;
+        $end = max(0, $size - 1);
+        $status = 200;
+
+        if ($size > 0 && is_string($range) && preg_match('/bytes=(\d*)-(\d*)/i', $range, $matches)) {
+            $reqStart = $matches[1] !== '' ? (int) $matches[1] : 0;
+            $reqEnd = $matches[2] !== '' ? (int) $matches[2] : ($size - 1);
+            if ($reqStart <= $reqEnd && $reqEnd < $size) {
+                $start = $reqStart;
+                $end = $reqEnd;
+                $status = 206;
+            }
+        }
+
+        $length = $size > 0 ? ($end - $start + 1) : 0;
+        $headers = [
+            'Content-Type' => 'video/mp4',
+            'Accept-Ranges' => 'bytes',
+            'Content-Length' => (string) $length,
+            'Cache-Control' => 'public, max-age=86400',
+        ];
+        if ($status === 206) {
+            $headers['Content-Range'] = "bytes {$start}-{$end}/{$size}";
+        }
+
+        return response()->stream(function () use ($path, $start, $length) {
+            $handle = @fopen($path, 'rb');
+            if (!$handle) {
+                return;
+            }
+            if ($start > 0) {
+                fseek($handle, $start);
+            }
+            $remaining = $length;
+            while ($remaining > 0 && !feof($handle)) {
+                $chunk = fread($handle, min(65536, $remaining));
+                if ($chunk === false || $chunk === '') {
+                    break;
+                }
+                echo $chunk;
+                $remaining -= strlen($chunk);
+            }
+            fclose($handle);
+        }, $status, $headers);
+    }
 
     return response(file_get_contents($path), 200, [
         'Content-Type' => $mimeTypes[$ext] ?? 'application/octet-stream',
         'Cache-Control' => 'public, max-age=86400',
     ]);
-})->name('joygivers.asset');
+})->where('file', '[a-zA-Z0-9._\/-]+')->name('joygivers.asset');
 
 // JoyGivers × Raag-e-Ishq Sponsorship Pitch Deck & Downloadables
 $servePitchDeck = function () {

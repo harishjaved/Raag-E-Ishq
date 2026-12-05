@@ -456,7 +456,7 @@
 </head>
 @php
     $isEventPage = request()->routeIs('event.show');
-    $useEventTheme = request()->routeIs('event.show', 'booking.*', 'donation.*', 'ticket.*', 'tickets.*');
+    $useEventTheme = request()->routeIs('event.*', 'booking.*', 'donation.*', 'ticket.*', 'tickets.*');
     $baseHref = $isEventPage ? '' : route('event.show');
 @endphp
 <body id="top" class="min-h-full flex flex-col {{ $useEventTheme ? 'bg-[#0D141F] text-[#F5F3EE]' : 'bg-[#FAF6F0] text-[#231715]' }} antialiased selection:bg-[#D4AF37]/30 selection:text-[#F5F3EE]">
@@ -477,7 +477,7 @@
                 <a href="{{ $isEventPage ? '#top' : route('home') }}" class="text-xs xl:text-[13px] font-medium tracking-wide {{ $isEventPage ? 'text-[#F5F3EE]' : 'text-[#A8A59E] hover:text-[#E2B96F]' }} transition-colors whitespace-nowrap">Home</a>
                 <a href="{{ $baseHref }}#the-event" class="text-xs xl:text-[13px] font-medium tracking-wide text-[#A8A59E] hover:text-[#E2B96F] transition-colors whitespace-nowrap">The Event</a>
                 <a href="{{ $baseHref }}#the-cause" class="text-xs xl:text-[13px] font-medium tracking-wide text-[#A8A59E] hover:text-[#E2B96F] transition-colors whitespace-nowrap">The Cause</a>
-                <a href="{{ $baseHref }}#gallery" class="text-xs xl:text-[13px] font-medium tracking-wide text-[#A8A59E] hover:text-[#E2B96F] transition-colors whitespace-nowrap">Gallery</a>
+                <a href="{{ route('event.gallery') }}" class="text-xs xl:text-[13px] font-medium tracking-wide {{ request()->routeIs('event.gallery') ? 'text-[#E2B96F] font-semibold' : 'text-[#A8A59E] hover:text-[#E2B96F]' }} transition-colors whitespace-nowrap">Gallery</a>
                 <a href="{{ $baseHref }}#contact" class="text-xs xl:text-[13px] font-medium tracking-wide text-[#A8A59E] hover:text-[#E2B96F] transition-colors whitespace-nowrap">Contact</a>
             </nav>
 
@@ -534,7 +534,7 @@
                     <a href="{{ $isEventPage ? '#top' : route('home') }}" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">Home</a>
                     <a href="{{ $baseHref }}#the-event" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">The Event</a>
                     <a href="{{ $baseHref }}#the-cause" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">The Cause</a>
-                    <a href="{{ $baseHref }}#gallery" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">Gallery</a>
+                    <a href="{{ route('event.gallery') }}" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">Gallery</a>
                     <a href="{{ $baseHref }}#contact" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">Contact</a>
                     <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg hover:bg-[#12151B] text-[#E2B96F] flex items-center gap-2 mt-2 border-t border-white/[0.08] pt-3">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
@@ -611,7 +611,7 @@
                         <li><a href="{{ $isEventPage ? '#top' : route('home') }}" class="hover:text-[#E2B96F] transition">Home</a></li>
                         <li><a href="{{ $baseHref }}#the-event" class="hover:text-[#E2B96F] transition">The Event</a></li>
                         <li><a href="{{ $baseHref }}#the-cause" class="hover:text-[#E2B96F] transition">The Cause</a></li>
-                        <li><a href="{{ $baseHref }}#gallery" class="hover:text-[#E2B96F] transition">Gallery</a></li>
+                        <li><a href="{{ route('event.gallery') }}" class="hover:text-[#E2B96F] transition">Gallery</a></li>
                         <li><a href="{{ $baseHref }}#contact" class="hover:text-[#E2B96F] transition">Contact</a></li>
                     </ul>
                 </div>

@@ -340,7 +340,12 @@
                 </p>
             </div>
 
-            <div class="flex items-center gap-2 flex-shrink-0">
+            <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
+                <a href="{{ route('event.gallery') }}"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#D4AF37]/40 bg-[#162030] hover:border-[#D4AF37] text-[#E2B96F] hover:text-white text-xs font-semibold transition">
+                    <span>Open Full Gallery</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
                 <button type="button" id="orbit_prev_btn" aria-label="Previous showcase card"
                     class="w-9 h-9 rounded-lg border border-white/[0.16] bg-[#162030] hover:border-[#D4AF37] text-[#9BA3B0] hover:text-[#E2B96F] flex items-center justify-center transition">
                     &larr;

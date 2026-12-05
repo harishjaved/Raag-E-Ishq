@@ -739,4 +739,53 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
             'target_id' => $donation->id,
         ]);
     }
+
+    public function test_gallery_folder_routes_and_navigation_from_joygivers_and_event_pages(): void
+    {
+        $photos = config('gallery.photos', []);
+        $video = config('gallery.video');
+
+        $this->assertCount(13, $photos);
+        $this->assertSame('jeevashraya-inauguration.mp4', $video['filename'] ?? null);
+
+        // Home (JoyGivers site) exposes /gallery links cleanly without cluttering main UI
+        $home = $this->get(route('home'));
+        $home->assertOk();
+        $home->assertSee('href="/gallery"', false);
+        $home->assertSee('Open Gallery');
+        $home->assertDontSee('jeevashraya-inauguration.mp4', false);
+
+        // Event page (/event) preserves nav order and routes Gallery -> /event/gallery
+        $event = $this->get(route('event.show'));
+        $event->assertOk();
+        $event->assertSee(route('event.gallery'), false);
+        $event->assertSee('Open Full Gallery');
+        $event->assertDontSee('jeevashraya-inauguration.mp4', false);
+
+        // Both dedicated Gallery pages render cleanly with all 13 photos + inauguration video
+        $joygiversGallery = $this->get(route('gallery.show'));
+        $joygiversGallery->assertOk();
+        $this->get(route('gallery.html'))->assertOk();
+        $joygiversGallery->assertSee('/joygivers/images/gallery/' . $video['filename'], false);
+
+        $eventGallery = $this->get(route('event.gallery'));
+        $eventGallery->assertOk();
+        $eventGallery->assertSee('/images/gallery/' . $video['filename'], false);
+        $eventGallery->assertSee('Jeevashraya Bird Sanctuary Inauguration');
+
+        foreach ($photos as $photo) {
+            $filename = $photo['filename'];
+            $this->assertFileExists(public_path('images/gallery/' . $filename));
+            $this->assertFileExists(base_path('joygivers-website/images/gallery/' . $filename));
+            $joygiversGallery->assertSee('/joygivers/images/gallery/' . $filename, false);
+            $eventGallery->assertSee('/images/gallery/' . $filename, false);
+        }
+
+        // Gallery subfolder asset endpoint serves image & mp4 video and blocks traversal
+        $this->assertFileExists(public_path('images/gallery/' . $video['filename']));
+        $this->assertFileExists(base_path('joygivers-website/images/gallery/' . $video['filename']));
+        $this->get('/joygivers/images/gallery/' . $photos[0]['filename'])->assertOk();
+        $this->get('/joygivers/images/gallery/' . $video['filename'])->assertOk();
+        $this->get('/joygivers/images/gallery/../../composer.json')->assertNotFound();
+    }
 }

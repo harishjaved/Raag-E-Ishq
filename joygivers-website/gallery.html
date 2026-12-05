@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — JoyGivers | Moments, Press &amp; JoyMakers Highlights</title>
+  <meta name="description"
+    content="Explore the JoyGivers &amp; JoyMakers photo and video gallery — featuring Jeevashraya Bird Sanctuary inauguration film, press coverage, and grassroots moments in Kochi." />
+  <meta property="og:title" content="JoyGivers Gallery — Touching Lives, Spreading Smiles" />
+  <meta property="og:description"
+    content="Photographs, press features, and the Jeevashraya inauguration film from JoyGivers &amp; JoyMakers in Kochi." />
+  <meta property="og:image" content="./images/gallery/jeevashraya-monument-founders.jpg" />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" type="image/png" href="./images/joygivers-official-logo.png" />
+  <link rel="apple-touch-icon" href="./images/joygivers-icon.jpg" />
+
+  <!-- Typography: Matching JoyGivers & Raag-E-Ishq Palette -->
+  <link rel="preload" href="/fonts/Kugile_Demo.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            leaf: {
+              50: '#F4FAF0',
+              100: '#E8F5DF',
+              200: '#CFEBB9',
+              300: '#A5DC7C',
+              400: '#60E800',
+              500: '#49BE00',
+              600: '#2E8B00',
+              700: '#1D6B0C',
+              800: '#144D18',
+              900: '#0F3219',
+              950: '#0A2110',
+            },
+            forest: {
+              900: '#0E2816',
+              700: '#2E4935',
+              600: '#4A6350',
+            }
+          },
+          fontFamily: {
+            serif: ['"Kugile"', '"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    @font-face {
+      font-family: 'Kugile';
+      src: local('Kugile'), url('/fonts/Kugile_Demo.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    html, body {
+      overflow-x: clip;
+      max-inline-size: 100%;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #FFFFFF;
+      color: #0E2816;
+    }
+
+    .font-editorial {
+      font-family: 'Kugile', 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+      font-synthesis: none;
+      font-weight: 400;
+      letter-spacing: 0.025em;
+      word-spacing: 0.04em;
+      line-height: 1.56;
+    }
+
+    .hero-display-title {
+      font-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+      line-height: 1.48;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      flex-wrap: balance;
+    }
+
+    .gallery-card {
+      background-color: #FFFFFF;
+      border: 1px solid #DCECD2;
+      box-shadow: 0 10px 28px rgba(15, 50, 25, 0.045);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(73, 190, 0, 0.6);
+      box-shadow: 0 18px 40px rgba(15, 50, 25, 0.09);
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgba(10, 33, 16, 0.72);
+      backdrop-filter: blur(5px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    /* Native Swipe Mobile Navigation Drawer */
+    .Drawer {
+      --drawer-width: min(20em, 82dvw, 100dvw - 24px);
+      --drawer-backdrop: 0;
+      inset: 0;
+      width: auto;
+      height: auto;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      overflow: visible;
+    }
+
+    .Drawer::backdrop {
+      background: #0A2110;
+      opacity: calc(var(--drawer-backdrop) * 0.55);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .Drawer-scroller {
+      position: relative;
+      display: grid;
+      grid-template-columns: 100% var(--drawer-width);
+      overflow-x: scroll;
+      overscroll-behavior: none;
+      scrollbar-width: none;
+      scroll-snap-type: x mandatory;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .Drawer-scroller {
+        scroll-behavior: smooth;
+      }
+    }
+
+    .Drawer-scroller::before {
+      content: '';
+      scroll-snap-align: start;
+      scroll-initial-target: nearest;
+    }
+
+    .Drawer-sheet {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      height: 100svh;
+      background: #FFFFFF;
+      color: #0E2816;
+      border-inline-start: 1px solid #D9EACA;
+      overflow-y: auto;
+      scroll-snap-align: end;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+
+<body id="top" class="bg-white text-forest-900 antialiased selection:bg-leaf-400/25 selection:text-leaf-900">
+
+  <!-- Deep Botanical Header Bar -->
+  <header class="sticky top-0 z-40 bg-[#0F3219]/95 backdrop-blur-md border-b border-[#60E800]/25">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-10 h-16 sm:h-[4.25rem] flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./" aria-label="JoyGivers Home"
+           class="inline-flex items-center flex-shrink-0 transition hover:scale-[1.02]">
+          <img src="./images/joygivers-official-logo.png"
+               alt="JoyGivers"
+               width="1024"
+               height="349"
+               class="h-6 sm:h-8 lg:h-9 w-auto object-contain" />
+        </a>
+        <span class="hidden 2xl:inline-block border-l border-white/20 pl-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D7F7C2] whitespace-nowrap">
+          Touching Lives, Spreading Smiles
+        </span>
+      </div>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-5 xl:gap-6 text-[13px] font-semibold text-white/85">
+        <a href="./#top" class="hover:text-[#60E800] transition whitespace-nowrap">Home</a>
+        <a href="./#about" class="hover:text-[#60E800] transition whitespace-nowrap">About Us</a>
+        <a href="./#initiatives" class="hover:text-[#60E800] transition whitespace-nowrap">Social Initiatives</a>
+        <a href="./#joymakers" class="hover:text-[#60E800] transition whitespace-nowrap">JoyMakers</a>
+        <a href="/gallery" aria-current="page" class="text-[#60E800] hover:text-white transition whitespace-nowrap">Gallery</a>
+        <a href="/event" data-event-page-link class="hover:text-[#60E800] transition whitespace-nowrap">Raag-E-Ishq</a>
+        <a href="./#contact" class="hover:text-[#60E800] transition whitespace-nowrap">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+        <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer"
+           aria-label="JoyGivers on Instagram (@joy_givers2022)"
+           class="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-[#60E800]/35 bg-[#164223] text-[#60E800] hover:border-[#60E800] hover:bg-[#1B512B] transition">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
+
+        <a href="/event" data-event-page-link
+           class="inline-flex items-center gap-1.5 rounded-lg bg-[#60E800] hover:bg-[#70F515] text-[#0A2110] px-2.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold tracking-wide transition whitespace-nowrap shadow-sm">
+          <span class="sm:hidden">Raag-E-Ishq</span>
+          <span class="hidden sm:inline">Raag-E-Ishq Concert</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+
+        <button type="button" id="mobile-drawer-open" aria-label="Open navigation menu" aria-controls="mobile-nav-drawer" aria-expanded="false"
+                class="lg:hidden inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-[#60E800]/35 bg-[#164223] text-white hover:border-[#60E800] transition">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-nav-drawer" class="Drawer" aria-label="Navigation drawer">
+    <div class="Drawer-scroller">
+      <div class="Drawer-sheet">
+        <div class="flex items-center justify-between px-5 py-4 bg-[#0F3219] border-b border-[#60E800]/25">
+          <img src="./images/joygivers-official-logo.png" alt="JoyGivers" width="1024" height="349" class="h-7 w-auto object-contain" />
+          <button type="button" id="mobile-drawer-close" aria-label="Close navigation menu" autofocus
+                  class="h-8 w-8 rounded-lg border border-[#60E800]/35 bg-[#164223] text-white flex items-center justify-center text-lg leading-none hover:border-[#60E800]">
+            &times;
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-1.5 p-5 text-sm font-semibold text-forest-700" aria-label="Mobile Navigation">
+          <a href="./#top" data-mobile-nav-link class="px-3 py-2.5 rounded-lg hover:bg-[#F4FAF0] hover:text-leaf-700">Home</a>
+          <a href="./#about" data-mobile-nav-link class="px-3 py-2.5 rounded-lg hover:bg-[#F4FAF0] hover:text-leaf-700">About Us</a>
+          <a href="./#initiatives" data-mobile-nav-link class="px-3 py-2.5 rounded-lg hover:bg-[#F4FAF0] hover:text-leaf-700">Social Initiatives</a>
+          <a href="./#joymakers" data-mobile-nav-link class="px-3 py-2.5 rounded-lg hover:bg-[#F4FAF0] hover:text-leaf-700">JoyMakers</a>
+          <a href="/gallery" data-mobile-nav-link class="px-3 py-2.5 rounded-lg bg-[#F4FAF0] text-leaf-700 font-bold">Photo &amp; Video Gallery</a>
+          <a href="/event" data-event-page-link data-mobile-nav-link class="px-3 py-2.5 rounded-lg hover:bg-[#F4FAF0] hover:text-leaf-700">Raag-E-Ishq Concert &rarr;</a>
+          <a href="./#contact" data-mobile-nav-link class="px-3 py-2.5 rounded-lg hover:bg-[#F4FAF0] hover:text-leaf-700">Contact</a>
+        </nav>
+
+        <div class="px-5 py-4 border-t border-[#DCECD2] space-y-2.5">
+          <a href="tel:+919895126810" class="block text-xs text-forest-600">+91 98951 26810</a>
+          <a href="mailto:Joygivers2022@gmail.com" class="block text-xs text-leaf-700 font-semibold">Joygivers2022@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <main>
+    <!-- Hero Intro -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-white via-[#F9FDF6] to-[#F2FAEC] border-b border-[#DCECD2]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-2xl space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#CFEBB9] text-[11px] font-bold uppercase tracking-[0.14em] text-leaf-700">
+              <span class="h-2 w-2 rounded-full bg-leaf-400" aria-hidden="true"></span>
+              <span>JoyGivers &amp; JoyMakers Archives &bull; 14 Moments</span>
+            </div>
+            <h1 class="font-editorial hero-display-title text-forest-900">
+              Our Journey in Pictures, Press &amp; Film
+            </h1>
+            <p class="text-xs sm:text-sm text-forest-700 leading-relaxed">
+              Candid memories from Jeevashraya Bird Sanctuary at Mattancherry, regional and national newspaper features, JoyMakers youth adventures, and the women powering JoyGivers since 2019.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="./" class="px-4 py-2.5 rounded-xl bg-white border border-[#CFEBB9] hover:border-leaf-500 text-forest-900 text-xs font-bold transition">
+              &larr; Back to JoyGivers
+            </a>
+            <a href="/event/gallery" class="px-4 py-2.5 rounded-xl bg-[#0F3219] hover:bg-[#174A25] text-white text-xs font-bold transition">
+              Raag-E-Ishq Event Gallery &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="pill-row gap-2 pt-2" role="toolbar" aria-label="Filter gallery items">
+          <button type="button" data-gallery-filter="all" aria-pressed="true"
+                  class="gallery-filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition bg-[#0F3219] text-white border border-[#0F3219]">
+            All Moments (14)
+          </button>
+          <button type="button" data-gallery-filter="jeevashraya" aria-pressed="false"
+                  class="gallery-filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition bg-white text-forest-700 border border-[#D9EACA] hover:border-leaf-500">
+            Jeevashraya &amp; Film
+          </button>
+          <button type="button" data-gallery-filter="press" aria-pressed="false"
+                  class="gallery-filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition bg-white text-forest-700 border border-[#D9EACA] hover:border-leaf-500">
+            Press Clippings
+          </button>
+          <button type="button" data-gallery-filter="team" aria-pressed="false"
+                  class="gallery-filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition bg-white text-forest-700 border border-[#D9EACA] hover:border-leaf-500">
+            JoyGivers Team
+          </button>
+          <button type="button" data-gallery-filter="joymakers" aria-pressed="false"
+                  class="gallery-filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition bg-white text-forest-700 border border-[#D9EACA] hover:border-leaf-500">
+            JoyMakers Youth
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Video Section -->
+    <section aria-label="Featured Inauguration Film" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-10">
+      <div class="gallery-item gallery-card rounded-3xl overflow-hidden bg-gradient-to-br from-[#0F3219] to-[#174A25] text-white border border-[#60E800]/30 p-5 sm:p-8"
+           data-category="jeevashraya video">
+        <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div class="lg:col-span-7 min-w-0">
+            <div class="aspect-video rounded-2xl overflow-hidden bg-black border border-white/15 shadow-2xl">
+              <video controls playsinline preload="metadata"
+                     poster="./images/gallery/jeevashraya-monument-founders.jpg"
+                     class="w-full h-full object-contain">
+                <source src="./images/gallery/jeevashraya-inauguration.mp4" type="video/mp4" />
+                Your browser does not support embedded video playback.
+              </video>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 min-w-0 space-y-3.5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#60E800]/15 border border-[#60E800]/40 text-[#60E800] text-[11px] font-bold uppercase tracking-wider">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#60E800]"></span>
+              <span>Inauguration Film</span>
+            </span>
+            <h2 class="font-editorial text-2xl sm:text-3xl text-white">
+              Jeevashraya Bird Sanctuary Inauguration
+            </h2>
+            <p class="text-xs sm:text-sm text-[#D6E8CE] leading-relaxed">
+              Watch moments from the inauguration of Jeevashraya — our 9-metre, 300-compartment bird sanctuary dedicated to compassion and heritage stewardship at the historic Jain Temple in Mattancherry, Kochi.
+            </p>
+            <div class="text-[11px] font-mono text-[#A5DC7C]">
+              Mattancherry, Kochi &bull; JoyGivers Animal Welfare Initiative
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 13 Gallery Photos Grid -->
+    <section aria-label="JoyGivers Photo Gallery" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="joygivers-gallery-grid">
+
+        <article class="gallery-item gallery-card rounded-2xl overflow-hidden flex flex-col" data-category="team">
+          <button type="button" class="text-left flex-1 flex flex-col group"
+                  data-lightbox-index="0">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#ECF7E5]">
+              <img src="./images/gallery/joygivers-yes-white-team.jpg"
+                   alt="Core members standing together beneath the JoyGivers and JoyMakers Y.E.S banner"
+                   width="1024" height="768" fetchpriority="high"
+                   class="w-full h-full object-cover object-[center_20%] group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Team &amp; Founders</span>
+                <h3 class="font-editorial text-lg text-forest-900 mt-0.5">JoyGivers &amp; JoyMakers Y.E.S Collective</h3>
+              </div>
+              <p class="text-xs text-forest-600 leading-relaxed">Founders and mentors together in front of the JoyGivers &amp; JoyMakers Y.E.S initiative backdrop.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="gallery-item gallery-card rounded-2xl overflow-hidden flex flex-col" data-category="jeevashraya">
+          <button type="button" class="text-left flex-1 flex flex-col group"
+                  data-lightbox-index="1">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#ECF7E5]">
+              <img src="./images/gallery/jeevashraya-monument-founders.jpg"
+                   alt="JoyGivers founding members gathered before the Jeevashraya sanctuary monument"
+                   width="1024" height="682" loading="lazy"
+                   class="w-full h-full object-cover object-[center_25%] group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Jeevashraya</span>
+                <h3 class="font-editorial text-lg text-forest-900 mt-0.5">Jeevashraya Sanctuary Dedication</h3>
+              </div>
+              <p class="text-xs text-forest-600 leading-relaxed">JoyGivers collective at the dedication of the Jeevashraya bird monument in Mattancherry.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="gallery-item gallery-card rounded-2xl overflow-hidden flex flex-col" data-category="jeevashraya">
+          <button type="button" class="text-left flex-1 flex flex-col group"
+                  data-lightbox-index="2">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#F4FAF0] p-2">
+              <img src="./images/gallery/temple-courtyard-sarees-group.jpg"
+                   alt="Nine JoyGivers members smiling together inside Mattancherry Jain Temple courtyard"
+                   width="575" height="1024" loading="lazy"
+                   class="w-full h-full object-contain group-hover:scale-[1.02] transition duration-500" />
+            </div>
+            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Jeevashraya</span>
+                <h3 class="font-editorial text-lg text-forest-900 mt-0.5">Mattancherry Temple Courtyard Fellowship</h3>
+              </div>
+              <p class="text-xs text-forest-600 leading-relaxed">Celebrating project inauguration day in traditional cream and crimson attire at the Jain Temple.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="gallery-item gallery-card rounded-2xl overflow-hidden flex flex-col" data-category="press jeevashraya">
+          <button type="button" class="text-left flex-1 flex flex-col group"
+                  data-lightbox-index="3">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#F4FAF0] p-2">
+              <img src="./images/gallery/press-the-hindu-perch-of-peace.jpg"
+                   alt="The Hindu newspaper feature Perch of Peace showcasing the Mattancherry birdhouse"
+                   width="1024" height="816" loading="lazy"
+                   class="w-full h-full object-contain group-hover:scale-[1.02] transition duration-500" />
+            </div>
+            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Press Coverage</span>
+                <h3 class="font-editorial text-lg text-forest-900 mt-0.5">The Hindu: &ldquo;Perch of Peace&rdquo;</h3>
+              </div>
+              <p class="text-xs text-forest-600 leading-relaxed">Newspaper spotlight on the newly built bird sanctuary at the 120-year-old Mattancherry Jain Temple.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="gallery-item gallery-card rounded-2xl overflow-hidden flex flex-col" data-category="press jeevashraya">
+          <button type="button" class="text-left flex-1 flex flex-col group"
+                  data-lightbox-index="4">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#F4FAF0] p-2">
+              <img src="./images/gallery/press-indian-express-300-room-birdhouse.jpg"
+                   alt="The New Indian Express article Birds check in as Mattancherry Jain temple gets 300-room birdhouse"
+                   width="730" height="1024" loading="lazy"
+                   class="w-full h-full object-contain group-hover:scale-[1.02] transition duration-500" />
+            </div>
+            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Press Coverage</span>
+                <h3 class="font-editorial text-lg text-forest-900 mt-0.5">The New Indian Express Feature</h3>
+              </div>
+              <p class="text-xs text-forest-600 leading-relaxed">&ldquo;Birds check in as Mattancherry Jain temple gets &lsquo;300-room&rsquo; birdhouse&rdquo; built with JoyGivers.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="gallery-item gallery-card rounded-2xl overflow-hidden flex flex-col" data-category="press jeevashraya">
+          <button type="button" class="text-left flex-1 flex flex-col group"
+                  data-lightbox-index="5">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#F4FAF0] p-2">
+              <img src="./images/gallery/press-malayalam-jeevashraya.jpg"
+                   alt="Malayalam newspaper coverage on JoyGivers and JoyMakers building Jeevashraya birdhouse"
+                   width="1024" height="632" loading="lazy"
+                   class="w-full h-full object-contain group-hover:scale-[1.02] transition duration-500" />
+            </div>
+            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Press Coverage</span>
+                <h3 class="font-editorial text-lg text-forest-900 mt-0.5">Malayalam Print Feature</h3>
+              </div>
+              <p class="text-xs text-forest-600 leading-relaxed">Celebrating JoyGivers and JoyMakers uniting compassion and architectural craftsmanship in Mattancherry.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="gallery-item gallery-card rounded-2xl overflow-hidden flex flex-col" data-category="joymakers">
+          <button type="button" class="text-left flex-1 flex flex-col group"
+                  data-lightbox-index="6">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#F4FAF0] p-2">
+              <img src="./images/gallery/joymakers-changemakers-collage.jpg"
+                   alt="JoyMakers Youth Leadership collage titled We Are The Changemakers"
+                   width="1024" height="819" loading="lazy"
+                   class="w-full h-full object-contain group-hover:scale-[1.02] transition duration-500" />
+            </div>
+            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">JoyMakers Youth</span>
+                <h3 class="font-editorial text-lg text-forest-900 mt-0.5">&ldquo;We Are The Changemakers&rdquo;</h3>
+              </div>
+              <p class="text-xs text-forest-600 leading-relaxed">Student office-bearers driving holistic living, social activities, career guidance, and outdoor exploration.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="gallery-item gallery-card rounded-2xl overflow-hidden flex flex-col" data-category="joymakers">
+          <button type="button" class="text-left flex-1 flex flex-col group"
+                  data-lightbox-index="7">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#F4FAF0] p-2">
+              <img src="./images/gallery/joymakers-bamboo-ladder-adventure.jpg"
+                   alt="JoyMakers youth members and mentors posing along a bamboo forest bridge"
+                   width="576" height="1024" loading="lazy"
+                   class="w-full h-full object-contain group-hover:scale-[1.02] transition duration-500" />
+            </div>
+            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">JoyMakers Youth</span>
+                <h3 class="font-editorial text-lg text-forest-900 mt-0.5">Outdoor Nature Expedition</h3>
+              </div>
+              <p class="text-xs text-forest-600 leading-relaxed">JoyMakers enjoying screen-free adventure, bonding, and leadership amidst lush Kerala woodland.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="gallery-item gallery-card rounded-2xl overflow-hidden flex flex-col" data-category="team">
+          <button type="button" class="text-left flex-1 flex flex-col group"
+                  data-lightbox-index="8">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#ECF7E5]">
+              <img src="./images/gallery/joygivers-silk-sarees-hall.jpg"
+                   alt="Ten JoyGivers members standing together in silk sarees inside a Kochi community hall"
+                   width="1024" height="768" loading="lazy"
+                   class="w-full h-full object-cover object-[center_18%] group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Team &amp; Founders</span>
+                <h3 class="font-editorial text-lg text-forest-900 mt-0.5">JoyGivers Core Collective</h3>
+              </div>
+              <p class="text-xs text-forest-600 leading-relaxed">Fellowship gathering celebrating milestones and upcoming community service initiatives.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="gallery-item gallery-card rounded-2xl overflow-hidden flex flex-col" data-category="team">
+          <button type="button" class="text-left flex-1 flex flex-col group"
+                  data-lightbox-index="9">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#ECF7E5]">
+              <img src="./images/gallery/joygivers-orchard-harvest-fun.jpg"
+                   alt="JoyGivers members smiling outdoors balancing silver bowls during an orchard activity"
+                   width="1024" height="576" loading="lazy"
+                   class="w-full h-full object-cover object-[center_20%] group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Community Action</span>
+                <h3 class="font-editorial text-lg text-forest-900 mt-0.5">Community Orchard Outreach</h3>
+              </div>
+              <p class="text-xs text-forest-600 leading-relaxed">Light-hearted camaraderie during a local farm and sustainability outreach visit.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="gallery-item gallery-card rounded-2xl overflow-hidden flex flex-col" data-category="team">
+          <button type="button" class="text-left flex-1 flex flex-col group"
+                  data-lightbox-index="10">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#ECF7E5]">
+              <img src="./images/gallery/joygivers-cafe-table-gathering.jpg"
+                   alt="JoyGivers team gathered at a rustic wooden table beneath green vines"
+                   width="768" height="1024" loading="lazy"
+                   class="w-full h-full object-cover object-[center_78%] group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Team &amp; Founders</span>
+                <h3 class="font-editorial text-lg text-forest-900 mt-0.5">Planning Beneath the Canopy</h3>
+              </div>
+              <p class="text-xs text-forest-600 leading-relaxed">Team catch-up charting upcoming education and fundraising drives around Kochi.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="gallery-item gallery-card rounded-2xl overflow-hidden flex flex-col" data-category="team">
+          <button type="button" class="text-left flex-1 flex flex-col group"
+                  data-lightbox-index="11">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#ECF7E5]">
+              <img src="./images/gallery/joygivers-canopy-table-smiles.jpg"
+                   alt="JoyGivers core group smiling around a wooden table in a leafy garden setting"
+                   width="768" height="1024" loading="lazy"
+                   class="w-full h-full object-cover object-[center_78%] group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Team &amp; Founders</span>
+                <h3 class="font-editorial text-lg text-forest-900 mt-0.5">Collective Fellowship Lunch</h3>
+              </div>
+              <p class="text-xs text-forest-600 leading-relaxed">Shared laughter and project reviews across our active volunteer teams.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="gallery-item gallery-card rounded-2xl overflow-hidden flex flex-col sm:col-span-2 lg:col-span-1" data-category="team">
+          <button type="button" class="text-left flex-1 flex flex-col group"
+                  data-lightbox-index="12">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#ECF7E5]">
+              <img src="./images/gallery/joygivers-coastal-portrait.jpg"
+                   alt="JoyGivers founders portrait with coastal backdrop and ornate frame"
+                   width="1024" height="681" loading="lazy"
+                   class="w-full h-full object-cover object-[center_18%] group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Team &amp; Founders</span>
+                <h3 class="font-editorial text-lg text-forest-900 mt-0.5">JoyGivers Keepsake Portrait</h3>
+              </div>
+              <p class="text-xs text-forest-600 leading-relaxed">Honoring friendship, purpose, and seven years of grassroots service in Kochi.</p>
+            </div>
+          </button>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Native <dialog> Fullscreen Photo Lightbox -->
+  <dialog id="gallery-lightbox" closedby="any" aria-labelledby="lightbox-title"
+          class="m-auto w-[min(94vw,62rem)] max-h-[92dvh] rounded-3xl bg-[#0F3219] text-white border border-[#60E800]/35 p-0 shadow-2xl overflow-hidden">
+    <div class="flex flex-col max-h-[92dvh]">
+      <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-white/15 bg-[#0A2110]">
+        <div class="min-w-0">
+          <h2 id="lightbox-title" class="font-editorial text-base sm:text-lg text-white truncate">Gallery Moment</h2>
+          <p id="lightbox-counter" class="text-[11px] font-mono text-[#A5DC7C]"></p>
+        </div>
+        <form method="dialog">
+          <button type="submit" aria-label="Close photo lightbox" autofocus
+                  class="w-8 h-8 rounded-lg bg-[#164223] hover:bg-[#60E800] text-white hover:text-[#0A2110] font-bold text-lg flex items-center justify-center transition">
+            &times;
+          </button>
+        </form>
+      </div>
+      <div class="relative flex-1 min-h-0 bg-black/75 flex items-center justify-center p-3 sm:p-5 overflow-hidden">
+        <button type="button" id="lightbox-prev" aria-label="Previous photo"
+                class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-[#0F3219]/90 hover:bg-[#60E800] text-white hover:text-[#0A2110] border border-white/25 font-bold transition">
+          &larr;
+        </button>
+        <img id="lightbox-image" src="" alt="" class="max-h-[68dvh] w-auto max-w-full rounded-xl object-contain shadow-xl" />
+        <button type="button" id="lightbox-next" aria-label="Next photo"
+                class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-[#0F3219]/90 hover:bg-[#60E800] text-white hover:text-[#0A2110] border border-white/25 font-bold transition">
+          &rarr;
+        </button>
+      </div>
+      <div class="px-5 py-3.5 border-t border-white/15 bg-[#0F3219] text-xs sm:text-sm text-[#D6E8CE]">
+        <p id="lightbox-caption"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Deep Botanical Footer -->
+  <footer class="bg-[#0F3219] text-white border-t border-[#60E800]/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/75">
+      <div class="flex items-center gap-3">
+        <img src="./images/joygivers-official-logo.png" alt="JoyGivers" width="1024" height="349" class="h-6 w-auto object-contain" />
+        <span>&copy; 2019&ndash;2027 JoyGivers Collective &bull; Kochi, Kerala</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="./" class="hover:text-[#60E800] transition">JoyGivers Home</a>
+        <a href="/event" data-event-page-link class="hover:text-[#60E800] transition font-semibold text-[#60E800]">Raag-E-Ishq Event &rarr;</a>
+        <a href="mailto:Joygivers2022@gmail.com" class="hover:text-[#60E800] transition">Joygivers2022@gmail.com</a>
+        <a href="tel:+919895126810" class="hover:text-[#60E800] transition">+91 98951 26810</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const liveConfig = window.JOYGIVERS_LIVE || {};
+      if (liveConfig.eventPageUrl) {
+        document.querySelectorAll('[data-event-page-link]').forEach((el) => {
+          el.setAttribute('href', liveConfig.eventPageUrl);
+        });
+      }
+
+      // Filter pills
+      const filterBtns = Array.from(document.querySelectorAll('.gallery-filter-btn'));
+      const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-gallery-filter') || 'all';
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'gallery-filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition bg-[#0F3219] text-white border border-[#0F3219]'
+              : 'gallery-filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition bg-white text-forest-700 border border-[#D9EACA] hover:border-leaf-500';
+          });
+          galleryItems.forEach((item) => {
+            const cats = (item.getAttribute('data-category') || '').split(/\s+/);
+            item.classList.toggle('hidden', cat !== 'all' && !cats.includes(cat));
+          });
+        });
+      });
+
+      // Fullscreen Lightbox with Prev / Next
+      const dialog = document.getElementById('gallery-lightbox');
+      const dlgImg = document.getElementById('lightbox-image');
+      const dlgTitle = document.getElementById('lightbox-title');
+      const dlgCaption = document.getElementById('lightbox-caption');
+      const dlgCounter = document.getElementById('lightbox-counter');
+      const triggers = Array.from(document.querySelectorAll('[data-lightbox-index]'));
+      let currentIdx = 0;
+
+      function openAt(index) {
+        if (!dialog || !triggers.length) return;
+        currentIdx = (index + triggers.length) % triggers.length;
+        const card = triggers[currentIdx];
+        const img = card.querySelector('img');
+        const h3 = card.querySelector('h3');
+        const p = card.querySelector('p');
+        if (dlgImg && img) {
+          dlgImg.src = img.getAttribute('src') || '';
+          dlgImg.alt = img.alt || '';
+        }
+        if (dlgTitle) dlgTitle.textContent = h3 ? h3.textContent : 'Gallery Moment';
+        if (dlgCaption) dlgCaption.textContent = p ? p.textContent : '';
+        if (dlgCounter) dlgCounter.textContent = `Photo ${currentIdx + 1} of ${triggers.length}`;
+        if (!dialog.open) dialog.showModal();
+      }
+
+      triggers.forEach((btn, idx) => {
+        btn.addEventListener('click', () => openAt(idx));
+      });
+
+      document.getElementById('lightbox-prev')?.addEventListener('click', () => openAt(currentIdx - 1));
+      document.getElementById('lightbox-next')?.addEventListener('click', () => openAt(currentIdx + 1));
+
+      dialog?.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') openAt(currentIdx - 1);
+        if (e.key === 'ArrowRight') openAt(currentIdx + 1);
+      });
+      dialog?.addEventListener('close', () => {
+        dialog.returnValue = '';
+      });
+
+      // Mobile drawer
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const openBtn = document.getElementById('mobile-drawer-open');
+      const closeBtn = document.getElementById('mobile-drawer-close');
+      const scroller = drawer?.querySelector('.Drawer-scroller');
+      const sheet = drawer?.querySelector('.Drawer-sheet');
+      if (drawer && scroller && sheet) {
+        let settled = false;
+        let closing = false;
+        const closeDrawer = () => {
+          closing = true;
+          scroller.scrollTo({ left: 0, behavior: 'auto' });
+        };
+        openBtn?.addEventListener('click', async () => {
+          if (drawer.open) return;
+          settled = false;
+          closing = false;
+          drawer.showModal();
+          if (!CSS.supports('scroll-initial-target', 'nearest')) {
+            scroller.scrollTo({ left: 0, behavior: 'instant' });
+            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          }
+          scroller.scrollTo({ left: scroller.scrollWidth - scroller.clientWidth, behavior: 'auto' });
+        });
+        closeBtn?.addEventListener('click', closeDrawer);
+        drawer.addEventListener('click', (e) => { if (!sheet.contains(e.target)) closeDrawer(); });
+        const obs = new IntersectionObserver((entries) => {
+          const entry = entries.at(-1);
+          if (!entry) return;
+          if (entry.intersectionRatio < 0.05 && drawer.open && (settled || closing)) {
+            drawer.close();
+            openBtn?.setAttribute('aria-expanded', 'false');
+          } else if (entry.intersectionRatio >= 0.99 && drawer.open) {
+            settled = true;
+            openBtn?.setAttribute('aria-expanded', 'true');
+          }
+        }, { root: drawer, threshold: [0.05, 0.99] });
+        obs.observe(sheet);
+        drawer.addEventListener('close', () => { drawer.returnValue = ''; settled = false; closing = false; openBtn?.setAttribute('aria-expanded', 'false'); });
+      }
+
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e, dlg) => {
+          const r = dlg.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        for (const dlg of document.querySelectorAll('dialog[closedby="any"]')) {
+          let pressed = false;
+          dlg.addEventListener('pointerdown', (e) => { pressed = outside(e, dlg); });
+          dlg.addEventListener('pointerup', (e) => { if (pressed && outside(e, dlg)) dlg.close(); });
+        }
+      }
+    })();
+  </script>
+</body>
+
+</html>

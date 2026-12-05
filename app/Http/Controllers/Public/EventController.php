@@ -51,6 +51,14 @@ class EventController extends Controller
         ]);
     }
 
+    public function gallery(): View
+    {
+        return view('public.event-gallery', [
+            'video' => config('gallery.video'),
+            'photos' => config('gallery.photos', []),
+        ]);
+    }
+
     public function seatsStatus(InventoryService $inventoryService, HallLayoutService $hallLayoutService): JsonResponse
     {
         $inventoryService->releaseExpiredHolds();
