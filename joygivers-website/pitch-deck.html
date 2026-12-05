@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#061510" />
   <title>JoyGivers × Raag-e-Ishq · Music for Education — Pitch Deck</title>
-  <meta name="description" content="JoyGivers (est. 2019, Kochi) presents Raag-e-Ishq: Music for Education — raising ₹15 Lakh to equip a complete Science Lab for Vyasa Vidyalaya." />
+  <meta name="description"
+    content="JoyGivers (est. 2019, Kochi) presents Raag-e-Ishq: Music for Education — raising ₹15 Lakh to equip a complete Science Lab for Vyasa Vidyalaya." />
   <link rel="icon" type="image/png" href="./images/joygivers-official-logo.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" />
 
   <style>
     :root {
@@ -31,11 +34,14 @@
       color-scheme: dark;
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
     }
 
-    html, body {
+    html,
+    body {
       margin: 0;
       width: 100%;
       height: 100%;
@@ -85,7 +91,8 @@
       cursor: default;
     }
 
-    button:focus-visible, a:focus-visible {
+    button:focus-visible,
+    a:focus-visible {
       outline: 2px solid var(--gold);
       outline-offset: 4px;
     }
@@ -105,7 +112,8 @@
       container-type: size;
     }
 
-    header, footer {
+    header,
+    footer {
       position: absolute;
       z-index: 20;
       left: 4%;
@@ -200,7 +208,8 @@
     }
 
     /* Main Slide Stack */
-    main, .slide {
+    main,
+    .slide {
       position: absolute;
       inset: 0;
     }
@@ -221,7 +230,9 @@
       z-index: 1;
     }
 
-    .backdrop, .shade, .ring-veil {
+    .backdrop,
+    .shade,
+    .ring-veil {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -309,6 +320,7 @@
         opacity: 0;
         transform: translateY(10px);
       }
+
       to {
         opacity: 1;
         transform: none;
@@ -316,8 +328,13 @@
     }
 
     @keyframes drift {
-      from { transform: scale(1); }
-      to { transform: scale(1.035); }
+      from {
+        transform: scale(1);
+      }
+
+      to {
+        transform: scale(1.035);
+      }
     }
 
     /* Slide Footer & Progress Line */
@@ -329,7 +346,8 @@
       letter-spacing: 0.08em;
     }
 
-    .deck-nav button, .deck-nav a {
+    .deck-nav button,
+    .deck-nav a {
       border: none;
       background: none;
       padding: 0.35em 0.4em;
@@ -343,7 +361,8 @@
       align-items: center;
     }
 
-    .deck-nav button:hover, .deck-nav a:hover {
+    .deck-nav button:hover,
+    .deck-nav a:hover {
       color: var(--gold);
     }
 
@@ -843,7 +862,8 @@
       container-type: inline-size;
     }
 
-    .exploring header, .exploring footer {
+    .exploring header,
+    .exploring footer {
       position: fixed;
       background: rgba(9, 24, 16, 0.94);
       backdrop-filter: blur(8px);
@@ -853,9 +873,22 @@
       z-index: 60;
     }
 
-    .exploring header { top: 0; border-bottom: 1px solid var(--line); }
-    .exploring footer { bottom: 0; border-top: 1px solid var(--line); }
-    .exploring main { position: relative; inset: auto; padding: 64px 0 56px; }
+    .exploring header {
+      top: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .exploring footer {
+      bottom: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .exploring main {
+      position: relative;
+      inset: auto;
+      padding: 64px 0 56px;
+    }
+
     .exploring .slide {
       position: relative;
       inset: auto;
@@ -866,69 +899,260 @@
       container-type: size;
       border-bottom: 1px solid var(--line);
     }
-    .exploring .reveal, .exploring .backdrop {
+
+    .exploring .reveal,
+    .exploring .backdrop {
       animation: none !important;
       opacity: 1;
     }
-    .exploring .progress { display: none; }
+
+    .exploring .progress {
+      display: none;
+    }
 
     /* =================================================================
        PORTRAIT / MOBILE ADAPTATION (SCREEN ONLY)
        ================================================================= */
     @media screen and (max-aspect-ratio: 1/1) {
-      .stage { width: 100vw; height: 100dvh; }
-      .exploring .slide { height: auto; min-height: 100svh; padding-block: 70px 60px; }
-      .exploring .slide .content { position: relative; top: auto; bottom: auto; left: auto; right: auto; padding-inline: 6%; }
-      header { top: 2.8%; gap: 2cqw; }
-      .logo img { width: 22cqw; }
-      .deck-sections a:not(.event-top-link), .deck-sections button.nav-pill { display: none; }
-      .deck-sections a.event-top-link { font-size: 3cqw; padding: 0.4em 0.9em; }
-      #fullscreen { font-size: 5cqw; min-width: 9cqw; min-height: 9cqw; }
-      .content { top: 12%; left: 6%; right: 6%; bottom: 13%; }
-      .eyebrow { font-size: 2.4cqw; margin-bottom: 1.8cqh; }
-      h1 { font-size: 8.4cqw; }
-      .lead { font-size: 3.4cqw; max-width: 100%; }
-      .cover-rei img { height: 5cqh; }
-      .cover-tagline { font-size: 2.4cqw; }
-      .cover-meta { font-size: 2.8cqw; }
-      .btn-gold-outline, .btn-ghost-link { font-size: 2.8cqw; }
-      .fm-points { max-width: 100%; gap: 1.5cqh; }
-      .fm-point { padding-left: 3cqw; }
-      .fm-point strong { font-size: 2.4cqw; }
-      .fm-point p { font-size: 3.2cqw; }
-      .triptych { grid-template-columns: 1fr; gap: 1.4cqh; margin-top: 2cqh; }
-      .triptych figure { height: 18cqh; }
-      .triptych figcaption .tr-stat { font-size: 3.6cqw; }
-      .triptych figcaption h3 { font-size: 3.4cqw; }
-      .triptych figcaption p { font-size: 2.5cqw; }
-      .big-figure { font-size: 13cqw; }
-      .big-figure span { font-size: 2.4cqw; display: block; margin: 1cqh 0 0; }
-      .concert-split { grid-template-columns: 1fr; height: auto; gap: 2.2cqh; }
-      .concert-logo-pair img { height: 4cqh; }
-      .concert-logo-pair span { font-size: 2cqw; }
-      .artist-gallery { height: 32cqh; gap: 1.4cqw; }
-      .artist-gallery figcaption { font-size: 2.4cqw; }
-      .artist-gallery figcaption small { font-size: 1.8cqw; }
-      .cards-4 { grid-template-columns: 1fr; gap: 1.2cqh; }
-      .gentle-card { padding: 1.6cqh 3.4cqw; }
-      .gentle-card h2 { font-size: 4.2cqw; }
-      .gentle-card p { font-size: 2.7cqw; }
-      .kr-note { font-size: 2.5cqw; padding: 1.4cqh 3cqw; }
-      .closing-lockup .jg-w { height: 3cqh; }
-      .closing-lockup .rei-col img { height: 3.8cqh; }
-      .closing-lockup .rei-col span { font-size: 2cqw; }
-      .connections { grid-template-columns: 1fr; max-width: 100%; gap: 2.2cqh; margin-top: 2.5cqh; }
-      .conn-col { padding-left: 3.5cqw; }
-      .conn-col h3 { font-size: 2.4cqw; }
-      .conn-col p { font-size: 3.2cqw; }
-      footer { bottom: 2.2%; font-size: 2.3cqw; }
-      .deck-nav { font-size: 2.4cqw; gap: 2.8cqw; }
-      #counter { font-size: 2.5cqw; min-width: 12cqw; }
-      nav.slide-arrows button { font-size: 4.8cqw; min-width: 8cqw; min-height: 8cqw; }
+      .stage {
+        width: 100vw;
+        height: 100dvh;
+      }
+
+      .exploring .slide {
+        height: auto;
+        min-height: 100svh;
+        padding-block: 70px 60px;
+      }
+
+      .exploring .slide .content {
+        position: relative;
+        top: auto;
+        bottom: auto;
+        left: auto;
+        right: auto;
+        padding-inline: 6%;
+      }
+
+      header {
+        top: 2.8%;
+        gap: 2cqw;
+      }
+
+      .logo img {
+        width: 22cqw;
+      }
+
+      .deck-sections a:not(.event-top-link),
+      .deck-sections button.nav-pill {
+        display: none;
+      }
+
+      .deck-sections a.event-top-link {
+        font-size: 3cqw;
+        padding: 0.4em 0.9em;
+      }
+
+      #fullscreen {
+        font-size: 5cqw;
+        min-width: 9cqw;
+        min-height: 9cqw;
+      }
+
+      .content {
+        top: 12%;
+        left: 6%;
+        right: 6%;
+        bottom: 13%;
+      }
+
+      .eyebrow {
+        font-size: 2.4cqw;
+        margin-bottom: 1.8cqh;
+      }
+
+      h1 {
+        font-size: 8.4cqw;
+      }
+
+      .lead {
+        font-size: 3.4cqw;
+        max-width: 100%;
+      }
+
+      .cover-rei img {
+        height: 5cqh;
+      }
+
+      .cover-tagline {
+        font-size: 2.4cqw;
+      }
+
+      .cover-meta {
+        font-size: 2.8cqw;
+      }
+
+      .btn-gold-outline,
+      .btn-ghost-link {
+        font-size: 2.8cqw;
+      }
+
+      .fm-points {
+        max-width: 100%;
+        gap: 1.5cqh;
+      }
+
+      .fm-point {
+        padding-left: 3cqw;
+      }
+
+      .fm-point strong {
+        font-size: 2.4cqw;
+      }
+
+      .fm-point p {
+        font-size: 3.2cqw;
+      }
+
+      .triptych {
+        grid-template-columns: 1fr;
+        gap: 1.4cqh;
+        margin-top: 2cqh;
+      }
+
+      .triptych figure {
+        height: 18cqh;
+      }
+
+      .triptych figcaption .tr-stat {
+        font-size: 3.6cqw;
+      }
+
+      .triptych figcaption h3 {
+        font-size: 3.4cqw;
+      }
+
+      .triptych figcaption p {
+        font-size: 2.5cqw;
+      }
+
+      .big-figure {
+        font-size: 13cqw;
+      }
+
+      .big-figure span {
+        font-size: 2.4cqw;
+        display: block;
+        margin: 1cqh 0 0;
+      }
+
+      .concert-split {
+        grid-template-columns: 1fr;
+        height: auto;
+        gap: 2.2cqh;
+      }
+
+      .concert-logo-pair img {
+        height: 4cqh;
+      }
+
+      .concert-logo-pair span {
+        font-size: 2cqw;
+      }
+
+      .artist-gallery {
+        height: 32cqh;
+        gap: 1.4cqw;
+      }
+
+      .artist-gallery figcaption {
+        font-size: 2.4cqw;
+      }
+
+      .artist-gallery figcaption small {
+        font-size: 1.8cqw;
+      }
+
+      .cards-4 {
+        grid-template-columns: 1fr;
+        gap: 1.2cqh;
+      }
+
+      .gentle-card {
+        padding: 1.6cqh 3.4cqw;
+      }
+
+      .gentle-card h2 {
+        font-size: 4.2cqw;
+      }
+
+      .gentle-card p {
+        font-size: 2.7cqw;
+      }
+
+      .kr-note {
+        font-size: 2.5cqw;
+        padding: 1.4cqh 3cqw;
+      }
+
+      .closing-lockup .jg-w {
+        height: 3cqh;
+      }
+
+      .closing-lockup .rei-col img {
+        height: 3.8cqh;
+      }
+
+      .closing-lockup .rei-col span {
+        font-size: 2cqw;
+      }
+
+      .connections {
+        grid-template-columns: 1fr;
+        max-width: 100%;
+        gap: 2.2cqh;
+        margin-top: 2.5cqh;
+      }
+
+      .conn-col {
+        padding-left: 3.5cqw;
+      }
+
+      .conn-col h3 {
+        font-size: 2.4cqw;
+      }
+
+      .conn-col p {
+        font-size: 3.2cqw;
+      }
+
+      footer {
+        bottom: 2.2%;
+        font-size: 2.3cqw;
+      }
+
+      .deck-nav {
+        font-size: 2.4cqw;
+        gap: 2.8cqw;
+      }
+
+      #counter {
+        font-size: 2.5cqw;
+        min-width: 12cqw;
+      }
+
+      nav.slide-arrows button {
+        font-size: 4.8cqw;
+        min-width: 8cqw;
+        min-height: 8cqw;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+
+      *,
+      *::before,
+      *::after {
         animation: none !important;
         transition: none !important;
       }
@@ -943,26 +1167,34 @@
     }
 
     @media print {
-      html, body {
+
+      html,
+      body {
         width: 13.333in;
         height: auto;
         display: block !important;
         overflow: visible !important;
         background: var(--stage) !important;
       }
-      header, footer, .progress {
+
+      header,
+      footer,
+      .progress {
         display: none !important;
       }
+
       .stage {
         width: 13.333in !important;
         height: auto !important;
         overflow: visible !important;
         container-type: normal !important;
       }
+
       main {
         position: relative !important;
         inset: auto !important;
       }
+
       .slide {
         position: relative !important;
         inset: auto !important;
@@ -975,6 +1207,7 @@
         break-after: page !important;
         overflow: hidden !important;
       }
+
       .slide::after {
         content: '';
         position: absolute;
@@ -984,11 +1217,15 @@
         height: 2px;
         background: rgba(201, 168, 106, 0.45);
       }
+
       .slide:last-child {
         page-break-after: auto !important;
         break-after: auto !important;
       }
-      .reveal, .backdrop, .eyebrow {
+
+      .reveal,
+      .backdrop,
+      .eyebrow {
         animation: none !important;
         opacity: 1 !important;
       }
@@ -1019,18 +1256,24 @@
     <main>
       <!-- SLIDE 1 · COVER -->
       <section class="slide active" aria-label="Slide 1: Cover">
-        <img class="backdrop" src="./images/joygivers-founders-group.jpg" alt="JoyGivers founders and volunteers outdoors in Kochi" style="object-position: center 35%;" />
+        <img class="backdrop" src="./images/joygivers-founders-group.jpg"
+          alt="JoyGivers founders and volunteers outdoors in Kochi" style="object-position: center 35%;" />
         <div class="shade"></div>
         <svg class="ring-veil" viewBox="0 0 800 800" fill="none" stroke="#c9a86a" aria-hidden="true">
-          <circle cx="120" cy="400" r="140" /><circle cx="120" cy="400" r="240" /><circle cx="120" cy="400" r="340" /><circle cx="120" cy="400" r="440" />
+          <circle cx="120" cy="400" r="140" />
+          <circle cx="120" cy="400" r="240" />
+          <circle cx="120" cy="400" r="340" />
+          <circle cx="120" cy="400" r="440" />
         </svg>
         <div class="content">
-          <p class="eyebrow">01 &mdash; JOYGIVERS (EST. 2019, KOCHI) PRESENTS</p>
+          <p class="eyebrow">01 &mdash; JOYGIVERS (A KOCHI-BASED SOCIAL COLLECTIVE, EST. 2019) PRESENTS</p>
           <div class="cover-rei reveal" style="--d: 0.15s">
             <img src="./images/raag-e-ishq-logo.png" alt="Raag-e-Ishq" width="1024" height="237" />
             <p class="cover-tagline">Music for Education</p>
           </div>
-          <h1 class="reveal" style="--d: 0.35s">Raising ₹15 Lakh<br />for a <em>Science Lab</em><br />at Vyasa Vidyalaya.</h1>
+          <h1 class="reveal" style="--d: 0.35s">Raising ₹15 Lakh<br />to build a <em>Science Lab</em><br />for Vyasa
+            Vidyalaya.</h1>
+          <p class="reveal" style="--d: 0.48s; margin: 1.4cqh 0 0; font: italic 400 1.24cqw/1.45 var(--serif); color: var(--gold-soft); max-width: 50ch;">&ldquo;Let&rsquo;s make this evening more than a celebration of music. Let&rsquo;s make it a contribution to a child&rsquo;s tomorrow.&rdquo;</p>
           <p class="cover-meta reveal" style="--d: 0.6s">
             Sunday, 17 January 2027 <i>&bull;</i> 7:00 PM IST <i>&bull;</i> Chavara Cultural Centre, Kochi
           </p>
@@ -1043,13 +1286,15 @@
 
       <!-- SLIDE 2 · WHO WE ARE -->
       <section class="slide" aria-label="Slide 2: Who We Are">
-        <img class="backdrop" src="./images/joymakers-yes-batch.jpg" alt="JoyMakers Youth Wing 45+ volunteers gathered in Kochi" style="object-position: 62% 24%;" />
+        <img class="backdrop" src="./images/joymakers-yes-batch.jpg"
+          alt="JoyMakers Youth Wing 45+ volunteers gathered in Kochi" style="object-position: 62% 24%;" />
         <div class="shade"></div>
         <div class="content">
           <p class="eyebrow">02 &mdash; WHO WE ARE</p>
           <h1>Grassroots action<br />in Kochi <em>since 2019.</em></h1>
           <p class="lead reveal" style="--d: 0.25s">
-            JoyGivers is a women-led social collective bringing ordinary citizens together to solve practical local needs across education, literacy, animal welfare, and sustainability.
+            JoyGivers is a women-led social collective bringing ordinary citizens together to solve practical local
+            needs across education, literacy, animal welfare, and sustainability.
           </p>
           <div class="fm-points">
             <div class="fm-point reveal" style="--d: 0.5s">
@@ -1067,7 +1312,9 @@
       <!-- SLIDE 3 · OUR TRACK RECORD (KR TRIPTYCH) -->
       <section class="slide" aria-label="Slide 3: Our Track Record">
         <svg class="ring-veil" viewBox="0 0 800 800" fill="none" stroke="#c9a86a" aria-hidden="true">
-          <circle cx="400" cy="400" r="180" /><circle cx="400" cy="400" r="300" /><circle cx="400" cy="400" r="420" />
+          <circle cx="400" cy="400" r="180" />
+          <circle cx="400" cy="400" r="300" />
+          <circle cx="400" cy="400" r="420" />
         </svg>
         <div class="content">
           <p class="eyebrow">03 &mdash; OUR TRACK RECORD</p>
@@ -1086,15 +1333,16 @@
               <figcaption>
                 <span class="tr-stat">250+ Bird Families</span>
                 <h3>Jeevashraya Bird Sanctuary</h3>
-                <p>Established and sustained a safe habitat for 250+ bird families at the historic Jain Temple, Mattancherry.</p>
+                <p>Established and sustained a safe habitat for 250+ bird families at the historic Jain Temple,
+                  Mattancherry.</p>
               </figcaption>
             </figure>
             <figure class="reveal" style="--d: 0.55s">
               <img src="./images/dhyan-foundation-cheque.jpg" alt="Dhyan Foundation Shelter Support cheque handover" />
               <figcaption>
-                <span class="tr-stat">₹1,75,000 Raised</span>
+                <span class="tr-stat">₹4,00,000 Raised</span>
                 <h3>Dhyan Foundation Shelter Support</h3>
-                <p>Raised ₹1,75,000 through a sold-out community screening to support animal welfare.</p>
+                <p>Raised ₹4,00,000 through a sold-out community screening to support animal welfare.</p>
               </figcaption>
             </figure>
           </div>
@@ -1103,7 +1351,8 @@
 
       <!-- SLIDE 4 · THE CAUSE & GOAL -->
       <section class="slide" aria-label="Slide 4: The Cause & Goal">
-        <img class="backdrop" src="./images/girl-education-hero.jpg" alt="Students learning together in a classroom beside sunlit windows" style="object-position: 65% 32%;" />
+        <img class="backdrop" src="./images/girl-education-hero.jpg"
+          alt="Students learning together in a classroom beside sunlit windows" style="object-position: 65% 32%;" />
         <div class="shade"></div>
         <div class="content">
           <p class="eyebrow">04 &mdash; THE CAUSE &amp; GOAL</p>
@@ -1112,11 +1361,13 @@
           <div class="fm-points">
             <div class="fm-point reveal" style="--d: 0.45s">
               <strong>Why It Matters</strong>
-              <p>Textbooks alone cannot teach science. Students at Vyasa Vidyalaya need hands-on lab equipment, instruments, and a dedicated space to experiment and learn.</p>
+              <p>Textbooks alone cannot teach science. Students at Vyasa Vidyalaya need hands-on lab equipment,
+                instruments, and a dedicated space to experiment and learn.</p>
             </div>
             <div class="fm-point reveal" style="--d: 0.65s">
               <strong>Sponsor Impact</strong>
-              <p>Sponsoring event production costs ensures maximum proceeds from ticket sales and donations go directly into setting up the lab.</p>
+              <p>Sponsoring event production costs ensures maximum proceeds from ticket sales and donations go directly
+                into setting up the lab.</p>
             </div>
           </div>
         </div>
@@ -1125,7 +1376,8 @@
       <!-- SLIDE 5 · WHAT IS RAAG-E-ISHQ? -->
       <section class="slide" aria-label="Slide 5: What is Raag-e-Ishq?">
         <svg class="ring-veil" viewBox="0 0 800 800" fill="none" stroke="#c9a86a" aria-hidden="true">
-          <circle cx="80" cy="400" r="180" /><circle cx="80" cy="400" r="300" />
+          <circle cx="80" cy="400" r="180" />
+          <circle cx="80" cy="400" r="300" />
         </svg>
         <div class="content">
           <div class="concert-split">
@@ -1139,15 +1391,19 @@
               <div class="concert-points">
                 <div class="fm-point" style="max-width: 100%;">
                   <strong>The Program</strong>
-                  <p>A 3-hour live musical concert celebrating timeless Hindi cinema melodies from the 1970s through the 2000s.</p>
+                  <p>A 3-hour live musical concert celebrating timeless Hindi cinema melodies from the 1970s through the
+                    2000s.</p>
                 </div>
                 <div class="fm-point" style="max-width: 100%;">
                   <strong>12 Live Performers</strong>
-                  <p>3 lead vocalists (Kuldeep Sagar, Namratha Othayoth, Josu) with a 9-piece ensemble (Sitar, Bansuri, Tabla, Dholak, Harmonium, Guitars, Keys, Rhythm Pad).</p>
+                  <p>3 lead vocalists (Kuldeep Sagar, Namratha Othayoth, Josu) with a 9-piece ensemble (Sitar, Bansuri,
+                    Tabla, Dholak, Harmonium, Electric &amp; Bass Guitars, Keys, Rhythm Pad).</p>
                 </div>
                 <div class="fm-point" style="max-width: 100%;">
                   <strong>460-Seat Auditorium</strong>
-                  <p>Chavara Cultural Centre, Kochi &mdash; bringing together 400+ local families &amp; music lovers.</p>
+                  <p>Chavara Cultural Centre, Kochi &mdash; bringing together 400+ local families, music lovers, and
+                    JoyGivers supporters.
+                  </p>
                 </div>
               </div>
               <div class="action-row" style="margin-top: 2.2cqh;">
@@ -1187,7 +1443,9 @@
 
       <!-- SLIDE 6 · WHY PARTNER WITH US? -->
       <section class="slide" aria-label="Slide 6: Why Partner With Us?">
-        <img class="backdrop" src="./images/book-exchange-stall.jpg" alt="JoyGivers community engagement gathering at Rotary Bal Bhavan, Kochi" style="object-position: 65% 42%;" />
+        <img class="backdrop" src="./images/book-exchange-stall.jpg"
+          alt="JoyGivers community engagement gathering at Rotary Bal Bhavan, Kochi"
+          style="object-position: 65% 42%;" />
         <div class="shade"></div>
         <div class="content">
           <p class="eyebrow">06 &mdash; WHY PARTNER WITH US?</p>
@@ -1195,15 +1453,18 @@
           <div class="fm-points">
             <div class="fm-point reveal" style="--d: 0.2s">
               <strong>01 &bull; Visible Educational Asset</strong>
-              <p>Your support directly builds a lasting science facility for local school children, backed by transparent post-event reporting.</p>
+              <p>Your support directly builds a lasting science facility for local school children, backed by
+                transparent post-event reporting.</p>
             </div>
             <div class="fm-point reveal" style="--d: 0.4s">
               <strong>02 &bull; Trusted Local Execution</strong>
-              <p>Partner with a women-led Kochi collective with a 7-year track record of completing projects on schedule.</p>
+              <p>Partner with a women-led Kochi collective with a 7-year track record of completing projects on
+                schedule.</p>
             </div>
             <div class="fm-point reveal" style="--d: 0.6s">
               <strong>03 &bull; Engaged Community Reach</strong>
-              <p>Direct, meaningful visibility among 400+ culturally engaged Kochi families and JoyGivers&rsquo; active digital community.</p>
+              <p>Direct, meaningful visibility among 400+ culturally engaged Kochi families and JoyGivers&rsquo; active
+                digital community.</p>
             </div>
           </div>
         </div>
@@ -1212,7 +1473,8 @@
       <!-- SLIDE 7 · HOW YOU CAN HELP (KR CARDS) -->
       <section class="slide" aria-label="Slide 7: How You Can Help">
         <svg class="ring-veil" viewBox="0 0 800 800" fill="none" stroke="#c9a86a" aria-hidden="true">
-          <circle cx="680" cy="400" r="180" /><circle cx="680" cy="400" r="300" />
+          <circle cx="680" cy="400" r="180" />
+          <circle cx="680" cy="400" r="300" />
         </svg>
         <div class="content">
           <p class="eyebrow">07 &mdash; HOW YOU CAN HELP</p>
@@ -1220,24 +1482,29 @@
           <div class="cards-4">
             <article class="gentle-card featured reveal" style="--d: 0.15s">
               <h2>Title / Lead Sponsor</h2>
-              <p>Principal association with the concert, prime stage and screen branding, VIP seating, and featured recognition across all event communications.</p>
+              <p>Principal association with the concert, prime stage and screen branding, VIP seating, and featured
+                recognition across all event communications.</p>
             </article>
             <article class="gentle-card reveal" style="--d: 0.3s">
               <h2>Education Impact Partner</h2>
-              <p>Direct contribution toward the Vyasa Vidyalaya Science Lab equipment, with dedicated recognition as a Lab Benefactor.</p>
+              <p>Direct contribution toward the Vyasa Vidyalaya Science Lab equipment, with dedicated recognition as a
+                Lab Benefactor.</p>
             </article>
             <article class="gentle-card reveal" style="--d: 0.45s">
               <h2>Hospitality Partner</h2>
-              <p>Support artist and guest hospitality, with on-ground lounge/dining branding and program acknowledgement.</p>
+              <p>Support artist and guest hospitality, with on-ground lounge/dining branding and program
+                acknowledgement.</p>
             </article>
             <article class="gentle-card reveal" style="--d: 0.6s">
               <h2>Supporting Partner</h2>
-              <p>Co-fund specific event production requirements (venue, sound, lighting) with logo presence on event creatives.</p>
+              <p>Co-fund specific event production requirements (venue, sound, lighting) with logo presence on event
+                creatives.</p>
             </article>
           </div>
           <div class="kr-note reveal" style="--d: 0.75s">
             <span class="dot" aria-hidden="true"></span>
-            <p><strong>Note:</strong> Sponsorship tiers, deliverables, and CSR documentation can be customized in discussion with JoyGivers.</p>
+            <p><strong>Note:</strong> Sponsorship tiers, deliverables, and CSR documentation can be customized in
+              discussion with JoyGivers.</p>
           </div>
         </div>
       </section>
@@ -1245,7 +1512,9 @@
       <!-- SLIDE 8 · JOIN US (FINALE) -->
       <section class="slide" aria-label="Slide 8: Join Us">
         <svg class="ring-veil" viewBox="0 0 800 800" fill="none" stroke="#c9a86a" aria-hidden="true">
-          <circle cx="140" cy="420" r="160" /><circle cx="140" cy="420" r="280" /><circle cx="140" cy="420" r="400" />
+          <circle cx="140" cy="420" r="160" />
+          <circle cx="140" cy="420" r="280" />
+          <circle cx="140" cy="420" r="400" />
         </svg>
         <div class="content">
           <p class="eyebrow">08 &mdash; JOIN US</p>
@@ -1258,11 +1527,12 @@
             </div>
           </div>
           <h1 class="reveal" style="--d: 0.3s">Let&rsquo;s build this<br /><em>Science Lab</em> together.</h1>
+          <p class="reveal" style="--d: 0.4s; margin: 1.4cqh 0 0; font: italic 400 1.2cqw/1.45 var(--serif); color: var(--gold-soft); max-width: 52ch;">&ldquo;Let&rsquo;s make this evening more than a celebration of music. Let&rsquo;s make it a contribution to a child&rsquo;s tomorrow.&rdquo;</p>
           <div class="connections reveal" style="--d: 0.5s">
             <div class="conn-col">
               <h3>Event Details</h3>
               <p><strong>Sunday, 17 January 2027 &bull; 7:00 PM &ndash; 10:00 PM IST</strong><br />
-                 Chavara Cultural Centre (Near South Railway Station), Kochi</p>
+                Chavara Cultural Centre (Near South Railway Station), Kochi</p>
               <div class="action-row" style="margin-top: 2cqh;">
                 <a href="/event" data-event-link class="btn-gold-outline">Visit Event &amp; Ticket Page &nearr;</a>
               </div>
@@ -1270,9 +1540,11 @@
             <div class="conn-col">
               <h3>Connect With Us</h3>
               <p>
-                Email: <a href="mailto:events@joygivers.org">events@joygivers.org</a><br />
-                Phone / WhatsApp: <a href="https://wa.me/917736606506" target="_blank" rel="noopener noreferrer">+91 77366 06506</a><br />
-                Instagram: <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer">@joy_givers2022</a>
+                Email: <a href="mailto:Joygivers2022@gmail.com">Joygivers2022@gmail.com</a> &middot; <a href="mailto:events@joygivers.org">events@joygivers.org</a><br />
+                Phone / WhatsApp: <a href="https://wa.me/919895126810" target="_blank" rel="noopener noreferrer">+91 98951 26810</a> &middot; <a href="https://wa.me/917736606506" target="_blank"
+                  rel="noopener noreferrer">+91 77366 06506</a><br />
+                Instagram: <a href="https://www.instagram.com/joy_givers2022/" target="_blank"
+                  rel="noopener noreferrer">@joy_givers2022</a>
               </p>
             </div>
           </div>
@@ -1403,7 +1675,7 @@
         fs.onclick = () => {
           document.fullscreenElement
             ? document.exitFullscreen()
-            : document.documentElement.requestFullscreen().catch(() => {});
+            : document.documentElement.requestFullscreen().catch(() => { });
         };
       }
 
@@ -1418,4 +1690,5 @@
     })();
   </script>
 </body>
+
 </html>
