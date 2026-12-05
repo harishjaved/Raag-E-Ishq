@@ -51,8 +51,8 @@
         document.getElementById('screenshot_lightbox_modal')?.classList.add('hidden');
     };
 
-    document.getElementById('screenshot_lightbox_modal')?.addEventListener('click', function (e) {
-        if (e.target === this) {
+    document.addEventListener('click', function (e) {
+        if (e.target && e.target.id === 'screenshot_lightbox_modal') {
             window.closeScreenshotModal();
         }
     });

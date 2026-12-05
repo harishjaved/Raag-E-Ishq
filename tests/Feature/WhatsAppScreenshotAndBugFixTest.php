@@ -574,4 +574,65 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
         $this->get(route('event.show'))->assertDontSee('/pitch-deck', false);
         $this->get(route('home'))->assertDontSee('/pitch-deck', false);
     }
+
+    public function test_backoffice_live_state_tracks_new_ticket_enquiries_and_layout_wires_auto_refresh(): void
+    {
+        // Unauthenticated and gate staff users cannot poll admin live-state
+        $this->get(route('admin.live-state'))->assertRedirect(route('login'));
+        $gateStaff = User::where('email', 'gate@joygivers.org')->firstOrFail();
+        $this->actingAs($gateStaff)->getJson(route('admin.live-state'))->assertForbidden();
+
+        // Admin views render auto-sync layout attributes & sidebar badge hooks
+        $bookingsPage = $this->actingAs($this->superAdmin)->get(route('admin.bookings'));
+        $bookingsPage->assertOk();
+        $bookingsPage->assertSee('id="adminLiveMainContent"', false);
+        $bookingsPage->assertSee('data-live-sync="1"', false);
+        $bookingsPage->assertSee('id="adminSidebarPendingBadge"', false);
+        $bookingsPage->assertSee('id="adminLiveSyncBtn"', false);
+        $bookingsPage->assertSee(route('admin.live-state', [], false), false);
+
+        $securityPage = $this->actingAs($this->superAdmin)->get(route('admin.security'));
+        $securityPage->assertOk();
+        $securityPage->assertSee('data-live-sync="0"', false);
+
+        // Initial baseline snapshot
+        $initial = $this->actingAs($this->superAdmin)->getJson(route('admin.live-state'));
+        $initial->assertOk();
+        $initial->assertJsonPath('sidebar_pending_count', 0);
+        $initial->assertJsonPath('bookings_count', 0);
+        $initialFingerprint = (string) $initial->json('fingerprint');
+
+        // A new guest ticket enquiry arrives from the public site
+        $booking = app(InventoryService::class)->createBookingWithHold([
+            'full_name' => 'Devika Krishnan',
+            'email' => 'devika@example.com',
+            'phone' => '9895123456',
+            'items' => [
+                ['ticket_category_id' => $this->gold->id, 'quantity' => 2, 'seat_codes' => ['M1', 'M2']],
+            ],
+        ]);
+
+        // Live-state immediately reflects the new enquiry + changed fingerprint
+        $afterEnquiry = $this->actingAs($this->superAdmin)->getJson(route('admin.live-state'));
+        $afterEnquiry->assertOk();
+        $afterEnquiry->assertJsonPath('sidebar_pending_count', 1);
+        $afterEnquiry->assertJsonPath('bookings_count', 1);
+        $afterEnquiry->assertJsonPath('latest_booking.id', $booking->id);
+        $afterEnquiry->assertJsonPath('latest_booking.reference', $booking->booking_reference);
+        $afterEnquiry->assertJsonPath('latest_booking.customer_name', 'Devika Krishnan');
+        $afterEnquiry->assertJsonPath('latest_booking.status', Booking::STATUS_PAYMENT_PENDING);
+        $enquiryFingerprint = (string) $afterEnquiry->json('fingerprint');
+        $this->assertNotSame($initialFingerprint, $enquiryFingerprint);
+
+        // Submitting UTR proof moves enquiry to in-process and changes fingerprint again
+        $this->postJson(route('booking.submit-payment', $booking->booking_reference), [
+            'utr_reference' => '412345678901',
+        ])->assertOk();
+
+        $afterUtr = $this->actingAs($this->superAdmin)->getJson(route('admin.live-state'));
+        $afterUtr->assertOk();
+        $afterUtr->assertJsonPath('sidebar_pending_count', 0);
+        $afterUtr->assertJsonPath('sidebar_in_process_count', 1);
+        $this->assertNotSame($enquiryFingerprint, (string) $afterUtr->json('fingerprint'));
+    }
 }

@@ -80,11 +80,10 @@
                                 <svg class="w-4 h-4 {{ request()->routeIs('admin.bookings*') ? 'text-amber-400' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                                 <span>Enquiries &amp; Bookings</span>
                             </div>
-                            @if (($sidebarPendingCount ?? 0) > 0)
-                                <span class="px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 font-extrabold text-[10px] animate-pulse shadow-sm">
-                                    {{ $sidebarPendingCount }}
-                                </span>
-                            @endif
+                            <span id="adminSidebarPendingBadge"
+                                class="{{ ($sidebarPendingCount ?? 0) > 0 ? '' : 'hidden ' }}px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 font-extrabold text-[10px] animate-pulse shadow-sm">
+                                {{ $sidebarPendingCount ?? 0 }}
+                            </span>
                         </a>
 
                         <!-- Ticket Generator & Dispatch -->
@@ -94,11 +93,10 @@
                                 <svg class="w-4 h-4 {{ request()->routeIs('admin.dispatch*') ? 'text-amber-400' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
                                 <span>Ticket Dispatch Desk</span>
                             </div>
-                            @if (($sidebarNeedsDispatchCount ?? 0) > 0)
-                                <span class="px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-500/40 text-sky-300 font-bold text-[10px]">
-                                    {{ $sidebarNeedsDispatchCount }}
-                                </span>
-                            @endif
+                            <span id="adminSidebarDispatchBadge"
+                                class="{{ ($sidebarNeedsDispatchCount ?? 0) > 0 ? '' : 'hidden ' }}px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-500/40 text-sky-300 font-bold text-[10px]">
+                                {{ $sidebarNeedsDispatchCount ?? 0 }}
+                            </span>
                         </a>
                     @endif
 
@@ -109,11 +107,10 @@
                             <svg class="w-4 h-4 {{ request()->routeIs('admin.donations*') ? 'text-amber-400' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
                             <span>Cause Donations</span>
                         </div>
-                        @if (($sidebarPendingDonationsCount ?? 0) > 0)
-                            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold text-[10px]">
-                                {{ $sidebarPendingDonationsCount }}
-                            </span>
-                        @endif
+                        <span id="adminSidebarDonationsBadge"
+                            class="{{ ($sidebarPendingDonationsCount ?? 0) > 0 ? '' : 'hidden ' }}px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold text-[10px]">
+                            {{ $sidebarPendingDonationsCount ?? 0 }}
+                        </span>
                     </a>
                 </div>
 
@@ -227,6 +224,14 @@
 
                 <!-- Right: Live System Indicators -->
                 <div class="flex flex-wrap items-center gap-3">
+                    <!-- Real-Time Auto-Sync Pill -->
+                    <button type="button" id="adminLiveSyncBtn"
+                        title="Back Office automatically refreshes when new ticket enquiries, payments, or donations arrive. Click to sync immediately."
+                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-emerald-500/30 hover:border-emerald-400/60 text-[11px] text-emerald-300 shadow-sm transition">
+                        <span id="adminLiveSyncDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span id="adminLiveSyncLabel" class="font-semibold">Live Auto-Sync</span>
+                    </button>
+
                     <!-- Event Status Badge -->
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-slate-800 text-[11px] text-slate-300 shadow-sm">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -293,9 +298,30 @@
         @endif
 
         <!-- Main View Container -->
-        <main class="p-5 sm:p-6 md:p-8 lg:p-10 flex-grow">
+        <main id="adminLiveMainContent"
+              data-live-state-url="{{ route('admin.live-state', [], false) }}"
+              data-initial-fingerprint="{{ $initialLiveState['fingerprint'] ?? '' }}"
+              data-initial-latest-booking-id="{{ $initialLiveState['latest_booking']['id'] ?? 0 }}"
+              data-live-sync="{{ request()->routeIs('admin.dashboard', 'admin.bookings', 'admin.bookings.show', 'admin.dispatch', 'admin.donations', 'admin.crm.contacts', 'admin.crm.contacts.show', 'admin.payments', 'admin.reports.sales', 'admin.allocations', 'admin.audit-logs') ? '1' : '0' }}"
+              class="p-5 sm:p-6 md:p-8 lg:p-10 flex-grow">
             @yield('content')
         </main>
+    </div>
+
+    <!-- Real-Time New Enquiry / Pending Update Banner -->
+    <div id="adminLiveAlertBanner" class="hidden fixed bottom-5 left-5 z-50 max-w-sm rounded-2xl bg-[#0e1424]/95 border border-amber-500/50 px-4 py-3 text-xs text-slate-100 shadow-2xl backdrop-blur flex items-center gap-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping flex-shrink-0"></span>
+        <div class="min-w-0 flex-1">
+            <div id="adminLiveAlertTitle" class="font-bold text-amber-300 truncate">New Ticket Enquiry</div>
+            <div id="adminLiveAlertMeta" class="text-[11px] text-slate-300 truncate"></div>
+        </div>
+        <button type="button" id="adminLiveAlertActionBtn" class="hidden px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px] whitespace-nowrap transition">
+            Sync View
+        </button>
+        <a id="adminLiveAlertLink" href="{{ route('admin.bookings') }}" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-[11px] whitespace-nowrap transition">
+            View
+        </a>
+        <button type="button" onclick="document.getElementById('adminLiveAlertBanner')?.classList.add('hidden')" class="text-slate-400 hover:text-white text-sm leading-none" aria-label="Dismiss">&times;</button>
     </div>
 
     <script>
@@ -330,6 +356,249 @@
                     window.closeWhatsAppModal();
                 }
             });
+        })();
+
+        (function () {
+            const mainEl = document.getElementById('adminLiveMainContent');
+            if (!mainEl) return;
+
+            const liveUrl = mainEl.getAttribute('data-live-state-url');
+            if (!liveUrl) return;
+
+            const allowDomSwap = mainEl.getAttribute('data-live-sync') === '1';
+            let syncedFingerprint = mainEl.getAttribute('data-initial-fingerprint') || '';
+            let latestFingerprint = syncedFingerprint;
+            let lastBookingId = Number(mainEl.getAttribute('data-initial-latest-booking-id') || 0);
+            let pendingSwap = false;
+            let inFlightPoll = false;
+            let inFlightSwap = false;
+            let pollTimer = null;
+
+            const syncBtn = document.getElementById('adminLiveSyncBtn');
+            const syncDot = document.getElementById('adminLiveSyncDot');
+            const syncLabel = document.getElementById('adminLiveSyncLabel');
+            const alertBanner = document.getElementById('adminLiveAlertBanner');
+            const alertTitle = document.getElementById('adminLiveAlertTitle');
+            const alertMeta = document.getElementById('adminLiveAlertMeta');
+            const alertActionBtn = document.getElementById('adminLiveAlertActionBtn');
+
+            function updateBadge(id, count) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const val = Number(count || 0);
+                el.textContent = String(val);
+                if (val > 0) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            }
+
+            function setSyncStatus(text, highlight = false) {
+                if (!syncLabel) return;
+                syncLabel.textContent = text;
+                if (syncDot && highlight) {
+                    syncDot.classList.remove('bg-emerald-400');
+                    syncDot.classList.add('bg-amber-400');
+                    window.setTimeout(() => {
+                        syncDot.classList.remove('bg-amber-400');
+                        syncDot.classList.add('bg-emerald-400');
+                    }, 1800);
+                }
+            }
+
+            function isSafeToSwap() {
+                if (!allowDomSwap || document.hidden) return false;
+
+                const waModal = document.getElementById('whatsappDispatchModal');
+                if (waModal && !waModal.classList.contains('hidden')) return false;
+
+                const ssModal = document.getElementById('screenshot_lightbox_modal');
+                if (ssModal && !ssModal.classList.contains('hidden')) return false;
+
+                const offlinePanel = document.getElementById('offlineBookingPanel');
+                if (offlinePanel && !offlinePanel.classList.contains('hidden')) return false;
+
+                const active = document.activeElement;
+                if (active && mainEl.contains(active) && ['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName)) {
+                    return false;
+                }
+
+                const dirtyField = Array.from(mainEl.querySelectorAll('input, textarea')).some((field) => {
+                    const type = (field.getAttribute('type') || 'text').toLowerCase();
+                    if (['hidden', 'checkbox', 'radio', 'submit', 'button'].includes(type)) return false;
+                    if (field.getAttribute('name') === 'search') return false;
+                    return field.value !== field.defaultValue;
+                });
+
+                return !dirtyField;
+            }
+
+            function showEnquiryToast(booking, needsManualApply) {
+                if (!alertBanner || !alertTitle || !alertMeta) return;
+                alertTitle.textContent = booking
+                    ? `New Enquiry: ${booking.customer_name}`
+                    : 'Back Office Updated';
+                alertMeta.textContent = booking
+                    ? `${booking.reference} • ${booking.amount} (${booking.status})`
+                    : 'Fresh records available.';
+
+                if (alertActionBtn) {
+                    if (needsManualApply) {
+                        alertActionBtn.classList.remove('hidden');
+                    } else {
+                        alertActionBtn.classList.add('hidden');
+                    }
+                }
+
+                alertBanner.classList.remove('hidden');
+                clearTimeout(alertBanner._hideTimer);
+                if (!needsManualApply) {
+                    alertBanner._hideTimer = window.setTimeout(() => {
+                        alertBanner.classList.add('hidden');
+                    }, 6000);
+                }
+            }
+
+            async function applyLiveMainSwap() {
+                if (inFlightSwap || !allowDomSwap) return false;
+                inFlightSwap = true;
+                try {
+                    const res = await fetch(window.location.href, {
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'Accept': 'text/html',
+                        },
+                        cache: 'no-store',
+                        credentials: 'same-origin',
+                    });
+
+                    if (!res.ok || (res.url && res.url.includes('/login'))) {
+                        if (res.url && res.url.includes('/login') && pollTimer) {
+                            clearInterval(pollTimer);
+                        }
+                        return false;
+                    }
+
+                    const html = await res.text();
+                    const parsed = new DOMParser().parseFromString(html, 'text/html');
+                    const incomingMain = parsed.getElementById('adminLiveMainContent');
+                    if (!incomingMain) return false;
+
+                    const clone = incomingMain.cloneNode(true);
+                    clone.querySelectorAll('script').forEach((s) => s.remove());
+
+                    const prevX = window.scrollX;
+                    const prevY = window.scrollY;
+
+                    mainEl.replaceChildren(...Array.from(clone.childNodes));
+                    window.scrollTo(prevX, prevY);
+
+                    syncedFingerprint = incomingMain.getAttribute('data-initial-fingerprint') || latestFingerprint;
+                    pendingSwap = false;
+                    alertActionBtn?.classList.add('hidden');
+                    setSyncStatus('Synced just now', true);
+                    window.setTimeout(() => {
+                        setSyncStatus('Live Auto-Sync');
+                    }, 3000);
+                    return true;
+                } catch {
+                    return false;
+                } finally {
+                    inFlightSwap = false;
+                }
+            }
+
+            async function pollLiveState(forceSwap = false) {
+                if (inFlightPoll) return;
+                if (document.hidden && !forceSwap) return;
+
+                inFlightPoll = true;
+                try {
+                    const res = await fetch(liveUrl, {
+                        headers: {
+                            'Accept': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest',
+                        },
+                        cache: 'no-store',
+                        credentials: 'same-origin',
+                    });
+
+                    if (!res.ok || (res.url && res.url.includes('/login'))) {
+                        if (res.url && res.url.includes('/login') && pollTimer) {
+                            clearInterval(pollTimer);
+                        }
+                        return;
+                    }
+
+                    const data = await res.json();
+                    updateBadge('adminSidebarPendingBadge', data.sidebar_pending_count);
+                    updateBadge('adminSidebarDispatchBadge', data.sidebar_needs_dispatch_count);
+                    updateBadge('adminSidebarDonationsBadge', data.sidebar_pending_donations_count);
+
+                    if (data.fingerprint) {
+                        latestFingerprint = data.fingerprint;
+                    }
+
+                    const incomingId = Number(data.latest_booking?.id || 0);
+                    const hasNewBooking = incomingId > lastBookingId && lastBookingId >= 0;
+                    if (incomingId > lastBookingId) {
+                        lastBookingId = incomingId;
+                    }
+
+                    if ((latestFingerprint && latestFingerprint !== syncedFingerprint) || forceSwap) {
+                        if (forceSwap || isSafeToSwap()) {
+                            const ok = await applyLiveMainSwap();
+                            if (hasNewBooking) {
+                                showEnquiryToast(data.latest_booking, !ok);
+                            }
+                        } else {
+                            pendingSwap = true;
+                            setSyncStatus('Update pending...', true);
+                            if (hasNewBooking) {
+                                showEnquiryToast(data.latest_booking, true);
+                            }
+                        }
+                    } else if (pendingSwap && isSafeToSwap()) {
+                        await applyLiveMainSwap();
+                    }
+                } catch {
+                    // Ignore transient network errors cleanly
+                } finally {
+                    inFlightPoll = false;
+                }
+            }
+
+            syncBtn?.addEventListener('click', () => {
+                setSyncStatus('Syncing...');
+                pollLiveState(true);
+            });
+
+            alertActionBtn?.addEventListener('click', () => {
+                applyLiveMainSwap();
+            });
+
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) {
+                    pollLiveState(false);
+                }
+            });
+
+            window.addEventListener('focus', () => {
+                pollLiveState(false);
+            });
+
+            mainEl.addEventListener('focusout', () => {
+                window.setTimeout(() => {
+                    if (pendingSwap && isSafeToSwap()) {
+                        applyLiveMainSwap();
+                    }
+                }, 150);
+            });
+
+            pollTimer = window.setInterval(() => {
+                pollLiveState(false);
+            }, 4000);
         })();
     </script>
 </body>

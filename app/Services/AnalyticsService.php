@@ -239,4 +239,114 @@ class AnalyticsService
             'campaign_attribution' => $campaignAttribution,
         ];
     }
+
+    /**
+     * Compute lightweight real-time counts and a change fingerprint for the Back Office portal.
+     */
+    public function getBackOfficeLiveState(): array
+    {
+        $bookingAgg = Booking::query()
+            ->selectRaw('COUNT(*) as total_count')
+            ->selectRaw('COALESCE(MAX(id), 0) as max_id')
+            ->selectRaw('MAX(updated_at) as max_updated_at')
+            ->selectRaw('COALESCE(SUM(CASE WHEN status IN (?, ?, ?) THEN 1 ELSE 0 END), 0) as pending_count', [
+                Booking::STATUS_REQUEST_SUBMITTED,
+                Booking::STATUS_PAYMENT_PENDING,
+                Booking::STATUS_PENDING,
+            ])
+            ->selectRaw('COALESCE(SUM(CASE WHEN status IN (?, ?, ?) THEN 1 ELSE 0 END), 0) as in_process_count', [
+                Booking::STATUS_PAYMENT_SUBMITTED,
+                Booking::STATUS_VERIFYING_PAYMENT,
+                Booking::STATUS_IN_PROCESS,
+            ])
+            ->first();
+
+        $needsDispatchCount = Booking::whereDoesntHave('tickets')
+            ->where('is_attending', true)
+            ->whereIn('status', [
+                Booking::STATUS_CONFIRMED,
+                Booking::STATUS_BOOKING_CONFIRMED,
+                Booking::STATUS_PAYMENT_VERIFIED,
+                Booking::STATUS_PAYMENT_SUBMITTED,
+                Booking::STATUS_IN_PROCESS,
+                Booking::STATUS_PAYMENT_PENDING,
+            ])
+            ->count();
+
+        $donationAgg = Donation::query()
+            ->selectRaw('COUNT(*) as total_count')
+            ->selectRaw('COALESCE(MAX(id), 0) as max_id')
+            ->selectRaw('MAX(updated_at) as max_updated_at')
+            ->selectRaw('COALESCE(SUM(CASE WHEN status IN (?, ?) THEN 1 ELSE 0 END), 0) as pending_count', [
+                Donation::STATUS_PENDING_PAYMENT,
+                Donation::STATUS_PAYMENT_SUBMITTED,
+            ])
+            ->first();
+
+        $ticketAgg = Ticket::query()
+            ->selectRaw('COUNT(*) as total_count')
+            ->selectRaw('MAX(updated_at) as max_updated_at')
+            ->first();
+
+        $allocationAgg = TicketAllocation::query()
+            ->selectRaw('COUNT(*) as total_count')
+            ->selectRaw('MAX(updated_at) as max_updated_at')
+            ->first();
+
+        $activeHoldsCount = InventoryHold::query()
+            ->where('status', InventoryHold::STATUS_ACTIVE)
+            ->where('expires_at', '>', Carbon::now())
+            ->count();
+
+        $checkinsCount = Checkin::count();
+
+        $latestBookingModel = Booking::with('contact:id,full_name')
+            ->latest('id')
+            ->first(['id', 'booking_reference', 'contact_id', 'total_amount_paise', 'status']);
+
+        $latestBooking = $latestBookingModel ? [
+            'id' => (int) $latestBookingModel->id,
+            'reference' => (string) $latestBookingModel->booking_reference,
+            'customer_name' => (string) ($latestBookingModel->contact?->full_name ?? 'Guest'),
+            'amount' => InventoryService::formatInr((int) $latestBookingModel->total_amount_paise),
+            'status' => (string) $latestBookingModel->status,
+        ] : null;
+
+        $bookingsCount = (int) ($bookingAgg->total_count ?? 0);
+        $bookingsMaxId = (int) ($bookingAgg->max_id ?? 0);
+        $donationsCount = (int) ($donationAgg->total_count ?? 0);
+        $donationsMaxId = (int) ($donationAgg->max_id ?? 0);
+
+        $fingerprint = sha1(json_encode([
+            'b_cnt' => $bookingsCount,
+            'b_id' => $bookingsMaxId,
+            'b_upd' => (string) ($bookingAgg->max_updated_at ?? ''),
+            'b_pend' => (int) ($bookingAgg->pending_count ?? 0),
+            'b_proc' => (int) ($bookingAgg->in_process_count ?? 0),
+            'disp' => $needsDispatchCount,
+            'd_cnt' => $donationsCount,
+            'd_id' => $donationsMaxId,
+            'd_upd' => (string) ($donationAgg->max_updated_at ?? ''),
+            'd_pend' => (int) ($donationAgg->pending_count ?? 0),
+            't_cnt' => (int) ($ticketAgg->total_count ?? 0),
+            't_upd' => (string) ($ticketAgg->max_updated_at ?? ''),
+            'a_cnt' => (int) ($allocationAgg->total_count ?? 0),
+            'a_upd' => (string) ($allocationAgg->max_updated_at ?? ''),
+            'h_act' => $activeHoldsCount,
+            'chk' => $checkinsCount,
+        ]));
+
+        return [
+            'sidebar_pending_count' => (int) ($bookingAgg->pending_count ?? 0),
+            'sidebar_in_process_count' => (int) ($bookingAgg->in_process_count ?? 0),
+            'sidebar_needs_dispatch_count' => $needsDispatchCount,
+            'sidebar_pending_donations_count' => (int) ($donationAgg->pending_count ?? 0),
+            'bookings_count' => $bookingsCount,
+            'bookings_max_id' => $bookingsMaxId,
+            'donations_count' => $donationsCount,
+            'donations_max_id' => $donationsMaxId,
+            'latest_booking' => $latestBooking,
+            'fingerprint' => $fingerprint,
+        ];
+    }
 }

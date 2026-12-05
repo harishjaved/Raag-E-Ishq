@@ -84,41 +84,14 @@ class AppServiceProvider extends ServiceProvider
         // Share live counters with the admin sidebar
         View::composer('layouts.admin', function ($view) {
             try {
-                $statusAgg = Booking::query()
-                    ->selectRaw('COALESCE(SUM(CASE WHEN status IN (?, ?, ?) THEN 1 ELSE 0 END), 0) as pending_count', [
-                        Booking::STATUS_REQUEST_SUBMITTED,
-                        Booking::STATUS_PAYMENT_PENDING,
-                        Booking::STATUS_PENDING,
-                    ])
-                    ->selectRaw('COALESCE(SUM(CASE WHEN status IN (?, ?, ?) THEN 1 ELSE 0 END), 0) as payment_submitted_count', [
-                        Booking::STATUS_PAYMENT_SUBMITTED,
-                        Booking::STATUS_VERIFYING_PAYMENT,
-                        Booking::STATUS_IN_PROCESS,
-                    ])
-                    ->first();
-
-                $needsDispatchCount = Booking::whereDoesntHave('tickets')
-                    ->where('is_attending', true)
-                    ->whereIn('status', [
-                        Booking::STATUS_CONFIRMED,
-                        Booking::STATUS_BOOKING_CONFIRMED,
-                        Booking::STATUS_PAYMENT_VERIFIED,
-                        Booking::STATUS_PAYMENT_SUBMITTED,
-                        Booking::STATUS_IN_PROCESS,
-                        Booking::STATUS_PAYMENT_PENDING,
-                    ])
-                    ->count();
-
-                $pendingDonationsCount = Donation::whereIn('status', [
-                    Donation::STATUS_PENDING_PAYMENT,
-                    Donation::STATUS_PAYMENT_SUBMITTED,
-                ])->count();
+                $liveState = app(\App\Services\AnalyticsService::class)->getBackOfficeLiveState();
 
                 $view->with([
-                    'sidebarPendingCount' => (int) ($statusAgg->pending_count ?? 0),
-                    'sidebarInProcessCount' => (int) ($statusAgg->payment_submitted_count ?? 0),
-                    'sidebarNeedsDispatchCount' => $needsDispatchCount,
-                    'sidebarPendingDonationsCount' => $pendingDonationsCount,
+                    'sidebarPendingCount' => $liveState['sidebar_pending_count'],
+                    'sidebarInProcessCount' => $liveState['sidebar_in_process_count'],
+                    'sidebarNeedsDispatchCount' => $liveState['sidebar_needs_dispatch_count'],
+                    'sidebarPendingDonationsCount' => $liveState['sidebar_pending_donations_count'],
+                    'initialLiveState' => $liveState,
                 ]);
             } catch (\Throwable $e) {
                 // Skip if database has not finished migrating yet

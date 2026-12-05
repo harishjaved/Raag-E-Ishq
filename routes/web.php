@@ -180,6 +180,7 @@ Route::middleware(['auth', 'role:scan'])->group(function () {
 // Admin Back Office (Super Admin, Event Manager, Finance Officer - strictly blocks GATE_STAFF)
 Route::prefix('admin')->middleware(['auth', 'role:admin'])->name('admin.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/live-state', [DashboardController::class, 'liveState'])->name('live-state');
 
     // CRM Contacts & Bookings + Offline Bookings & Resend
     Route::get('/crm/contacts', [ContactController::class, 'index'])->name('crm.contacts');
