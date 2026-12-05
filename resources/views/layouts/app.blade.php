@@ -613,6 +613,7 @@
                         <li><a href="{{ $baseHref }}#the-cause" class="hover:text-[#E2B96F] transition">The Cause</a></li>
                         <li><a href="{{ $baseHref }}#gallery" class="hover:text-[#E2B96F] transition">Gallery</a></li>
                         <li><a href="{{ $baseHref }}#contact" class="hover:text-[#E2B96F] transition">Contact</a></li>
+                        <li><a href="{{ route('pitch-deck') }}" class="hover:text-[#E2B96F] transition">Sponsor Pitch Deck</a></li>
                     </ul>
                 </div>
 

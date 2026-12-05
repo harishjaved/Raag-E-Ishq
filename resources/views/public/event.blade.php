@@ -1649,9 +1649,15 @@
                 <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">With Gratitude</div>
                 <h2 class="font-serif-display text-2xl sm:text-4xl font-medium text-[#F5F3EE] leading-[1.35] sm:leading-[1.35]">Concert Partners &amp; Sponsors</h2>
             </div>
-            <p class="md:col-span-5 text-xs text-[#9BA3B0] leading-relaxed">
-                Event sponsorship helps underwrite venue and production costs so maximum proceeds go towards the Vyasa Vidyalaya Science Lab.
-            </p>
+            <div class="md:col-span-5 space-y-2.5">
+                <p class="text-xs text-[#9BA3B0] leading-relaxed">
+                    Event sponsorship helps underwrite venue and production costs so maximum proceeds go towards the Vyasa Vidyalaya Science Lab.
+                </p>
+                <a href="{{ route('pitch-deck') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E2B96F] hover:text-white transition">
+                    <span>View Sponsorship Pitch Deck</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+            </div>
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 text-xs">

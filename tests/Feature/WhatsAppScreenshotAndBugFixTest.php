@@ -562,5 +562,7 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
 
         $this->get(route('downloads.file', 'JoyGivers-Raag-e-Ishq-Pitch-Deck.pdf'))->assertOk();
         $this->get(route('downloads.file', 'JoyGivers-Raag-e-Ishq-Pitch-Deck.pptx'))->assertOk();
+        $this->get(route('event.show'))->assertSee('/pitch-deck', false);
+        $this->get(route('home'))->assertSee('/pitch-deck', false);
     }
 }
