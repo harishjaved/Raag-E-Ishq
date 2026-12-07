@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Donation;
+use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -440,7 +442,7 @@ class JoygiversLandingTest extends TestCase
         $this->assertEquals(3, $booking->tickets->where('ticket_category_id', $bronze->id)->count());
     }
 
-    public function test_event_page_donation_bar_tracks_fifteen_lakh_target_and_updates_via_web_donations(): void
+    public function test_event_page_donation_bar_counts_only_confirmed_donations_toward_fifteen_lakh_target(): void
     {
         $this->seed(DatabaseSeeder::class);
 
@@ -450,22 +452,19 @@ class JoygiversLandingTest extends TestCase
         $initial->assertSee('₹15,00,000');
         $initial->assertSee('0 Contributions');
         $initial->assertSee('0.0%');
+        $initial->assertSee('Only confirmed donations count toward this goal.');
+        $initial->assertSee('Please provide a WhatsApp number or an email address. Either one is enough.');
 
         $donateRes = $this->postJson('/donate', [
             'full_name' => 'Ananya Menon',
-            'phone' => '9876543211',
             'email' => 'ananya@example.com',
             'amount_rupees' => 300000,
         ]);
 
         $donateRes->assertCreated();
         $donateRes->assertJsonPath('donation_progress.target_rupees', 1500000);
-        $donateRes->assertJsonPath('donation_progress.raised_rupees', 300000);
-        $donateRes->assertJsonPath('donation_progress.formatted_target', '₹15,00,000');
-        $donateRes->assertJsonPath('donation_progress.formatted_raised', '₹3,00,000');
-        $donateRes->assertJsonPath('donation_progress.formatted_remaining', '₹12,00,000');
-        $donateRes->assertJsonPath('donation_progress.percentage', 20);
-        $donateRes->assertJsonPath('donation_progress.contributors_count', 1);
+        $donateRes->assertJsonPath('donation_progress.raised_rupees', 0);
+        $donateRes->assertJsonPath('donation_progress.contributors_count', 0);
 
         $ref = $donateRes->json('donation_reference');
 
@@ -473,13 +472,25 @@ class JoygiversLandingTest extends TestCase
             'utr_reference' => '432918273645',
         ]);
         $utrRes->assertOk();
-        $utrRes->assertJsonPath('donation_progress.raised_rupees', 300000);
-        $utrRes->assertJsonPath('donation_progress.contributors_count', 1);
+        $utrRes->assertJsonPath('donation_status', Donation::STATUS_PAYMENT_SUBMITTED);
+        $utrRes->assertJsonPath('donation_progress.raised_rupees', 0);
+        $utrRes->assertJsonPath('donation_progress.contributors_count', 0);
+
+        $donation = Donation::where('donation_reference', $ref)->firstOrFail();
+        $admin = User::where('role', User::ROLE_SUPER_ADMIN)->firstOrFail();
+        $this->actingAs($admin)
+            ->post(route('admin.donations.acknowledge', $donation->id))
+            ->assertRedirect();
+        $this->assertSame(Donation::STATUS_ACKNOWLEDGED, $donation->fresh()->status);
+        auth()->logout();
 
         $progressRes = $this->getJson(route('donation.progress'));
         $progressRes->assertOk();
+        $progressRes->assertJsonPath('donation_progress.formatted_target', '₹15,00,000');
         $progressRes->assertJsonPath('donation_progress.formatted_raised', '₹3,00,000');
+        $progressRes->assertJsonPath('donation_progress.formatted_remaining', '₹12,00,000');
         $progressRes->assertJsonPath('donation_progress.percentage', 20);
+        $progressRes->assertJsonPath('donation_progress.contributors_count', 1);
 
         $updatedPage = $this->get('/event');
         $updatedPage->assertOk();

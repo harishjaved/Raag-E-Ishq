@@ -1385,7 +1385,7 @@
                     </div>
 
                     <div class="pt-1 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#9BA3B0] border-t border-white/[0.06]">
-                        <span>Every direct Science Lab contribution updates this live goal tracker.</span>
+                        <span>Only confirmed donations count toward this goal.</span>
                         <span id="donation_remaining_amount" class="font-medium text-[#F5F3EE]">
                             {{ $donRemainingPaise > 0 ? $donationProgress['formatted_remaining'] . ' left to reach goal' : '₹15 Lakh Goal Reached!' }}
                         </span>
@@ -1476,6 +1476,7 @@
                         </div>
                     </div>
 
+                    <p id="donor_contact_help" class="text-xs text-[#C6CDD7]">Please provide a WhatsApp number or an email address. Either one is enough.</p>
                     <div class="grid sm:grid-cols-3 gap-4">
                         <div class="space-y-1">
                             <label for="donor_full_name" class="block text-xs font-semibold text-[#F5F3EE]">Donor Name *</label>
@@ -1484,12 +1485,12 @@
                         </div>
                         <div class="space-y-1">
                             <label for="donor_phone" class="block text-xs font-semibold text-[#F5F3EE]">WhatsApp Number</label>
-                            <input type="tel" id="donor_phone" name="phone" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" autocomplete="tel-national" data-numeric-phone placeholder="10-digit WhatsApp"
+                            <input type="tel" id="donor_phone" name="phone" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" autocomplete="tel-national" data-numeric-phone placeholder="10-digit WhatsApp" aria-describedby="donor_contact_help"
                                 class="w-full px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-sm font-mono text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
                         </div>
                         <div class="space-y-1">
                             <label for="donor_email" class="block text-xs font-semibold text-[#F5F3EE]">Email Address</label>
-                            <input type="email" id="donor_email" name="email" placeholder="donor@example.com"
+                            <input type="email" id="donor_email" name="email" placeholder="donor@example.com" aria-describedby="donor_contact_help"
                                 class="w-full px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-sm text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
                         </div>
                     </div>

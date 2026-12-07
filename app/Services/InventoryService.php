@@ -847,7 +847,7 @@ class InventoryService
     }
 
     /**
-     * Compute live web donation progress toward the ₹15,00,000 (15 Lakh) Science Lab goal.
+     * Compute confirmed donation progress toward the Science Lab goal.
      */
     public function getDonationProgress(Event $event): array
     {
@@ -855,6 +855,7 @@ class InventoryService
 
         $standaloneStats = Donation::query()
             ->where('event_id', $event->id)
+            ->where('status', Donation::STATUS_ACKNOWLEDGED)
             ->selectRaw('COUNT(*) as donors_count')
             ->selectRaw('COALESCE(SUM(amount_paise), 0) as total_paise')
             ->first();
