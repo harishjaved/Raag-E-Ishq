@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\Booking;
+use App\Models\Contact;
+use App\Models\Donation;
 use App\Models\Event;
 use App\Models\Ticket;
 use App\Models\TicketAllocation;
@@ -459,6 +461,54 @@ class Phase6BackOfficeAndAnalyticsTest extends TestCase
             ->assertStatus(200)
             ->assertSee('8493939393')
             ->assertDontSee('9847000111');
+    }
+
+    public function test_event_manager_can_open_contact_details_from_crm(): void
+    {
+        $booking = $this->inventoryService->createBookingWithHold([
+            'full_name' => 'CRM Test Registrant',
+            'email' => 'crm-test@example.com',
+            'phone' => '8888800011',
+            'ticket_category_id' => $this->tier1->id,
+            'quantity' => 1,
+            'privacy_consent' => true,
+        ]);
+        $contact = $booking->contact;
+        $donation = $contact->donations()->create([
+            'donation_reference' => Donation::generateUniqueReference(),
+            'event_id' => $this->event->id,
+            'amount_paise' => 50000,
+            'status' => Donation::STATUS_PENDING_PAYMENT,
+        ]);
+        $url = route('admin.crm.contacts.show', $contact->id);
+
+        $this->get($url)->assertRedirect(route('login'));
+
+        $this->actingAs($this->eventManager)
+            ->get(route('admin.crm.contacts', ['search' => $contact->email]))
+            ->assertOk()
+            ->assertSee($url);
+
+        $this->get($url)
+            ->assertOk()
+            ->assertSeeText($contact->full_name)
+            ->assertSeeText($contact->email)
+            ->assertSeeText($contact->phone)
+            ->assertSeeText($booking->booking_reference)
+            ->assertSee(route('admin.bookings.show', $booking->id))
+            ->assertSeeText($donation->donation_reference)
+            ->assertSee(route('admin.donations', ['search' => $donation->donation_reference]));
+
+        $emptyContact = Contact::create([
+            'full_name' => 'Contact without activity',
+            'email' => 'no-activity@example.com',
+            'phone' => '8888800022',
+        ]);
+        $this->get(route('admin.crm.contacts.show', $emptyContact->id))
+            ->assertOk()
+            ->assertSeeText('No bookings for this contact.')
+            ->assertSeeText('No donations for this contact.');
+        $this->get(route('admin.crm.contacts.show', $emptyContact->id + 1))->assertNotFound();
     }
 
     public function test_dashboard_updates_seats_gross_collections_and_isolates_comps_and_expired_holds(): void

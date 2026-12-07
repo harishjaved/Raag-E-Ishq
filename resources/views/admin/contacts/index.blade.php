@@ -51,7 +51,7 @@
                                     {{ strtoupper(substr($contact->full_name, 0, 2)) }}
                                 </div>
                                 <div>
-                                    <div class="font-bold text-slate-100 text-sm">{{ $contact->full_name }}</div>
+                                    <a href="{{ route('admin.crm.contacts.show', $contact->id) }}" class="font-bold text-slate-100 text-sm hover:text-amber-400 hover:underline">{{ $contact->full_name }}</a>
                                     <div class="text-[10px] text-slate-500">{{ $contact->bookings_count }} {{ $contact->bookings_count === 1 ? 'order' : 'orders' }}</div>
                                 </div>
                             </div>

@@ -38,7 +38,10 @@ class ContactController extends Controller
 
     public function show(int $id): View
     {
-        $contact = Contact::with(['bookings.items.category', 'bookings.tickets'])->findOrFail($id);
+        $contact = Contact::with([
+            'bookings' => fn ($query) => $query->latest(),
+            'donations' => fn ($query) => $query->latest(),
+        ])->findOrFail($id);
 
         return view('admin.contacts.show', [
             'contact' => $contact,
