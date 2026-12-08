@@ -518,7 +518,7 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
         $this->assertSame(460, \App\Models\HallSeat::count());
     }
 
-    public function test_pitch_deck_route_pdf_and_pptx_deliverables_match_brief(): void
+    public function test_html_pitch_deck_matches_latest_brief_and_requested_time(): void
     {
         $this->assertFileExists(base_path('JoyGivers_x_Raag-e-Ishq_Pitch_Deck.pdf'));
         $this->assertFileExists(base_path('JoyGivers_x_Raag-e-Ishq_Pitch_Deck.pptx'));
@@ -530,46 +530,52 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
         $this->get(route('pitch-deck.html'))->assertOk();
         $html = $response->getContent();
 
+        $response->assertSee('/joygivers/images/hero-stage-royal.jpg', false);
         $response->assertSee('/joygivers/images/joygivers-official-logo.png', false);
         $response->assertSee('/joygivers/images/raag-e-ishq-logo.png', false);
-        $response->assertSee('/downloads/JoyGivers-Raag-e-Ishq-Pitch-Deck.pdf', false);
-        $response->assertSee('/downloads/JoyGivers-Raag-e-Ishq-Pitch-Deck.pptx', false);
+        $response->assertDontSee('/downloads/JoyGivers-Raag-e-Ishq-Pitch-Deck.pdf', false);
+        $response->assertDontSee('/downloads/JoyGivers-Raag-e-Ishq-Pitch-Deck.pptx', false);
         $response->assertSee('href="/gallery"', false);
         $response->assertSee('Explore Gallery');
 
-        // Exactly 8 slides with ₹15 Lakh target, legacy first, real projects, artists & tiers
-        for ($i = 1; $i <= 8; $i++) {
-            $response->assertSee(sprintf('%02d &mdash;', $i), false);
+        $this->assertSame(6, preg_match_all('/<section class="chapter\b/', $html));
+        foreach (['story', 'joygivers', 'ignite', 'concert', 'sponsorship', 'contact'] as $section) {
+            $response->assertSee('href="#' . $section . '"', false);
+            $response->assertSee('id="' . $section . '"', false);
         }
-        $response->assertSee('₹15 Lakh');
-        $response->assertSee('₹15,00,000');
-        $response->assertDontSee('₹10 Lakh');
-        $response->assertDontSee('inspire a thousand tomorrows');
-        $response->assertSee('Grassroots action');
-        $response->assertSee('since 2019.');
+        $response->assertSee('Enter fullscreen');
+        $response->assertDontSee('class="chapter-controls', false);
+        $response->assertDontSee('https://wa.me/919895126810?text=', false);
+        $response->assertSee('href="#contact">Contact JoyGivers about sponsorship', false);
+        $response->assertSee('₹15 lakh');
+        $response->assertSee('Project Ignite');
+        $response->assertSee('about 360 students');
+        $this->assertSame(2, substr_count($html, '5:00–7:00 PM IST'));
+        $response->assertDontSee('Gates open at 6:15 PM IST');
+        $response->assertDontSee('5 PM onwards');
         $response->assertSee('TDHS Mattancherry Library Revival');
         $response->assertSee('Jeevashraya Bird Sanctuary');
+        $response->assertSee('/joygivers/images/gallery/jeevashraya-monument-founders.jpg', false);
         $response->assertSee('Dhyan Foundation Shelter Support');
-        $response->assertSee('₹4,00,000');
-        $response->assertDontSee('₹1,75,000');
+        $response->assertSee('₹4 lakh');
+        $response->assertSee('December 2022');
+        $response->assertSee('450+ expected in the audience');
+        $response->assertSee('JoyGivers will share how much was raised');
         $response->assertSee('Kuldeep Sagar');
         $response->assertSee('Namratha Othayoth');
         $response->assertSee('Josu');
-        $response->assertSee('Electric &amp; Bass Guitars', false);
-        $response->assertSee('JoyGivers supporters');
-        $response->assertSee('contribution to a child&rsquo;s tomorrow', false);
-        $decoded = html_entity_decode($html, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-        $this->assertStringContainsString("Let’s make this evening more than a celebration of music. Let’s make it a contribution to a child’s tomorrow.", $decoded);
-        $response->assertSee('Title / Lead Sponsor');
-        $response->assertSee('Education Impact Partner');
-        $response->assertSee('Hospitality Partner');
-        $response->assertSee('Supporting Partner');
+        foreach ([
+            'Exclusive Title Sponsor' => ['₹3,00,000', '2 VVIP + 2 VIP + 2 Premium passes'],
+            'Associate Sponsor' => ['₹1,50,000', '2 VVIP + 2 Premium passes'],
+            'Supporting Sponsor' => ['₹75,000', '3 Premium passes'],
+            'Category Partner' => ['₹50,000', '2 Premium passes'],
+            'Community Partner' => ['₹25,000', '1 Premium pass'],
+        ] as $tier => [$amount, $passes]) {
+            $response->assertSeeInOrder([$tier, $amount, $passes]);
+        }
         $response->assertSee('Joygivers2022@gmail.com');
-        $response->assertSee('events@joygivers.org');
         $response->assertSee('+91 98951 26810');
-        $response->assertSee('+91 77366 06506');
         $response->assertSee('@joy_givers2022');
-        $this->assertGreaterThanOrEqual(4, substr_count($html, 'Music for Education'));
 
         $this->get(route('downloads.file', 'JoyGivers-Raag-e-Ishq-Pitch-Deck.pdf'))->assertOk();
         $this->get(route('downloads.file', 'JoyGivers-Raag-e-Ishq-Pitch-Deck.pptx'))->assertOk();
