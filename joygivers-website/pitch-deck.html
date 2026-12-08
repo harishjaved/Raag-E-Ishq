@@ -459,6 +459,7 @@
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const lightStream = createLightStream();
       let current = -1;
+      let previousScrollY = window.scrollY;
       let scrollFrame;
 
       function createLightStream() {
@@ -551,7 +552,7 @@
           if (frame) cancelAnimationFrame(frame);
           frame = 0;
           lastPaint = undefined;
-          if (activeChapter && !reducedMotion.matches) {
+          if (activeChapter?.classList.contains('enter-forward') && !reducedMotion.matches) {
             frame = requestAnimationFrame(tick);
           }
         }
@@ -567,6 +568,9 @@
       }
 
       function markCurrentChapter() {
+        const scrollY = window.scrollY;
+        const movedForward = scrollY > previousScrollY;
+        previousScrollY = scrollY;
         const headerBottom = header.getBoundingClientRect().bottom;
         const readingLine = headerBottom + (window.innerHeight - headerBottom) * .22;
         let next = 0;
@@ -574,12 +578,12 @@
           if (chapter.getBoundingClientRect().top <= readingLine) next = index;
         });
         const page = document.documentElement;
-        if (window.scrollY > 0 && window.scrollY >= page.scrollHeight - page.clientHeight - 2) {
+        if (scrollY > 0 && scrollY >= page.scrollHeight - page.clientHeight - 2) {
           next = chapters.length - 1;
         }
         if (next === current) return;
         chapters[current]?.classList.remove('enter-forward');
-        chapters[next].classList.toggle('enter-forward', current >= 0 && next > current);
+        chapters[next].classList.toggle('enter-forward', movedForward && current >= 0 && next > current);
         current = next;
         lightStream?.attach(chapters[current]);
         navigation.forEach((link, index) => {
