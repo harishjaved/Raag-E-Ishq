@@ -26,6 +26,8 @@
       --split-gap: clamp(1.5rem, 4vw, 4rem);
       --section-gap: clamp(1.25rem, 2.8vh, 2rem);
       --card-padding: clamp(.85rem, 1.6vw, 1.25rem);
+      --chapter-padding: clamp(2.75rem, 6vw, 5rem);
+      --intro-gap: clamp(.85rem, 1.6vh, 1.2rem);
       --deck-header-height: 4.5rem;
       --display: Kugile, "Fraunces", Georgia, serif;
       --serif: "Fraunces", Georgia, serif;
@@ -37,8 +39,9 @@
     body { margin: 0; color: var(--navy); background: var(--ivory); font: 1rem/1.6 var(--sans); }
     h1, h2, h3, p, figure { margin: 0; }
     h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.05; }
-    h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.1; letter-spacing: -.025em; }
+    h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.32; letter-spacing: -.02em; text-wrap: pretty; }
     h1 em, h2 em { font-style: normal; }
+    .title-line { display: block; margin-top: .12em; }
     h1 { font-size: clamp(2.85rem, 5.4vw, 5.5rem); }
     h2 { font-size: clamp(1.9rem, 4.25vw, 4.3rem); }
     h3 { font-size: clamp(1.35rem, 2.1vw, 2rem); letter-spacing: -.035em; }
@@ -47,7 +50,7 @@
     a { color: inherit; text-underline-offset: .22em; }
     :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
     .wrap { width: min(100% - clamp(2rem, 9vw, 8.5rem), 78rem); margin-inline: auto; }
-    .chapter { position: relative; isolation: isolate; overflow: clip; padding-block: clamp(3.5rem, 7vw, 7rem); }
+    .chapter { position: relative; isolation: isolate; overflow: clip; padding-block: var(--chapter-padding); }
     .dark { background: var(--navy); color: var(--ivory); }
     .chapter.enter-forward > .wrap { animation: chapter-enter .66s cubic-bezier(.2,.75,.22,1) both; }
     .chapter.enter-forward .reveal { animation: part-enter .46s ease-out calc(var(--reveal-step) * 1s) both; }
@@ -64,7 +67,7 @@
     .eyebrow { color: var(--deep-gold); font-size: .76rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
     .dark .eyebrow, .dark em { color: var(--gold); }
     .eyebrow + :is(h1, h2) { margin-top: .75rem; }
-    .lede { font-size: clamp(1.05rem, 1.5vw, 1.3rem); max-width: 53ch; margin-top: 1.3rem; }
+    .lede { font-size: clamp(1.05rem, 1.5vw, 1.3rem); max-width: 53ch; margin-top: var(--intro-gap); }
     .muted { color: var(--muted); }
     .dark .muted { color: #c7cdd6; }
     .button { display: inline-flex; align-items: center; padding: .7rem 1.15rem; border-radius: .45rem; background: var(--gold); color: var(--navy); font-weight: 700; text-decoration: none; }
@@ -88,13 +91,13 @@
     :root:fullscreen { overflow: auto; }
 
 
-    .cover { padding-block: clamp(2.8rem, 6vw, 6rem); background: radial-gradient(ellipse at 82% 38%, #202e59 0, transparent 63%), var(--navy); }
+    .cover { background: radial-gradient(ellipse at 82% 38%, #202e59 0, transparent 63%), var(--navy); }
     .cover-grid, .ignite-grid, .close-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: var(--split-gap); }
     .cover-grid { grid-template-columns: minmax(0, .94fr) minmax(0, 1.23fr); }
     .event-brand { width: clamp(12rem, 24vw, 20rem); height: auto; margin: .75rem 0 1.15rem; }
     .cover h1 { font-size: clamp(2.15rem, 4vw, 4.35rem); }
     .cover .lede { max-width: 35ch; }
-    .event-details { margin: 1.7rem 0; padding: .8rem 0 .8rem 1rem; border-left: 2px solid var(--gold); color: #dce2eb; }
+    .event-details { margin-block: var(--section-gap); padding: .7rem 0 .7rem 1rem; border-left: 2px solid var(--gold); color: #dce2eb; }
     .event-details strong { display: block; }
     .cover-photo { overflow: hidden; border: 1px solid #e2b96f60; border-radius: .75rem; background: #10182b; box-shadow: 0 1.4rem 3.5rem #0005; }
     .cover-photo img { width: 100%; height: auto; }
@@ -141,8 +144,8 @@
 
     .closing { border-top: 1px solid #e2b96f45; background: var(--blue); }
     .close-grid img { width: 100%; max-height: 30rem; aspect-ratio: 4/3; object-fit: cover; border-radius: .65rem; }
-    .contact-links { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.25rem; margin-top: 1.55rem; }
-    .follow-links { display: flex; flex-wrap: wrap; gap: .5rem 1.15rem; margin-top: 1.2rem; font-size: .88rem; color: #c7cdd6; }
+    .contact-links { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.25rem; margin-top: var(--section-gap); }
+    .follow-links { display: flex; flex-wrap: wrap; gap: .5rem 1.15rem; margin-top: var(--intro-gap); font-size: .88rem; color: #c7cdd6; }
 
     @media (max-width: 66rem) {
       .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -175,9 +178,9 @@
     }
 
     @media screen and (min-width: 47rem) {
-      .chapter { display: grid; align-items: center; min-height: calc(100svh - var(--deck-header-height)); padding-block: clamp(1rem, 4svh, 2.7rem); }
-      .cover h1 { font-size: clamp(2.1rem, 6.2svh, 4.35rem); }
-      h2 { font-size: clamp(1.85rem, 5.45svh, 4.3rem); }
+      .chapter { --chapter-padding: clamp(1rem, 3svh, 2.4rem); display: grid; align-items: center; min-height: calc(100svh - var(--deck-header-height)); }
+      .cover h1 { font-size: clamp(2rem, min(4vw, 5.8svh), 4.2rem); }
+      h2 { font-size: clamp(1.8rem, min(4.15vw, 5.2svh), 4.15rem); }
       .cover-photo {
         --hero-image-max-height: 55svh;
         width: min(100%, calc(var(--hero-image-max-height) * 2752 / 1536 + 2px));
@@ -189,12 +192,12 @@
     }
 
     @media screen and (min-width: 47rem) and (max-height: 50rem) {
-      .chapter { padding-block: clamp(.85rem, 2.8svh, 1.8rem); }
-      .chapter h2 br { display: none; }
-      .chapter .lede { margin-top: .65rem; font-size: clamp(.96rem, 2.35svh, 1.1rem); line-height: 1.42; }
+      .chapter { --chapter-padding: clamp(.8rem, 2.35svh, 1.6rem); --intro-gap: .65rem; }
+      .chapter .lede { font-size: clamp(.96rem, 2.35svh, 1.1rem); line-height: 1.42; }
       .eyebrow + :is(h1, h2) { margin-top: .4rem; }
       .event-brand { width: clamp(10rem, 37svh, 17rem); margin-block: .55rem .7rem; }
-      .event-details, .contact-links { margin-block: .9rem; }
+      .event-details { margin-block: .85rem; }
+      .contact-links { margin-top: .85rem; }
       .cover-photo { --hero-image-max-height: 51svh; }
       .ignite-photo img, .close-grid img { max-height: 51svh; }
       .history-photos, .artists, .tiers { margin-top: .8rem; }
@@ -217,8 +220,7 @@
 
     @media screen and (min-width: 47rem) and (max-height: 33rem) {
       .header-inner { min-height: 3.45rem; }
-      .chapter { padding-block: .65rem; }
-      .cover { padding-block: .75rem; }
+      .chapter { --chapter-padding: .65rem; }
       .cover .event-details { margin-block: .65rem; padding-block: .5rem; }
     }
 
@@ -228,8 +230,8 @@
       .chapter-nav { gap: .15rem; font-size: .8rem; }
       .chapter-nav a { padding-inline: .38rem; }
       .cover-grid, .ignite-grid, .close-grid { column-gap: 1.5rem; }
-      .cover h1 { font-size: clamp(1.85rem, 6svh, 2.35rem); }
-      .history-photos img { max-height: 12svh; }
+      .cover h1 { font-size: clamp(1.75rem, 5.75svh, 2.25rem); }
+      .history-photos img { max-height: 10svh; }
       .history-photos figcaption { padding-block: .45rem; }
       .ignite .muted { font-size: .88rem; line-height: 1.45; }
       .ignite p + p { margin-top: .45rem; }
@@ -237,13 +239,13 @@
       .sponsor-heading .button { max-width: 12rem; padding: .45rem .65rem; font-size: .8rem; line-height: 1.25; }
       .sponsor-heading h2 { font-size: 1.65rem; }
       .tiers { grid-template-columns: 1fr; gap: .25rem; margin-top: .6rem; }
-      .tier { display: grid; grid-template-columns: 7.5rem 5.8rem minmax(0, 1fr) 7.5rem; align-items: center; gap: .5rem; padding: .25rem .65rem; }
+      .tier { display: grid; grid-template-columns: 7.5rem 5.8rem minmax(0, 1fr) 7.5rem; align-items: center; gap: .5rem; padding: .16rem .65rem; }
       .tier-featured > div { display: contents; }
       .tier :is(h3, p) { margin: 0; }
       .tier p { font-size: .76rem; line-height: 1.25; }
       .tier .passes { margin: 0; padding: 0; }
       .tier strong { font-size: 1.28rem; }
-      .conditions { margin-top: .5rem; }
+      .conditions { margin-top: .35rem; font-size: .8rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -289,7 +291,7 @@
         <div>
           <p class="eyebrow">JoyGivers presents</p>
           <img class="event-brand" src="./images/raag-e-ishq-logo.png" width="1024" height="237" alt="Raag-e-Ishq">
-          <h1 id="story-title">Small acts today,<br><em>for a better tomorrow</em></h1>
+          <h1 id="story-title">Small acts today, <em class="title-line">for a better tomorrow</em></h1>
           <p class="lede muted">Help raise ₹15 lakh to equip a science lab for Vyasa Vidyalaya in Kakkanad.</p>
           <p class="event-details reveal" style="--reveal-step: 2"><strong><time datetime="2027-01-17">Sunday, 17 January 2027</time> · 5:00–7:00 PM IST</strong>Chavara Cultural Centre, Kochi</p>
           <a class="button reveal" style="--reveal-step: 2" href="#joygivers">Start the story <span aria-hidden="true">&nbsp;→</span></a>
@@ -306,7 +308,7 @@
         <div class="history-heading">
           <div>
             <p class="eyebrow">The people behind the concert</p>
-            <h2 id="joygivers-title">Nine women started <br>with local needs</h2>
+            <h2 id="joygivers-title">Nine women started with local needs</h2>
           </div>
           <p class="lede muted">JoyGivers works across education, animal welfare, sustainability and community welfare. JoyMakers, its youth wing, launched in December 2022 and now involves more than 45 young volunteers.</p>
         </div>
@@ -358,7 +360,7 @@
     <section class="chapter" id="concert" aria-labelledby="concert-title">
       <div class="wrap">
         <p class="eyebrow">Raag-e-Ishq</p>
-        <h2 id="concert-title">A concert to help <br>build the lab</h2>
+        <h2 id="concert-title">A concert to help build the lab</h2>
         <p class="lede muted">Three lead vocalists and a nine-piece live ensemble bring together Hindi film melodies from the 1970s to the 2000s, with ghazals and Sufi songs.</p>
         <div class="concert-info reveal" style="--reveal-step: 1">
           <strong>Sunday, 17 January 2027 · Chavara Cultural Centre, Kochi</strong>
@@ -420,7 +422,7 @@
       <div class="wrap close-grid">
         <div>
           <p class="eyebrow">Partner with JoyGivers</p>
-          <h2 id="contact-title">Let’s give students <br>a place to <em>experiment</em></h2>
+          <h2 id="contact-title">Let’s give students <span class="title-line">a place to <em>experiment</em></span></h2>
           <p class="lede muted">Tell us which sponsorship tier or part of the lab you’d like to support. After the concert, JoyGivers will share how much was raised and what your support helped provide.</p>
           <div class="contact-links reveal" style="--reveal-step: 2">
             <a class="button" href="https://wa.me/919895126810">WhatsApp +91 98951 26810</a>
