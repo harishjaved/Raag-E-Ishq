@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
   <style>
+    @font-face { font-family: Quinine; src: url("/fonts/Quinine.otf") format("opentype"); font-display: swap; }
     :root {
       color-scheme: light;
       --navy: #0d141f;
@@ -24,17 +25,20 @@
       --split-gap: clamp(1.5rem, 4vw, 4rem);
       --section-gap: clamp(1.25rem, 2.8vh, 2rem);
       --card-padding: clamp(.85rem, 1.6vw, 1.25rem);
+      --deck-header-height: 4.5rem;
+      --display: Quinine, "Fraunces", Georgia, serif;
       --serif: "Fraunces", Georgia, serif;
       --sans: "DM Sans", Arial, sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-padding-top: 1.25rem; }
+    html { scroll-padding-top: var(--deck-header-height); }
     body { margin: 0; color: var(--navy); background: var(--ivory); font: 1rem/1.6 var(--sans); }
     h1, h2, h3, p, figure { margin: 0; }
     h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.05; }
-    h1 { font-size: clamp(2.85rem, 5.4vw, 5.5rem); letter-spacing: -.06em; }
-    h2 { font-size: clamp(2.35rem, 4.75vw, 4.8rem); letter-spacing: -.055em; }
+    h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -.025em; }
+    h1 { font-size: clamp(2.85rem, 5.4vw, 5.5rem); }
+    h2 { font-size: clamp(1.9rem, 4.25vw, 4.3rem); }
     h3 { font-size: clamp(1.35rem, 2.1vw, 2rem); letter-spacing: -.035em; }
     p + p { margin-top: .85rem; }
     img { display: block; max-width: 100%; }
@@ -46,8 +50,6 @@
     .chapter.enter-forward > .wrap { animation: chapter-enter .66s cubic-bezier(.2,.75,.22,1) both; }
     .chapter.enter-forward .reveal { animation: part-enter .46s ease-out calc(var(--reveal-step) * 1s) both; }
     .light-stream { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .motion-paused .chapter.enter-forward > .wrap,
-    .motion-paused .chapter.enter-forward .reveal,
     .chapter.enter-forward .reveal:focus-within { animation: none; }
     @keyframes chapter-enter {
       from { opacity: .42; transform: translate(2.35rem, .4rem); }
@@ -68,7 +70,7 @@
     .skip-link { position: absolute; top: .5rem; left: .5rem; z-index: 4; transform: translateY(-160%); }
     .skip-link:focus { transform: none; }
 
-    .deck-header { background: var(--navy); color: var(--ivory); border-bottom: 1px solid #e2b96f38; }
+    .deck-header { position: sticky; top: 0; z-index: 3; background: var(--navy); color: var(--ivory); border-bottom: 1px solid #e2b96f38; }
     .header-inner { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1.1rem; min-height: 4.45rem; padding-block: .45rem; }
     .wordmark { flex: none; }
     .wordmark img { width: clamp(7.7rem, 11vw, 10.65rem); height: auto; }
@@ -79,18 +81,16 @@
     .header-actions { display: flex; align-items: center; gap: .45rem; flex: none; }
     .header-actions button { flex: none; min-height: 2.35rem; padding: .5rem .75rem; border: 1px solid #e2b96f60; border-radius: .45rem; background: transparent; color: var(--ivory); font: 700 .84rem var(--sans); cursor: pointer; }
     .header-actions button:hover { background: #ffffff18; }
-    .header-actions .motion-button { width: 2.4rem; padding-inline: 0; }
     .fullscreen-message { padding: .4rem 0 .75rem; font-size: .88rem; color: var(--gold); }
     .fullscreen-message:empty { display: none; }
     :root:fullscreen { overflow: auto; }
 
 
-    .cover { scroll-margin-block-start: var(--deck-header-height, 4.45rem); padding-block: clamp(2.8rem, 6vw, 6rem); background: radial-gradient(ellipse at 82% 38%, #202e59 0, transparent 63%), var(--navy); }
+    .cover { padding-block: clamp(2.8rem, 6vw, 6rem); background: radial-gradient(ellipse at 82% 38%, #202e59 0, transparent 63%), var(--navy); }
     .cover-grid, .ignite-grid, .close-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: var(--split-gap); }
     .cover-grid { grid-template-columns: minmax(0, .94fr) minmax(0, 1.23fr); }
-    .cover h1 em { font-weight: 500; }
     .event-brand { width: clamp(12rem, 24vw, 20rem); height: auto; margin: .75rem 0 1.15rem; }
-    .cover h1 { font-size: clamp(2.7rem, 4.6vw, 4.85rem); }
+    .cover h1 { font-size: clamp(2.15rem, 4vw, 4.35rem); }
     .cover .lede { max-width: 35ch; }
     .event-details { margin: 1.7rem 0; padding: .8rem 0 .8rem 1rem; border-left: 2px solid var(--gold); color: #dce2eb; }
     .event-details strong { display: block; }
@@ -173,11 +173,9 @@
     }
 
     @media screen and (min-width: 47rem) {
-      html { scroll-padding-top: 0; }
-      .chapter { display: grid; align-items: center; min-height: 100svh; padding-block: clamp(1rem, 4svh, 2.7rem); }
-      .cover { min-height: calc(100svh - var(--deck-header-height, 4.45rem)); }
-      .cover h1 { font-size: clamp(2.45rem, 7.2svh, 4.85rem); }
-      h2 { font-size: clamp(2.15rem, 6.35svh, 4.8rem); }
+      .chapter { display: grid; align-items: center; min-height: calc(100svh - var(--deck-header-height)); padding-block: clamp(1rem, 4svh, 2.7rem); }
+      .cover h1 { font-size: clamp(2.1rem, 6.2svh, 4.35rem); }
+      h2 { font-size: clamp(1.85rem, 5.45svh, 4.3rem); }
       .cover-photo {
         --hero-image-max-height: 55svh;
         width: min(100%, calc(var(--hero-image-max-height) * 2752 / 1536 + 2px));
@@ -216,6 +214,8 @@
     }
 
     @media screen and (min-width: 47rem) and (max-height: 33rem) {
+      .header-inner { min-height: 3.45rem; }
+      .chapter { padding-block: .65rem; }
       .cover { padding-block: .75rem; }
       .cover .event-details { margin-block: .65rem; padding-block: .5rem; }
     }
@@ -225,12 +225,17 @@
       .header-inner { display: flex; gap: .45rem; }
       .chapter-nav { gap: .15rem; font-size: .8rem; }
       .chapter-nav a { padding-inline: .38rem; }
-      .cover h1 { font-size: clamp(2.15rem, 7svh, 2.5rem); }
-      .history-photos img { max-height: 18svh; }
+      .cover-grid, .ignite-grid, .close-grid { column-gap: 1.5rem; }
+      .cover h1 { font-size: clamp(1.85rem, 6svh, 2.35rem); }
+      .history-photos img { max-height: 12svh; }
+      .history-photos figcaption { padding-block: .45rem; }
+      .ignite .muted { font-size: .88rem; line-height: 1.45; }
+      .ignite p + p { margin-top: .45rem; }
       .sponsor-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; }
-      .sponsor-heading .button { padding: .5rem .75rem; font-size: .84rem; }
+      .sponsor-heading .button { max-width: 12rem; padding: .45rem .65rem; font-size: .8rem; line-height: 1.25; }
+      .sponsor-heading h2 { font-size: 1.65rem; }
       .tiers { grid-template-columns: 1fr; gap: .25rem; margin-top: .6rem; }
-      .tier { display: grid; grid-template-columns: 8rem 6rem minmax(0, 1fr) 8rem; align-items: center; gap: .6rem; padding: .32rem .65rem; }
+      .tier { display: grid; grid-template-columns: 7.5rem 5.8rem minmax(0, 1fr) 7.5rem; align-items: center; gap: .5rem; padding: .25rem .65rem; }
       .tier-featured > div { display: contents; }
       .tier :is(h3, p) { margin: 0; }
       .tier p { font-size: .76rem; line-height: 1.25; }
@@ -241,7 +246,6 @@
 
     @media (prefers-reduced-motion: reduce) {
       .chapter.enter-forward > .wrap, .chapter.enter-forward .reveal { animation: none; }
-      .motion-button { display: none; }
     }
 
     @media print {
@@ -271,7 +275,6 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="header-actions">
-        <button class="motion-button" type="button" aria-label="Pause motion" title="Pause motion" hidden>Ⅱ</button>
         <button class="fullscreen-button" type="button" aria-pressed="false" hidden>Enter fullscreen</button>
       </div>
     </div>
@@ -447,7 +450,6 @@
       const chapters = [...document.querySelectorAll('main > .chapter')];
       const navigation = [...document.querySelectorAll('.chapter-nav a')];
       const header = document.querySelector('.deck-header');
-      const motionButton = document.querySelector('.motion-button');
       const fullscreen = document.querySelector('.fullscreen-button');
       const fullscreenMessage = document.querySelector('.fullscreen-message');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -545,7 +547,7 @@
           if (frame) cancelAnimationFrame(frame);
           frame = 0;
           lastPaint = undefined;
-          if (activeChapter && !reducedMotion.matches && !document.body.classList.contains('motion-paused')) {
+          if (activeChapter && !reducedMotion.matches) {
             frame = requestAnimationFrame(tick);
           }
         }
@@ -561,7 +563,8 @@
       }
 
       function markCurrentChapter() {
-        const readingLine = window.innerHeight * .28;
+        const headerBottom = header.getBoundingClientRect().bottom;
+        const readingLine = headerBottom + (window.innerHeight - headerBottom) * .22;
         let next = 0;
         chapters.forEach((chapter, index) => {
           if (chapter.getBoundingClientRect().top <= readingLine) next = index;
@@ -599,26 +602,20 @@
       window.addEventListener('hashchange', syncChapterAnchor);
       window.addEventListener('load', syncChapterAnchor, { once: true });
 
+      function updateHeaderHeight() {
+        document.documentElement.style.setProperty('--deck-header-height', header.offsetHeight + 'px');
+        scheduleChapterUpdate();
+      }
+      updateHeaderHeight();
       if ('ResizeObserver' in window) {
-        const headerSize = new ResizeObserver(() => {
-          document.documentElement.style.setProperty('--deck-header-height', header.offsetHeight + 'px');
-        });
-        headerSize.observe(header);
+        new ResizeObserver(updateHeaderHeight).observe(header);
         if (lightStream) {
           const chapterSize = new ResizeObserver(lightStream.resize);
           chapters.forEach(chapter => chapterSize.observe(chapter));
         }
+      } else {
+        window.addEventListener('resize', updateHeaderHeight);
       }
-
-      motionButton.hidden = false;
-      motionButton.addEventListener('click', () => {
-        const paused = document.body.classList.toggle('motion-paused');
-        const label = paused ? 'Resume motion' : 'Pause motion';
-        motionButton.setAttribute('aria-label', label);
-        motionButton.title = label;
-        motionButton.textContent = paused ? '▶' : 'Ⅱ';
-        lightStream?.updatePlayback();
-      });
       reducedMotion.addEventListener('change', () => lightStream?.updatePlayback());
 
       fullscreen.hidden = false;
