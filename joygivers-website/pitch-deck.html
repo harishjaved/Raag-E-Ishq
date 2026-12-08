@@ -43,14 +43,14 @@
     .wrap { width: min(100% - clamp(2rem, 9vw, 8.5rem), 78rem); margin-inline: auto; }
     .chapter { position: relative; isolation: isolate; overflow: clip; padding-block: clamp(3.5rem, 7vw, 7rem); }
     .dark { background: var(--navy); color: var(--ivory); }
-    .chapter.is-current > .wrap { animation: chapter-enter .66s cubic-bezier(.2,.75,.22,1) both; }
-    .chapter.is-current .reveal { animation: part-enter .46s ease-out calc(var(--reveal-step) * 1s) both; }
+    .chapter.enter-forward > .wrap { animation: chapter-enter .66s cubic-bezier(.2,.75,.22,1) both; }
+    .chapter.enter-forward .reveal { animation: part-enter .46s ease-out calc(var(--reveal-step) * 1s) both; }
     .light-stream { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .motion-paused .chapter.is-current > .wrap,
-    .motion-paused .chapter.is-current .reveal,
-    .chapter.is-current .reveal:focus-within { animation: none; }
+    .motion-paused .chapter.enter-forward > .wrap,
+    .motion-paused .chapter.enter-forward .reveal,
+    .chapter.enter-forward .reveal:focus-within { animation: none; }
     @keyframes chapter-enter {
-      from { opacity: .42; transform: translate(var(--chapter-entry-x, 2.35rem), .4rem); }
+      from { opacity: .42; transform: translate(2.35rem, .4rem); }
       to { opacity: 1; transform: translate(0, 0); }
     }
     @keyframes part-enter {
@@ -240,7 +240,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .chapter.is-current > .wrap, .chapter.is-current .reveal { animation: none; }
+      .chapter.enter-forward > .wrap, .chapter.enter-forward .reveal { animation: none; }
       .motion-button { display: none; }
     }
 
@@ -248,7 +248,7 @@
       html { scroll-padding: 0; }
       body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
       .deck-header, .skip-link, .light-stream { display: none; }
-      .chapter.is-current > .wrap, .chapter.is-current .reveal { animation: none; }
+      .chapter.enter-forward > .wrap, .chapter.enter-forward .reveal { animation: none; }
       .chapter { break-after: page; padding-block: 1cm; }
       .chapter:last-child { break-after: auto; }
       .history-photos figure, .tier { break-inside: avoid; }
@@ -571,9 +571,9 @@
           next = chapters.length - 1;
         }
         if (next === current) return;
-        chapters[next].style.setProperty('--chapter-entry-x', next < current ? '-2.35rem' : '2.35rem');
+        chapters[current]?.classList.remove('enter-forward');
+        chapters[next].classList.toggle('enter-forward', current >= 0 && next > current);
         current = next;
-        chapters.forEach((chapter, index) => chapter.classList.toggle('is-current', index === current));
         lightStream?.attach(chapters[current]);
         navigation.forEach((link, index) => {
           if (index === current) link.setAttribute('aria-current', 'location');
