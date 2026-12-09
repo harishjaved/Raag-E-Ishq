@@ -278,6 +278,9 @@ class JoygiversLandingTest extends TestCase
         $response->assertDontSee('Front-Central Seating');
         $response->assertDontSee('Central Seating (Rows');
         $response->assertDontSee('Auditorium Seating (Rows');
+        $response->assertSee('Platinum VIP • Rows N–S');
+        $response->assertDontSee('Rows N–S & Front Sofa');
+        $response->assertDontSee('zero reserved seats');
         $response->assertSee('₹2,500');
         $response->assertSee('₹2,000');
         $response->assertSee('₹1,500');

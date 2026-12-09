@@ -106,7 +106,7 @@ class HallLayoutService
                 'left_range' => [1, 12],
                 'right_range' => [13, 24],
                 'section_start' => ($idx === 0),
-                'section_title' => $idx === 0 ? 'Platinum VIP • Rows N–S & Front Sofa' : null,
+                'section_title' => $idx === 0 ? 'Platinum VIP • Rows N–S' : null,
                 'landing_after' => false,
             ];
         }

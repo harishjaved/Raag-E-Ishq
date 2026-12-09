@@ -1190,16 +1190,11 @@
                 </div>
             </div>
 
-            <div class="text-xs text-[#9BA3B0] text-center leading-relaxed border-t border-white/[0.06] pt-3 space-y-1.5">
-                <p>
-                    Front VIP Sofa (1&ndash;14) is marked <strong class="text-[#FCA5A5]">Booked</strong>, Row S seats 7&ndash;18 are marked <strong class="text-[#F5F3EE]">Reserved</strong>, and Gold (J&ndash;M), Silver (E&ndash;I), &amp; Bronze (A&ndash;D) have zero reserved seats.
-                </p>
-                <p class="text-xs sm:text-sm font-medium text-[#E5E7EB]">
-                    <span>Concert {{ $concertHours }}</span>
-                    <span class="mx-1.5 text-white/30" aria-hidden="true">&bull;</span>
-                    <strong class="text-[#E2B96F] whitespace-nowrap">Booking Time: 9:00 AM &ndash; 9:00 PM IST</strong>
-                </p>
-            </div>
+            <p class="flex flex-col items-center gap-1 sm:flex-row sm:justify-center sm:gap-2 border-t border-white/[0.06] pt-3 text-center text-xs sm:text-sm font-medium leading-snug text-[#E5E7EB]">
+                <span>Concert {{ $concertHours }}</span>
+                <span class="hidden sm:inline text-white/30" aria-hidden="true">&bull;</span>
+                <strong class="text-[#E2B96F]">Booking Time: 9:00 AM &ndash; 9:00 PM IST</strong>
+            </p>
         </div>
     </div>
 </section>
