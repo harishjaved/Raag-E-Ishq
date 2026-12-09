@@ -1025,7 +1025,6 @@
                             <span class="seat-exit-left inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-md border border-[#F87171]/80 bg-[#991B1B]/95 text-[#FEF2F2] shadow-[0_0_12px_rgba(239,68,68,0.3)] whitespace-nowrap">
                                 &larr; EXIT WAY
                             </span>
-                            <span class="order-first sm:order-none w-full sm:w-auto text-center text-[#9BA3B0]">Chavara Auditorium &bull; Rows A&ndash;S + VIP Sofa</span>
                             <span class="seat-exit-right inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-md border border-[#F87171]/80 bg-[#991B1B]/95 text-[#FEF2F2] shadow-[0_0_12px_rgba(239,68,68,0.3)] whitespace-nowrap">
                                 EXIT WAY &rarr;
                             </span>

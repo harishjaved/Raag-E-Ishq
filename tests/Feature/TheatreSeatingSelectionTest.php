@@ -85,6 +85,7 @@ class TheatreSeatingSelectionTest extends TestCase
         $response->assertSee('data-seat-code="SOFA-5"', false);
         $response->assertSee('data-seat-code="S7"', false);
         $response->assertSee('Front Sofa — Fully Booked');
+        $response->assertDontSee('Chavara Auditorium &bull; Rows A&ndash;S + VIP Sofa', false);
         $response->assertSee('LANDING &bull; CROSS AISLE', false);
         $response->assertSee('.seat-tier-platinum.is-selected', false);
         $response->assertSee('.seat-tier-gold.is-selected', false);
