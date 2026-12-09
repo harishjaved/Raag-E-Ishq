@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Models\Event;
 use App\Models\EventSetting;
+use App\Models\HallSeat;
 use App\Services\HallLayoutService;
 use App\Services\InventoryService;
 use Illuminate\Http\JsonResponse;
@@ -33,12 +34,23 @@ class EventController extends Controller
         });
 
         $seatMap = $hallLayoutService->getPublicSeatMap($event, $categoriesWithAvailability);
+        $rowLabelsByCategory = collect($seatMap['rows'])
+            ->where('seat_type', HallSeat::TYPE_REGULAR)
+            ->whereNotNull('category_id')
+            ->groupBy('category_id')
+            ->map(function ($rows): string {
+                $first = $rows->first()['row_label'];
+                $last = $rows->last()['row_label'];
+
+                return $first === $last ? "Row {$first}" : "Rows {$first}–{$last}";
+            });
         $holdMinutes = max(1, (int) EventSetting::get('hold_duration_minutes', 30));
         $donationProgress = $inventoryService->getDonationProgress($event);
 
         return view('public.event', [
             'event' => $event,
             'categories' => $categoriesWithAvailability,
+            'rowLabelsByCategory' => $rowLabelsByCategory,
             'seatMap' => $seatMap,
             'holdMinutes' => $holdMinutes,
             'donationProgress' => $donationProgress,

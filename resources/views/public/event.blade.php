@@ -908,7 +908,7 @@
                     </div>
 
                     <p class="text-[10.5px] sm:text-[11px] text-[#9BA3B0] leading-snug [text-wrap:balance]">
-                        {{ $cat->description }}
+                        {{ $rowLabelsByCategory->get($cat->id) }}
                     </p>
 
                     <div class="flex items-center justify-center">
@@ -1267,7 +1267,12 @@
                                             <div class="font-serif-display text-xl sm:text-2xl font-medium text-[#F5F3EE] leading-[1.35]">{{ $cat->name }}</div>
                                             <span id="tier_qty_{{ $cat->id }}" class="px-2 py-0.5 rounded-full bg-[#1C283B] border border-white/[0.12] font-mono text-[11px] font-bold text-[#E2B96F]">0</span>
                                         </div>
-                                        <div class="text-xs text-[#9BA3B0]">{{ $cat->description }} &bull; {{ $cat->available }} left</div>
+                                        <div class="text-xs text-[#9BA3B0]">
+                                            @if ($rowLabel = $rowLabelsByCategory->get($cat->id))
+                                                {{ $rowLabel }} &bull;
+                                            @endif
+                                            {{ $cat->available }} left
+                                        </div>
                                     </div>
 
                                     <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-4 pt-2 sm:pt-0 border-t border-white/[0.06] sm:border-t-0 flex-shrink-0">
