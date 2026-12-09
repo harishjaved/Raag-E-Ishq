@@ -29,9 +29,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 
     <script src="https://cdn.tailwindcss.com"></script>
-    @if (request()->routeIs('event.show', 'event.gallery'))
-        <link rel="stylesheet" href="{{ asset('css/public-body-type.css') }}">
-    @endif
+    <link rel="stylesheet" href="{{ asset('css/public-body-type.css') }}?v={{ filemtime(public_path('css/public-body-type.css')) }}">
     <script>
         tailwind.config = {
             theme: {
@@ -465,11 +463,11 @@
     $useEventTheme = request()->routeIs('event.*', 'booking.*', 'donation.*', 'ticket.*', 'tickets.*');
     $baseHref = $isEventPage ? '' : route('event.show');
 @endphp
-<body id="top" class="min-h-full flex flex-col {{ $useEventTheme ? 'bg-[#0D141F] text-[#F5F3EE]' : 'bg-[#FAF6F0] text-[#231715]' }} antialiased selection:bg-[#D4AF37]/30 selection:text-[#F5F3EE]">
+<body id="top" class="concert-site min-h-full flex flex-col {{ $useEventTheme ? 'bg-[#0D141F] text-[#F5F3EE]' : 'bg-[#FAF6F0] text-[#231715]' }} antialiased selection:bg-[#D4AF37]/30 selection:text-[#F5F3EE]">
 
     <!-- Slim Sticky Header & Navigation Bar (Midnight Navy Slate & Champagne Gold) -->
     <header class="sticky top-0 z-50 bg-[#0D141F]/[0.95] text-[#F5F3EE] border-b border-white/[0.08] backdrop-blur-md">
-        <div class="{{ request()->routeIs('event.show') ? 'page-shell' : 'max-w-7xl mx-auto px-3.5 sm:px-8 md:px-10 lg:px-12 xl:px-16' }} py-2.5 sm:py-3.5 flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-2 sm:gap-4">
+        <div class="page-shell py-2.5 sm:py-3.5 flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-2 sm:gap-4">
             <!-- Left: Official Joygivers White + Leaf-Green Logo (same as Joygivers pages) -->
             <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0 lg:justify-self-start">
                 <a href="{{ route('home') }}" class="flex items-center gap-2 group flex-shrink-0" aria-label="Joygivers Home">
@@ -490,13 +488,13 @@
             <!-- Right Actions: ← Joygivers + Instagram + Reserve Seats + Mobile Drawer Trigger -->
             <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0 lg:justify-self-end">
                 <a href="{{ route('home') }}"
-                    class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/[0.14] bg-[#12151B] hover:border-[#D4AF37]/45 text-xs font-medium text-[#F5F3EE] transition whitespace-nowrap">
+                    class="hidden sm:inline-flex items-center min-h-11 lg:min-h-0 gap-1.5 px-3 py-1.5 rounded-lg border border-white/[0.14] bg-[#12151B] hover:border-[#D4AF37]/45 text-xs font-medium text-[#F5F3EE] transition whitespace-nowrap">
                     <span aria-hidden="true">&larr;</span>
                     <span>Joygivers</span>
                 </a>
                 <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer"
                     aria-label="Joygivers on Instagram (@joy_givers2022)" title="Follow @joy_givers2022 on Instagram"
-                    class="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-white/[0.14] bg-[#12151B] text-[#E2B96F] hover:border-[#D4AF37]/60 hover:bg-[#1A1E26] transition">
+                    class="inline-flex h-11 w-11 lg:h-9 lg:w-9 items-center justify-center rounded-lg border border-white/[0.14] bg-[#12151B] text-[#E2B96F] hover:border-[#D4AF37]/60 hover:bg-[#1A1E26] transition">
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                         <rect x="3" y="3" width="18" height="18" rx="5" />
                         <circle cx="12" cy="12" r="4" />
@@ -504,7 +502,7 @@
                     </svg>
                 </a>
                 <a href="{{ $baseHref }}#tickets"
-                    class="btn-antique-gold inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg transition whitespace-nowrap">
+                    class="btn-antique-gold inline-flex items-center min-h-11 lg:min-h-0 gap-1.5 text-xs font-semibold px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg transition whitespace-nowrap">
                     <span class="sm:hidden">Reserve</span>
                     <span class="hidden sm:inline">Reserve Seats</span>
                 </a>
@@ -515,7 +513,7 @@
                     aria-controls="mobile_nav_drawer"
                     aria-expanded="false"
                     onclick="openMobileNav()"
-                    class="lg:hidden inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-white/[0.14] bg-[#12151B] text-[#E2B96F] hover:border-[#D4AF37]/50 transition">
+                    class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-white/[0.14] bg-[#12151B] text-[#E2B96F] hover:border-[#D4AF37]/50 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
@@ -526,13 +524,13 @@
 
     <!-- Accessible Mobile Navigation Drawer -->
     <dialog id="mobile_nav_drawer" closedby="any" aria-label="Mobile Navigation"
-        class="ml-auto mr-0 my-0 h-full max-h-none w-[min(82vw,19rem)] bg-[#0B0D10] text-[#F5F3EE] border-l border-[#D4AF37]/25 p-5">
-        <div class="flex flex-col h-full justify-between">
+        class="ml-auto mr-0 my-0 h-dvh max-h-none overflow-y-auto w-[min(82vw,19rem)] bg-[#0B0D10] text-[#F5F3EE] border-l border-[#D4AF37]/25 p-5">
+        <div class="flex flex-col min-h-full justify-between gap-5">
             <div class="space-y-5">
                 <div class="flex items-center justify-between pb-3 border-b border-white/[0.08]">
                     <img src="{{ asset('images/joygivers-official-logo.png') }}?v={{ @filemtime(public_path('images/joygivers-official-logo.png')) ?: '20261204' }}" alt="JoyGivers" width="1024" height="349" class="h-7 w-auto object-contain" />
                     <button type="button" onclick="closeMobileNav()" aria-label="Close navigation menu"
-                        class="w-8 h-8 rounded-lg border border-white/[0.16] text-[#F5F3EE] flex items-center justify-center hover:border-[#D4AF37]">
+                        class="w-11 h-11 rounded-lg border border-white/[0.16] text-[#F5F3EE] flex items-center justify-center hover:border-[#D4AF37]">
                         &times;
                     </button>
                 </div>
@@ -585,7 +583,7 @@
 
     <!-- Contact Footer (Deep Midnight Navy Slate & Champagne Gold) -->
     <footer id="contact" class="scroll-mt-16 bg-[#090E16] text-[#9BA3B0] border-t border-white/[0.08] no-print">
-        <div class="{{ request()->routeIs('event.show') ? 'page-shell' : 'max-w-7xl mx-auto px-4 sm:px-8 md:px-10 lg:px-12 xl:px-16' }} py-10 sm:py-16 lg:py-20">
+        <div class="page-shell py-10 sm:py-16 lg:py-20">
             <div class="grid gap-10 sm:grid-cols-2 md:grid-cols-12 items-start">
                 <div class="sm:col-span-2 md:col-span-5 space-y-3">
                     <div class="space-y-1.5">

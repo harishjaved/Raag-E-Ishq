@@ -155,15 +155,15 @@
 
             <section aria-labelledby="lead-singers-heading" class="space-y-3 sm:space-y-4">
                 <h3 id="lead-singers-heading" class="font-serif-display text-xl sm:text-3xl font-medium leading-[1.4]">Lead Singers</h3>
-                <div id="lead-singers" class="lead-singer-grid grid grid-cols-3 gap-2 sm:gap-4 items-stretch">
+                <div id="lead-singers" class="lead-singer-grid grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 items-stretch">
                     @foreach ($mainSingers as $singer)
-                        <article class="scroll-reveal motion-card-lift flex min-w-0 flex-col rounded-xl sm:rounded-2xl overflow-hidden border border-[#D4AF37]/30 bg-[#162030]"
+                        <article class="scroll-reveal motion-card-lift grid min-w-0 grid-cols-[clamp(7rem,32%,11rem)_minmax(0,1fr)] sm:flex sm:flex-col rounded-xl sm:rounded-2xl overflow-hidden border border-[#D4AF37]/30 bg-[#162030]"
                                  @if ($singer['delay'] > 0) style="--reveal-delay: {{ $singer['delay'] }}ms;" @endif>
                             <img src="{{ asset($singer['img']) }}" alt=""
                                  loading="lazy" class="aspect-square w-full object-cover {{ $singer['pos'] }}" />
-                            <div class="lead-singer-name flex flex-1 flex-col justify-between gap-1 text-[#F5F3EE]">
+                            <div class="lead-singer-name flex flex-1 flex-col justify-center sm:justify-between gap-1 text-[#F5F3EE]">
                                 <span>{{ $singer['name'] }}</span>
-                                <span class="text-[11px] sm:text-sm font-medium leading-snug text-[#E2B96F]">{{ $singer['role'] }}</span>
+                                <span class="text-sm font-medium leading-snug text-[#E2B96F]">{{ $singer['role'] }}</span>
                             </div>
                         </article>
                     @endforeach
@@ -1212,7 +1212,7 @@
      SECTION 7: RESERVE YOUR SEATS & DIRECT CONTRIBUTION (#register + #donate)
      ======================================================================= --}}
 <section id="register" class="scroll-mt-16 bg-[#0D141F] text-[#F5F3EE] public-section border-t border-white/[0.06]">
-    <div class="page-shell space-y-10 sm:space-y-16">
+    <div class="page-shell space-y-6 sm:space-y-12">
         <div class="grid justify-items-start gap-3 sm:gap-4 max-w-2xl">
             <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">Book your tickets</div>
             <h2 class="font-serif-display text-2xl sm:text-5xl font-medium text-[#F5F3EE] !leading-[1.38]">Confirm Your Booking</h2>
@@ -1227,9 +1227,9 @@
 
         <form id="event_registration_form" action="{{ route('register.store') }}" method="POST"
               data-booking-open @if (!$bookingWindow['open']) hidden @endif
-              class="grid lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-start">
+              class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 xl:gap-12 items-start">
             <!-- LEFT 7 COLS: Step 1 (Selected Seats Summary) + Step 2 (Guest Details) -->
-            <div class="lg:col-span-7 space-y-8">
+            <div class="min-w-0 lg:col-span-7 space-y-6 sm:space-y-8">
                 @csrf
                 <input type="hidden" name="attending" value="yes">
                 <input type="hidden" name="utm_source" value="{{ $utmParams['utm_source'] }}">
@@ -1312,8 +1312,8 @@
                         </p>
                         <p class="text-xs sm:text-sm text-[#C7D0DC] font-medium">
                             <span>Concert {{ $concertHours }}</span>
-                            <span class="mx-1.5 text-white/30" aria-hidden="true">&bull;</span>
-                            <strong class="text-[#E2B96F] whitespace-nowrap">Booking Time: 9:00 AM &ndash; 9:00 PM IST</strong>
+                            <span class="hidden sm:inline mx-1.5 text-white/30" aria-hidden="true">&bull;</span>
+                            <strong class="block sm:inline text-[#E2B96F]">Booking Time: 9:00 AM &ndash; 9:00 PM IST</strong>
                         </p>
                     </div>
                 </div>
@@ -1331,7 +1331,7 @@
                                 class="w-full px-4 py-3 rounded-xl bg-[#162030] border border-white/[0.14] text-sm text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
                         </div>
 
-                        <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div class="space-y-1.5">
                                 <label for="phone" class="block text-xs font-semibold text-[#F5F3EE]">WhatsApp number <span class="text-[#D4AF37]">*</span></label>
                                 <div class="flex gap-1.5">
@@ -1728,14 +1728,14 @@
                     @endphp
 
                     @foreach ($faqs as $faq)
-                        <details class="faq-item py-3.5 sm:py-4 text-xs sm:text-sm">
-                            <summary class="flex items-center justify-between gap-3 font-medium text-[#F5F3EE] hover:text-[#E2B96F] transition">
+                        <details class="faq-item sm:py-4 text-xs sm:text-sm">
+                            <summary class="flex items-center justify-between gap-3 min-h-11 py-2.5 sm:min-h-0 sm:py-0 font-medium text-[#F5F3EE] hover:text-[#E2B96F] transition">
                                 <span>{{ $faq['q'] }}</span>
                                 <svg class="faq-chevron w-4 h-4 text-[#D4AF37] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                                 </svg>
                             </summary>
-                            <p class="mt-2.5 text-xs text-[#9BA3B0] leading-relaxed">
+                            <p class="mt-1 pb-3 sm:mt-2.5 sm:pb-0 text-xs text-[#9BA3B0] leading-relaxed">
                                 {{ $faq['a'] }}
                             </p>
                         </details>

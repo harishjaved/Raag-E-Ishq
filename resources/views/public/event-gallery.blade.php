@@ -3,12 +3,12 @@
 @section('title', 'Gallery — Raag-E-Ishq & JoyGivers Moments')
 
 @section('content')
-<section class="relative overflow-hidden bg-[#0D141F] text-[#F5F3EE] py-12 sm:py-16 lg:py-20">
+<section class="relative overflow-hidden bg-[#0D141F] text-[#F5F3EE] py-9 sm:py-14 lg:py-20">
     <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-[#D4AF37]/10 blur-3xl"></div>
 
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-8 md:px-10 lg:px-12 xl:px-16 space-y-10">
+    <div class="page-shell relative space-y-5 sm:space-y-8 lg:space-y-10">
         <!-- Header & Actions -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-white/[0.08] pb-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-6 border-b border-white/[0.08] pb-5 sm:pb-8">
             <div class="grid justify-items-start gap-3 sm:gap-4 max-w-2xl">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#162030] border border-[#D4AF37]/35 text-[10.5px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">
                     <span>JoyGivers &times; Raag-E-Ishq &bull; Archive</span>
@@ -23,15 +23,15 @@
 
             <div class="flex flex-wrap items-center gap-2.5">
                 <a href="{{ route('event.show') }}"
-                   class="btn-obsidian-outline inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold transition">
+                   class="gallery-action btn-obsidian-outline inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold transition">
                     <span>&larr; Back to Event</span>
                 </a>
                 <a href="{{ route('event.show') }}#tickets"
-                   class="btn-antique-gold inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold transition">
+                   class="gallery-action btn-antique-gold inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold transition">
                     <span>Reserve Concert Seats &rarr;</span>
                 </a>
                 <a href="{{ route('gallery.show') }}"
-                   class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#162030] border border-white/[0.12] hover:border-[#D4AF37]/45 text-xs font-semibold text-[#E2B96F] transition">
+                   class="gallery-action inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#162030] border border-white/[0.12] hover:border-[#D4AF37]/45 text-xs font-semibold text-[#E2B96F] transition">
                     <span>JoyGivers Page</span>
                 </a>
             </div>
@@ -67,9 +67,9 @@
 
         <!-- Featured Jeevashraya Inauguration Video -->
         @if (!empty($video))
-            <div class="ev-gallery-item rounded-2xl bg-gradient-to-br from-[#162030] via-[#131C2B] to-[#0D141F] border border-[#D4AF37]/35 p-5 sm:p-8 shadow-2xl"
+            <div class="ev-gallery-item rounded-2xl bg-gradient-to-br from-[#162030] via-[#131C2B] to-[#0D141F] border border-[#D4AF37]/35 p-4 sm:p-6 lg:p-8 shadow-2xl"
                  data-category="{{ $video['category'] }} video">
-                <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                <div class="grid lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-center">
                     <div class="lg:col-span-7 min-w-0">
                         <div class="aspect-video rounded-xl overflow-hidden bg-black border border-white/[0.12] shadow-xl">
                             <video controls playsinline preload="metadata"
@@ -144,7 +144,7 @@
     <div class="flex flex-col max-h-[92dvh]">
         <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-white/[0.08] bg-[#090E16]">
             <div class="min-w-0">
-                <h2 id="ev-lightbox-title" class="font-serif-display text-base sm:text-lg text-[#F5F3EE] truncate">Gallery Moment</h2>
+                <h2 id="ev-lightbox-title" class="font-serif-display text-base sm:text-lg text-[#F5F3EE] break-words">Gallery Moment</h2>
                 <p id="ev-lightbox-counter" class="text-[11px] font-mono text-[#E2B96F]"></p>
             </div>
             <form method="dialog">

@@ -15,12 +15,24 @@
 }
 
 @media (max-width: 767px) {
-  .joygivers-site .page-shell {
+  :is(.joygivers-site, .concert-site) .page-shell {
     padding-inline: clamp(1rem, 5%, 1.75rem);
   }
 
   .joygivers-site :is(.filter-pill, .gallery-filter-btn) {
     min-block-size: 2.75rem;
+  }
+
+  .concert-site :is(.gallery-action, .ev-gallery-filter) {
+    min-block-size: 2.75rem;
+  }
+
+  .concert-site main :is(
+    input:not([type]), input[type="text"], input[type="email"], input[type="tel"],
+    input[type="number"], input[type="password"], select, textarea
+  ) {
+    min-block-size: 2.75rem;
+    font-size: 1rem;
   }
 }
 
@@ -79,6 +91,13 @@
   font-weight: 600;
   line-height: 1.4;
   overflow-wrap: anywhere;
+}
+
+@media (max-width: 639px) {
+  .lead-singer-grid .lead-singer-name {
+    padding: clamp(0.75rem, 4vw, 1.25rem);
+    font-size: clamp(1rem, 4vw, 1.25rem);
+  }
 }
 
 :where(.public-reading) :is(p, li, dt, dd, blockquote, figcaption, summary, label, .public-copy):not(
