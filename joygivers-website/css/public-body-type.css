@@ -56,14 +56,6 @@
   margin-top: 0.18em;
 }
 
-.home-hero-photo {
-  aspect-ratio: 16 / 10;
-}
-
-.home-hero-photo img {
-  object-position: center 67%;
-}
-
 .joygivers-home .initiative-card h3 {
   line-height: 1.4;
 }

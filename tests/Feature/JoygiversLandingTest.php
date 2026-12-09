@@ -28,6 +28,7 @@ class JoygiversLandingTest extends TestCase
         $newAssets = [
             'joygivers-official-logo.png',
             'joygivers-founders-group.jpg',
+            'joygivers-team-portrait.jpg',
             'tdhs-library-team.jpg',
             'tdhs-library-ceremony.jpg',
             'dhyan-foundation-cheque.jpg',
@@ -74,7 +75,8 @@ class JoygiversLandingTest extends TestCase
 
         // Header nav, transparent official logo & clean image route rewriting
         $response->assertSee('/joygivers/images/joygivers-official-logo.png', false);
-        $response->assertSee('/joygivers/images/gallery/joygivers-yes-collective.jpg', false);
+        $response->assertSee('src="/joygivers/images/joygivers-team-portrait.jpg"', false);
+        $response->assertSee('<meta property="og:image" content="https://raag-e-ishq.vercel.app/joygivers/images/joygivers-team-portrait.jpg"', false);
         $response->assertDontSee('logo-capsule', false);
         $response->assertDontSee('./images/', false);
         $response->assertSee('>About Us<', false);
