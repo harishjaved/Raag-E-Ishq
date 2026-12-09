@@ -8,6 +8,7 @@ use App\Models\EventSetting;
 use App\Models\HallSeat;
 use App\Services\HallLayoutService;
 use App\Services\InventoryService;
+use App\Support\BookingWindow;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -49,6 +50,7 @@ class EventController extends Controller
 
         return view('public.event', [
             'event' => $event,
+            'bookingWindow' => BookingWindow::current(),
             'categories' => $categoriesWithAvailability,
             'rowLabelsByCategory' => $rowLabelsByCategory,
             'seatMap' => $seatMap,
@@ -108,6 +110,7 @@ class EventController extends Controller
         }
 
         return response()->json([
+            'booking_window' => BookingWindow::current(),
             'seat_statuses' => $seatStatuses,
             'categories' => $categoriesPayload,
             'global_remaining' => (int) ($snapshot['global_remaining'] ?? 0),

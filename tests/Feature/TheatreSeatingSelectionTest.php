@@ -13,6 +13,7 @@ use App\Services\InventoryService;
 use App\Services\TicketService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Queue;
 use Tests\TestCase;
 
@@ -159,6 +160,51 @@ class TheatreSeatingSelectionTest extends TestCase
             'id="register"',
             'Confirm Your Booking',
         ], false);
+    }
+
+    public function test_public_reservations_follow_the_daily_ist_booking_window(): void
+    {
+        Mail::fake();
+        $booking = [
+            'full_name' => 'Booking Hours Tester',
+            'email' => 'booking-hours@example.com',
+            'phone' => '9876501234',
+            'ticket_category_id' => $this->gold->id,
+            'quantity' => 1,
+            'seat_codes' => ['J1'],
+            'privacy_consent' => true,
+        ];
+
+        foreach (['08:59:59' => 'today', '21:00:00' => 'tomorrow'] as $time => $day) {
+            $this->travelTo(Carbon::parse("2026-12-09 {$time}", 'Asia/Kolkata'));
+            $message = "Booking is restricted. You can book from 9:00 AM IST {$day}.";
+
+            $this->get('/event')->assertOk()->assertSee($message);
+            $this->getJson(route('event.seats-status'))
+                ->assertOk()
+                ->assertJsonPath('booking_window.open', false)
+                ->assertJsonPath('booking_window.message', $message);
+            $this->postJson('/register', $booking)
+                ->assertForbidden()
+                ->assertJsonPath('message', $message)
+                ->assertJsonPath('booking_window.open', false);
+            $this->post('/register', $booking)->assertRedirect(route('event.show') . '#register');
+        }
+
+        $this->assertDatabaseCount('bookings', 0);
+        $this->assertDatabaseCount('inventory_holds', 0);
+        Mail::assertNothingSent();
+
+        foreach (['09:00:00' => 'J1', '20:59:59' => 'J2'] as $time => $seat) {
+            $this->travelTo(Carbon::parse("2026-12-09 {$time}", 'Asia/Kolkata'));
+
+            $this->getJson(route('event.seats-status'))
+                ->assertOk()
+                ->assertJsonPath('booking_window.open', true);
+            $this->postJson('/register', array_replace($booking, ['seat_codes' => [$seat]]))
+                ->assertCreated()
+                ->assertJsonPath('status', 'success');
+        }
     }
 
     public function test_guest_can_select_specific_seats_hold_lock_prevents_double_booking_and_releases_on_expiry(): void

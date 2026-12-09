@@ -20,6 +20,7 @@ use App\Http\Controllers\Public\TicketDownloadController;
 use App\Http\Controllers\Public\TicketResendController;
 use App\Http\Controllers\Staff\ScanController;
 use App\Http\Controllers\Webhooks\RazorpayWebhookController;
+use App\Http\Middleware\RestrictBookingHours;
 use Illuminate\Support\Facades\Route;
 
 // Primary Public Homepage: Joygivers Foundation Green Theme Landing + Live Tier Injection
@@ -217,7 +218,9 @@ Route::get('/downloads/{file}', function (string $file) {
 
 // Ticket Reservation & Standalone Donations
 Route::get('/register', fn () => redirect()->route('event.show'))->name('register.show');
-Route::post('/register', [RegistrationController::class, 'store'])->name('register.store')->middleware('throttle:120,1');
+Route::post('/register', [RegistrationController::class, 'store'])
+    ->name('register.store')
+    ->middleware([RestrictBookingHours::class, 'throttle:120,1']);
 Route::post('/donate', [DonationController::class, 'store'])->name('donate.store')->middleware('throttle:120,1');
 Route::get('/donations/progress', [DonationController::class, 'progress'])->name('donation.progress');
 Route::get('/donations/{reference}', [DonationController::class, 'show'])->name('donation.show');

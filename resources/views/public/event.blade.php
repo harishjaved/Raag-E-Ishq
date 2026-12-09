@@ -386,6 +386,10 @@
 @endphp
 
 <style>
+    [data-booking-open][hidden] {
+        display: none;
+    }
+
     .ensemble-showcase {
         overflow: hidden;
         border: 1px solid #354157;
@@ -844,7 +848,7 @@
             <div class="grid justify-items-start gap-3 sm:gap-4 max-w-2xl">
                 <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">Tickets &amp; Theatre Seating</div>
                 <h2 class="font-serif-display text-2xl sm:text-5xl font-medium text-[#F5F3EE] !leading-[1.38]">Reserve Your Seats</h2>
-                <p class="text-xs sm:text-sm text-[#9BA3B0] leading-relaxed">
+                <p data-booking-open @if (!$bookingWindow['open']) hidden @endif class="text-xs sm:text-sm text-[#9BA3B0] leading-relaxed">
                     Choose your seats on the auditorium map. Select a ticket category to jump to its section.
                 </p>
             </div>
@@ -864,6 +868,11 @@
                 </div>
             </div>
         </div>
+
+        <p data-booking-restriction role="status" @if ($bookingWindow['open']) hidden @endif
+            class="rounded-xl border border-[#D4AF37]/40 bg-[#292110] px-4 py-3 text-sm font-semibold text-[#F5DC98]">
+            {{ $bookingWindow['message'] }}
+        </p>
 
         <!-- 4 Category Overview Cards (2x2 structured grid on mobile, 4 cols on desktop) -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-2.5 gap-y-3 sm:gap-4">
@@ -1083,7 +1092,7 @@
                                             aria-label="{{ $title }}"
                                             aria-pressed="false"
                                             title="{{ $title }}"
-                                            {{ !$isAvailable ? 'disabled' : '' }}
+                                            @disabled(!$isAvailable || !$bookingWindow['open'])
                                             onclick="{{ $isAvailable ? "toggleSeatSelection('" . $seat['code'] . "')" : '' }}"
                                             class="seat-btn {{ $isSofa ? 'seat-btn-sofa' : 'seat-btn-regular' }} {{ $tierClass }} {{ $stateClass }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2B96F]">
                                             @if ($state === 'RESERVED')
@@ -1125,7 +1134,7 @@
                                             aria-label="{{ $title }}"
                                             aria-pressed="false"
                                             title="{{ $title }}"
-                                            {{ !$isAvailable ? 'disabled' : '' }}
+                                            @disabled(!$isAvailable || !$bookingWindow['open'])
                                             onclick="{{ $isAvailable ? "toggleSeatSelection('" . $seat['code'] . "')" : '' }}"
                                             class="seat-btn {{ $isSofa ? 'seat-btn-sofa' : 'seat-btn-regular' }} {{ $tierClass }} {{ $stateClass }} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2B96F]">
                                             @if ($state === 'RESERVED')
@@ -1166,7 +1175,7 @@
             </div>
 
             <!-- Live Selected Seats Action Dock -->
-            <div class="pt-4 border-t border-white/[0.1] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div data-booking-open @if (!$bookingWindow['open']) hidden @endif class="pt-4 border-t border-white/[0.1] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div class="space-y-1.5 min-w-0">
                     <div class="flex flex-wrap items-center gap-2 text-xs">
                         <span class="font-semibold text-[#F5F3EE]">Selected Seats (<span id="map_selected_count" class="font-mono text-[#E2B96F]">0</span>/10):</span>
@@ -1207,12 +1216,17 @@
         <div class="grid justify-items-start gap-3 sm:gap-4 max-w-2xl">
             <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">Book your tickets</div>
             <h2 class="font-serif-display text-2xl sm:text-5xl font-medium text-[#F5F3EE] !leading-[1.38]">Confirm Your Booking</h2>
-            <p class="text-[#B8C0CC] leading-relaxed">
+            <p data-booking-open @if (!$bookingWindow['open']) hidden @endif class="text-[#B8C0CC] leading-relaxed">
                 Check your seats and enter your contact details. We&rsquo;ll hold your seats for <strong class="text-[#F5F3EE]">{{ $holdMinutes }} minutes</strong> while you pay by UPI.
+            </p>
+            <p id="booking-restriction" data-booking-restriction role="status" @if ($bookingWindow['open']) hidden @endif
+                class="rounded-xl border border-[#D4AF37]/40 bg-[#292110] px-4 py-3 text-sm font-semibold text-[#F5DC98]">
+                {{ $bookingWindow['message'] }}
             </p>
         </div>
 
         <form id="event_registration_form" action="{{ route('register.store') }}" method="POST"
+              data-booking-open @if (!$bookingWindow['open']) hidden @endif
               class="grid lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-start">
             <!-- LEFT 7 COLS: Step 1 (Selected Seats Summary) + Step 2 (Guest Details) -->
             <div class="lg:col-span-7 space-y-8">
@@ -1395,6 +1409,7 @@
                     </div>
 
                     <button type="submit" id="submit_btn"
+                        @disabled(!$bookingWindow['open'])
                         class="btn-antique-gold w-full py-3.5 px-6 rounded-lg font-semibold text-sm tracking-wide transition shadow-md">
                         Request Reservation &rarr;
                     </button>
@@ -1884,6 +1899,7 @@
     }
 
     function toggleSeatSelection(seatCode) {
+        if (!bookingWindow?.open) return;
         showCartFeedback('');
         const btn = document.querySelector(`[data-seat-code="${CSS.escape(seatCode)}"]`);
         if (!btn || btn.disabled) return;
@@ -1916,6 +1932,7 @@
     }
 
     function proceedWithSelectedSeats() {
+        if (!bookingWindow?.open) return;
         if (selectedSeats.size === 0) {
             showCartFeedback('Please tap at least 1 available seat on the Chavara Auditorium seat map first.');
             document.getElementById('auditorium_seat_map')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -2144,6 +2161,34 @@
     const SEATS_STATUS_URL = @json(route('event.seats-status', [], false));
     let isSyncingSeats = false;
     let isSubmittingBooking = false;
+    let bookingWindow;
+    let bookingWindowTimer;
+
+    function applyBookingWindow(nextWindow) {
+        if (typeof nextWindow?.open !== 'boolean') return;
+
+        const availabilityChanged = bookingWindow?.open !== nextWindow.open;
+        bookingWindow = nextWindow;
+        document.querySelectorAll('[data-booking-restriction]').forEach((notice) => {
+            notice.textContent = bookingWindow.message;
+            notice.hidden = bookingWindow.open;
+        });
+
+        if (availabilityChanged) {
+            document.querySelectorAll('[data-booking-open]').forEach((element) => {
+                element.hidden = !bookingWindow.open;
+            });
+            document.querySelectorAll('[data-seat-code]').forEach((seat) => {
+                seat.disabled = !bookingWindow.open || seat.dataset.seatStatus !== 'AVAILABLE';
+            });
+            const submitButton = document.getElementById('submit_btn');
+            if (submitButton) submitButton.disabled = !bookingWindow.open || isSubmittingBooking;
+            if (!bookingWindow.open && selectedSeats.size > 0) clearAllSelectedSeats();
+        }
+
+        clearTimeout(bookingWindowTimer);
+        bookingWindowTimer = setTimeout(syncLiveSeatStatuses, (bookingWindow.seconds_until_change + 0.1) * 1000);
+    }
 
     async function syncLiveSeatStatuses() {
         if (isSyncingSeats || !SEATS_STATUS_URL) return [];
@@ -2152,6 +2197,7 @@
             const res = await fetch(SEATS_STATUS_URL, { headers: { 'Accept': 'application/json' }, cache: 'no-store' });
             if (!res.ok) return [];
             const payload = await res.json();
+            applyBookingWindow(payload.booking_window);
             const map = payload?.seat_statuses || {};
             const droppedSeats = [];
 
@@ -2178,7 +2224,7 @@
                     btn.innerHTML = '<span>&times;</span>';
                 } else {
                     btn.classList.add('seat-btn-available');
-                    btn.disabled = false;
+                    btn.disabled = !bookingWindow.open;
                     btn.setAttribute('onclick', `toggleSeatSelection('${code}')`);
                     const num = code.replace(/^[A-Z]+-?/, '');
                     btn.innerHTML = `<span>${escapeHtml(num)}</span>`;
@@ -2204,6 +2250,8 @@
         }
     }
 
+    applyBookingWindow(@js($bookingWindow));
+
     setInterval(() => {
         if (!document.hidden) {
             syncLiveSeatStatuses();
@@ -2217,15 +2265,14 @@
     });
 
     document.getElementById('event_registration_form')?.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (!bookingWindow.open || isSubmittingBooking) return;
+
         if (selectedSeats.size < 1) {
-            e.preventDefault();
             showCartFeedback('Please tap at least 1 available seat on the Chavara Auditorium seat map above before submitting.');
             document.getElementById('auditorium_seat_map')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
             return;
         }
-
-        e.preventDefault();
-        if (isSubmittingBooking) return;
 
         const form = this;
         const submitBtn = document.getElementById('submit_btn');
@@ -2262,7 +2309,10 @@
                 return;
             }
 
-            if (res.status === 422) {
+            if (res.status === 403 && data.booking_window) {
+                applyBookingWindow(data.booking_window);
+                document.getElementById('booking-restriction')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else if (res.status === 422) {
                 await syncLiveSeatStatuses();
                 const errList = data?.errors ? Object.values(data.errors).flat() : [];
                 const errMsg = errList[0] || data?.message || 'Selected seat(s) are no longer available. Please pick another seat.';
@@ -2277,7 +2327,7 @@
         } finally {
             isSubmittingBooking = false;
             if (submitBtn) {
-                submitBtn.disabled = false;
+                submitBtn.disabled = !bookingWindow.open;
                 submitBtn.textContent = originalText;
             }
         }
