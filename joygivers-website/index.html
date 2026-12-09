@@ -334,6 +334,131 @@
       row-gap: 0;
     }
 
+    @media (max-width: 639px) {
+      main section[id],
+      .initiative-card[id],
+      footer[id] {
+        scroll-margin-top: 1rem;
+      }
+
+      .impact-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-auto-rows: auto;
+        gap: 0;
+        border: 1px solid #D9EACA;
+        border-radius: 0.875rem;
+        background: #F4FAF0;
+        overflow: hidden;
+      }
+
+      .impact-grid > .impact-card {
+        grid-column: auto;
+        grid-template-columns: minmax(6rem, 0.75fr) minmax(0, 1.5fr);
+        column-gap: 0.75rem;
+        row-gap: 0.125rem;
+        border: 0;
+        border-radius: 0;
+        padding: 0.625rem 0.875rem;
+      }
+
+      .impact-grid > .impact-card + .impact-card {
+        border-top: 1px solid #D9EACA;
+      }
+
+      .impact-card > :is(dt, dd) {
+        grid-column: 2;
+      }
+
+      .impact-card .stat-figure {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        align-self: center;
+        margin: 0;
+      }
+
+      .initiative-card .project-panel {
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+      }
+
+      .initiative-card :is(.project-panel, .project-summary) :is(p, li, blockquote) {
+        font-size: 0.9375rem;
+        line-height: 1.55;
+      }
+
+      .initiative-card .project-summary {
+        font-size: 0.9375rem;
+        line-height: 1.55;
+      }
+
+      .tdhs-stats {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        padding-top: 0;
+      }
+
+      .tdhs-stats > div {
+        grid-row: auto;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto;
+        align-items: baseline;
+        column-gap: 0.75rem;
+        padding-block: 0.375rem;
+        border-bottom: 1px solid #D9EACA;
+      }
+
+      .tdhs-stats dd {
+        margin-top: 0;
+        font-size: 1.1rem;
+      }
+
+      #gaushala-adoption .project-panel + .project-panel {
+        padding-top: 0.875rem;
+        border-top: 1px solid #D9EACA;
+      }
+
+      #gaushala-adoption .project-panel dt {
+        font-size: 0.875rem;
+      }
+
+      .project-facts {
+        grid-template-columns: minmax(0, 1fr);
+        grid-auto-rows: auto;
+        gap: 0;
+        border-top: 1px solid #D9EACA;
+      }
+
+      .project-facts > div {
+        grid-template-columns: minmax(4.5rem, 0.32fr) minmax(0, 1fr);
+        gap: 0.625rem;
+        align-items: baseline;
+        padding: 0.625rem 0;
+        border: 0;
+        border-bottom: 1px solid #D9EACA;
+        border-radius: 0;
+        background: transparent;
+      }
+
+      .project-facts > div > dt {
+        font-size: 0.8125rem;
+      }
+
+      .project-facts > div > dd {
+        font-size: 0.875rem;
+        line-height: 1.45;
+      }
+
+      .jeevashraya-photos > button:first-child {
+        grid-column: 1 / -1;
+      }
+
+      .jeevashraya-photos > button:first-child > div:first-child {
+        aspect-ratio: 16 / 9;
+      }
+    }
+
     @media (min-width: 900px) {
       .project-layout {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -510,7 +635,7 @@
       transform: none;
     }
 
-    @media (prefers-reduced-motion: no-preference) {
+    @media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
       .reveal-item.will-animate {
         opacity: 0;
         transform: translateY(16px);
@@ -538,7 +663,7 @@
 <body id="top" class="joygivers-site bg-white text-forest-900 antialiased selection:bg-leaf-400/25 selection:text-leaf-900">
 
   <!-- Deep Botanical Header Bar (Zero box behind transparent white+green logo) -->
-  <header class="sticky top-0 z-40 bg-[#0F3219]/95 backdrop-blur-md border-b border-[#60E800]/25">
+  <header class="sm:sticky top-0 z-40 bg-[#0F3219]/95 backdrop-blur-md border-b border-[#60E800]/25">
     <div class="page-shell h-16 sm:h-[4.25rem] flex items-center justify-between gap-2 sm:gap-3">
       <!-- Brand Identity: Exact Uploaded Transparent White + Leaf-Green Logo -->
       <div class="flex items-center gap-3 min-w-0">
@@ -709,8 +834,8 @@
          SECTION 2: WHO WE ARE & DOCUMENTED IMPACT METRICS
          ================================================================= -->
     <section id="about" class="scroll-mt-20 public-section bg-white">
-      <div class="page-shell space-y-6 sm:space-y-8">
-        <div class="grid lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+      <div class="page-shell space-y-4 sm:space-y-8">
+        <div class="grid lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-12 items-start">
           <div class="lg:col-span-5 min-w-0 space-y-3 sm:space-y-4">
             <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-leaf-700">About JoyGivers</div>
             <h2 class="font-editorial text-2xl sm:text-4xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
@@ -725,28 +850,28 @@
           </div>
         </div>
 
-        <dl class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-5 auto-rows-fr gap-3 sm:gap-4">
-          <div class="impact-card col-span-2 lg:col-span-1 reveal-item">
+        <dl class="impact-grid grid sm:grid-cols-6 lg:grid-cols-5 sm:auto-rows-fr sm:gap-4">
+          <div class="impact-card sm:col-span-2 lg:col-span-1 reveal-item">
             <dt class="font-semibold text-forest-900">JoyGivers founded</dt>
             <dd class="font-editorial stat-figure font-medium text-leaf-700">2019</dd>
             <dd class="text-forest-600">Kochi, Kerala</dd>
           </div>
-          <div class="impact-card col-span-2 lg:col-span-1 reveal-item">
+          <div class="impact-card sm:col-span-2 lg:col-span-1 reveal-item">
             <dt class="font-semibold text-forest-900">Books donated</dt>
             <dd class="font-editorial stat-figure font-medium text-leaf-700">~2,000</dd>
             <dd class="text-forest-600">TDHS library</dd>
           </div>
-          <div class="impact-card col-span-2 lg:col-span-1 reveal-item">
+          <div class="impact-card sm:col-span-2 lg:col-span-1 reveal-item">
             <dt class="font-semibold text-forest-900">Cow shelter support</dt>
             <dd class="font-editorial stat-figure font-medium text-leaf-700">₹4 lakh</dd>
             <dd class="text-forest-600">Dhyan Foundation</dd>
           </div>
-          <div class="impact-card col-span-2 sm:col-start-2 lg:col-span-1 lg:col-start-auto reveal-item">
+          <div class="impact-card sm:col-span-2 sm:col-start-2 lg:col-span-1 lg:col-start-auto reveal-item">
             <dt class="font-semibold text-forest-900">Birds sheltered</dt>
             <dd class="font-editorial stat-figure font-medium text-leaf-700">300+</dd>
             <dd class="text-forest-600">Jeevashraya</dd>
           </div>
-          <div class="impact-card col-span-2 col-start-2 sm:col-start-auto lg:col-span-1 reveal-item">
+          <div class="impact-card sm:col-span-2 lg:col-span-1 reveal-item">
             <dt class="font-semibold text-forest-900">Youth volunteers</dt>
             <dd class="font-editorial stat-figure font-medium text-leaf-700">45+</dd>
             <dd class="text-forest-600">JoyMakers</dd>
@@ -810,12 +935,12 @@
               <div class="project-panel flex flex-col justify-center gap-3">
                 <h4 class="text-base font-semibold leading-snug text-leaf-700">A 136-year-old library restored</h4>
                 <p class="text-forest-700 leading-relaxed">
-                  JoyGivers and JoyMakers restored the library at <strong>Tirumala Devaswom High School (TDHS), Mattancherry</strong>, and digitised its collection.
+                  JoyGivers and JoyMakers restored the library and digitised its collection at <strong>Tirumala Devaswom High School (TDHS), Mattancherry</strong>.
                 </p>
                 <p class="text-forest-700 leading-relaxed">
-                  A community book exchange and a grant from <strong>Smt. Sreedevi Shetty</strong> helped the library reopen.
+                  A community book exchange and a grant from <strong>Smt. Sreedevi Shetty</strong> helped reopen it.
                 </p>
-                <dl class="project-quick-stats tdhs-stats grid grid-cols-3 gap-2.5 pt-3 border-t border-[#D9EACA]">
+                <dl class="project-quick-stats tdhs-stats grid sm:grid-cols-3 sm:gap-2.5 sm:pt-3 border-t border-[#D9EACA]">
                   <div class="min-w-0">
                     <dt class="font-semibold text-forest-900 leading-snug">Books donated</dt>
                     <dd class="mt-1 font-editorial stat-figure text-leaf-700">~2,000</dd>
@@ -908,7 +1033,7 @@
               </div>
               <h3 class="font-editorial text-xl sm:text-3xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">Gaushala Adoption in Putthur</h3>
             </header>
-            <p class="mt-4 sm:mt-5 max-w-4xl text-forest-700 leading-relaxed">
+            <p class="project-summary mt-4 sm:mt-5 max-w-4xl text-forest-700 leading-relaxed">
               In February 2022, JoyGivers adopted a gaushala in Putthur managed by <strong>Kalyani Menon</strong>. Overseas donors helped fund a full year of care for rescued indigenous cattle.
             </p>
             <div class="project-layout project-layout-with-facts">
@@ -951,7 +1076,7 @@
                 Jeevashraya &mdash; The 14 Rajlok Bird House
               </h3>
             </header>
-            <div class="mt-4 sm:mt-5 grid gap-3 text-forest-700 leading-relaxed max-w-[68ch]">
+            <div class="project-summary mt-4 sm:mt-5 grid gap-3 text-forest-700 leading-relaxed max-w-[68ch]">
               <h4 class="text-base font-semibold leading-snug text-leaf-700">A home for 300+ birds</h4>
               <p>Inspired by the Jain concept of 14 Rajlok, the sanctuary stands at Mattancherry&rsquo;s historic Jain Temple.</p>
               <p>Nine JoyGivers members and JoyMakers volunteers led the project. Shri Jayesh Khona, the temple trustees and donors helped raise funds.</p>
@@ -976,7 +1101,7 @@
               </div>
             </dl>
 
-            <div class="project-photo-grid grid grid-cols-2 sm:grid-cols-3 auto-rows-fr gap-2.5 sm:gap-3.5 mt-4 sm:mt-6">
+            <div class="project-photo-grid jeevashraya-photos grid grid-cols-2 sm:grid-cols-3 sm:auto-rows-fr gap-2.5 sm:gap-3.5 mt-4 sm:mt-6">
                 <button type="button"
                         data-lightbox-caption="The nine women of JoyGivers who took complete ownership of Jeevashraya — The 14 Rajlok Bird House."
                         class="group min-w-0 text-left rounded-2xl overflow-hidden border border-[#DCECD2] bg-[#F4FAF0] focus:outline-none focus:ring-2 focus:ring-leaf-500">
