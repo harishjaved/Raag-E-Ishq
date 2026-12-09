@@ -69,12 +69,11 @@
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
             </div>
             <div class="leading-none pt-1">
-                <img src="{{ asset('images/raag-e-ishq-logo.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo.png')) ?: '20261204' }}"
-                     alt="Raag-E-Ishq"
-                     width="1024"
-                     height="237"
-                     class="h-10 sm:h-12 w-auto mx-auto object-contain" />
-                <p class="text-[11px] sm:text-xs uppercase tracking-[0.2em] font-semibold text-[#E2B96F] pt-1.5">Music for Education</p>
+                <img src="{{ asset('images/raag-e-ishq-logo-transparent.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo-transparent.png')) ?: '20261204' }}"
+                     alt="Raag-e-Ishq. Music for a purpose."
+                     width="3371"
+                     height="1021"
+                     class="w-40 sm:w-48 h-auto max-w-full mx-auto object-contain" />
             </div>
             <h1 class="text-2xl sm:text-3xl font-semibold text-[#F5F3EE] font-serif-display leading-[1.36] pt-1">
                 @if ($booking->is_attending)
@@ -85,7 +84,7 @@
             </h1>
             <p class="text-xs text-[#9BA3B0] max-w-md mx-auto leading-relaxed pt-0.5">
                 @if ($booking->is_attending)
-                    Your individual QR Entry Passes are ready. Please present each QR code at Chavara Hall gate check-in (gates open at 6:15 PM).
+                    Your individual QR Entry Passes are ready. Please present each QR code at Chavara Hall gate check-in.
                 @else
                     Thank you for supporting JoyGivers’ initiatives in aid of supporting education! Your contribution has been verified.
                 @endif
@@ -126,14 +125,13 @@
                         <div class="print-only-header text-center pb-3 border-b-2 border-[#0D141F] space-y-1">
                             <div class="text-[11px] font-bold uppercase tracking-widest">Joygivers Presents</div>
                             <div class="leading-none">
-                                <img src="{{ asset('images/raag-e-ishq-logo-dark.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo-dark.png')) ?: '20261204' }}"
-                                     alt="Raag-E-Ishq"
-                                     width="1024"
-                                     height="237"
-                                     class="h-9 w-auto mx-auto object-contain" />
-                                <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8D662A] pt-1">Music for Education</div>
+                                <img src="{{ asset('images/raag-e-ishq-logo-transparent.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo-transparent.png')) ?: '20261204' }}"
+                                     alt="Raag-e-Ishq. Music for a purpose."
+                                     width="3371"
+                                     height="1021"
+                                     class="w-40 h-auto max-w-full rounded-lg bg-[#0D141F] px-2.5 py-2 mx-auto object-contain" />
                             </div>
-                            <div class="text-[11px] font-bold uppercase tracking-wider">Official Entry Pass &bull; 17 January 2027 (Sunday) &bull; 7:00 PM &bull; Chavara Hall, Kochi</div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider">Official Entry Pass &bull; 17 January 2027 (Sunday) &bull; {{ \App\Support\ConcertSchedule::hours() }} &bull; Chavara Hall, Kochi</div>
                         </div>
 
                         <div class="flex flex-col sm:flex-row items-center gap-6 justify-between">

@@ -141,11 +141,11 @@ class TheatreSeatingSelectionTest extends TestCase
         $response->assertSee('artist-musician-bass.jpg');
         $response->assertSee('artist-musician-tabla.jpg');
         $response->assertSee('artist-musician-harmonium.jpg');
-        $response->assertSee('musicians_coverflow_stage', false);
+        $response->assertSee('id="ensemble-stage"', false);
         $response->assertSee('<span>Silver</span>', false);
         $response->assertDontSee('Silver (Green)');
         $response->assertDontSee('id="teaser-video"', false);
-        $response->assertSee('Music for Education');
+        $response->assertDontSee('Music for Education');
         $response->assertDontSee('>Artist<', false);
         $response->assertDontSee('data-preset-btn="1000"', false);
         $response->assertDontSee('data-preset-btn="10000"', false);

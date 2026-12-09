@@ -620,7 +620,7 @@ class TicketService
             "",
             "• *Booking Ref:* " . $booking->booking_reference,
             "• *Tickets:* " . $ticketSummary,
-            "• *Date & Time:* Sunday, 17th January 2027 • 7:00 PM",
+            '• *Date & Time:* Sunday, 17 January 2027 • ' . \App\Support\ConcertSchedule::hours(),
             "• *Venue:* Chavara Hall, Near South Railway Station, Kochi",
             "",
             "*Open Your QR Ticket Pass:*",

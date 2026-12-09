@@ -7,9 +7,8 @@
 <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #231715; background-color: #FAF6F0; max-width: 600px; margin: 0 auto; padding: 20px;">
     <div style="background-color: #3B0A14; color: #FAF6F0; padding: 24px; border-radius: 10px; border: 1px solid #D4AF37; text-align: center;">
         <div style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #E5C158; margin-bottom: 6px;">Joygivers Presents</div>
-        <img src="{{ asset('images/raag-e-ishq-logo.png') }}" alt="Raag-E-Ishq" width="240" height="56" style="display: block; margin: 0 auto 6px; height: 46px; width: auto; max-width: 100%;" />
-        <div style="font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: #E5C158; font-weight: 600; margin-bottom: 8px;">Music for Education</div>
-        <p style="margin: 0; font-size: 14px; font-weight: 600; color: #E8DFD3;">Live Band &amp; Acoustic Orchestra &bull; 17 January 2027, 7:00 PM &bull; Chavara Hall, Kochi</p>
+        <img src="{{ asset('images/raag-e-ishq-logo-transparent.png') }}?v=3" alt="Raag-e-Ishq. Music for a purpose." width="200" height="61" style="display: block; margin: 0 auto 6px; width: 200px; height: auto; max-width: 100%;" />
+        <p style="margin: 0; font-size: 14px; font-weight: 600; color: #E8DFD3;">Live Band &amp; Acoustic Orchestra &bull; 17 January 2027, {{ \App\Support\ConcertSchedule::hours() }} &bull; Chavara Hall, Kochi</p>
     </div>
 
     <div style="background-color: #ffffff; border: 1px solid #E3D8C8; border-radius: 10px; padding: 24px; margin-top: 16px;">

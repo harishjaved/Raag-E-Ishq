@@ -50,15 +50,14 @@
             <div class="space-y-2 border-b border-white/[0.08] pb-4">
                 <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E2B96F]">Joygivers Presents</div>
                 <h1 class="pt-0.5 pb-1 leading-none">
-                    <img src="{{ asset('images/raag-e-ishq-logo.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo.png')) ?: '20261204' }}"
-                         alt="Raag-E-Ishq"
-                         width="1024"
-                         height="237"
-                         class="h-11 sm:h-12 w-auto max-w-full mx-auto object-contain" />
-                    <span class="sr-only">Raag-E-Ishq</span>
+                    <img src="{{ asset('images/raag-e-ishq-logo-transparent.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo-transparent.png')) ?: '20261204' }}"
+                         alt=""
+                         width="3371"
+                         height="1021"
+                         class="w-44 sm:w-48 h-auto print:rounded-lg print:bg-[#0D141F] print:px-2.5 print:py-2 max-w-full mx-auto object-contain" />
+                    <span class="sr-only">Raag-e-Ishq. Music for a purpose.</span>
                 </h1>
-                <div class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E2B96F]">Music for Education</div>
-                <div class="text-xs sm:text-sm font-medium text-[#CBD5E1]">17 January 2027 (Sunday) &bull; 7:00 PM &bull; Chavara Hall, Kochi</div>
+                <div class="text-xs sm:text-sm font-medium text-[#CBD5E1]">17 January 2027 (Sunday) &bull; {{ \App\Support\ConcertSchedule::hours() }} &bull; Chavara Hall, Kochi</div>
             </div>
 
             <div class="space-y-2">
@@ -80,7 +79,7 @@
 
             <div class="text-[11px] text-[#9BA3B0] space-y-1 border-t border-white/[0.08] pt-4">
                 <div>Booking Reference: <span class="font-mono text-[#F5F3EE] font-semibold">{{ ($ticket->booking ?? $booking)->booking_reference }}</span></div>
-                <div>Individual QR Entry Pass &bull; Gates open at 6:15 PM</div>
+                <div>Individual QR Entry Pass &bull; Present at venue check-in</div>
                 <div>Single-entry verification &bull; Chavara Cultural Centre, Kochi</div>
             </div>
         </div>

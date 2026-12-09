@@ -3,20 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    @php
+        $concertHours = \App\Support\ConcertSchedule::hours();
+    @endphp
     <title>@yield('title', 'Raag-E-Ishq Live Concert | Joygivers')</title>
     <link rel="icon" type="image/png" href="{{ asset('images/joygivers-official-logo.png') }}" />
-    <meta name="description" content="@yield('meta_description', 'An evening celebrating timeless Hindi melodies with a live orchestra, in aid of supporting education. 17th January 2027, 7:00 PM IST at Chavara Hall, Kochi.')">
+    <meta name="description" content="@yield('meta_description', 'A JoyGivers benefit concert. 17 January 2027, ' . $concertHours . ' at Chavara Hall, Kochi.')">
 
     <!-- OpenGraph & WhatsApp Rich Link Preview Meta Tags -->
     <meta property="og:site_name" content="Joygivers — Raag-E-Ishq">
     <meta property="og:title" content="@yield('og_title', 'Raag-E-Ishq Live Concert | Joygivers')">
-    <meta property="og:description" content="@yield('og_description', 'Timeless melodies. Brighter tomorrows. 17th January 2027 • 7:00 PM IST • Chavara Hall, Kochi. Proceeds go towards supporting education.')">
+    <meta property="og:description" content="@yield('og_description', 'A JoyGivers benefit concert supporting education. 17 January 2027, ' . $concertHours . ' at Chavara Hall, Kochi.')">
     <meta property="og:image" content="@yield('og_image', asset('images/programme-instruments.jpg'))">
     <meta property="og:url" content="@yield('og_url', url()->current())">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('og_title', 'Raag-E-Ishq Live Concert | Joygivers')">
-    <meta name="twitter:description" content="@yield('og_description', '17th January 2027 • 7:00 PM IST • Chavara Hall, Kochi. An evening of timeless Hindi melodies in aid of supporting education.')">
+    <meta name="twitter:description" content="@yield('og_description', '17 January 2027, ' . $concertHours . ' at Chavara Hall, Kochi.')">
     <meta name="twitter:image" content="@yield('og_image', asset('images/programme-instruments.jpg'))">
 
     <!-- Fonts: Kugile Display Serif, Cormorant Garamond, Playfair Display, Plus Jakarta Sans & JetBrains Mono -->
@@ -26,6 +29,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 
     <script src="https://cdn.tailwindcss.com"></script>
+    @if (request()->routeIs('event.show', 'event.gallery'))
+        <link rel="stylesheet" href="{{ asset('css/public-body-type.css') }}">
+    @endif
     <script>
         tailwind.config = {
             theme: {
@@ -463,7 +469,7 @@
 
     <!-- Slim Sticky Header & Navigation Bar (Midnight Navy Slate & Champagne Gold) -->
     <header class="sticky top-0 z-50 bg-[#0D141F]/[0.95] text-[#F5F3EE] border-b border-white/[0.08] backdrop-blur-md">
-        <div class="max-w-7xl mx-auto px-3.5 sm:px-8 md:px-10 lg:px-12 xl:px-16 py-2.5 sm:py-3.5 flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-2 sm:gap-4">
+        <div class="{{ request()->routeIs('event.show') ? 'page-shell' : 'max-w-7xl mx-auto px-3.5 sm:px-8 md:px-10 lg:px-12 xl:px-16' }} py-2.5 sm:py-3.5 flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-2 sm:gap-4">
             <!-- Left: Official Joygivers White + Leaf-Green Logo (same as Joygivers pages) -->
             <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0 lg:justify-self-start">
                 <a href="{{ route('home') }}" class="flex items-center gap-2 group flex-shrink-0" aria-label="Joygivers Home">
@@ -551,7 +557,7 @@
         </div>
     </dialog>
 
-    <main class="flex-grow">
+    <main class="flex-grow {{ request()->routeIs('event.show', 'event.gallery') ? 'public-reading' : '' }}">
         @if (session('success'))
             <div class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 pt-5">
                 <div class="p-4 rounded-xl bg-[#162030] border border-[#D4AF37]/60 text-[#F5F3EE] text-sm flex items-start gap-3">
@@ -579,7 +585,7 @@
 
     <!-- Contact Footer (Deep Midnight Navy Slate & Champagne Gold) -->
     <footer id="contact" class="scroll-mt-16 bg-[#090E16] text-[#9BA3B0] border-t border-white/[0.08] no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 md:px-10 lg:px-12 xl:px-16 py-10 sm:py-16 lg:py-20">
+        <div class="{{ request()->routeIs('event.show') ? 'page-shell' : 'max-w-7xl mx-auto px-4 sm:px-8 md:px-10 lg:px-12 xl:px-16' }} py-10 sm:py-16 lg:py-20">
             <div class="grid gap-10 sm:grid-cols-2 md:grid-cols-12 items-start">
                 <div class="sm:col-span-2 md:col-span-5 space-y-3">
                     <div class="space-y-1.5">
@@ -590,14 +596,13 @@
                             <span class="text-xs tracking-wide text-[#9BA3B0]">Presents</span>
                         </div>
                         <div class="leading-none">
-                            <img src="{{ asset('images/raag-e-ishq-logo.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo.png')) ?: '20261204' }}"
-                                 alt="Raag-e-ishq"
-                                 width="1024"
-                                 height="237"
+                            <img src="{{ asset('images/raag-e-ishq-logo-transparent.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo-transparent.png')) ?: '20261204' }}"
+                                 alt="Raag-e-Ishq. Music for a purpose."
+                                 width="3371"
+                                 height="1021"
                                  loading="lazy"
                                  decoding="async"
-                                 class="h-11 sm:h-14 w-auto max-w-full object-contain" />
-                            <p class="text-[11px] sm:text-xs uppercase tracking-[0.2em] font-semibold text-[#E2B96F] pt-1.5">Music for Education</p>
+                                 class="w-44 sm:w-52 h-auto max-w-full object-contain" />
                         </div>
                     </div>
                     <p class="text-xs leading-relaxed text-[#9BA3B0] max-w-sm">
@@ -637,7 +642,7 @@
 
             <div class="mt-8 sm:mt-10 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs text-[#7D7A72]">
                 <p>&copy; 2026&ndash;2027 JoyGivers Collective &bull; Kochi, Kerala</p>
-                <p class="text-xs sm:text-sm font-medium text-[#CBD5E1]">17th January 2027 &bull; 7:00 PM IST &bull; Gates Open 6:15 PM</p>
+                <p class="text-xs sm:text-sm font-medium text-[#CBD5E1]">17th January 2027 &bull; {{ $concertHours }}</p>
                 <div class="flex flex-wrap items-center justify-center gap-4">
                     <a href="{{ route('tickets.resend.show') }}" class="hover:text-[#E2B96F] transition">Retrieve Passes</a>
                     <a href="{{ route('event.calendar') }}" class="hover:text-[#E2B96F] transition">Calendar (.ics)</a>

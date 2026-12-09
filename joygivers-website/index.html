@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/css/public-body-type.css" />
   <title>JoyGivers — Touching Lives, Spreading Smiles | Social Initiatives &amp; JoyMakers</title>
   <meta name="description"
     content="JoyGivers is a women's collective in Kochi, Kerala, dedicated to education, environment, animal welfare, and community welfare—turning collective intent into meaningful action since 2019." />
@@ -130,18 +131,6 @@
     .pill-row {
       display: flex;
       flex-wrap: wrap;
-      flex-wrap: balance;
-    }
-
-    .caption-container {
-      container: founder-caption / inline-size;
-    }
-
-    @container founder-caption (max-width: 310px) {
-      .caption-inner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
     }
 
     .btn-leaf-primary {
@@ -173,24 +162,236 @@
 
     .initiative-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(0.875rem, 2vw, 1.5rem);
     }
 
-    @media (min-width: 1024px) {
-      .verticals-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        grid-template-rows: auto auto 1fr;
-        gap: 1.25rem;
+    .joygivers-home .public-section {
+      padding-block: clamp(2rem, 4.6vw, 4rem);
+    }
+
+    .joygivers-home h2.font-editorial {
+      line-height: 1.35;
+    }
+
+    .initiative-card {
+      padding: clamp(1rem, 2.3vw, 1.75rem);
+    }
+
+    .initiative-card[id] {
+      scroll-margin-top: 5.5rem;
+    }
+
+    .project-heading {
+      display: grid;
+      gap: 0.75rem;
+      padding-bottom: clamp(0.625rem, 1.5vw, 1rem);
+      border-bottom: 1px solid #DCECD2;
+    }
+
+    .project-layout {
+      display: grid;
+      align-items: start;
+      gap: clamp(0.875rem, 2.2vw, 1.75rem);
+      padding-top: clamp(0.875rem, 1.8vw, 1.375rem);
+    }
+
+    .project-layout blockquote {
+      border: 0;
+      border-left: 2px solid #9FCA8C;
+      border-radius: 0;
+      padding: 0 0 0 0.875rem;
+      background: transparent;
+    }
+
+    .project-layout-with-facts {
+      align-items: stretch;
+    }
+
+    .project-panel {
+      min-width: 0;
+      border: 1px solid #D9EACA;
+      border-radius: 0.875rem;
+      padding: clamp(0.875rem, 2vw, 1.375rem);
+      background: #F4FAF0;
+    }
+
+    .project-panel .stat-figure {
+      line-height: 1.2;
+    }
+
+    .project-photo-frame {
+      position: relative;
+      display: block;
+      width: 100%;
+      min-width: 0;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    .project-photo-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .project-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      gap: clamp(0.5rem, 1.2vw, 0.875rem);
+    }
+
+    .project-facts > div {
+      display: grid;
+      align-content: start;
+      gap: 0.375rem;
+      padding: clamp(0.75rem, 1.6vw, 1.125rem);
+      border: 1px solid #D9EACA;
+      border-radius: 0.875rem;
+      background: #F4FAF0;
+    }
+
+    .project-facts dd {
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: #315437;
+    }
+
+    .project-quick-stats dt {
+      font-size: 0.875rem;
+    }
+
+    .project-quick-stats dd {
+      font-size: clamp(0.95rem, 2vw, 1.55rem);
+    }
+
+    .impact-card {
+      display: grid;
+      align-content: start;
+      min-width: 0;
+      gap: 0.25rem;
+      padding: clamp(0.75rem, 1.5vw, 1.125rem);
+      border: 1px solid #D9EACA;
+      border-radius: 0.875rem;
+      background: #F4FAF0;
+    }
+
+    .impact-card .stat-figure {
+      order: -1;
+      line-height: 1.25;
+      margin-bottom: 0.25rem;
+    }
+
+    .impact-card dt,
+    .impact-card dd:not(.stat-figure) {
+      font-size: clamp(0.8125rem, 1.25vw, 0.9375rem);
+      line-height: 1.4;
+    }
+
+    .youth-overview {
+      display: grid;
+      grid-template-areas: 'intro' 'photo' 'activities';
+      gap: clamp(0.875rem, 2.2vw, 1.75rem);
+    }
+
+    .youth-intro { grid-area: intro; }
+    .youth-photo { grid-area: photo; }
+    .youth-activities { grid-area: activities; }
+
+    .concert-spotlight .project-photo-frame img {
+      object-position: center 56%;
+    }
+
+    .project-details {
+      border-block: 1px solid #DCECD2;
+    }
+
+    .project-details summary {
+      padding: 0.75rem 0;
+      color: #236521;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .project-details[open] > div {
+      padding-bottom: 0.75rem;
+    }
+
+    .vertical-card {
+      display: grid;
+      align-content: start;
+      gap: 0.375rem;
+    }
+
+    .tdhs-stats > div {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+
+    @media (min-width: 900px) {
+      .project-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .vertical-card {
-        grid-row: span 3;
-        display: grid;
-        grid-template-rows: auto auto 1fr;
-        grid-template-rows: subgrid;
-        row-gap: 0.65rem;
+      #books-for-all .project-photo-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      #books-for-all .project-photo-grid > button > div:first-child {
+        aspect-ratio: 2.3 / 1;
+      }
+
+      .project-layout-with-facts > .project-photo-frame {
+        aspect-ratio: auto;
+        min-height: 15rem;
+      }
+
+      .tdhs-photos > button > div:first-child {
+        position: relative;
+        flex: 1;
+        min-height: 11rem;
+        aspect-ratio: auto;
+      }
+
+      .tdhs-photos > button img {
+        position: absolute;
+        inset: 0;
+      }
+
+      .tdhs-photos > button > div + div {
+        flex: none;
+        min-height: 2.5rem;
+      }
+
+      .project-facts-row {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .youth-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas: 'intro photo' 'activities photo';
+        row-gap: 1rem;
+      }
+
+      .youth-photo > .project-photo-frame {
+        flex: 1;
+        min-height: 16rem;
+        aspect-ratio: auto;
+      }
+
+      .concert-spotlight {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .concert-spotlight > .project-photo-frame {
+        min-height: 15rem;
+        aspect-ratio: auto;
       }
     }
 
@@ -338,7 +539,7 @@
 
   <!-- Deep Botanical Header Bar (Zero box behind transparent white+green logo) -->
   <header class="sticky top-0 z-40 bg-[#0F3219]/95 backdrop-blur-md border-b border-[#60E800]/25">
-    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-10 h-16 sm:h-[4.25rem] flex items-center justify-between gap-2 sm:gap-3">
+    <div class="page-shell h-16 sm:h-[4.25rem] flex items-center justify-between gap-2 sm:gap-3">
       <!-- Brand Identity: Exact Uploaded Transparent White + Leaf-Green Logo -->
       <div class="flex items-center gap-3 min-w-0">
         <a href="#top" aria-label="JoyGivers Home"
@@ -432,7 +633,7 @@
     </div>
   </dialog>
 
-  <main>
+  <main class="public-reading joygivers-home">
 
     <!-- =================================================================
          SECTION 1: LIGHT BOTANICAL EDITORIAL HERO + FOUNDERS GROUP PHOTO
@@ -443,11 +644,10 @@
       <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-leaf-400/15 blur-3xl"></div>
       <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-leaf-300/20 blur-3xl"></div>
 
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-14 lg:py-20">
-        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <!-- Left 7 cols: Clean Mission Headline, Focus Pills & Primary CTAs -->
-          <div class="lg:col-span-7 min-w-0 space-y-5 sm:space-y-6">
-            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#CFEBB9] shadow-sm text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-leaf-700">
+      <div class="relative page-shell py-5 sm:py-7 lg:py-8">
+        <div class="home-hero-grid grid lg:grid-cols-12 gap-5 lg:gap-8 items-start">
+          <div class="lg:col-span-6 min-w-0 space-y-3 sm:space-y-4">
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-leaf-700">
               <span class="h-2 w-2 rounded-full bg-leaf-400 flex-shrink-0" aria-hidden="true"></span>
               <span>Women&rsquo;s Social Collective &bull; Est. 2019 &bull; Kochi, Kerala</span>
             </div>
@@ -458,16 +658,8 @@
             </h1>
 
             <p class="text-sm sm:text-base text-forest-700 leading-relaxed max-w-2xl">
-              <strong class="font-semibold text-forest-900">JoyGivers</strong> is a collective of women brought together by a shared belief that we all have a responsibility to give back to the community. Founded in 2019, we turn collective intent into lasting impact across education, environment, animal welfare, and community welfare.
+              Founded in 2019, JoyGivers is a women-led collective in Kochi. We restore learning spaces, support animal shelters and bring volunteers together for local projects.
             </p>
-
-            <!-- Focus Areas Chips -->
-            <ul class="pill-row gap-2 pt-1" aria-label="Core Focus Areas">
-              <li class="px-3 py-1 rounded-full bg-white border border-[#D9EACA] text-xs font-semibold text-forest-900">Education &amp; Libraries</li>
-              <li class="px-3 py-1 rounded-full bg-white border border-[#D9EACA] text-xs font-semibold text-forest-900">Animal &amp; Bird Welfare</li>
-              <li class="px-3 py-1 rounded-full bg-white border border-[#D9EACA] text-xs font-semibold text-forest-900">Environment &amp; Sustainability</li>
-              <li class="px-3 py-1 rounded-full bg-white border border-[#D9EACA] text-xs font-semibold text-forest-900">JoyMakers Youth Action</li>
-            </ul>
 
             <div class="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <a href="#initiatives"
@@ -475,34 +667,20 @@
                 <span>Explore Social Initiatives</span>
                 <span aria-hidden="true">&rarr;</span>
               </a>
-              <a href="/event" data-event-page-link
-                 class="btn-leaf-outline px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold text-center inline-flex items-center justify-center gap-2">
-                <span>Raag-E-Ishq: Music for Education</span>
-                <span aria-hidden="true" class="text-leaf-600">&rarr;</span>
-              </a>
             </div>
           </div>
 
-          <!-- Right 5 cols: Editorial Photo of JoyGivers Founders Under Greenery -->
-          <div class="lg:col-span-5 min-w-0">
-            <figure class="soft-card caption-container max-w-md sm:max-w-lg lg:max-w-none mx-auto rounded-3xl p-2.5 sm:p-3 bg-white">
-              <div class="relative aspect-square rounded-2xl overflow-hidden bg-[#ECF7E5]">
-                <img src="./images/joygivers-founders-group.jpg"
-                     alt="The women founders and members of JoyGivers standing together under lush greenery"
-                     width="640"
-                     height="640"
+          <div class="lg:col-span-6 min-w-0">
+            <figure class="soft-card rounded-2xl overflow-hidden bg-white">
+              <div class="home-hero-photo overflow-hidden bg-[#ECF7E5]">
+                <img src="./images/gallery/joygivers-yes-collective.jpg"
+                     alt="JoyGivers members gathered in front of the JoyMakers Y.E.S banner"
+                     width="1442"
+                     height="1082"
                      fetchpriority="high"
                      class="w-full h-full object-cover object-center" />
               </div>
-              <figcaption class="caption-inner px-2.5 pt-3 pb-1 flex items-center justify-between gap-2.5">
-                <div class="min-w-0">
-                  <div class="text-xs font-bold text-forest-900">The JoyGivers Collective</div>
-                  <div class="text-[11px] text-forest-600">One initiative, one community, one life at a time</div>
-                </div>
-                <span class="px-2.5 py-1 rounded-full bg-[#F4FAF0] border border-[#CFEBB9] text-[10px] font-bold uppercase tracking-wider text-leaf-700 whitespace-nowrap flex-shrink-0">
-                  Since 2019
-                </span>
-              </figcaption>
+              <figcaption class="px-4 py-2.5 text-forest-700">The JoyGivers team</figcaption>
             </figure>
           </div>
         </div>
@@ -511,13 +689,13 @@
 
     <!-- Crisp Light Announcement Strip Linking to Flagship Concert Event Page -->
     <section aria-label="Upcoming Fundraiser Highlight" class="bg-white border-b border-[#DCECD2]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 text-xs sm:text-sm">
+      <div class="page-shell py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 text-xs sm:text-sm">
         <div class="flex flex-wrap sm:flex-nowrap items-start sm:items-center gap-2 sm:gap-2.5 min-w-0">
           <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-leaf-400/20 text-leaf-800 font-bold uppercase tracking-wider text-[10px] flex-shrink-0">
             Upcoming Fundraiser
           </span>
           <p class="font-semibold text-forest-900 leading-relaxed min-w-0">
-            <strong>Raag-E-Ishq</strong> &mdash; Music for Education &bull; 17th January 2027 &bull; 7:00 PM IST &bull; Chavara Hall, Kochi
+            <strong>Raag-E-Ishq</strong> &bull; 17 January 2027 &bull; 5:00–7:00 PM IST &bull; Chavara Hall, Kochi
           </p>
         </div>
         <a href="/event" data-event-page-link class="font-bold text-leaf-700 hover:text-leaf-600 inline-flex items-center gap-1 flex-shrink-0 self-start lg:self-auto">
@@ -530,74 +708,66 @@
     <!-- =================================================================
          SECTION 2: WHO WE ARE & DOCUMENTED IMPACT METRICS
          ================================================================= -->
-    <section id="about" class="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-10 sm:space-y-12">
+    <section id="about" class="scroll-mt-20 public-section bg-white">
+      <div class="page-shell space-y-6 sm:space-y-8">
         <div class="grid lg:grid-cols-12 gap-6 lg:gap-12 items-start">
-          <div class="lg:col-span-5 min-w-0 space-y-3">
+          <div class="lg:col-span-5 min-w-0 space-y-3 sm:space-y-4">
             <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-leaf-700">About JoyGivers</div>
             <h2 class="font-editorial text-2xl sm:text-4xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
-              Collective Intent Turned Into Meaningful Action
+              What we do in Kochi
             </h2>
-            <p class="text-xs sm:text-sm font-medium italic text-leaf-700 border-l-2 border-leaf-400 pl-3.5 py-0.5">
-              &ldquo;Our mission is simple: Touching Lives, Spreading Smiles &mdash; one initiative, one community and one life at a time.&rdquo;
-            </p>
           </div>
 
           <div class="lg:col-span-7 min-w-0 space-y-4 text-sm text-forest-700 leading-relaxed">
             <p>
-              Over the years, JoyGivers has undertaken hands-on initiatives across <strong>education</strong>, <strong>environment</strong>, <strong>animal welfare</strong>, and <strong>community welfare</strong>.
-            </p>
-            <p>
-              In 2022, we extended this vision by creating <strong>JoyMakers</strong>, a youth initiative that encourages young minds to experience the joy of giving back. Over the last four years, JoyMakers have actively participated in and undertaken several social service initiatives, nurturing compassion, responsibility, and a spirit of community participation among the younger generation.
-            </p>
-            <p>
-              At JoyGivers, we believe that meaningful change begins with small acts of kindness, collective effort, and the willingness to make a difference.
+              We restore school libraries and support animal shelters in Kochi. Through <strong>JoyMakers</strong>, students volunteer and lead projects of their own.
             </p>
           </div>
         </div>
 
-        <!-- 4 Real Verified Highlights From Documents 1 & 2 -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-          <div class="min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-3.5 sm:p-6 space-y-1.5 reveal-item">
-            <div class="font-editorial stat-figure font-medium text-leaf-700">2019</div>
-            <div class="text-xs sm:text-sm font-bold text-forest-900">Collective Founded</div>
-            <p class="text-[11px] sm:text-xs text-forest-600 leading-relaxed">Women united to create lasting community impact across Kerala.</p>
+        <dl class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 auto-rows-fr gap-2.5 sm:gap-4">
+          <div class="impact-card reveal-item">
+            <dt class="font-semibold text-forest-900">JoyGivers founded</dt>
+            <dd class="font-editorial stat-figure font-medium text-leaf-700">2019</dd>
+            <dd class="text-forest-600">Kochi, Kerala</dd>
           </div>
-
-          <div class="min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-3.5 sm:p-6 space-y-1.5 reveal-item">
-            <div class="font-editorial stat-figure font-medium text-leaf-700">~2,000</div>
-            <div class="text-xs sm:text-sm font-bold text-forest-900">Books &amp; Library Revived</div>
-            <p class="text-[11px] sm:text-xs text-forest-600 leading-relaxed">136-year-old TDHS library restored in 50 days with ~₹3 lakh support.</p>
+          <div class="impact-card reveal-item">
+            <dt class="font-semibold text-forest-900">Books donated</dt>
+            <dd class="font-editorial stat-figure font-medium text-leaf-700">~2,000</dd>
+            <dd class="text-forest-600">TDHS library</dd>
           </div>
-
-          <div class="min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-3.5 sm:p-6 space-y-1.5 reveal-item">
-            <div class="font-editorial stat-figure font-medium text-leaf-700">₹1,75,000</div>
-            <div class="text-xs sm:text-sm font-bold text-forest-900">Cow Shelter Grant</div>
-            <p class="text-[11px] sm:text-xs text-forest-600 leading-relaxed">Donated to Dhyan Foundation on 24 June 2026 via sold-out screening.</p>
+          <div class="impact-card reveal-item">
+            <dt class="font-semibold text-forest-900">Cow shelter support</dt>
+            <dd class="font-editorial stat-figure font-medium text-leaf-700">₹4 lakh</dd>
+            <dd class="text-forest-600">Dhyan Foundation</dd>
           </div>
-
-          <div class="min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-3.5 sm:p-6 space-y-1.5 reveal-item">
-            <div class="font-editorial stat-figure font-medium text-leaf-700">250+ &amp; 45+</div>
-            <div class="text-xs sm:text-sm font-bold text-forest-900">Bird Haven &amp; Batch 3 Youth</div>
-            <p class="text-[11px] sm:text-xs text-forest-600 leading-relaxed">250 bird families sheltered under Jeevashraya &amp; 45+ active JoyMakers.</p>
+          <div class="impact-card reveal-item">
+            <dt class="font-semibold text-forest-900">Birds sheltered</dt>
+            <dd class="font-editorial stat-figure font-medium text-leaf-700">300+</dd>
+            <dd class="text-forest-600">Jeevashraya</dd>
           </div>
-        </div>
+          <div class="impact-card reveal-item">
+            <dt class="font-semibold text-forest-900">Youth volunteers</dt>
+            <dd class="font-editorial stat-figure font-medium text-leaf-700">45+</dd>
+            <dd class="text-forest-600">JoyMakers</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
     <!-- =================================================================
          SECTION 3: SOCIAL ACTIVITY WORK & INITIATIVES SHOWCASE
          ================================================================= -->
-    <section id="initiatives" class="scroll-mt-20 py-14 sm:py-20 bg-[#F4FAF0] border-y border-[#DCECD2]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-8 sm:space-y-10">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-          <div class="space-y-2.5 max-w-2xl">
+    <section id="initiatives" class="scroll-mt-20 public-section bg-[#F4FAF0] border-y border-[#DCECD2]">
+      <div class="page-shell space-y-5 sm:space-y-7">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 lg:gap-5">
+          <div class="space-y-3 sm:space-y-4 max-w-2xl">
             <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-leaf-700">Our Social Work</div>
             <h2 class="font-editorial text-2xl sm:text-4xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
-              Community Initiatives &amp; Impact Stories
+              Community projects
             </h2>
             <p class="text-xs sm:text-sm text-forest-700 leading-relaxed">
-              Every project is driven hands-on by JoyGivers members, young JoyMakers volunteers, and generous community donors.
+              Explore the work of JoyGivers members, JoyMakers volunteers and local donors.
             </p>
           </div>
 
@@ -605,7 +775,7 @@
           <div class="pill-row gap-2" role="group" aria-label="Filter social initiatives">
             <button type="button" data-filter-btn="all" aria-pressed="true"
                     class="filter-pill px-3.5 py-2 rounded-full text-xs font-semibold transition bg-[#0F3219] text-white border border-[#0F3219]">
-              All Work
+              All projects
             </button>
             <button type="button" data-filter-btn="education" aria-pressed="false"
                     class="filter-pill px-3.5 py-2 rounded-full text-xs font-semibold transition bg-white text-forest-700 border border-[#D9EACA] hover:border-leaf-500">
@@ -622,37 +792,46 @@
           </div>
         </div>
 
-        <div class="initiative-grid space-y-6">
+        <div class="initiative-grid">
 
           <!-- INITIATIVE 1: REVIVING A LEGACY — TDHS MATTANCHERRY LIBRARY PROJECT -->
-          <article data-category="education" class="initiative-card soft-card min-w-0 rounded-3xl p-4 sm:p-8 reveal-item">
-            <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-              <div class="lg:col-span-6 min-w-0 space-y-4">
-                <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-                  <span class="px-3 py-1 rounded-full bg-[#ECF7E5] border border-[#CFEBB9] text-leaf-800 uppercase tracking-wider">Education</span>
-                  <span class="text-forest-600">28 January 2024 &bull; TDHS, Mattancherry</span>
-                </div>
-
-                <h3 class="font-editorial text-xl sm:text-3xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
-                  Reviving a Legacy &mdash; The Library Project at TDHS, Mattancherry
-                </h3>
-                <p class="text-xs sm:text-sm font-semibold text-leaf-700">Bringing Books and Learning Back to Life</p>
-
-                <div class="space-y-3 text-xs sm:text-sm text-forest-700 leading-relaxed">
-                  <p>
-                    At JoyGivers, we believe every child deserves access to a space that inspires curiosity, imagination, and a love for learning. In January 2024, we undertook the restoration and digitalisation of the 136-year-old library at <strong>Tirumala Devaswom High School (TDHS), Mattancherry</strong>, a historic institution established in 1887.
-                  </p>
-                  <p>
-                    Sparked by our community book exchange drive, donors contributed nearly <strong>2,000 books</strong> to TDHS. Seeing the historic library urgently needing care, our team and young JoyMakers joined hands with donor <strong>Smt. Sreedevi Shetty</strong>&mdash;whose generous support of approximately <strong>₹3 lakh</strong> transformed the space into a welcoming, digitalised learning hub in just <strong>50 days</strong>.
-                  </p>
-                </div>
-
-                <blockquote class="rounded-xl bg-[#F4FAF0] border border-[#D9EACA] px-4 py-3 text-xs sm:text-sm italic font-medium text-forest-900">
-                  &ldquo;We didn&rsquo;t just donate books; we helped restore a space where young minds could discover, dream and grow. Because sometimes, changing a child&rsquo;s future begins with opening a book.&rdquo;
-                </blockquote>
+          <article id="tdhs-library" data-category="education" class="initiative-card soft-card min-w-0 rounded-2xl reveal-item">
+            <header class="project-heading">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+                <span class="px-3 py-1 rounded-full bg-[#ECF7E5] border border-[#CFEBB9] text-leaf-800 uppercase tracking-wider">Education</span>
+                <span class="text-forest-600">28 January 2024 &bull; TDHS, Mattancherry</span>
               </div>
 
-              <div class="lg:col-span-6 min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <h3 class="font-editorial text-xl sm:text-3xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
+                Reviving a Legacy at TDHS
+              </h3>
+            </header>
+            <div class="project-layout project-layout-with-facts">
+              <div class="project-panel flex flex-col justify-center gap-3">
+                <h4 class="text-base font-semibold leading-snug text-leaf-700">A 136-year-old library restored</h4>
+                <p class="text-forest-700 leading-relaxed">
+                  JoyGivers and JoyMakers restored the library at <strong>Tirumala Devaswom High School (TDHS), Mattancherry</strong>, and digitised its collection.
+                </p>
+                <p class="text-forest-700 leading-relaxed">
+                  A community book exchange and a grant from <strong>Smt. Sreedevi Shetty</strong> helped the library reopen.
+                </p>
+                <dl class="project-quick-stats tdhs-stats grid grid-cols-3 gap-2.5 pt-3 border-t border-[#D9EACA]">
+                  <div class="min-w-0">
+                    <dt class="font-semibold text-forest-900 leading-snug">Books donated</dt>
+                    <dd class="mt-1 font-editorial stat-figure text-leaf-700">~2,000</dd>
+                  </div>
+                  <div class="min-w-0">
+                    <dt class="font-semibold text-forest-900 leading-snug">Restoration</dt>
+                    <dd class="mt-1 font-editorial stat-figure text-leaf-700">50 days</dd>
+                  </div>
+                  <div class="min-w-0">
+                    <dt class="font-semibold text-forest-900 leading-snug">Donor support</dt>
+                    <dd class="mt-1 font-editorial stat-figure text-leaf-700">~₹3 lakh</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="min-w-0 project-photo-grid tdhs-photos grid grid-cols-2 auto-rows-fr gap-2.5 sm:gap-3.5">
                 <button type="button"
                         data-lightbox-caption="JoyGivers team inside the newly restored and digitalised TDHS Mattancherry library."
                         class="group min-w-0 text-left rounded-2xl overflow-hidden border border-[#DCECD2] bg-[#F4FAF0] focus:outline-none focus:ring-2 focus:ring-leaf-500">
@@ -662,10 +841,10 @@
                          width="1169"
                          height="1168"
                          loading="lazy"
-                         class="w-full h-full object-cover object-center transition duration-300 group-hover:scale-[1.03]" />
+                         class="w-full h-full object-cover object-[center_40%] transition duration-300 group-hover:scale-[1.03]" />
                   </div>
                   <div class="px-3 py-2 text-[11px] font-semibold text-forest-700 bg-white border-t border-[#DCECD2]">
-                    Restored &amp; Digitalised Library
+                    The restored library
                   </div>
                 </button>
 
@@ -681,7 +860,7 @@
                          class="w-full h-full object-cover object-center transition duration-300 group-hover:scale-[1.03]" />
                   </div>
                   <div class="px-3 py-2 text-[11px] font-semibold text-forest-700 bg-white border-t border-[#DCECD2]">
-                    Inauguration Ceremony (28 Jan 2024)
+                    Library inauguration
                   </div>
                 </button>
               </div>
@@ -689,157 +868,198 @@
           </article>
 
           <!-- INITIATIVE 2: A SHELTER OF HOPE — DHYAN FOUNDATION -->
-          <article data-category="welfare" class="initiative-card soft-card min-w-0 rounded-3xl p-4 sm:p-8 reveal-item">
-            <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-              <div class="lg:col-span-6 min-w-0 space-y-4">
-                <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-                  <span class="px-3 py-1 rounded-full bg-[#ECF7E5] border border-[#CFEBB9] text-leaf-800 uppercase tracking-wider">Animal Welfare</span>
-                  <span class="text-forest-600">24 June 2026 &bull; Dhyan Foundation</span>
-                </div>
-
-                <h3 class="font-editorial text-xl sm:text-3xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
-                  A Shelter of Hope &mdash; Supporting Dhyan Foundation
-                </h3>
-
-                <div class="space-y-3 text-xs sm:text-sm text-forest-700 leading-relaxed">
-                  <p>
-                    Continuing our commitment to animal welfare, JoyGivers handed over a donation cheque of <strong>₹1,75,000</strong> on <strong>24 June 2026</strong> towards the construction of a shelter for cows in need at the Dhyan Foundation.
-                  </p>
-                  <p>
-                    Funds were raised through a special community screening of <em>Bharat Bhagya Viddhaata</em> that sold out the entire cinema hall&mdash;uniting people not just to enjoy a film, but to stand together in kindness for voiceless animals.
-                  </p>
-                </div>
+          <article id="dhyan-foundation" data-category="welfare" class="initiative-card soft-card min-w-0 rounded-2xl reveal-item">
+            <header class="project-heading">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+                <span class="px-3 py-1 rounded-full bg-[#ECF7E5] border border-[#CFEBB9] text-leaf-800 uppercase tracking-wider">Animal Welfare</span>
+                <span class="text-forest-600">24 June 2026 &bull; Dhyan Foundation</span>
               </div>
 
-              <div class="lg:col-span-6 min-w-0">
-                <button type="button"
-                        data-lightbox-caption="JoyGivers members presenting the ₹1,75,000 donation cheque to Dhyan Foundation on 24 June 2026."
-                        class="group block w-full text-left rounded-2xl overflow-hidden border border-[#DCECD2] bg-[#F4FAF0] focus:outline-none focus:ring-2 focus:ring-leaf-500">
-                  <div class="aspect-[16/10] overflow-hidden">
-                    <img src="./images/dhyan-foundation-cheque.jpg"
-                         alt="JoyGivers members presenting a ₹1,75,000 donation cheque at the Dhyan Foundation cow shelter on 24 June 2026"
-                         width="1600"
-                         height="1200"
-                         loading="lazy"
-                         class="w-full h-full object-cover object-center transition duration-300 group-hover:scale-[1.03]" />
+              <h3 class="font-editorial text-xl sm:text-3xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
+                A Shelter of Hope for Rescued Cattle
+              </h3>
+            </header>
+            <div class="project-layout project-layout-with-facts">
+              <div class="project-panel flex flex-col justify-center gap-3">
+                <dl>
+                  <dt class="font-semibold text-forest-900">Total support for the cow shelter</dt>
+                  <dd class="mt-2 font-editorial stat-figure text-leaf-700">₹4 lakh</dd>
+                </dl>
+                <p class="text-forest-700 leading-relaxed">A sold-out community screening of <em>Bharat Bhagya Viddhaata</em> helped fund the Dhyan Foundation&rsquo;s work caring for rescued cattle.</p>
+                <p class="border-t border-[#D9EACA] pt-3 text-forest-600 leading-relaxed">The ₹1,75,000 cheque in the photo was presented on 24 June 2026 and forms part of the total support.</p>
+              </div>
+
+              <button type="button"
+                      data-lightbox-caption="JoyGivers members presenting the ₹1,75,000 donation cheque to Dhyan Foundation on 24 June 2026."
+                      class="project-photo-frame group rounded-2xl border border-[#DCECD2] bg-[#F4FAF0] focus:outline-none focus:ring-2 focus:ring-leaf-500">
+                <img src="./images/dhyan-foundation-cheque.jpg"
+                     alt="JoyGivers members presenting a donation cheque at the Dhyan Foundation cow shelter"
+                     width="1600" height="1200" loading="lazy"
+                     class="transition duration-300 group-hover:scale-[1.03]" />
+              </button>
+            </div>
+          </article>
+
+          <article id="gaushala-adoption" data-category="welfare" class="initiative-card soft-card min-w-0 rounded-2xl reveal-item">
+            <header class="project-heading">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+                <span class="px-3 py-1 rounded-full bg-[#ECF7E5] border border-[#CFEBB9] text-leaf-800 uppercase tracking-wider">Animal Welfare</span>
+                <span class="text-forest-600">February 2022 &bull; Putthur</span>
+              </div>
+              <h3 class="font-editorial text-xl sm:text-3xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">Gaushala Adoption in Putthur</h3>
+            </header>
+            <p class="mt-4 sm:mt-5 max-w-4xl text-forest-700 leading-relaxed">
+              In February 2022, JoyGivers adopted a gaushala in Putthur managed by <strong>Kalyani Menon</strong>. Overseas donors helped fund a full year of care for rescued indigenous cattle.
+            </p>
+            <div class="project-layout project-layout-with-facts">
+              <div class="project-panel flex flex-col gap-3">
+                <h4 class="font-semibold text-forest-900">A year of care</h4>
+                <dl class="grid grid-cols-2 gap-3">
+                  <div class="min-w-0 flex flex-col-reverse justify-end gap-1">
+                    <dt class="text-forest-700 leading-snug">Rescued cows and bulls</dt>
+                    <dd class="font-editorial stat-figure text-leaf-700">43</dd>
                   </div>
-                </button>
+                  <div class="min-w-0 flex flex-col-reverse justify-end gap-1">
+                    <dt class="text-forest-700 leading-snug">Annual support raised</dt>
+                    <dd class="font-editorial stat-figure text-leaf-700">~₹36 lakh</dd>
+                  </div>
+                </dl>
+                <p class="border-t border-[#D9EACA] pt-3 text-forest-700 leading-relaxed">JoyGivers believes that rescue comes with a responsibility for each animal&rsquo;s ongoing care.</p>
+              </div>
+              <div class="project-panel space-y-2.5">
+                <h4 class="font-semibold text-forest-900">What JoyGivers provided</h4>
+                <ul class="list-disc pl-5 space-y-1 text-forest-700 leading-relaxed">
+                  <li>Fencing to keep the animals safe.</li>
+                  <li>Individual stainless-steel feeding plates.</li>
+                  <li>A regular supply of quality fodder.</li>
+                  <li>Medication, veterinary attention and special care for sick animals.</li>
+                  <li>Funding for day-to-day operations.</li>
+                </ul>
               </div>
             </div>
           </article>
 
           <!-- INITIATIVE 3: JEEVASHRAYA — THE 14 RAJLOK BIRD HOUSE (EXPANDED LANDMARK SHOWCASE) -->
-          <article data-category="welfare community" class="initiative-card soft-card min-w-0 rounded-3xl p-4 sm:p-8 space-y-6 reveal-item">
-            <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-              <div class="lg:col-span-7 min-w-0 space-y-4">
-                <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-                  <span class="px-3 py-1 rounded-full bg-[#ECF7E5] border border-[#CFEBB9] text-leaf-800 uppercase tracking-wider">Bird &amp; Habitat Welfare</span>
-                  <span class="text-forest-600">Inaugurated 30 March 2025 &bull; 121-Year-Old Jain Temple, Mattancherry</span>
-                </div>
-
-                <h3 class="font-editorial text-xl sm:text-3xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
-                  Jeevashraya &mdash; The 14 Rajlok Bird House
-                </h3>
-                <p class="text-xs sm:text-sm font-semibold text-leaf-700">
-                  A Monument of Compassion. A Celebration of Coexistence. A Legacy for Generations.
-                </p>
-
-                <div class="space-y-3 text-xs sm:text-sm text-forest-700 leading-relaxed">
-                  <p>
-                    Inspired by the Jain cosmological concept of <strong>14 Rajlok</strong> and embodying the principle of <em>Ahimsa</em> &amp; <em>Jeevdaya</em>, this magnificent <strong>9-metre-tall</strong> sanctuary within the <strong>121-year-old Jain Temple at Mattancherry, Kochi</strong> is believed to be the only structure of its kind in the world. Designed over a year by renowned architect <strong>Mr. Madan Jerome</strong> with cooling <strong>rice husk boards</strong>, it provides approximately <strong>300 homes</strong> shielding over <strong>250 bird families</strong>.
-                  </p>
-                  <p>
-                    Created as a living sanctuary of Jain philosophy, the compound walls feature sacred <em>Ashtamangala</em> motifs and terracotta scripture illustrations by <strong>Avanika Earth Hub</strong> led by <strong>Mrs. Rajni Pillay</strong>, alongside peaceful seating for <strong>~40 visitors</strong>, a bird water pool, and a planned flower garden.
-                  </p>
-                  <p>
-                    Led end-to-end by <strong>nine women of JoyGivers</strong> alongside young <strong>JoyMakers</strong>, with pivotal global fundraising by <strong>Shri Jayesh Khona</strong> and heartfelt support from the <strong>Jain Temple trustees</strong> and donors, Jeevashraya was inaugurated on <strong>30 March 2025</strong>.
-                  </p>
-                </div>
-
-                <blockquote class="rounded-xl bg-[#F4FAF0] border border-[#D9EACA] px-4 py-3 text-xs sm:text-sm italic font-medium text-forest-900">
-                  &ldquo;We set out to build a home for birds. What we created is a monument to compassion.&rdquo;
-                </blockquote>
+          <article id="jeevashraya" data-category="welfare community" class="initiative-card soft-card min-w-0 rounded-2xl reveal-item">
+            <header class="project-heading">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+                <span class="px-3 py-1 rounded-full bg-[#ECF7E5] border border-[#CFEBB9] text-leaf-800 uppercase tracking-wider">Bird &amp; Habitat Welfare</span>
+                <span class="text-forest-600">Inaugurated 30 March 2025 &bull; 121-Year-Old Jain Temple, Mattancherry</span>
               </div>
 
-              <div class="lg:col-span-5 min-w-0 grid grid-cols-2 gap-3 text-xs">
-                <div class="rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-3.5 sm:p-4 space-y-1">
-                  <div class="font-bold text-leaf-700 text-sm sm:text-base">9 Metres Tall</div>
-                  <div class="font-semibold text-forest-900">14 Rajlok Landmark</div>
-                  <p class="text-[11px] text-forest-600">Architect: Mr. Madan Jerome &bull; Cooling rice husk boards</p>
-                </div>
-                <div class="rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-3.5 sm:p-4 space-y-1">
-                  <div class="font-bold text-leaf-700 text-sm sm:text-base">~300 Homes</div>
-                  <div class="font-semibold text-forest-900">250+ Bird Families</div>
-                  <p class="text-[11px] text-forest-600">121-year-old Jain Temple premises, Mattancherry</p>
-                </div>
-                <div class="rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-3.5 sm:p-4 space-y-1">
-                  <div class="font-bold text-leaf-700 text-sm sm:text-base">Terracotta &amp; Pool</div>
-                  <div class="font-semibold text-forest-900">Avanika Earth Hub</div>
-                  <p class="text-[11px] text-forest-600">Mrs. Rajni Pillay &bull; Ashtamangala &amp; ~40 visitor seats</p>
-                </div>
-                <div class="rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-3.5 sm:p-4 space-y-1">
-                  <div class="font-bold text-leaf-700 text-sm sm:text-base">30 March 2025</div>
-                  <div class="font-semibold text-forest-900">Collective Ownership</div>
-                  <p class="text-[11px] text-forest-600">9 JoyGivers women, JoyMakers &amp; Shri Jayesh Khona</p>
-                </div>
-              </div>
+              <h3 class="font-editorial text-xl sm:text-3xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
+                Jeevashraya &mdash; The 14 Rajlok Bird House
+              </h3>
+            </header>
+            <div class="mt-4 sm:mt-5 grid gap-3 text-forest-700 leading-relaxed max-w-[68ch]">
+              <h4 class="text-base font-semibold leading-snug text-leaf-700">A home for 300+ birds</h4>
+              <p>Inspired by the Jain concept of 14 Rajlok, the sanctuary stands at Mattancherry&rsquo;s historic Jain Temple.</p>
+              <p>Nine JoyGivers members and JoyMakers volunteers led the project. Shri Jayesh Khona, the temple trustees and donors helped raise funds.</p>
+              <blockquote class="border-l-2 border-[#9FCA8C] pl-3 italic">&ldquo;We set out to build a home for birds. What we created is a monument to compassion.&rdquo;</blockquote>
             </div>
+            <dl class="project-facts project-facts-row mt-4 sm:mt-5" aria-label="Jeevashraya project facts">
+              <div>
+                <dt class="text-sm font-semibold leading-snug text-leaf-700">Sanctuary</dt>
+                <dd>Madan Jerome designed the 9-metre-tall sanctuary with rice husk boards to keep nests cool.</dd>
+              </div>
+              <div>
+                <dt class="text-sm font-semibold leading-snug text-leaf-700">Nesting</dt>
+                <dd>About 300 nesting spaces, plus a bird pool.</dd>
+              </div>
+              <div>
+                <dt class="text-sm font-semibold leading-snug text-leaf-700">Artwork</dt>
+                <dd>Ashtamangala terracotta by Mrs. Rajni Pillay and her team at Avanika Earth Hub.</dd>
+              </div>
+              <div>
+                <dt class="text-sm font-semibold leading-snug text-leaf-700">Seating</dt>
+                <dd>Room for about 40 visitors on the sanctuary grounds.</dd>
+              </div>
+            </dl>
 
-            <div class="grid sm:grid-cols-3 gap-3.5 pt-2">
-              <button type="button"
-                      data-lightbox-caption="The nine women of JoyGivers who took complete ownership of Jeevashraya — The 14 Rajlok Bird House."
-                      class="group min-w-0 text-left rounded-2xl overflow-hidden border border-[#DCECD2] bg-[#F4FAF0] focus:outline-none focus:ring-2 focus:ring-leaf-500">
-                <div class="aspect-[4/3] overflow-hidden">
-                  <img src="./images/joygivers-nine-team.jpg"
-                       alt="Portrait of the nine women of JoyGivers collective standing together"
-                       width="1280"
-                       height="853"
-                       loading="lazy"
-                       class="w-full h-full object-cover object-[center_18%] transition duration-300 group-hover:scale-[1.03]" />
-                </div>
-                <div class="px-3 py-2 text-[11px] font-semibold text-forest-700 bg-white border-t border-[#DCECD2]">
-                  The Nine Women Collective
-                </div>
-              </button>
+            <div class="project-photo-grid grid grid-cols-2 sm:grid-cols-3 auto-rows-fr gap-2.5 sm:gap-3.5 mt-4 sm:mt-6">
+                <button type="button"
+                        data-lightbox-caption="The nine women of JoyGivers who took complete ownership of Jeevashraya — The 14 Rajlok Bird House."
+                        class="group min-w-0 text-left rounded-2xl overflow-hidden border border-[#DCECD2] bg-[#F4FAF0] focus:outline-none focus:ring-2 focus:ring-leaf-500">
+                  <div class="aspect-[4/3] overflow-hidden">
+                    <img src="./images/joygivers-nine-team.jpg"
+                         alt="Portrait of the nine women of JoyGivers collective standing together"
+                         width="1280"
+                         height="853"
+                         loading="lazy"
+                         class="w-full h-full object-cover object-[center_18%] transition duration-300 group-hover:scale-[1.03]" />
+                  </div>
+                  <div class="px-3 py-2 text-[11px] font-semibold text-forest-700 bg-white border-t border-[#DCECD2]">
+                    The Nine Women Collective
+                  </div>
+                </button>
 
-              <button type="button"
-                      data-lightbox-caption="JoyMakers youth participating in the traditional outdoor ceremony supporting the Jeevashraya bird sanctuary."
-                      class="group min-w-0 text-left rounded-2xl overflow-hidden border border-[#DCECD2] bg-[#F4FAF0] focus:outline-none focus:ring-2 focus:ring-leaf-500">
-                <div class="aspect-[4/3] overflow-hidden">
-                  <img src="./images/jeevashraya-joymakers-ceremony.jpg"
-                       alt="JoyMakers students holding a ceremonial brass plate outdoors during the Jeevashraya launch journey"
-                       width="1408"
-                       height="792"
-                       loading="lazy"
-                       class="w-full h-full object-cover object-[center_20%] transition duration-300 group-hover:scale-[1.03]" />
-                </div>
-                <div class="px-3 py-2 text-[11px] font-semibold text-forest-700 bg-white border-t border-[#DCECD2]">
-                  JoyMakers &amp; Ceremony
-                </div>
-              </button>
+                <button type="button"
+                        data-lightbox-caption="JoyGivers members at the Jeevashraya sanctuary dedication in Mattancherry."
+                        class="group min-w-0 text-left rounded-2xl overflow-hidden border border-[#DCECD2] bg-[#F4FAF0] focus:outline-none focus:ring-2 focus:ring-leaf-500">
+                  <div class="aspect-[4/3] overflow-hidden">
+                    <img src="./images/gallery/jeevashraya-monument-founders.jpg"
+                         alt="JoyGivers members standing beneath the Jeevashraya sanctuary monument"
+                         width="1024"
+                         height="682"
+                         loading="lazy"
+                         class="w-full h-full object-cover object-[center_20%] transition duration-300 group-hover:scale-[1.03]" />
+                  </div>
+                  <div class="px-3 py-2 text-[11px] font-semibold text-forest-700 bg-white border-t border-[#DCECD2]">
+                    Sanctuary dedication
+                  </div>
+                </button>
 
-              <button type="button"
-                      data-lightbox-caption="JoyMakers holding posters for Jeevashraya supporting 250+ bird families in Mattancherry."
-                      class="group min-w-0 text-left rounded-2xl overflow-hidden border border-[#DCECD2] bg-[#F4FAF0] focus:outline-none focus:ring-2 focus:ring-leaf-500">
-                <div class="aspect-[4/3] overflow-hidden">
-                  <img src="./images/joymakers-jeevashraya.jpg"
-                       alt="JoyGivers mentors and JoyMakers youth holding Jeevashraya Birdhouse Project posters in Kochi"
-                       width="883"
-                       height="672"
-                       loading="lazy"
-                       class="w-full h-full object-cover object-center transition duration-300 group-hover:scale-[1.03]" />
-                </div>
-                <div class="px-3 py-2 text-[11px] font-semibold text-forest-700 bg-white border-t border-[#DCECD2]">
-                  Jeevashraya Awareness Drive
-                </div>
-              </button>
+                <button type="button"
+                        data-lightbox-caption="JoyMakers holding posters for Jeevashraya, which shelters 300+ birds in Mattancherry."
+                        class="group min-w-0 text-left rounded-2xl overflow-hidden border border-[#DCECD2] bg-[#F4FAF0] focus:outline-none focus:ring-2 focus:ring-leaf-500">
+                  <div class="aspect-[4/3] overflow-hidden">
+                    <img src="./images/joymakers-jeevashraya.jpg"
+                         alt="JoyGivers mentors and JoyMakers youth holding Jeevashraya Birdhouse Project posters in Kochi"
+                         width="883"
+                         height="672"
+                         loading="lazy"
+                         class="w-full h-full object-cover object-center transition duration-300 group-hover:scale-[1.03]" />
+                  </div>
+                  <div class="px-3 py-2 text-[11px] font-semibold text-forest-700 bg-white border-t border-[#DCECD2]">
+                    Jeevashraya Awareness Drive
+                  </div>
+                </button>
             </div>
           </article>
 
           <!-- INITIATIVE 3: TURNING BOOKSHELVES INTO A WORLD OF POSSIBILITIES — BOOK EXCHANGE & LITERARY FEST -->
-          <article data-category="community education" class="initiative-card soft-card min-w-0 rounded-3xl p-4 sm:p-8 reveal-item">
-            <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-              <div class="lg:col-span-6 min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-3.5 order-2 lg:order-1">
+          <article id="books-for-all" data-category="community education" class="initiative-card soft-card min-w-0 rounded-2xl reveal-item">
+            <header class="project-heading">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+                <span class="px-3 py-1 rounded-full bg-[#ECF7E5] border border-[#CFEBB9] text-leaf-800 uppercase tracking-wider">Community &amp; Sustainability</span>
+                <span class="text-forest-600">6 August 2023 &bull; Rotary Bal Bhavan</span>
+              </div>
+
+              <h3 class="font-editorial text-xl sm:text-3xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
+                Books for All &mdash; The Great Book Exchange
+              </h3>
+            </header>
+            <div class="project-layout project-layout-with-facts">
+              <div class="project-panel flex flex-col justify-center gap-3 sm:gap-4">
+                <dl class="flex flex-col items-start gap-1 border-b border-[#D9EACA] pb-3">
+                  <dt class="font-semibold text-forest-900 leading-snug">Books collected for exchange</dt>
+                  <dd class="order-first font-editorial stat-figure text-leaf-700">Nearly 4,000</dd>
+                </dl>
+
+                <p class="text-forest-700 leading-relaxed">
+                  At <strong>Rotary Bal Bhavan, Kochi</strong>, readers traded books they&rsquo;d finished for something new to read. JoyMakers sorted the books into three value categories, and readers used colour-coded tokens to make exchanges.
+                </p>
+                <p class="text-forest-700 leading-relaxed">
+                  Malayalam writer <strong>Smt. Sreekumari Ramachandran</strong> opened the festival, which also featured children&rsquo;s contests and workshops.
+                </p>
+
+                <a href="https://www.instagram.com/p/Cvo1muZAw85/" target="_blank" rel="noopener noreferrer"
+                   class="self-start text-xs font-bold text-leaf-700 hover:text-leaf-600 inline-flex items-center gap-1">
+                  <span>View Reel on Instagram</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+              <div class="min-w-0 project-photo-grid grid grid-cols-2 auto-rows-fr gap-2.5 sm:gap-3.5">
                 <button type="button"
                         data-lightbox-caption="Rotary Bal Bhavan Literary Fest — curated subject tables, panel stage, and families browsing books."
                         class="group min-w-0 text-left rounded-2xl overflow-hidden border border-[#DCECD2] bg-[#F4FAF0] focus:outline-none focus:ring-2 focus:ring-leaf-500">
@@ -852,7 +1072,7 @@
                          class="w-full h-full object-cover object-center transition duration-300 group-hover:scale-[1.03]" />
                   </div>
                   <div class="px-3 py-2 text-[11px] font-semibold text-forest-700 bg-white border-t border-[#DCECD2]">
-                    Curated Book Exchange Tables
+                    Book exchange and festival
                   </div>
                 </button>
 
@@ -868,67 +1088,41 @@
                          class="w-full h-full object-cover object-[center_20%] transition duration-300 group-hover:scale-[1.03]" />
                   </div>
                   <div class="px-3 py-2 text-[11px] font-semibold text-forest-700 bg-white border-t border-[#DCECD2]">
-                    Books For All Team (6 Aug 2023)
+                    Books for All organisers
                   </div>
                 </button>
               </div>
+            </div>
 
-              <div class="lg:col-span-6 min-w-0 space-y-4 order-1 lg:order-2">
-                <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-                  <span class="px-3 py-1 rounded-full bg-[#ECF7E5] border border-[#CFEBB9] text-leaf-800 uppercase tracking-wider">Community &amp; Sustainability</span>
-                  <span class="text-forest-600">6 August 2023 &bull; Rotary Bal Bhavan</span>
+            <details class="project-details mt-4 sm:mt-5">
+              <summary>Festival activities</summary>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-4 sm:auto-rows-fr gap-2.5 text-xs">
+                <div class="rounded-xl bg-[#F4FAF0] border border-[#D9EACA] px-3.5 py-2.5">
+                  <div class="font-bold text-forest-900">Character Dress-Up</div>
+                  <div class="text-forest-600 text-[11px]">Children dressed as literary heroes</div>
                 </div>
-
-                <h3 class="font-editorial text-xl sm:text-3xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
-                  Turning Bookshelves into a World of Possibilities
-                </h3>
-
-                <div class="space-y-3 text-xs sm:text-sm text-forest-700 leading-relaxed">
-                  <p>
-                    Organised at <strong>Rotary Bal Bhavan</strong> in association with JoyMakers, <strong>The Great Book Exchange &amp; Literary Fest</strong> turned over a month of collecting, sorting, and evaluating thousands of pre-loved books into a fair, sustainable reading movement using a <strong>colour-coded value token system</strong>.
-                  </p>
-                  <p>
-                    Inaugurated by eminent Malayalam novelist, short story writer, columnist, orator, dancer, and singer <strong>Smt. Sreekumari Ramachandran</strong>, the fest saw overwhelming enthusiasm&mdash;with families asking us to bring back the exchange more frequently as a celebration of sharing and lifelong reading.
-                  </p>
+                <div class="rounded-xl bg-[#F4FAF0] border border-[#D9EACA] px-3.5 py-2.5">
+                  <div class="font-bold text-forest-900">Handmade Bookmark Sale</div>
+                  <div class="text-forest-600 text-[11px]">Young creators crafted &amp; sold art</div>
                 </div>
-
-                <div class="grid sm:grid-cols-2 gap-2.5 text-xs">
-                  <div class="rounded-xl bg-[#F4FAF0] border border-[#D9EACA] px-3.5 py-2.5">
-                    <div class="font-bold text-forest-900">Character Dress-Up</div>
-                    <div class="text-forest-600 text-[11px]">Children dressed as literary heroes</div>
-                  </div>
-                  <div class="rounded-xl bg-[#F4FAF0] border border-[#D9EACA] px-3.5 py-2.5">
-                    <div class="font-bold text-forest-900">Handmade Bookmark Sale</div>
-                    <div class="text-forest-600 text-[11px]">Young creators crafted &amp; sold art</div>
-                  </div>
-                  <div class="rounded-xl bg-[#F4FAF0] border border-[#D9EACA] px-3.5 py-2.5">
-                    <div class="font-bold text-forest-900">Book Cover Design Contest</div>
-                    <div class="text-forest-600 text-[11px]">Expressing storytelling through illustration</div>
-                  </div>
-                  <div class="rounded-xl bg-[#F4FAF0] border border-[#D9EACA] px-3.5 py-2.5">
-                    <div class="font-bold text-forest-900">Creative Workshops</div>
-                    <div class="text-forest-600 text-[11px]">Rakhi &amp; friendship bands with Neha Jain</div>
-                  </div>
+                <div class="rounded-xl bg-[#F4FAF0] border border-[#D9EACA] px-3.5 py-2.5">
+                  <div class="font-bold text-forest-900">Book Cover Design Contest</div>
+                  <div class="text-forest-600 text-[11px]">Expressing storytelling through illustration</div>
                 </div>
-
-                <div class="pt-1 flex flex-wrap items-center justify-between gap-3">
-                  <span class="text-xs font-medium italic text-forest-600">&ldquo;One book, many readers, endless stories. Because a good book deserves more than one life!&rdquo;</span>
-                  <a href="https://www.instagram.com/p/Cvo1muZAw85/" target="_blank" rel="noopener noreferrer"
-                     class="text-xs font-bold text-leaf-700 hover:text-leaf-600 inline-flex items-center gap-1">
-                    <span>View Reel on Instagram</span>
-                    <span aria-hidden="true">&rarr;</span>
-                  </a>
+                <div class="rounded-xl bg-[#F4FAF0] border border-[#D9EACA] px-3.5 py-2.5">
+                  <div class="font-bold text-forest-900">Creative Workshops</div>
+                  <div class="text-forest-600 text-[11px]">Rakhi &amp; friendship bands with Neha Jain</div>
                 </div>
               </div>
-            </div>
+            </details>
           </article>
 
         </div>
 
-        <div class="pt-4 flex flex-wrap items-center justify-center sm:justify-between gap-4 rounded-2xl bg-white border border-[#DCECD2] px-5 py-4 shadow-sm">
-          <div class="space-y-0.5 text-center sm:text-left">
-            <div class="text-xs font-bold uppercase tracking-wider text-leaf-700">Moments, Press Features &amp; Film</div>
-            <p class="text-xs sm:text-sm text-forest-700">Explore our dedicated photo &amp; video archive featuring Jeevashraya inauguration highlights and JoyMakers team stories.</p>
+        <div class="flex flex-col items-start justify-between gap-3 rounded-2xl bg-white border border-[#DCECD2] px-5 py-4 shadow-sm sm:flex-row sm:items-center">
+          <div class="space-y-1">
+            <div class="text-sm font-bold text-forest-900">The JoyGivers gallery</div>
+            <p class="text-xs sm:text-sm text-forest-700">Photos, press coverage and the Jeevashraya inauguration film.</p>
           </div>
           <a href="/gallery" class="btn-leaf-primary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs sm:text-sm font-bold transition whitespace-nowrap">
             <span>Open Gallery</span>
@@ -941,88 +1135,76 @@
     <!-- =================================================================
          SECTION 4: JOYMAKERS — YOUTH INITIATIVE & FEATURED QUOTE SPOTLIGHT
          ================================================================= -->
-    <section id="joymakers" class="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-10 sm:space-y-12">
-        <div class="grid lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-6 min-w-0 space-y-4">
+    <section id="joymakers" class="scroll-mt-20 public-section bg-white">
+      <div class="page-shell space-y-6 sm:space-y-8">
+        <div class="youth-overview">
+          <div class="youth-intro min-w-0 space-y-3 sm:space-y-4">
             <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-[#F4FAF0] border border-[#CFEBB9] text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-leaf-700">
-              <span>Launched 4 December 2022 &bull; Batch 3 (45+ Students)</span>
+              <span>Founded 4 December 2022</span>
             </div>
 
             <h2 class="font-editorial text-2xl sm:text-4xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
-              JoyMakers &mdash; Young Minds, Meaningful Actions
+              JoyMakers youth programme
             </h2>
-            <p class="text-xs sm:text-sm font-semibold text-leaf-700">
-              Creating a Generation That Cares &bull; &ldquo;Don&rsquo;t just raise successful children. Raise children who make a difference.&rdquo;
-            </p>
 
             <p class="text-xs sm:text-sm text-forest-700 leading-relaxed">
-              Born from a simple conviction that empathy and social responsibility matter alongside academics, <strong>JoyMakers</strong> brings together students across schools into a year-long service and leadership journey. Starting with <strong>50 founding students</strong> and now thriving in our <strong>third batch of over 45 students</strong>, JoyMakers are shaping kindness into everyday action.
+              JoyMakers brings students from different schools together for a year of community service and leadership activities. The programme started with 50 students and now has more than 45 in its third cohort.
             </p>
           </div>
 
-          <div class="lg:col-span-6 min-w-0">
-            <figure class="soft-card rounded-3xl p-2.5 sm:p-3 bg-white">
-              <div class="aspect-[16/10] rounded-2xl overflow-hidden bg-[#ECF7E5]">
-                <img src="./images/joymakers-yes-batch.jpg"
-                     alt="Over 45 students and mentors gathered beneath the JoyGivers and JoyMakers Y.E.S launch banner"
-                     width="786"
-                     height="463"
+          <figure class="youth-photo soft-card min-w-0 flex flex-col rounded-2xl overflow-hidden bg-white">
+              <div class="project-photo-frame bg-[#ECF7E5]">
+                <img src="./images/jeevashraya-joymakers-ceremony.jpg"
+                     alt="JoyMakers students and a mentor taking part in the Jeevashraya ceremony"
+                     width="1408"
+                     height="792"
                      loading="lazy"
                      class="w-full h-full object-cover object-center" />
               </div>
-              <figcaption class="px-2.5 pt-2.5 pb-1 flex flex-wrap items-center justify-between gap-2 text-[11px] text-forest-600">
-                <span class="font-semibold text-forest-900">JoyMakers Y.E.S Youth Community Batch</span>
-                <span>50 Founding Students &rarr; 3rd Active Batch (45+)</span>
+              <figcaption class="px-4 py-2.5 text-forest-600">
+                <span class="font-semibold text-forest-900">JoyMakers at the Jeevashraya ceremony</span>
               </figcaption>
-            </figure>
-          </div>
-        </div>
+          </figure>
 
-        <!-- 4 Key Verticals Grid (CSS Subgrid Alignment) -->
-        <div class="space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-xs font-bold uppercase tracking-[0.18em] text-leaf-700">Four Key Year-Long Verticals</h3>
-            <span class="text-xs font-medium text-forest-600">Growing Together, Giving Back</span>
-          </div>
+          <div class="youth-activities space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-[0.18em] text-leaf-700">What students do</h3>
+            </div>
 
-          <div class="verticals-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-            <article class="vertical-card min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-5 reveal-item">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-leaf-700">01 &bull; Service</span>
-              <h4 class="font-editorial text-lg font-medium text-forest-900 leading-[1.35]">Social Projects</h4>
-              <p class="text-xs text-forest-700 leading-relaxed">
-                Encouraging children to participate in community service, understand real social challenges, and drive meaningful change.
-              </p>
-            </article>
+            <div class="grid grid-cols-1 sm:grid-cols-2 sm:auto-rows-fr gap-2.5 sm:gap-3">
+              <article class="vertical-card min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-3.5 reveal-item">
+                <h4 class="font-editorial text-lg font-medium text-forest-900 leading-[1.35]">Social Projects</h4>
+                <p class="text-xs text-forest-700 leading-relaxed">
+                  Volunteer on local projects and learn how to plan one as a team.
+                </p>
+              </article>
 
-            <article class="vertical-card min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-5 reveal-item">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-leaf-700">02 &bull; Mentorship</span>
-              <h4 class="font-editorial text-lg font-medium text-forest-900 leading-[1.35]">Career Development</h4>
-              <p class="text-xs text-forest-700 leading-relaxed">
-                Exposing students to diverse professions, discovering their personal strengths, and preparing them for future opportunities.
-              </p>
-            </article>
+              <article class="vertical-card min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-3.5 reveal-item">
+                <h4 class="font-editorial text-lg font-medium text-forest-900 leading-[1.35]">Career Development</h4>
+                <p class="text-xs text-forest-700 leading-relaxed">
+                  Meet people in different professions and explore career options.
+                </p>
+              </article>
 
-            <article class="vertical-card min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-5 reveal-item">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-leaf-700">03 &bull; Balance</span>
-              <h4 class="font-editorial text-lg font-medium text-forest-900 leading-[1.35]">Holistic Living</h4>
-              <p class="text-xs text-forest-700 leading-relaxed">
-                Promoting physical, emotional, and personal well-being alongside everyday habits that sustain a balanced life.
-              </p>
-            </article>
+              <article class="vertical-card min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-3.5 reveal-item">
+                <h4 class="font-editorial text-lg font-medium text-forest-900 leading-[1.35]">Holistic Living</h4>
+                <p class="text-xs text-forest-700 leading-relaxed">
+                  Build everyday habits that support physical and emotional well-being.
+                </p>
+              </article>
 
-            <article class="vertical-card min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-5 reveal-item">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-leaf-700">04 &bull; Nature</span>
-              <h4 class="font-editorial text-lg font-medium text-forest-900 leading-[1.35]">Outdoor Adventures</h4>
-              <p class="text-xs text-forest-700 leading-relaxed">
-                Taking children beyond screens into forest experiences, adventure activities, and real-world teamwork without gadgets.
-              </p>
-            </article>
+              <article class="vertical-card min-w-0 rounded-2xl bg-[#F4FAF0] border border-[#D9EACA] p-3.5 reveal-item">
+                <h4 class="font-editorial text-lg font-medium text-forest-900 leading-[1.35]">Outdoor Adventures</h4>
+                <p class="text-xs text-forest-700 leading-relaxed">
+                  Explore forests and practise teamwork on outdoor trips.
+                </p>
+              </article>
+            </div>
           </div>
         </div>
 
         <!-- Requested Feature Quote Spotlight Paired With Exact Group Photo -->
-        <figure class="rounded-3xl bg-gradient-to-br from-[#0F3219] to-[#174A25] text-white p-5 sm:p-10 shadow-xl border border-[#60E800]/30">
+        <figure class="rounded-3xl bg-gradient-to-br from-[#0F3219] to-[#174A25] text-white p-4 sm:p-6 shadow-xl border border-[#60E800]/30">
           <div class="grid lg:grid-cols-12 gap-6 sm:gap-8 items-center">
             <div class="lg:col-span-6 min-w-0 space-y-4">
               <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#60E800]">
@@ -1037,12 +1219,12 @@
               </blockquote>
 
               <figcaption class="text-xs sm:text-sm text-[#D6E8CE] leading-relaxed">
-                JoyMakers participants standing together with their Jeevashraya birdhouse posters&mdash;turning compassion into tangible community action across Kochi.
+                JoyMakers volunteers with posters for the Jeevashraya bird sanctuary.
               </figcaption>
             </div>
 
             <div class="lg:col-span-6 min-w-0">
-              <div class="rounded-2xl overflow-hidden border border-white/20 shadow-lg aspect-[4/3]">
+              <div class="rounded-2xl overflow-hidden border border-white/20 aspect-[16/10]">
                 <img src="./images/joymakers-jeevashraya.jpg"
                      alt="JoyMakers students and JoyGivers mentors together holding community posters"
                      width="883"
@@ -1059,54 +1241,50 @@
     <!-- =================================================================
          SECTION 5: RAAG-E-ISHQ FUNDRAISER SPOTLIGHT (LINKS DIRECTLY TO /event)
          ================================================================= -->
-    <section aria-label="Raag-E-Ishq Benefit Concert" class="py-12 sm:py-16 lg:py-20 bg-[#F4FAF0] border-t border-[#DCECD2]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div class="soft-card rounded-3xl p-5 sm:p-10 bg-white grid lg:grid-cols-12 gap-6 sm:gap-8 items-center">
-          <div class="lg:col-span-7 min-w-0 space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECF7E5] border border-[#CFEBB9] text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-leaf-700">
+    <section aria-label="Raag-E-Ishq Benefit Concert" class="public-section bg-[#F4FAF0] border-t border-[#DCECD2]">
+      <div class="page-shell">
+        <div class="soft-card concert-spotlight rounded-2xl p-4 sm:p-6 bg-white grid gap-4 sm:gap-6 items-stretch">
+          <div class="min-w-0 flex flex-col justify-center gap-3">
+            <div class="inline-flex self-start items-center gap-2 px-3 py-1 rounded-full bg-[#ECF7E5] border border-[#CFEBB9] text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-leaf-700">
               <span>Current Fundraising Initiative</span>
             </div>
 
-            <h2 class="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-editorial text-2xl sm:text-[2rem] font-medium text-forest-900 leading-[1.35]">
-              <img src="./images/raag-e-ishq-logo-forest.png"
-                   alt="Raag-E-Ishq"
-                   width="1024"
-                   height="237"
+            <h2>
+              <img src="./images/raag-e-ishq-logo-transparent.png?v=3"
+                   alt="Raag-e-Ishq. Music for a purpose."
+                   width="3371"
+                   height="1021"
                    loading="lazy"
                    decoding="async"
-                   class="h-10 sm:h-12 md:h-[3.25rem] w-auto max-w-full object-contain flex-shrink-0" />
-              <span class="sr-only">Raag-E-Ishq</span>
-              <span class="text-leaf-700">&mdash; Music for Education</span>
+                   class="w-44 sm:w-56 h-auto max-w-full object-contain" />
             </h2>
 
             <p class="text-sm sm:text-base text-forest-700 leading-relaxed max-w-2xl">
-              Join JoyGivers on <strong class="text-forest-900">17th January 2027 at 7:00 PM IST</strong> at <strong class="text-forest-900">Chavara Hall, Kochi</strong> for an unforgettable evening of live melodies in aid of setting up a complete <strong>Science Lab at Vyasa Vidyalaya</strong>. Reserve your auditorium seats or contribute directly on our dedicated event portal.
+              Join us for live Hindi music in support of a <strong>science lab at Vyasa Vidyalaya</strong>.
+            </p>
+            <p class="font-semibold text-forest-900">
+              17 January 2027 &bull; 5:00–7:00 PM IST<br>Chavara Hall, Kochi
             </p>
 
             <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
               <a href="/event" data-event-page-link
                  class="btn-leaf-primary px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 text-center">
-                <span>Open Raag-E-Ishq Event Page</span>
+                <span>See event details</span>
                 <span aria-hidden="true">&rarr;</span>
               </a>
               <a href="/event#tickets"
                  class="btn-leaf-outline px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 text-center">
-                <span>Choose Auditorium Seats</span>
+                <span>Reserve seats</span>
               </a>
             </div>
           </div>
 
-          <div class="lg:col-span-5 min-w-0">
-            <div class="rounded-2xl overflow-hidden border border-[#DCECD2] aspect-[16/9] bg-[#070E1A]">
-              <img src="./images/hero-stage-royal.jpg"
-                   alt="Six vocalists and live musicians performing in ivory attire under cobalt blue concert spotlights for Raag-E-Ishq"
-                   width="2752"
-                   height="1536"
-                   loading="lazy"
-                   decoding="async"
-                   class="w-full h-full object-cover object-center" />
-            </div>
-          </div>
+          <figure class="project-photo-frame rounded-2xl border border-[#DCECD2] bg-[#070E1A]">
+            <img src="./images/hero-stage-royal.jpg"
+                 alt="Raag-e-Ishq concert artwork with performers under blue stage lights"
+                 width="2752" height="1536" loading="lazy" decoding="async"
+                 class="block" />
+          </figure>
         </div>
       </div>
     </section>
@@ -1132,7 +1310,7 @@
 
   <!-- Deep Botanical Contact Footer (Zero box behind transparent white+green logo) -->
   <footer id="contact" class="scroll-mt-20 bg-[#0F3219] text-[#D7F7C2] border-t border-[#60E800]/25">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16">
+    <div class="page-shell py-12 sm:py-16">
       <div class="grid gap-8 sm:gap-10 sm:grid-cols-2 lg:grid-cols-12 items-start">
         <!-- Brand Column -->
         <div class="sm:col-span-2 lg:col-span-5 min-w-0 space-y-4">

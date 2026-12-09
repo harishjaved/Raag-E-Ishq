@@ -335,7 +335,8 @@ class Phase6BackOfficeAndAnalyticsTest extends TestCase
         $this->assertStringContainsString('Kavya Madhavan', $msg);
         $this->assertStringContainsString($b->booking_reference, $msg);
         $this->assertStringContainsString('Pass #1', $msg);
-        $this->assertStringContainsString('17th January 2027', $msg);
+        $this->assertStringContainsString('17 January 2027', $msg);
+        $this->assertStringContainsString('5:00–7:00 PM IST', $msg);
 
         $url = $this->ticketService->buildWhatsAppUrl($b->contact->phone, $msg);
         $this->assertStringStartsWith('https://wa.me/919847333444?text=', $url);

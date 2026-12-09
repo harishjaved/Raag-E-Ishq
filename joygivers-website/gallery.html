@@ -4,9 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/css/public-body-type.css" />
   <title>Gallery — JoyGivers | Moments, Press &amp; JoyMakers Highlights</title>
   <meta name="description"
-    content="Explore the JoyGivers &amp; JoyMakers photo and video gallery — featuring Jeevashraya Bird Sanctuary inauguration film, press coverage, and grassroots moments in Kochi." />
+    content="Explore the JoyGivers &amp; JoyMakers photo and video gallery, including the Jeevashraya inauguration film, press coverage, and community projects in Kochi." />
   <meta property="og:title" content="JoyGivers Gallery — Touching Lives, Spreading Smiles" />
   <meta property="og:description"
     content="Photographs, press features, and the Jeevashraya inauguration film from JoyGivers &amp; JoyMakers in Kochi." />
@@ -86,11 +87,6 @@
       letter-spacing: 0.025em;
       word-spacing: 0.04em;
       line-height: 1.56;
-    }
-
-    .hero-display-title {
-      font-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
-      line-height: 1.48;
     }
 
     .pill-row {
@@ -186,7 +182,7 @@
 
   <!-- Deep Botanical Header Bar -->
   <header class="sticky top-0 z-40 bg-[#0F3219]/95 backdrop-blur-md border-b border-[#60E800]/25">
-    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-10 h-16 sm:h-[4.25rem] flex items-center justify-between gap-2 sm:gap-3">
+    <div class="page-shell h-16 sm:h-[4.25rem] flex items-center justify-between gap-2 sm:gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <a href="./" aria-label="JoyGivers Home"
            class="inline-flex items-center flex-shrink-0 transition hover:scale-[1.02]">
@@ -269,22 +265,19 @@
     </div>
   </dialog>
 
-  <main>
+  <main class="public-reading">
     <!-- Hero Intro -->
     <section class="relative overflow-hidden bg-gradient-to-b from-white via-[#F9FDF6] to-[#F2FAEC] border-b border-[#DCECD2]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14 space-y-6">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div class="max-w-2xl space-y-3">
+      <div class="page-shell py-7 sm:py-9 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 lg:gap-6">
+          <div class="min-w-0 grid justify-items-start gap-3 sm:gap-4">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#CFEBB9] text-[11px] font-bold uppercase tracking-[0.14em] text-leaf-700">
               <span class="h-2 w-2 rounded-full bg-leaf-400" aria-hidden="true"></span>
-              <span>JoyGivers &amp; JoyMakers Archives &bull; 14 Moments</span>
+              <span>JoyGivers &amp; JoyMakers Archives</span>
             </div>
-            <h1 class="font-editorial hero-display-title text-forest-900">
+            <h1 class="font-editorial text-2xl sm:text-3xl lg:text-4xl !leading-[1.48] text-forest-900">
               Our Journey in Pictures, Press &amp; Film
             </h1>
-            <p class="text-xs sm:text-sm text-forest-700 leading-relaxed">
-              Candid memories from Jeevashraya Bird Sanctuary at Mattancherry, regional and national newspaper features, JoyMakers youth adventures, and the women powering JoyGivers since 2019.
-            </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5">
@@ -298,10 +291,10 @@
         </div>
 
         <!-- Category Filter Pills -->
-        <div class="pill-row gap-2 pt-2" role="toolbar" aria-label="Filter gallery items">
+        <div class="pill-row gap-2" role="toolbar" aria-label="Filter gallery items">
           <button type="button" data-gallery-filter="all" aria-pressed="true"
                   class="gallery-filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition bg-[#0F3219] text-white border border-[#0F3219]">
-            All Moments (14)
+            All Moments
           </button>
           <button type="button" data-gallery-filter="jeevashraya" aria-pressed="false"
                   class="gallery-filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition bg-white text-forest-700 border border-[#D9EACA] hover:border-leaf-500">
@@ -319,14 +312,17 @@
                   class="gallery-filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition bg-white text-forest-700 border border-[#D9EACA] hover:border-leaf-500">
             JoyMakers Youth
           </button>
+          <button type="button" data-gallery-filter="school" aria-pressed="false"
+                  class="gallery-filter-btn px-3.5 py-2 rounded-full text-xs font-semibold transition bg-white text-forest-700 border border-[#D9EACA] hover:border-leaf-500">
+            Vyasa Vidyalaya
+          </button>
         </div>
       </div>
     </section>
 
     <!-- Featured Video Section -->
-    <section aria-label="Featured Inauguration Film" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-10">
-      <div class="gallery-item gallery-card rounded-3xl overflow-hidden bg-gradient-to-br from-[#0F3219] to-[#174A25] text-white border border-[#60E800]/30 p-5 sm:p-8"
-           data-category="jeevashraya video">
+    <section aria-label="Featured Inauguration Film" class="gallery-item page-shell pt-6 sm:pt-8" data-category="jeevashraya video">
+      <div class="gallery-card rounded-3xl overflow-hidden bg-gradient-to-br from-[#0F3219] to-[#174A25] text-white border border-[#60E800]/30 p-5 sm:p-8">
         <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           <div class="lg:col-span-7 min-w-0">
             <div class="aspect-video rounded-2xl overflow-hidden bg-black border border-white/15 shadow-2xl">
@@ -339,13 +335,13 @@
             </div>
           </div>
 
-          <div class="lg:col-span-5 min-w-0 space-y-3.5">
+          <div class="lg:col-span-5 min-w-0 grid content-start justify-items-start gap-3 sm:gap-4">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#60E800]/15 border border-[#60E800]/40 text-[#60E800] text-[11px] font-bold uppercase tracking-wider">
               <span class="h-1.5 w-1.5 rounded-full bg-[#60E800]"></span>
               <span>Inauguration Film</span>
             </span>
-            <h2 class="font-editorial text-2xl sm:text-3xl text-white">
-              Jeevashraya Bird Sanctuary Inauguration
+            <h2 class="font-editorial text-2xl sm:text-3xl !leading-[1.48] text-white">
+              Jeevashraya Inauguration
             </h2>
             <p class="text-xs sm:text-sm text-[#D6E8CE] leading-relaxed">
               Watch moments from the inauguration of Jeevashraya — our 9-metre, 300-compartment bird sanctuary dedicated to compassion and heritage stewardship at the historic Jain Temple in Mattancherry, Kochi.
@@ -358,20 +354,19 @@
       </div>
     </section>
 
-    <!-- All 13 Gallery Photos Grid -->
-    <section aria-label="JoyGivers Photo Gallery" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14">
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="joygivers-gallery-grid">
+    <section aria-label="JoyGivers Photo Gallery" class="page-shell pt-6 sm:pt-8 pb-9 sm:pb-12">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 sm:auto-rows-fr gap-6" id="joygivers-gallery-grid">
 
         <article class="gallery-item gallery-card rounded-2xl overflow-hidden flex flex-col" data-category="team">
           <button type="button" class="text-left flex-1 flex flex-col group"
                   data-lightbox-index="0">
             <div class="aspect-[4/3] w-full overflow-hidden bg-[#ECF7E5]">
-              <img src="./images/gallery/joygivers-yes-white-team.jpg"
+              <img src="./images/gallery/joygivers-yes-collective.jpg"
                    alt="Core members standing together beneath the JoyGivers and JoyMakers Y.E.S banner"
-                   width="1024" height="768" fetchpriority="high"
+                   width="1442" height="1082" fetchpriority="high"
                    class="w-full h-full object-cover object-[center_20%] group-hover:scale-[1.03] transition duration-500" />
             </div>
-            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+            <div class="p-4 space-y-1.5 w-full flex-1 flex flex-col">
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Team &amp; Founders</span>
                 <h3 class="font-editorial text-lg text-forest-900 mt-0.5">JoyGivers &amp; JoyMakers Y.E.S Collective</h3>
@@ -390,7 +385,7 @@
                    width="1024" height="682" loading="lazy"
                    class="w-full h-full object-cover object-[center_25%] group-hover:scale-[1.03] transition duration-500" />
             </div>
-            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+            <div class="p-4 space-y-1.5 w-full flex-1 flex flex-col">
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Jeevashraya</span>
                 <h3 class="font-editorial text-lg text-forest-900 mt-0.5">Jeevashraya Sanctuary Dedication</h3>
@@ -409,7 +404,7 @@
                    width="575" height="1024" loading="lazy"
                    class="w-full h-full object-contain group-hover:scale-[1.02] transition duration-500" />
             </div>
-            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+            <div class="p-4 space-y-1.5 w-full flex-1 flex flex-col">
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Jeevashraya</span>
                 <h3 class="font-editorial text-lg text-forest-900 mt-0.5">Mattancherry Temple Courtyard Fellowship</h3>
@@ -428,7 +423,7 @@
                    width="1024" height="816" loading="lazy"
                    class="w-full h-full object-contain group-hover:scale-[1.02] transition duration-500" />
             </div>
-            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+            <div class="p-4 space-y-1.5 w-full flex-1 flex flex-col">
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Press Coverage</span>
                 <h3 class="font-editorial text-lg text-forest-900 mt-0.5">The Hindu: &ldquo;Perch of Peace&rdquo;</h3>
@@ -447,7 +442,7 @@
                    width="730" height="1024" loading="lazy"
                    class="w-full h-full object-contain group-hover:scale-[1.02] transition duration-500" />
             </div>
-            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+            <div class="p-4 space-y-1.5 w-full flex-1 flex flex-col">
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Press Coverage</span>
                 <h3 class="font-editorial text-lg text-forest-900 mt-0.5">The New Indian Express Feature</h3>
@@ -466,7 +461,7 @@
                    width="1024" height="632" loading="lazy"
                    class="w-full h-full object-contain group-hover:scale-[1.02] transition duration-500" />
             </div>
-            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+            <div class="p-4 space-y-1.5 w-full flex-1 flex flex-col">
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Press Coverage</span>
                 <h3 class="font-editorial text-lg text-forest-900 mt-0.5">Malayalam Print Feature</h3>
@@ -485,7 +480,7 @@
                    width="1024" height="819" loading="lazy"
                    class="w-full h-full object-contain group-hover:scale-[1.02] transition duration-500" />
             </div>
-            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+            <div class="p-4 space-y-1.5 w-full flex-1 flex flex-col">
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">JoyMakers Youth</span>
                 <h3 class="font-editorial text-lg text-forest-900 mt-0.5">&ldquo;We Are The Changemakers&rdquo;</h3>
@@ -504,7 +499,7 @@
                    width="576" height="1024" loading="lazy"
                    class="w-full h-full object-contain group-hover:scale-[1.02] transition duration-500" />
             </div>
-            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+            <div class="p-4 space-y-1.5 w-full flex-1 flex flex-col">
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">JoyMakers Youth</span>
                 <h3 class="font-editorial text-lg text-forest-900 mt-0.5">Outdoor Nature Expedition</h3>
@@ -523,7 +518,7 @@
                    width="1024" height="768" loading="lazy"
                    class="w-full h-full object-cover object-[center_18%] group-hover:scale-[1.03] transition duration-500" />
             </div>
-            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+            <div class="p-4 space-y-1.5 w-full flex-1 flex flex-col">
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Team &amp; Founders</span>
                 <h3 class="font-editorial text-lg text-forest-900 mt-0.5">JoyGivers Core Collective</h3>
@@ -542,7 +537,7 @@
                    width="1024" height="576" loading="lazy"
                    class="w-full h-full object-cover object-[center_20%] group-hover:scale-[1.03] transition duration-500" />
             </div>
-            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+            <div class="p-4 space-y-1.5 w-full flex-1 flex flex-col">
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Community Action</span>
                 <h3 class="font-editorial text-lg text-forest-900 mt-0.5">Community Orchard Outreach</h3>
@@ -561,7 +556,7 @@
                    width="768" height="1024" loading="lazy"
                    class="w-full h-full object-cover object-[center_78%] group-hover:scale-[1.03] transition duration-500" />
             </div>
-            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+            <div class="p-4 space-y-1.5 w-full flex-1 flex flex-col">
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Team &amp; Founders</span>
                 <h3 class="font-editorial text-lg text-forest-900 mt-0.5">Planning Beneath the Canopy</h3>
@@ -575,36 +570,153 @@
           <button type="button" class="text-left flex-1 flex flex-col group"
                   data-lightbox-index="11">
             <div class="aspect-[4/3] w-full overflow-hidden bg-[#ECF7E5]">
-              <img src="./images/gallery/joygivers-canopy-table-smiles.jpg"
-                   alt="JoyGivers core group smiling around a wooden table in a leafy garden setting"
-                   width="768" height="1024" loading="lazy"
-                   class="w-full h-full object-cover object-[center_78%] group-hover:scale-[1.03] transition duration-500" />
-            </div>
-            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
-              <div>
-                <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Team &amp; Founders</span>
-                <h3 class="font-editorial text-lg text-forest-900 mt-0.5">Collective Fellowship Lunch</h3>
-              </div>
-              <p class="text-xs text-forest-600 leading-relaxed">Shared laughter and project reviews across our active volunteer teams.</p>
-            </div>
-          </button>
-        </article>
-
-        <article class="gallery-item gallery-card rounded-2xl overflow-hidden flex flex-col sm:col-span-2 lg:col-span-1" data-category="team">
-          <button type="button" class="text-left flex-1 flex flex-col group"
-                  data-lightbox-index="12">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-[#ECF7E5]">
               <img src="./images/gallery/joygivers-coastal-portrait.jpg"
                    alt="JoyGivers founders portrait with coastal backdrop and ornate frame"
                    width="1024" height="681" loading="lazy"
                    class="w-full h-full object-cover object-[center_18%] group-hover:scale-[1.03] transition duration-500" />
             </div>
-            <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+            <div class="p-4 space-y-1.5 w-full flex-1 flex flex-col">
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Team &amp; Founders</span>
                 <h3 class="font-editorial text-lg text-forest-900 mt-0.5">JoyGivers Keepsake Portrait</h3>
               </div>
               <p class="text-xs text-forest-600 leading-relaxed">Honoring friendship, purpose, and seven years of grassroots service in Kochi.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="gallery-item gallery-card rounded-2xl overflow-hidden flex flex-col" data-category="school">
+          <button type="button" class="text-left flex-1 flex flex-col group" data-lightbox-index="12">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#ECF7E5]">
+              <img src="./images/gallery/vyasa-microscopes.jpg" alt="Vyasa Vidyalaya students use microscopes with their teacher nearby."
+                   width="1800" height="1200" loading="lazy" decoding="async"
+                   class="w-full h-full object-cover object-[center_60%] group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="p-4 space-y-1.5 w-full flex-1 flex flex-col">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Vyasa Vidyalaya</span>
+                <h3 class="font-editorial text-lg text-forest-900 mt-0.5">Microscope practice</h3>
+              </div>
+              <p class="text-xs text-forest-600 leading-relaxed">Vyasa Vidyalaya students use microscopes with their teacher nearby.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="gallery-item gallery-card rounded-2xl overflow-hidden flex flex-col" data-category="school">
+          <button type="button" class="text-left flex-1 flex flex-col group" data-lightbox-index="13">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#ECF7E5]">
+              <img src="./images/gallery/vyasa-microscope-study.jpg" alt="A Vyasa Vidyalaya student looks through a microscope during a science lesson."
+                   width="1800" height="1200" loading="lazy" decoding="async"
+                   class="w-full h-full object-cover object-[center_58%] group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="p-4 space-y-1.5 w-full flex-1 flex flex-col">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Vyasa Vidyalaya</span>
+                <h3 class="font-editorial text-lg text-forest-900 mt-0.5">Looking through the microscope</h3>
+              </div>
+              <p class="text-xs text-forest-600 leading-relaxed">A Vyasa Vidyalaya student looks through a microscope during a science lesson.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="gallery-item gallery-card rounded-2xl overflow-hidden flex flex-col" data-category="school">
+          <button type="button" class="text-left flex-1 flex flex-col group" data-lightbox-index="14">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#ECF7E5]">
+              <img src="./images/gallery/vyasa-science-demonstration.jpg" alt="Students gather around their teacher for a science demonstration at Vyasa Vidyalaya."
+                   width="1800" height="1200" loading="lazy" decoding="async"
+                   class="w-full h-full object-cover object-[center_55%] group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="p-4 space-y-1.5 w-full flex-1 flex flex-col">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Vyasa Vidyalaya</span>
+                <h3 class="font-editorial text-lg text-forest-900 mt-0.5">Science demonstration</h3>
+              </div>
+              <p class="text-xs text-forest-600 leading-relaxed">Students gather around their teacher for a science demonstration at Vyasa Vidyalaya.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="gallery-item gallery-card rounded-2xl overflow-hidden flex flex-col" data-category="school">
+          <button type="button" class="text-left flex-1 flex flex-col group" data-lightbox-index="15">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#ECF7E5]">
+              <img src="./images/gallery/vyasa-group-experiment.jpg" alt="Students gather around a workbench at Vyasa Vidyalaya."
+                   width="1800" height="1200" loading="lazy" decoding="async"
+                   class="w-full h-full object-cover object-[center_55%] group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="p-4 space-y-1.5 w-full flex-1 flex flex-col">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Vyasa Vidyalaya</span>
+                <h3 class="font-editorial text-lg text-forest-900 mt-0.5">Working together in science class</h3>
+              </div>
+              <p class="text-xs text-forest-600 leading-relaxed">Students gather around a workbench at Vyasa Vidyalaya.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="gallery-item gallery-card rounded-2xl overflow-hidden flex flex-col" data-category="school">
+          <button type="button" class="text-left flex-1 flex flex-col group" data-lightbox-index="16">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#ECF7E5]">
+              <img src="./images/gallery/vyasa-lab-workbench.jpg" alt="Vyasa Vidyalaya students focus on a classroom experiment."
+                   width="1800" height="1200" loading="lazy" decoding="async"
+                   class="w-full h-full object-cover object-[center_55%] group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="p-4 space-y-1.5 w-full flex-1 flex flex-col">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Vyasa Vidyalaya</span>
+                <h3 class="font-editorial text-lg text-forest-900 mt-0.5">At the lab workbench</h3>
+              </div>
+              <p class="text-xs text-forest-600 leading-relaxed">Vyasa Vidyalaya students focus on a classroom experiment.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="gallery-item gallery-card rounded-2xl overflow-hidden flex flex-col" data-category="school">
+          <button type="button" class="text-left flex-1 flex flex-col group" data-lightbox-index="17">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#ECF7E5]">
+              <img src="./images/gallery/vyasa-library-reading.jpg" alt="Three Vyasa Vidyalaya students read together by the library shelves."
+                   width="1800" height="1200" loading="lazy" decoding="async"
+                   class="w-full h-full object-cover object-[center_55%] group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="p-4 space-y-1.5 w-full flex-1 flex flex-col">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Vyasa Vidyalaya</span>
+                <h3 class="font-editorial text-lg text-forest-900 mt-0.5">Reading together</h3>
+              </div>
+              <p class="text-xs text-forest-600 leading-relaxed">Three Vyasa Vidyalaya students read together by the library shelves.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="gallery-item gallery-card rounded-2xl overflow-hidden flex flex-col" data-category="school">
+          <button type="button" class="text-left flex-1 flex flex-col group" data-lightbox-index="18">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#ECF7E5]">
+              <img src="./images/gallery/vyasa-library-student.jpg" alt="A Vyasa Vidyalaya student reads beside a library shelf."
+                   width="1800" height="1200" loading="lazy" decoding="async"
+                   class="w-full h-full object-cover object-[center_55%] group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="p-4 space-y-1.5 w-full flex-1 flex flex-col">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Vyasa Vidyalaya</span>
+                <h3 class="font-editorial text-lg text-forest-900 mt-0.5">A moment in the library</h3>
+              </div>
+              <p class="text-xs text-forest-600 leading-relaxed">A Vyasa Vidyalaya student reads beside a library shelf.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="gallery-item gallery-card rounded-2xl overflow-hidden flex flex-col" data-category="school">
+          <button type="button" class="text-left flex-1 flex flex-col group" data-lightbox-index="19">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#ECF7E5]">
+              <img src="./images/gallery/vyasa-library-shelves.jpg" alt="A Vyasa Vidyalaya student browses the school library shelves."
+                   width="1800" height="1200" loading="lazy" decoding="async"
+                   class="w-full h-full object-cover object-[right_55%] group-hover:scale-[1.03] transition duration-500" />
+            </div>
+            <div class="p-4 space-y-1.5 w-full flex-1 flex flex-col">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Vyasa Vidyalaya</span>
+                <h3 class="font-editorial text-lg text-forest-900 mt-0.5">Choosing a library book</h3>
+              </div>
+              <p class="text-xs text-forest-600 leading-relaxed">A Vyasa Vidyalaya student browses the school library shelves.</p>
             </div>
           </button>
         </article>
@@ -648,7 +760,7 @@
 
   <!-- Deep Botanical Footer -->
   <footer class="bg-[#0F3219] text-white border-t border-[#60E800]/25">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/75">
+    <div class="page-shell py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/75">
       <div class="flex items-center gap-3">
         <img src="./images/joygivers-official-logo.png" alt="JoyGivers" width="1024" height="349" class="h-6 w-auto object-contain" />
         <span>&copy; 2019&ndash;2027 JoyGivers Collective &bull; Kochi, Kerala</span>
@@ -698,12 +810,13 @@
       const dlgCaption = document.getElementById('lightbox-caption');
       const dlgCounter = document.getElementById('lightbox-counter');
       const triggers = Array.from(document.querySelectorAll('[data-lightbox-index]'));
+      let visibleTriggers = [];
       let currentIdx = 0;
 
       function openAt(index) {
-        if (!dialog || !triggers.length) return;
-        currentIdx = (index + triggers.length) % triggers.length;
-        const card = triggers[currentIdx];
+        if (!dialog || !visibleTriggers.length) return;
+        currentIdx = (index + visibleTriggers.length) % visibleTriggers.length;
+        const card = visibleTriggers[currentIdx];
         const img = card.querySelector('img');
         const h3 = card.querySelector('h3');
         const p = card.querySelector('p');
@@ -713,12 +826,15 @@
         }
         if (dlgTitle) dlgTitle.textContent = h3 ? h3.textContent : 'Gallery Moment';
         if (dlgCaption) dlgCaption.textContent = p ? p.textContent : '';
-        if (dlgCounter) dlgCounter.textContent = `Photo ${currentIdx + 1} of ${triggers.length}`;
+        if (dlgCounter) dlgCounter.textContent = `Photo ${currentIdx + 1} of ${visibleTriggers.length}`;
         if (!dialog.open) dialog.showModal();
       }
 
-      triggers.forEach((btn, idx) => {
-        btn.addEventListener('click', () => openAt(idx));
+      triggers.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          visibleTriggers = triggers.filter((trigger) => !trigger.closest('article').classList.contains('hidden'));
+          openAt(visibleTriggers.indexOf(btn));
+        });
       });
 
       document.getElementById('lightbox-prev')?.addEventListener('click', () => openAt(currentIdx - 1));

@@ -420,12 +420,11 @@
             <div class="flex items-center justify-between border-b border-slate-100 pb-2 text-left">
                 <div>
                     <div class="text-[10px] font-bold uppercase tracking-widest text-amber-600 mb-0.5">Joygivers Presents</div>
-                    <img src="{{ asset('images/raag-e-ishq-logo-dark.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo-dark.png')) ?: '20261204' }}"
-                         alt="Raag-E-Ishq"
-                         width="1024"
-                         height="237"
-                         class="h-6 w-auto object-contain" />
-                    <div class="text-[9px] font-bold uppercase tracking-[0.18em] text-[#8D662A] mt-0.5">Music for Education</div>
+                    <img src="{{ asset('images/raag-e-ishq-logo-transparent.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo-transparent.png')) ?: '20261204' }}"
+                         alt="Raag-e-Ishq. Music for a purpose."
+                         width="3371"
+                         height="1021"
+                         class="w-28 h-auto max-w-full rounded-md bg-[#0D141F] px-1.5 py-1 object-contain" />
                 </div>
                 <div id="modalCategoryBadge" class="px-2.5 py-1 rounded-full bg-slate-900 text-white font-bold text-[11px]">
                     Tier Pass
@@ -544,7 +543,7 @@ function renderTicketCanvas(svgEl, attendeeName, ref, categoryName, ticketNum) {
 
             ctx.fillStyle = '#94a3b8';
             ctx.font = '12px sans-serif';
-            ctx.fillText('17 Jan 2027 • 7:00 PM • Chavara Hall, Kochi', 32, 96);
+            ctx.fillText(@js('17 Jan 2027 • ' . \App\Support\ConcertSchedule::hours() . ' • Chavara Hall, Kochi'), 32, 96);
 
             ctx.fillStyle = '#f8fafc';
             ctx.fillRect(24, 126, canvas.width - 48, 70);

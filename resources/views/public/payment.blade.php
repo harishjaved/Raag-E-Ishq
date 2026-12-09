@@ -52,12 +52,11 @@
         <!-- Header -->
         <div class="text-center space-y-3.5">
             <div class="leading-none">
-                <img src="{{ asset('images/raag-e-ishq-logo.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo.png')) ?: '20261204' }}"
-                     alt="Raag-E-Ishq"
-                     width="1024"
-                     height="237"
-                     class="h-9 sm:h-11 w-auto mx-auto object-contain" />
-                <p class="text-[11px] sm:text-xs uppercase tracking-[0.2em] font-semibold text-[#E2B96F] pt-1.5">Music for Education</p>
+                <img src="{{ asset('images/raag-e-ishq-logo-transparent.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo-transparent.png')) ?: '20261204' }}"
+                     alt="Raag-e-Ishq. Music for a purpose."
+                     width="3371"
+                     height="1021"
+                     class="w-36 sm:w-44 h-auto max-w-full mx-auto object-contain" />
             </div>
             <span class="inline-block px-3 py-1 rounded-lg bg-[#162030] border border-[#D4AF37]/40 text-[#E2B96F] text-xs font-semibold uppercase tracking-wider">
                 {{ $booking->isPaymentSubmitted() ? 'Payment Submitted — Awaiting Admin Verification' : 'Reservation Request — Awaiting Payment' }}

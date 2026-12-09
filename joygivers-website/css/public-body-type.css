@@ -1,0 +1,83 @@
+.public-reading {
+  font-size: 1.0625rem;
+}
+
+.page-shell {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3.5rem);
+}
+
+.public-reading .public-section {
+  padding-block: clamp(2.75rem, 6vw, 5.25rem);
+}
+
+.public-reading :is(h1, h2, h3) {
+  overflow-wrap: break-word;
+}
+
+.public-reading :is(h2, h3) {
+  text-wrap: balance;
+}
+
+.joygivers-home .hero-display-title {
+  line-height: 1.38;
+}
+
+.joygivers-home .hero-display-title span {
+  margin-top: 0.18em;
+}
+
+.home-hero-photo {
+  aspect-ratio: 16 / 10;
+}
+
+.home-hero-photo img {
+  object-position: center 67%;
+}
+
+.joygivers-home .initiative-card h3 {
+  line-height: 1.4;
+}
+
+.project-photo-grid > button {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-photo-grid > button > div {
+  width: 100%;
+}
+
+.project-photo-grid > button > div:first-child {
+  flex-shrink: 0;
+}
+
+.project-photo-grid > button > div + div {
+  flex: 1;
+}
+
+.lead-singer-name {
+  padding: clamp(0.5rem, 1.4vw, 1.125rem);
+  font-size: clamp(0.8125rem, 1.7vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+:where(.public-reading) :is(p, li, dt, dd, blockquote, figcaption, summary, label, .public-copy):not(
+  .font-editorial, .font-serif-display, .sr-only, .text-lg, .text-xl, .text-2xl
+) {
+  font-size: 1rem;
+}
+
+@media (min-width: 640px) {
+  :where(.public-reading) :is(p, li, dt, dd, blockquote, figcaption, summary, label, .public-copy):not(
+    .font-editorial, .font-serif-display, .sr-only, .text-lg, .text-xl, .text-2xl,
+    .sm\:text-lg, .sm\:text-xl, .sm\:text-2xl
+  ) {
+    font-size: 1.0625rem;
+  }
+}

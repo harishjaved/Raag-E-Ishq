@@ -218,35 +218,32 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
 
     public function test_event_page_uses_raag_e_ishq_logo_across_hero_card_and_footer(): void
     {
-        $this->assertFileExists(public_path('images/raag-e-ishq-logo.png'));
-        $this->assertFileExists(public_path('images/raag-e-ishq-logo-dark.png'));
-        $this->assertFileExists(base_path('joygivers-website/images/raag-e-ishq-logo-forest.png'));
+        $this->assertFileExists(public_path('images/raag-e-ishq-logo-transparent.png'));
+        $this->assertFileExists(base_path('joygivers-website/images/raag-e-ishq-logo-transparent.png'));
 
         foreach ([
-            public_path('images/raag-e-ishq-logo.png'),
-            public_path('images/raag-e-ishq-logo-dark.png'),
-            base_path('joygivers-website/images/raag-e-ishq-logo-forest.png'),
+            public_path('images/raag-e-ishq-logo-transparent.png'),
+            base_path('joygivers-website/images/raag-e-ishq-logo-transparent.png'),
         ] as $logoFile) {
             $dim = getimagesize($logoFile);
-            $this->assertSame(1024, $dim[0]);
-            $this->assertSame(237, $dim[1]);
+            $this->assertSame(3371, $dim[0]);
+            $this->assertSame(1021, $dim[1]);
         }
 
         $response = $this->get(route('event.show'));
         $response->assertOk();
 
         $html = $response->getContent();
-        $this->assertGreaterThanOrEqual(2, substr_count($html, 'images/raag-e-ishq-logo.png'));
-        $this->assertSame(1, substr_count($html, 'images/raag-e-ishq-logo-dark.png'));
-        $this->assertGreaterThanOrEqual(3, substr_count($html, 'Music for Education'));
+        $this->assertSame(3, substr_count($html, 'src="' . asset('images/raag-e-ishq-logo-transparent.png')));
+        $this->assertStringNotContainsString('Music for Education', $html);
         $response->assertSee('md:text-[17px]', false);
-        $response->assertSee('alt="Raag-e-ishq"', false);
-        $response->assertSee('alt="Raag-E-Ishq"', false);
+        $response->assertSee('alt="Raag-e-Ishq. Music for a purpose."', false);
+        $response->assertSee('<span class="sr-only">Raag-e-Ishq. Music for a purpose.</span>', false);
         $this->assertFileExists(public_path('images/joygivers-official-logo.png'));
         $response->assertSee('images/joygivers-official-logo.png', false);
         $response->assertDontSee('images/joygivers-brand-logo.png', false);
 
-        // Payment, Donation, Confirmed Pass & Admin views all include logo + "Music for Education" tagline
+        // Payment, donation, confirmed pass, and admin views use the new logo and slogan
         $booking = app(InventoryService::class)->createBookingWithHold([
             'full_name' => 'Branding Verifier',
             'email' => 'brand@example.com',
@@ -258,8 +255,8 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
 
         $paymentPage = $this->get(route('booking.payment', $booking->booking_reference));
         $paymentPage->assertOk();
-        $paymentPage->assertSee('images/raag-e-ishq-logo.png', false);
-        $paymentPage->assertSee('Music for Education');
+        $paymentPage->assertSee('images/raag-e-ishq-logo-transparent.png', false);
+        $paymentPage->assertDontSee('Music for Education');
 
         $donationRes = $this->postJson(route('donate.store'), [
             'full_name' => 'Tagline Donor',
@@ -270,26 +267,24 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
 
         $donationPage = $this->get(route('donation.show', $donationRes->json('donation_reference')));
         $donationPage->assertOk();
-        $donationPage->assertSee('images/raag-e-ishq-logo.png', false);
-        $donationPage->assertSee('Music for Education');
+        $donationPage->assertSee('images/raag-e-ishq-logo-transparent.png', false);
+        $donationPage->assertDontSee('Music for Education');
 
         $this->actingAs($this->superAdmin)->post(route('admin.bookings.confirm-payment', $booking->id))->assertRedirect();
         $confirmedPage = $this->get(route('booking.confirmed', $booking->booking_reference));
         $confirmedPage->assertOk();
-        $confirmedPage->assertSee('images/raag-e-ishq-logo.png', false);
-        $confirmedPage->assertSee('images/raag-e-ishq-logo-dark.png', false);
-        $this->assertGreaterThanOrEqual(2, substr_count($confirmedPage->getContent(), 'Music for Education'));
+        $this->assertGreaterThanOrEqual(3, substr_count($confirmedPage->getContent(), 'src="' . asset('images/raag-e-ishq-logo-transparent.png')));
+        $confirmedPage->assertDontSee('Music for Education');
 
         // Admin sidebar + WhatsApp pass preview all render the updated logo assets & tagline
         $admin = $this->actingAs($this->superAdmin)->get(route('admin.bookings'));
         $admin->assertOk();
-        $admin->assertSee('images/raag-e-ishq-logo.png', false);
-        $admin->assertSee('images/raag-e-ishq-logo-dark.png', false);
-        $this->assertGreaterThanOrEqual(2, substr_count($admin->getContent(), 'Music for Education'));
+        $this->assertGreaterThanOrEqual(2, substr_count($admin->getContent(), 'src="' . asset('images/raag-e-ishq-logo-transparent.png')));
+        $admin->assertDontSee('Music for Education');
 
         $adminDetail = $this->actingAs($this->superAdmin)->get(route('admin.bookings.show', $booking->id));
         $adminDetail->assertOk();
-        $adminDetail->assertSee('Music for Education');
+        $adminDetail->assertDontSee('Music for Education');
     }
 
     public function test_crm_contacts_displays_payment_screenshots_and_client_compressed_data_uri_fallback_and_hold_protection(): void
@@ -532,7 +527,7 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
 
         $response->assertSee('/joygivers/images/hero-stage-royal.jpg', false);
         $response->assertSee('/joygivers/images/joygivers-official-logo.png', false);
-        $response->assertSee('/joygivers/images/raag-e-ishq-logo.png', false);
+        $response->assertSee('/joygivers/images/raag-e-ishq-logo-transparent.png', false);
         $response->assertDontSee('/downloads/JoyGivers-Raag-e-Ishq-Pitch-Deck.pdf', false);
         $response->assertDontSee('/downloads/JoyGivers-Raag-e-Ishq-Pitch-Deck.pptx', false);
         $response->assertSee('href="/gallery"', false);
@@ -753,7 +748,8 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
         $photos = config('gallery.photos', []);
         $video = config('gallery.video');
 
-        $this->assertCount(13, $photos);
+        $this->assertCount(20, $photos);
+        $this->assertCount(8, array_filter($photos, fn ($photo) => $photo['category'] === 'school'));
         $this->assertSame('jeevashraya-inauguration.mp4', $video['filename'] ?? null);
 
         // Home (JoyGivers site) exposes /gallery links cleanly without cluttering main UI
@@ -770,23 +766,32 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
         $event->assertSee('Open Full Gallery');
         $event->assertDontSee('jeevashraya-inauguration.mp4', false);
 
-        // Both dedicated Gallery pages render cleanly with all 13 photos + inauguration video
+        // Both gallery pages show the same photo selection and inauguration video.
         $joygiversGallery = $this->get(route('gallery.show'));
         $joygiversGallery->assertOk();
         $this->get(route('gallery.html'))->assertOk();
         $joygiversGallery->assertSee('/joygivers/images/gallery/' . $video['filename'], false);
+        $joygiversGallery->assertSee('Jeevashraya Inauguration');
+        $joygiversGallery->assertDontSee('joygivers-canopy-table-smiles.jpg');
 
         $eventGallery = $this->get(route('event.gallery'));
         $eventGallery->assertOk();
         $eventGallery->assertSee('/images/gallery/' . $video['filename'], false);
-        $eventGallery->assertSee('Jeevashraya Bird Sanctuary Inauguration');
+        $eventGallery->assertSee('Jeevashraya Inauguration');
+        $eventGallery->assertDontSee('joygivers-canopy-table-smiles.jpg');
 
         foreach ($photos as $photo) {
             $filename = $photo['filename'];
-            $this->assertFileExists(public_path('images/gallery/' . $filename));
             $this->assertFileExists(base_path('joygivers-website/images/gallery/' . $filename));
             $joygiversGallery->assertSee('/joygivers/images/gallery/' . $filename, false);
-            $eventGallery->assertSee('/images/gallery/' . $filename, false);
+            if (!empty($photo['joygivers_asset'])) {
+                $url = route('joygivers.asset', ['file' => 'gallery/' . $filename], false);
+                $eventGallery->assertSee($url, false);
+                $this->get($url)->assertOk()->assertHeader('Content-Type', 'image/jpeg');
+            } else {
+                $this->assertFileExists(public_path('images/gallery/' . $filename));
+                $eventGallery->assertSee('/images/gallery/' . $filename, false);
+            }
         }
 
         // Gallery subfolder asset endpoint serves image & mp4 video and blocks traversal

@@ -37,7 +37,7 @@ class JoygiversLandingTest extends TestCase
             'joymakers-jeevashraya.jpg',
             'joygivers-nine-team.jpg',
             'jeevashraya-joymakers-ceremony.jpg',
-            'raag-e-ishq-logo-forest.png',
+            'raag-e-ishq-logo-transparent.png',
             'hero-stage-royal.jpg',
         ];
         foreach ($newAssets as $assetFile) {
@@ -74,7 +74,7 @@ class JoygiversLandingTest extends TestCase
 
         // Header nav, transparent official logo & clean image route rewriting
         $response->assertSee('/joygivers/images/joygivers-official-logo.png', false);
-        $response->assertSee('/joygivers/images/joygivers-founders-group.jpg', false);
+        $response->assertSee('/joygivers/images/gallery/joygivers-yes-collective.jpg', false);
         $response->assertDontSee('logo-capsule', false);
         $response->assertDontSee('./images/', false);
         $response->assertSee('>About Us<', false);
@@ -98,11 +98,13 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('A Shelter of Hope');
         $response->assertSee('Dhyan Foundation');
         $response->assertSee('₹1,75,000');
+        $response->assertSee('₹4 lakh');
+        $response->assertSee('Gaushala Adoption');
         $response->assertSee('Bharat Bhagya Viddhaata');
         $response->assertSee('24 June 2026');
         $response->assertSee('dhyan-foundation-cheque.jpg');
 
-        $response->assertSee('Turning Bookshelves into a World of Possibilities');
+        $response->assertSee('The Great Book Exchange');
         $response->assertSee('Rotary Bal Bhavan');
         $response->assertSee('Smt. Sreekumari Ramachandran');
         $response->assertSee('Neha Jain');
@@ -119,8 +121,10 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('Rajni Pillay');
         $response->assertSee('Ashtamangala');
         $response->assertSee('Shri Jayesh Khona');
-        $response->assertSee('300 homes');
-        $response->assertSee('250 bird families');
+        $response->assertSee('300 nesting spaces');
+        $response->assertSee('300+ birds');
+        $response->assertSee('Youth volunteers');
+        $response->assertSee('5:00–7:00 PM IST');
         $response->assertSee('monument to compassion');
         $response->assertSee('Jain Temple');
         $response->assertSee('joymakers-jeevashraya.jpg');
@@ -129,7 +133,7 @@ class JoygiversLandingTest extends TestCase
 
         // JoyMakers Youth Initiative + Featured Quote
         $response->assertSee('4 December 2022');
-        $response->assertSee('joymakers-yes-batch.jpg');
+        $response->assertSee('JoyMakers at the Jeevashraya ceremony');
         $response->assertSee('Social Projects');
         $response->assertSee('Career Development');
         $response->assertSee('Holistic Living');
@@ -138,9 +142,9 @@ class JoygiversLandingTest extends TestCase
 
         // Link to /event Concert, Raag-E-Ishq Logo + Hero Image, Matching Fonts & Contact / Footer Instagram Icon
         $response->assertSee(route('event.show', [], false), false);
-        $response->assertSee('/joygivers/images/raag-e-ishq-logo-forest.png', false);
+        $response->assertSee('/joygivers/images/raag-e-ishq-logo-transparent.png', false);
         $response->assertSee('/joygivers/images/hero-stage-royal.jpg', false);
-        $response->assertSee('Music for Education');
+        $response->assertDontSee('Music for Education');
         $response->assertSee('Kugile_Demo.ttf', false);
         $response->assertSee("'Kugile'", false);
         $response->assertSee('Playfair Display', false);
@@ -159,7 +163,7 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('hero-display-title', false);
         $response->assertSee('stat-figure', false);
         $response->assertSee('quote-display', false);
-        $response->assertSee('caption-container', false);
+        $response->assertSee('home-hero-photo', false);
         $response->assertDontSee('donation_goal_card', false);
         $response->assertSee('overflow-x: clip', false);
         $response->assertSee('w-[min(94dvw,56rem)]', false);
@@ -194,7 +198,8 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee("'Kugile'", false);
         $response->assertSee('hero-stage-royal.jpg');
         $response->assertSee('hero-stage-blue.jpg');
-        $response->assertSee('cause-classroom-group.jpg');
+        $response->assertSee('/joygivers/images/gallery/vyasa-microscopes.jpg', false);
+        $response->assertSee('/joygivers/images/gallery/vyasa-library-reading.jpg', false);
         $response->assertDontSee('schedule-bollywood-melodies.jpg');
         $response->assertDontSee('3D Hall View');
         $response->assertDontSee('Replay Doors');
@@ -218,25 +223,30 @@ class JoygiversLandingTest extends TestCase
         $response->assertDontSee('Main Singer 02');
         $response->assertDontSee('Musician 01');
         $response->assertSee('Presents');
-        $response->assertSee('Raag-e-ishq');
-        $response->assertSee('Music for Education');
+        $response->assertSee('Raag-e-Ishq. Music for a purpose.');
+        $response->assertDontSee('Music for Education');
         $response->assertDontSee('An Evening of Music');
         $response->assertSee('Raag-E-Ishq');
-        $response->assertSee('17th January 2027');
-        $response->assertSee('7:00 PM IST');
+        $response->assertSee('17 January 2027');
+        $response->assertSee('5:00–7:00 PM IST');
+        $response->assertDontSee('6:15 PM');
+        $response->assertDontSee('intermission');
         $response->assertSee('Chavara Hall, Kochi');
         $response->assertSee('Reserve Your Seats');
         $response->assertSee('Support the Cause');
         $response->assertDontSee('Music, purpose and community');
-        $response->assertSee('3 Main Singers &amp; 9 Live Musicians', false);
+        $response->assertSeeInOrder(['3 Lead Singers', '9 Live Musicians']);
 
         // 4. Aesthetic Band Triptych & 3+9 Ensemble (Evening Schedule & 4-pillar cards removed)
         $response->assertSee('A Musical Journey Through Timeless Hindi Melodies');
         $response->assertSee('>Collection<', false);
         $response->assertDontSee('>Repertoire<', false);
-        $response->assertSee('band-card-frontline.jpg');
-        $response->assertSee('band-card-rhythm.jpg');
-        $response->assertSee('band-card-ensemble.jpg');
+        $response->assertSeeInOrder(['id="lead-singers"', 'id="ensemble-musicians"'], false);
+        $response->assertSee('Tabla, Flute & Sitar');
+        $response->assertSee('Sufi & Semi-classical');
+        $response->assertSee('chavara-auditorium-kochi.jpg');
+        $response->assertSee('Snacks will be available for purchase at the venue.');
+        $response->assertSee('dates=20270117T113000Z/20270117T133000Z', false);
         $response->assertDontSee('How the Night Runs');
         $response->assertDontSee('id="teaser-video"', false);
         $response->assertDontSee('Soulful Bollywood &amp; Retro Hindi Melodies', false);
@@ -246,9 +256,9 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('orbit_fan_stage');
 
         // 5. Vyasa Vidyalaya Science Lab Cause Section (4 sub-cards & stats removed)
-        $response->assertSee('One evening for you.');
-        $response->assertSee('A brighter tomorrow through education.');
-        $response->assertSee('Science Lab for Vyasa Vidyalaya');
+        $response->assertSee('Project Ignite');
+        $response->assertSee('What the fundraiser will pay for');
+        $response->assertSee('A science lab for Vyasa Vidyalaya');
         $response->assertDontSee('Transparent Proceeds Allocation');
         $response->assertDontSee('Education Support');
         $response->assertDontSee('girl education', false);
@@ -282,7 +292,7 @@ class JoygiversLandingTest extends TestCase
         $response->assertDontSee('450 seats available');
         $response->assertSee('Request Reservation');
 
-        // 7. Standalone Donate Module (₹15,00,000 Target Bar), 3D Silk Wave Hero, Curated Musical Evening About Us & Sponsors on /event
+        // 7. Standalone Donate Module (₹15,00,000 Target Bar), 3D Silk Wave Hero, FAQs and sponsors on /event
         $response->assertSee('silk-wave-wrapper');
         $response->assertSee('silk-wave-canvas');
         $response->assertSee('donation_goal_card', false);
@@ -302,10 +312,10 @@ class JoygiversLandingTest extends TestCase
         $response->assertDontSee('data-preset-btn="1000"', false);
         $response->assertDontSee('data-preset-btn="10000"', false);
         $response->assertDontSee('₹10,000');
-        $response->assertSee('id="about-us"', false);
-        $response->assertSee('Curated Musical Evening');
-        $response->assertSee('An Unforgettable Musical Evening');
-        $response->assertSee('Join the Musical Evening');
+        $response->assertDontSee('id="about-us"', false);
+        $response->assertDontSee('Plan your visit');
+        $response->assertSee('wheelchair-accessible entry');
+        $response->assertSee('Directions &rarr;', false);
         $response->assertDontSee('Grand Music Party', false);
         $response->assertDontSee('Grand Live Music Party', false);
         $response->assertDontSee('Music Party', false);
@@ -325,6 +335,11 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('inputmode="numeric"', false);
         $response->assertSee('bindNumericPhoneInputs', false);
         $response->assertSee(route('event.calendar'), false);
+
+        $this->get(route('event.calendar'))
+            ->assertOk()
+            ->assertSee('DTSTART:20270117T113000Z', false)
+            ->assertSee('DTEND:20270117T133000Z', false);
     }
 
     public function test_inline_json_booking_submission_creates_real_booking(): void

@@ -26,12 +26,11 @@
             <!-- Brand Logo & Back Office Identity -->
             <div class="flex items-center justify-between pb-4 border-b border-slate-800/70">
                 <a href="{{ route('admin.dashboard') }}" class="flex flex-col gap-1 group">
-                    <img src="{{ asset('images/raag-e-ishq-logo.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo.png')) ?: '20261204' }}"
-                         alt="Raag-E-Ishq"
-                         width="1024"
-                         height="237"
-                         class="h-7 w-auto max-w-[175px] object-contain object-left group-hover:opacity-90 transition" />
-                    <span class="text-[9px] uppercase tracking-[0.18em] font-semibold text-[#E2B96F]/90">Music for Education</span>
+                    <img src="{{ asset('images/raag-e-ishq-logo-transparent.png') }}?v={{ @filemtime(public_path('images/raag-e-ishq-logo-transparent.png')) ?: '20261204' }}"
+                         alt="Raag-e-Ishq. Music for a purpose."
+                         width="3371"
+                         height="1021"
+                         class="w-32 h-auto max-w-[175px] object-contain object-left group-hover:opacity-90 transition" />
                     <div class="flex items-center gap-1.5">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                         <span class="text-[10px] uppercase font-extrabold tracking-widest bg-gradient-to-r from-amber-400 to-rose-400 bg-clip-text text-transparent">Back Office Portal</span>

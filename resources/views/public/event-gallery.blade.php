@@ -9,15 +9,15 @@
     <div class="relative max-w-7xl mx-auto px-4 sm:px-8 md:px-10 lg:px-12 xl:px-16 space-y-10">
         <!-- Header & Actions -->
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-white/[0.08] pb-8">
-            <div class="space-y-3 max-w-2xl">
+            <div class="grid justify-items-start gap-3 sm:gap-4 max-w-2xl">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#162030] border border-[#D4AF37]/35 text-[10.5px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">
                     <span>JoyGivers &times; Raag-E-Ishq &bull; Archive</span>
                 </div>
-                <h1 class="font-serif-display text-3xl sm:text-5xl font-medium text-[#F5F3EE] leading-[1.32]">
+                <h1 class="font-serif-display text-3xl sm:text-5xl font-medium text-[#F5F3EE] !leading-[1.38]">
                     Gallery Highlights, Press &amp; Film
                 </h1>
                 <p class="text-xs sm:text-sm text-[#9BA3B0] leading-relaxed">
-                    Moments behind the movement — featuring the Jeevashraya Bird Sanctuary inauguration film, newspaper coverage, JoyMakers youth leaders, and our women’s collective in Kochi.
+                    Watch the Jeevashraya inauguration film and explore press coverage, JoyMakers activities, and photos of the JoyGivers team in Kochi.
                 </p>
             </div>
 
@@ -59,6 +59,10 @@
                     class="ev-gallery-filter px-4 py-2 rounded-full text-xs font-semibold transition bg-[#162030] text-[#CBD5E1] border border-white/[0.12] hover:border-[#D4AF37]/50">
                 JoyMakers Youth
             </button>
+            <button type="button" data-ev-filter="school" aria-pressed="false"
+                    class="ev-gallery-filter px-4 py-2 rounded-full text-xs font-semibold transition bg-[#162030] text-[#CBD5E1] border border-white/[0.12] hover:border-[#D4AF37]/50">
+                Vyasa Vidyalaya
+            </button>
         </div>
 
         <!-- Featured Jeevashraya Inauguration Video -->
@@ -76,11 +80,11 @@
                             </video>
                         </div>
                     </div>
-                    <div class="lg:col-span-5 min-w-0 space-y-3.5">
+                    <div class="lg:col-span-5 min-w-0 grid content-start justify-items-start gap-3 sm:gap-4">
                         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#E2B96F] text-[10.5px] font-bold uppercase tracking-[0.18em]">
                             {{ $video['badge'] }}
                         </span>
-                        <h2 class="font-serif-display text-2xl sm:text-3xl font-medium text-[#F5F3EE] leading-snug">
+                        <h2 class="font-serif-display text-2xl sm:text-3xl font-medium text-[#F5F3EE] !leading-[1.38]">
                             {{ $video['title'] }}
                         </h2>
                         <p class="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
@@ -94,30 +98,32 @@
             </div>
         @endif
 
-        <!-- Responsive Photo Grid (All 13 Photos) -->
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Responsive photo grid -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 sm:auto-rows-fr gap-6">
             @foreach ($photos as $idx => $photo)
                 @php
                     $isPressOrContain = ($photo['fit'] ?? 'cover') === 'contain';
                     $categories = $photo['category'] === 'press' ? 'press jeevashraya' : $photo['category'];
+                    $photoPath = 'gallery/' . $photo['filename'];
+                    $photoUrl = !empty($photo['joygivers_asset']) ? route('joygivers.asset', ['file' => $photoPath]) : asset('images/' . $photoPath);
                 @endphp
                 <article class="ev-gallery-item group rounded-2xl bg-[#162030] border border-white/[0.1] hover:border-[#D4AF37]/50 overflow-hidden flex flex-col shadow-lg transition duration-300"
                          data-category="{{ $categories }}">
                     <button type="button" class="text-left flex-1 flex flex-col" data-ev-lightbox-index="{{ $idx }}">
                         <div class="aspect-[4/3] w-full overflow-hidden {{ $isPressOrContain ? 'bg-[#090E16] p-2.5' : 'bg-[#0D141F]' }}">
-                            <img src="{{ asset('images/gallery/' . $photo['filename']) }}"
+                            <img src="{{ $photoUrl }}"
                                  alt="{{ $photo['title'] }}"
                                  width="{{ $photo['width'] }}"
                                  height="{{ $photo['height'] }}"
                                  loading="{{ $idx < 3 ? 'eager' : 'lazy' }}"
                                  class="w-full h-full {{ $isPressOrContain ? 'object-contain group-hover:scale-[1.02]' : 'object-cover ' . $photo['object_position'] . ' group-hover:scale-[1.03]' }} transition duration-500">
                         </div>
-                        <div class="p-4 sm:p-5 space-y-1.5 flex-1 flex flex-col justify-between">
+                        <div class="p-4 sm:p-5 space-y-1.5 w-full flex-1 flex flex-col">
                             <div>
                                 <div class="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#E2B96F]">
                                     {{ $photo['tag'] }}
                                 </div>
-                                <h3 class="font-serif-display text-lg sm:text-xl font-medium text-[#F5F3EE] mt-1 leading-snug">
+                                <h3 class="font-serif-display text-lg sm:text-xl font-medium text-[#F5F3EE] mt-2 !leading-[1.38]">
                                     {{ $photo['title'] }}
                                 </h3>
                             </div>
@@ -192,12 +198,13 @@
         const dlgCaption = document.getElementById('ev-lightbox-caption');
         const dlgCounter = document.getElementById('ev-lightbox-counter');
         const triggers = Array.from(document.querySelectorAll('[data-ev-lightbox-index]'));
+        let visibleTriggers = [];
         let idx = 0;
 
         function openAt(nextIdx) {
-            if (!dialog || !triggers.length) return;
-            idx = (nextIdx + triggers.length) % triggers.length;
-            const el = triggers[idx];
+            if (!dialog || !visibleTriggers.length) return;
+            idx = (nextIdx + visibleTriggers.length) % visibleTriggers.length;
+            const el = visibleTriggers[idx];
             const img = el.querySelector('img');
             const h3 = el.querySelector('h3');
             const p = el.querySelector('p');
@@ -207,11 +214,14 @@
             }
             if (dlgTitle) dlgTitle.textContent = h3 ? h3.textContent : 'Gallery Moment';
             if (dlgCaption) dlgCaption.textContent = p ? p.textContent : '';
-            if (dlgCounter) dlgCounter.textContent = `Photo ${idx + 1} of ${triggers.length}`;
+            if (dlgCounter) dlgCounter.textContent = `Photo ${idx + 1} of ${visibleTriggers.length}`;
             if (!dialog.open) dialog.showModal();
         }
 
-        triggers.forEach((btn, i) => btn.addEventListener('click', () => openAt(i)));
+        triggers.forEach((btn) => btn.addEventListener('click', () => {
+            visibleTriggers = triggers.filter((trigger) => !trigger.closest('article').classList.contains('hidden'));
+            openAt(visibleTriggers.indexOf(btn));
+        }));
         document.getElementById('ev-lightbox-prev')?.addEventListener('click', () => openAt(idx - 1));
         document.getElementById('ev-lightbox-next')?.addEventListener('click', () => openAt(idx + 1));
 

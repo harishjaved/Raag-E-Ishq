@@ -6,7 +6,7 @@ use App\Models\Event;
 use App\Models\EventSetting;
 use App\Models\TicketCategory;
 use App\Models\User;
-use Carbon\Carbon;
+use App\Support\ConcertSchedule;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -65,8 +65,8 @@ class DatabaseSeeder extends Seeder
                 'description' => 'An evening celebrating timeless Hindi melodies with a live orchestra, in aid of supporting education.',
                 'venue_name' => 'Chavara Hall',
                 'venue_address' => 'Chavara Cultural Centre, Near South Railway Station, Kochi, Kerala',
-                'event_start_at' => Carbon::create(2027, 1, 17, 19, 0, 0),
-                'event_end_at' => Carbon::create(2027, 1, 17, 22, 0, 0),
+                'event_start_at' => ConcertSchedule::start()->utc(),
+                'event_end_at' => ConcertSchedule::end()->utc(),
                 'total_capacity' => \App\Services\HallLayoutService::TOTAL_BOOKABLE_CAPACITY,
                 'is_published' => false,
                 'live_payments_enabled' => false,
