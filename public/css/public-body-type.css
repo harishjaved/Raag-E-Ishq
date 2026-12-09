@@ -10,6 +10,20 @@
   padding-inline: clamp(1rem, 4vw, 3.5rem);
 }
 
+.joygivers-site {
+  --joygivers-card-padding: clamp(0.875rem, 2.3vw, 1.75rem);
+}
+
+@media (max-width: 767px) {
+  .joygivers-site .page-shell {
+    padding-inline: clamp(1rem, 5%, 1.75rem);
+  }
+
+  .joygivers-site :is(.filter-pill, .gallery-filter-btn) {
+    min-block-size: 2.75rem;
+  }
+}
+
 .public-reading .public-section {
   padding-block: clamp(2.75rem, 6vw, 5.25rem);
 }
