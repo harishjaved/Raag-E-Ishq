@@ -58,6 +58,22 @@ class JoygiversLandingTest extends TestCase
         $this->get('/joygivers/images/..%2Findex.html')->assertNotFound();
     }
 
+    public function test_projects_page_shows_the_shared_project_details_and_project_navigation(): void
+    {
+        $this->get(route('projects.show'))
+            ->assertOk()
+            ->assertSee('<title>Community Projects | JoyGivers</title>', false)
+            ->assertSee('<h1 id="projects-title"', false)
+            ->assertSee('href="/projects" aria-current="page"', false)
+            ->assertSee('href="/#about"', false)
+            ->assertSee('href="/#joymakers"', false)
+            ->assertSeeInOrder(['Reviving a Legacy at TDHS', 'A Shelter of Hope for Rescued Cattle', 'Gaushala Adoption in Putthur', 'Jeevashraya', 'The Great Book Exchange'])
+            ->assertSee('/joygivers/images/gaushala-putthur-gathering.jpg', false)
+            ->assertDontSee('src="/joygivers/images/joygivers-team-portrait.jpg"', false);
+
+        $this->get(route('gallery.show'))->assertSee('href="/projects"', false);
+    }
+
     public function test_root_renders_joygivers_concert_hero_about_section_and_clean_copy(): void
     {
         $this->seed(DatabaseSeeder::class);
@@ -81,7 +97,8 @@ class JoygiversLandingTest extends TestCase
         $response->assertDontSee('logo-capsule', false);
         $response->assertDontSee('./images/', false);
         $response->assertSee('>About Us<', false);
-        $response->assertSee('>Social Initiatives<', false);
+        $response->assertSee('href="/projects" data-projects-nav', false);
+        $response->assertSee('>Projects<', false);
         $response->assertSee('>JoyMakers<', false);
         $response->assertSee('>Raag-E-Ishq<', false);
         $response->assertSee('>Contact<', false);

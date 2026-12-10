@@ -22,6 +22,7 @@ use App\Http\Controllers\Staff\ScanController;
 use App\Http\Controllers\Webhooks\RazorpayWebhookController;
 use App\Http\Middleware\RestrictBookingHours;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 
 // Primary Public Homepage: Joygivers Foundation Green Theme Landing + Live Tier Injection
 Route::get('/', function (\App\Services\InventoryService $inventoryService) {
@@ -67,6 +68,34 @@ Route::get('/', function (\App\Services\InventoryService $inventoryService) {
         'Content-Type' => 'text/html; charset=UTF-8',
     ]);
 })->name('home');
+
+// Reuse the homepage's project section and JoyGivers navigation, styles and photo viewer.
+Route::get('/projects', function () {
+    $home = file_get_contents(base_path('joygivers-website/index.html'));
+    $projects = Str::between($home, '<!-- projects:start -->', '<!-- projects:end -->');
+    $projects = Str::replaceMatches('~<h2( id="projects-title"[^>]*>.*?)</h2>~s', '<h1$1</h1>', $projects, 1);
+
+    $meta = <<<'HTML'
+    <title>Community Projects | JoyGivers</title>
+    <meta name="description" content="Explore JoyGivers projects in Kochi, from library restoration and book exchanges to cattle care and the Jeevashraya bird sanctuary.">
+    <meta property="og:title" content="Community Projects | JoyGivers">
+    <meta property="og:description" content="Explore JoyGivers projects in education, animal welfare and community service.">
+    HTML;
+
+    $header = Str::before($home, '<main ');
+    $header = Str::before($header, '<!-- page-meta:start -->') . $meta . Str::after($header, '<!-- page-meta:end -->');
+    $html = $header . '<main class="public-reading joygivers-home">' . $projects . '</main>' . Str::after($home, '</main>');
+    $html = str_replace(
+        ['src="./images/', 'href="./images/', 'href="#top"', 'href="#about"', 'href="#joymakers"', ' aria-current="page"'],
+        ['src="/joygivers/images/', 'href="/joygivers/images/', 'href="/"', 'href="/#about"', 'href="/#joymakers"', ''],
+        $html
+    );
+    $html = str_replace('href="/projects" data-projects-nav', 'href="/projects" aria-current="page"', $html);
+
+    return response($html, 200, [
+        'Content-Type' => 'text/html; charset=UTF-8',
+    ]);
+})->name('projects.show');
 
 // Dedicated JoyGivers Gallery Page (Photos, Press Clippings & Inauguration Film)
 $serveJoygiversGallery = function () {

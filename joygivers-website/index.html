@@ -5,12 +5,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="/css/public-body-type.css?v=joygivers-portrait" />
+  <!-- page-meta:start -->
   <title>JoyGivers — Touching Lives, Spreading Smiles | Social Initiatives &amp; JoyMakers</title>
   <meta name="description"
     content="JoyGivers is a women's collective in Kochi, Kerala, dedicated to education, environment, animal welfare, and community welfare—turning collective intent into meaningful action since 2019." />
   <meta property="og:title" content="JoyGivers — Touching Lives, Spreading Smiles" />
   <meta property="og:description"
     content="Founded in 2019 in Kochi, JoyGivers &amp; JoyMakers drive grassroots initiatives in education, animal welfare, literacy, and youth community action." />
+  <!-- page-meta:end -->
   <meta property="og:image" content="https://raag-e-ishq.vercel.app/joygivers/images/joygivers-team-portrait.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1800" />
@@ -704,9 +706,9 @@
 
       <!-- Desktop Navigation -->
       <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-5 xl:gap-6 text-[13px] font-semibold text-white/85">
-        <a href="#top" class="text-[#60E800] hover:text-white transition whitespace-nowrap">Home</a>
+        <a href="#top" aria-current="page" class="hover:text-[#60E800] aria-[current=page]:text-[#60E800] transition whitespace-nowrap">Home</a>
         <a href="#about" class="hover:text-[#60E800] transition whitespace-nowrap">About Us</a>
-        <a href="#initiatives" class="hover:text-[#60E800] transition whitespace-nowrap">Social Initiatives</a>
+        <a href="/projects" data-projects-nav class="hover:text-[#60E800] aria-[current=page]:text-[#60E800] transition whitespace-nowrap">Projects</a>
         <a href="#joymakers" class="hover:text-[#60E800] transition whitespace-nowrap">JoyMakers</a>
         <a href="/gallery" class="hover:text-[#60E800] transition whitespace-nowrap">Gallery</a>
         <a href="/event" data-event-page-link class="hover:text-[#60E800] transition whitespace-nowrap">Raag-E-Ishq</a>
@@ -760,9 +762,9 @@
         </div>
 
         <nav class="flex flex-col gap-1.5 p-5 text-sm font-semibold text-forest-700" aria-label="Mobile Navigation">
-          <a href="#top" data-mobile-nav-link class="px-3 py-2.5 rounded-lg hover:bg-[#F4FAF0] hover:text-leaf-700">Home</a>
+          <a href="#top" data-mobile-nav-link aria-current="page" class="px-3 py-2.5 rounded-lg hover:bg-[#F4FAF0] hover:text-leaf-700 aria-[current=page]:bg-[#F4FAF0] aria-[current=page]:text-leaf-700">Home</a>
           <a href="#about" data-mobile-nav-link class="px-3 py-2.5 rounded-lg hover:bg-[#F4FAF0] hover:text-leaf-700">About Us</a>
-          <a href="#initiatives" data-mobile-nav-link class="px-3 py-2.5 rounded-lg hover:bg-[#F4FAF0] hover:text-leaf-700">Social Initiatives</a>
+          <a href="/projects" data-projects-nav data-mobile-nav-link class="px-3 py-2.5 rounded-lg hover:bg-[#F4FAF0] hover:text-leaf-700 aria-[current=page]:bg-[#F4FAF0] aria-[current=page]:text-leaf-700">Projects</a>
           <a href="#joymakers" data-mobile-nav-link class="px-3 py-2.5 rounded-lg hover:bg-[#F4FAF0] hover:text-leaf-700">JoyMakers</a>
           <a href="/gallery" data-mobile-nav-link class="px-3 py-2.5 rounded-lg hover:bg-[#F4FAF0] hover:text-leaf-700">Photo &amp; Video Gallery</a>
           <a href="/event" data-event-page-link data-mobile-nav-link class="px-3 py-2.5 rounded-lg bg-[#F4FAF0] text-leaf-700">Raag-E-Ishq Concert &rarr;</a>
@@ -809,9 +811,9 @@
             </p>
 
             <div class="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
-              <a href="#initiatives"
+              <a href="/projects"
                  class="btn-leaf-primary px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold text-center inline-flex items-center justify-center gap-2 shadow-sm">
-                <span>Explore Social Initiatives</span>
+                <span>Explore Projects</span>
                 <span aria-hidden="true">&rarr;</span>
               </a>
             </div>
@@ -905,12 +907,13 @@
     <!-- =================================================================
          SECTION 3: SOCIAL ACTIVITY WORK & INITIATIVES SHOWCASE
          ================================================================= -->
-    <section id="initiatives" class="scroll-mt-20 public-section bg-[#F4FAF0] border-y border-[#DCECD2]">
+    <!-- projects:start -->
+    <section id="initiatives" aria-labelledby="projects-title" class="scroll-mt-20 public-section bg-[#F4FAF0] border-y border-[#DCECD2]">
       <div class="page-shell space-y-5 sm:space-y-7">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 lg:gap-5">
           <div class="space-y-3 sm:space-y-4 max-w-2xl">
             <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-leaf-700">Our Social Work</div>
-            <h2 class="font-editorial text-2xl sm:text-4xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
+            <h2 id="projects-title" class="font-editorial text-2xl sm:text-4xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
               Community projects
             </h2>
             <p class="text-xs sm:text-sm text-forest-700 leading-relaxed">
@@ -919,7 +922,7 @@
           </div>
 
           <!-- Clean Interactive Category Filters -->
-          <div class="pill-row gap-2" role="group" aria-label="Filter social initiatives">
+          <div class="pill-row gap-2" role="group" aria-label="Filter projects">
             <button type="button" data-filter-btn="all" aria-pressed="true"
                     class="filter-pill px-3.5 py-2 rounded-full text-xs font-semibold transition bg-[#0F3219] text-white border border-[#0F3219]">
               All projects
@@ -1288,6 +1291,8 @@
       </div>
     </section>
 
+    <!-- projects:end -->
+
     <!-- =================================================================
          SECTION 4: JOYMAKERS — YOUTH INITIATIVE & FEATURED QUOTE SPOTLIGHT
          ================================================================= -->
@@ -1489,7 +1494,7 @@
           <ul class="space-y-2 font-medium text-white/85">
             <li><a href="#top" class="hover:text-[#60E800] transition">Home</a></li>
             <li><a href="#about" class="hover:text-[#60E800] transition">About JoyGivers</a></li>
-            <li><a href="#initiatives" class="hover:text-[#60E800] transition">Social Initiatives</a></li>
+            <li><a href="/projects" class="hover:text-[#60E800] transition">Projects</a></li>
             <li><a href="#joymakers" class="hover:text-[#60E800] transition">JoyMakers Youth</a></li>
             <li><a href="/gallery" class="hover:text-[#60E800] transition">Photo &amp; Video Gallery</a></li>
             <li><a href="/event" data-event-page-link class="hover:text-white font-semibold text-[#60E800] transition">Raag-E-Ishq Event &rarr;</a></li>
