@@ -1498,8 +1498,8 @@
             <div class="min-w-0 lg:col-span-6 flex flex-col overflow-hidden rounded-2xl bg-[#162030] border border-white/[0.1]" data-donation-card>
                 <figure class="flex flex-1 flex-col">
                     <div class="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:min-h-64 lg:flex-1 overflow-hidden">
-                        <img src="{{ asset('images/project-ignite-library-illustration.jpg') }}"
-                             alt="Generated illustration of schoolgirls and boys reading together at a library table"
+                        <img src="{{ asset('images/project-ignite-lab-illustration.jpg') }}"
+                             alt="Illustration of school students using a microscope under their teacher’s supervision"
                              width="1448" height="1086" loading="lazy" decoding="async"
                              class="absolute inset-0 h-full w-full object-cover object-center" />
                     </div>

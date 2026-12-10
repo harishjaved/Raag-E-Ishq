@@ -241,7 +241,7 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('hero-stage-blue.jpg');
         $response->assertSee('/images/cause-classroom-reading.jpg', false);
         $response->assertSee('Bollywood Classics, Sufi &amp; Ghazal Melodies', false);
-        $response->assertSee('/images/project-ignite-library-illustration.jpg', false);
+        $response->assertSee('/images/project-ignite-lab-illustration.jpg', false);
         $response->assertDontSee('schedule-bollywood-melodies.jpg');
         $response->assertDontSee('3D Hall View');
         $response->assertDontSee('Replay Doors');
