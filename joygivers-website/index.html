@@ -213,6 +213,12 @@
       align-items: stretch;
     }
 
+    @media (min-width: 768px) {
+      .project-layout.gaushala-layout {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      }
+    }
+
     .tdhs-photos {
       grid-template-columns: minmax(0, 9fr) minmax(0, 16fr);
     }
@@ -421,15 +427,6 @@
       .tdhs-stats dd {
         margin-top: 0;
         font-size: 1.1rem;
-      }
-
-      #gaushala-adoption .project-panel + .project-panel {
-        padding-top: 0.875rem;
-        border-top: 1px solid #D9EACA;
-      }
-
-      #gaushala-adoption .project-panel dt {
-        font-size: 0.875rem;
       }
 
       .project-facts {
@@ -1058,42 +1055,44 @@
               </div>
               <h3 class="font-editorial text-xl sm:text-3xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">Gaushala Adoption in Putthur</h3>
             </header>
-            <p class="project-summary mt-4 sm:mt-5 max-w-4xl text-forest-700 leading-relaxed">
-              In February 2022, JoyGivers adopted a gaushala in Putthur managed by <strong>Kalyani Menon</strong>. Overseas donors helped fund a full year of care for rescued indigenous cattle.
-            </p>
-            <div class="project-layout project-layout-with-facts">
-              <div class="project-panel flex flex-col gap-3">
-                <h4 class="font-semibold text-forest-900">A year of care</h4>
-                <dl class="grid grid-cols-2 gap-3">
-                  <div class="min-w-0 flex flex-col-reverse justify-end gap-1">
-                    <dt class="text-forest-700 leading-snug">Rescued cows and bulls</dt>
-                    <dd class="font-editorial stat-figure text-leaf-700">43</dd>
-                  </div>
-                  <div class="min-w-0 flex flex-col-reverse justify-end gap-1">
-                    <dt class="text-forest-700 leading-snug">Annual support raised</dt>
-                    <dd class="font-editorial stat-figure text-leaf-700">~₹36 lakh</dd>
-                  </div>
-                </dl>
-                <p class="border-t border-[#D9EACA] pt-3 text-forest-700 leading-relaxed">JoyGivers believes that rescue comes with a responsibility for each animal&rsquo;s ongoing care.</p>
+            <div class="project-layout gaushala-layout">
+              <div class="project-summary grid gap-3 text-forest-700 leading-relaxed">
+                <p>In February 2022, JoyGivers adopted a gaushala in Putthur managed by <strong>Kalyani Menon</strong>. Overseas donors helped fund a full year of care for rescued indigenous cattle.</p>
+                <div class="space-y-1.5">
+                  <h4 class="font-semibold text-leaf-700">What JoyGivers provided</h4>
+                  <ul class="list-disc pl-5 space-y-1">
+                    <li>Fencing to keep the animals safe.</li>
+                    <li>Individual stainless-steel feeding plates.</li>
+                    <li>A regular supply of quality fodder.</li>
+                    <li>Medication, veterinary attention and special care for sick animals.</li>
+                    <li>Funding for day-to-day operations.</li>
+                  </ul>
+                </div>
+                <p class="border-t border-[#D9EACA] pt-2.5">JoyGivers believes that rescue comes with a responsibility for each animal&rsquo;s ongoing care.</p>
               </div>
-              <div class="project-panel space-y-2.5">
-                <h4 class="font-semibold text-forest-900">What JoyGivers provided</h4>
-                <ul class="list-disc pl-5 space-y-1 text-forest-700 leading-relaxed">
-                  <li>Fencing to keep the animals safe.</li>
-                  <li>Individual stainless-steel feeding plates.</li>
-                  <li>A regular supply of quality fodder.</li>
-                  <li>Medication, veterinary attention and special care for sick animals.</li>
-                  <li>Funding for day-to-day operations.</li>
-                </ul>
+              <div class="min-w-0 rounded-2xl border border-[#DCECD2] bg-[#F4FAF0]">
+                <button type="button"
+                        data-lightbox-caption="A gathering at the Gaushala in Putthur."
+                        class="block w-full overflow-hidden rounded-t-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf-500">
+                  <img src="./images/gaushala-putthur-gathering.jpg"
+                       alt="Adults and children gathered beside a flower garland at the Gaushala in Putthur"
+                       width="1600" height="900" loading="lazy" class="block h-auto w-full" />
+                </button>
+                <div class="grid gap-2 border-t border-[#D9EACA] px-3.5 py-3 sm:px-4">
+                  <h4 class="text-sm font-semibold text-forest-900">A year of care</h4>
+                  <dl class="grid grid-cols-2 gap-3">
+                    <div class="min-w-0 flex flex-col-reverse justify-end gap-1">
+                      <dt class="text-sm text-forest-700 leading-snug">Rescued cows and bulls</dt>
+                      <dd class="font-editorial text-2xl leading-tight text-leaf-700">43</dd>
+                    </div>
+                    <div class="min-w-0 flex flex-col-reverse justify-end gap-1">
+                      <dt class="text-sm text-forest-700 leading-snug">Annual support raised</dt>
+                      <dd class="font-editorial text-2xl leading-tight text-leaf-700">~₹36 lakh</dd>
+                    </div>
+                  </dl>
+                </div>
               </div>
             </div>
-            <button type="button"
-                    data-lightbox-caption="A gathering at the Gaushala in Putthur."
-                    class="mx-auto mt-4 block w-full max-w-4xl overflow-hidden rounded-2xl border border-[#DCECD2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf-500 sm:mt-6">
-              <img src="./images/gaushala-putthur-gathering.jpg"
-                   alt="Adults and children gathered beside a flower garland at the Gaushala in Putthur"
-                   width="1600" height="900" loading="lazy" class="block h-auto w-full" />
-            </button>
           </article>
 
           <!-- INITIATIVE 3: JEEVASHRAYA — THE 14 RAJLOK BIRD HOUSE (EXPANDED LANDMARK SHOWCASE) -->
