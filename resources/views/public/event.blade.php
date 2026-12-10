@@ -6,6 +6,7 @@
 
 @php
     $concertHours = \App\Support\ConcertSchedule::hours();
+    $foodAvailabilityNotice = 'Food will also be available at the event.';
     $calendarDates = \App\Support\ConcertSchedule::start()->utc()->format('Ymd\THis\Z')
         . '/' . \App\Support\ConcertSchedule::end()->utc()->format('Ymd\THis\Z');
     $tierCardButtonClasses = 'w-full py-2 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-semibold transition leading-tight border';
@@ -853,7 +854,7 @@
                 <p data-booking-open @if (!$bookingWindow['open']) hidden @endif class="text-xs sm:text-sm text-[#9BA3B0] leading-relaxed">
                     Choose your seats on the auditorium map. Select a ticket category to jump to its section.
                 </p>
-                <p class="text-sm text-[#B8C0CC] leading-relaxed">Food will also be available at the event.</p>
+                <p class="text-sm text-[#B8C0CC] leading-relaxed">{{ $foodAvailabilityNotice }}</p>
             </div>
             <div class="booking-time-loop inline-flex items-center gap-2.5 w-full sm:w-auto self-start lg:self-auto px-3.5 py-2 rounded-xl bg-[#162030] border border-[#D4AF37]/35 text-xs text-[#E2B96F] font-semibold max-w-full">
                 <span class="relative flex h-2 w-2 flex-shrink-0" aria-hidden="true">
@@ -1221,6 +1222,9 @@
             <h2 class="font-serif-display text-2xl sm:text-5xl font-medium text-[#F5F3EE] !leading-[1.38]">Confirm Your Booking</h2>
             <p data-booking-open @if (!$bookingWindow['open']) hidden @endif class="text-[#B8C0CC] leading-relaxed">
                 Check your seats and enter your contact details. We&rsquo;ll hold your seats for <strong class="text-[#F5F3EE]">{{ $holdMinutes }} minutes</strong> while you pay by UPI.
+            </p>
+            <p class="rounded-xl border border-white/[0.12] bg-[#162030] px-4 py-3 text-sm font-medium text-[#F5F3EE] leading-snug">
+                {{ $foodAvailabilityNotice }}
             </p>
             <p id="booking-restriction" data-booking-restriction role="status" @if ($bookingWindow['open']) hidden @endif
                 class="rounded-xl border border-[#D4AF37]/40 bg-[#292110] px-4 py-3 text-sm font-semibold text-[#F5DC98]">

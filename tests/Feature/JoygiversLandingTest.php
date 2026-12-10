@@ -454,6 +454,12 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('Request Reservation');
         $response->assertSee('tier_selector_grid');
         $response->assertSee('auditorium_seat_map');
+        $response->assertSeeInOrder([
+            'id="register"',
+            'Confirm Your Booking',
+            'Food will also be available at the event.',
+            'id="event_registration_form"',
+        ], false);
         $response->assertSee(route('home'));
     }
 
