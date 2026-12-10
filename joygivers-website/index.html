@@ -213,6 +213,11 @@
       align-items: stretch;
     }
 
+    .tdhs-photos {
+      grid-template-columns: minmax(0, 9fr) minmax(0, 16fr);
+      align-self: center;
+    }
+
     .project-panel {
       min-width: 0;
       border: 1px solid #D9EACA;
@@ -480,23 +485,6 @@
       .project-layout-with-facts > .project-photo-frame {
         aspect-ratio: auto;
         min-height: 15rem;
-      }
-
-      .tdhs-photos > button > div:first-child {
-        position: relative;
-        flex: 1;
-        min-height: 11rem;
-        aspect-ratio: auto;
-      }
-
-      .tdhs-photos > button img {
-        position: absolute;
-        inset: 0;
-      }
-
-      .tdhs-photos > button > div + div {
-        flex: none;
-        min-height: 2.5rem;
       }
 
       .project-facts-row {
@@ -961,11 +949,11 @@
                 </dl>
               </div>
 
-              <div class="min-w-0 project-photo-grid tdhs-photos grid grid-cols-2 auto-rows-fr gap-2.5 sm:gap-3.5">
+              <div class="min-w-0 project-photo-grid tdhs-photos grid gap-2.5 sm:gap-3.5">
                 <button type="button"
                         data-lightbox-caption="JoyGivers team inside the newly restored and digitalised TDHS Mattancherry library."
                         class="group min-w-0 text-left rounded-2xl overflow-hidden border border-[#DCECD2] bg-[#F4FAF0] focus:outline-none focus:ring-2 focus:ring-leaf-500">
-                  <div class="aspect-[4/3] overflow-hidden">
+                  <div class="aspect-square overflow-hidden">
                     <img src="./images/tdhs-library-team.jpg"
                          alt="JoyGivers members holding the LIBRARY sign and standing by bookshelves inside the restored TDHS Mattancherry library"
                          width="1169"
@@ -981,13 +969,13 @@
                 <button type="button"
                         data-lightbox-caption="TDHS Mattancherry community inauguration ceremony uniting donors, JoyGivers, and students."
                         class="group min-w-0 text-left rounded-2xl overflow-hidden border border-[#DCECD2] bg-[#F4FAF0] focus:outline-none focus:ring-2 focus:ring-leaf-500">
-                  <div class="aspect-[4/3] overflow-hidden">
+                  <div class="aspect-video overflow-hidden">
                     <img src="./images/tdhs-library-ceremony-cropped.jpg"
                          alt="Students, school elders, donors, and JoyGivers gathered on stage for the TDHS Mattancherry library inauguration ceremony"
                          width="1600"
                          height="900"
                          loading="lazy"
-                         class="w-full h-full object-contain" />
+                         class="w-full h-full object-cover" />
                   </div>
                   <div class="px-3 py-2 text-[11px] font-semibold text-forest-700 bg-white border-t border-[#DCECD2]">
                     Library inauguration
