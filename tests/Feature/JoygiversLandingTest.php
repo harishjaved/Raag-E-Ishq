@@ -30,7 +30,7 @@ class JoygiversLandingTest extends TestCase
             'joygivers-founders-group.jpg',
             'joygivers-team-portrait.jpg',
             'tdhs-library-team.jpg',
-            'tdhs-library-ceremony.jpg',
+            'tdhs-library-ceremony-cropped.jpg',
             'dhyan-foundation-cheque.jpg',
             'book-exchange-stall.jpg',
             'book-exchange-team.jpg',
@@ -95,7 +95,7 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('Smt. Sreedevi Shetty');
         $response->assertSee('50 days');
         $response->assertSee('tdhs-library-team.jpg');
-        $response->assertSee('tdhs-library-ceremony.jpg');
+        $response->assertSee('tdhs-library-ceremony-cropped.jpg');
 
         $response->assertSee('A Shelter of Hope');
         $response->assertSee('Dhyan Foundation');

@@ -108,6 +108,7 @@
     .history-photos, .artists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); margin-top: var(--section-gap); }
     .history-photos figure { overflow: hidden; border: 1px solid var(--line); border-radius: .65rem; background: var(--white); }
     .history-photos img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+    .history-photos .tdhs-ceremony-photo { height: auto; object-fit: contain; }
     .history-photos figcaption { padding: var(--card-padding); }
     .history-photos h3 { font-size: clamp(1.2rem, 1.8vw, 1.65rem); }
     .history-photos h3 + p { margin-top: .55rem; }
@@ -317,7 +318,7 @@
         </div>
         <div class="history-photos">
           <figure class="reveal" style="--reveal-step: 1">
-            <img src="./images/tdhs-library-ceremony.jpg" alt="Students and JoyGivers at the TDHS library inauguration" loading="lazy">
+            <img class="tdhs-ceremony-photo" src="./images/tdhs-library-ceremony-cropped.jpg" alt="Students and JoyGivers at the TDHS library inauguration" width="1600" height="900" loading="lazy">
             <figcaption>
               <h3>TDHS Mattancherry Library Revival</h3>
               <p class="muted">Restored in 50 days, with approximately 20,000 books digitised.</p>
