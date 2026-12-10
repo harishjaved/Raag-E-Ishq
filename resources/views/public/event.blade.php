@@ -234,55 +234,57 @@
 {{-- =======================================================================
      SECTION 3: VYASA VIDYALAYA SCIENCE LAB CAUSE SPREAD
      ======================================================================= --}}
-<section id="the-cause" class="scroll-mt-16 bg-[#0D141F] text-[#F5F3EE] public-section border-y border-white/[0.06]">
-    <div class="page-shell space-y-6 sm:space-y-10">
-        <div class="max-w-5xl grid justify-items-start gap-3 sm:gap-4">
-            <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">Project Ignite</div>
-            <h2 class="font-serif-display capitalize text-2xl sm:text-5xl font-medium text-[#F5F3EE] leading-[1.38] sm:leading-[1.45] tracking-tight">
-                A science lab for Vyasa Vidyalaya
-            </h2>
-        </div>
+<section id="the-cause" class="scroll-mt-16 bg-[#0D141F] text-[#F5F3EE] py-9 sm:py-12 border-y border-white/[0.06]">
+    <div class="page-shell">
+        <div class="mx-auto max-w-2xl space-y-5 min-[900px]:max-w-[70rem] sm:space-y-6">
+            <div class="max-w-5xl grid justify-items-start gap-3 sm:gap-4">
+                <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">Project Ignite</div>
+                <h2 class="font-serif-display capitalize text-2xl sm:text-4xl font-medium text-[#F5F3EE] leading-[1.38] tracking-tight">
+                    A science lab for Vyasa Vidyalaya
+                </h2>
+            </div>
 
-        <div class="grid xl:grid-cols-2 gap-5 sm:gap-6 lg:gap-8 items-stretch">
-            <figure class="relative min-w-0 xl:min-h-[20rem] rounded-2xl overflow-hidden border border-white/[0.1] bg-[#162030] shadow-2xl">
-                <img src="{{ asset('images/cause-classroom-reading.jpg') }}"
-                     alt="Students with open books in a classroom"
-                     width="1463" height="1075" loading="lazy" decoding="async"
-                     class="block w-full h-auto xl:absolute xl:inset-0 xl:h-full xl:object-cover" />
-            </figure>
+            <div class="grid min-[900px]:grid-cols-2 gap-4 lg:gap-5 items-stretch">
+                <figure class="relative min-w-0 min-[900px]:min-h-[18rem] rounded-2xl overflow-hidden border border-white/[0.1] bg-[#162030] shadow-2xl">
+                    <img src="{{ asset('images/cause-classroom-reading.jpg') }}"
+                         alt="Students with open books in a classroom"
+                         width="1463" height="1075" loading="lazy" decoding="async"
+                         class="block w-full aspect-[16/10] object-cover min-[900px]:absolute min-[900px]:inset-0 min-[900px]:h-full min-[900px]:aspect-auto min-[900px]:object-contain min-[1100px]:object-cover" />
+                </figure>
 
-            <div class="rounded-2xl bg-[#162030] border border-white/[0.1] p-4 sm:p-6 flex flex-col justify-between gap-4 shadow-xl">
-                <div class="space-y-3 sm:space-y-4">
-                    <h3 class="font-serif-display text-xl sm:text-3xl font-medium text-[#F5F3EE] leading-[1.42] sm:leading-[1.48]">
-                        What the fundraiser will pay for
-                    </h3>
-                    <p class="text-xs sm:text-[15px] text-[#B8C0CC] leading-relaxed pt-0.5 sm:pt-1">
-                        JoyGivers aims to raise ₹15 lakh to equip a dedicated science lab at Vyasa Vidyalaya in Kakkanad.
-                    </p>
-                    <p class="text-xs sm:text-sm text-[#9BA3B0] leading-relaxed">
-                        Ticket proceeds and donations will help provide equipment and safe workstations so students can carry out biology, physics and chemistry experiments.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 sm:pt-4 border-t border-white/[0.08]">
-                    <div class="p-3 sm:p-3.5 rounded-xl bg-[#111927] border border-white/[0.08] space-y-1">
-                        <div class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#E2B96F]">Lab equipment</div>
-                        <p class="text-xs text-[#9BA3B0] leading-relaxed">Microscopes, glassware and experiment kits.</p>
+                <div class="rounded-2xl bg-[#162030] border border-white/[0.1] p-4 lg:p-5 flex flex-col justify-between gap-3 shadow-xl">
+                    <div class="space-y-2">
+                        <h3 class="font-serif-display text-xl sm:text-2xl font-medium text-[#F5F3EE] leading-snug">
+                            What the fundraiser will pay for
+                        </h3>
+                        <p class="text-xs sm:text-[15px] text-[#B8C0CC] leading-relaxed pt-0.5 sm:pt-1">
+                            JoyGivers aims to raise ₹15 lakh to equip a dedicated science lab at Vyasa Vidyalaya in Kakkanad.
+                        </p>
+                        <p class="text-xs sm:text-sm text-[#9BA3B0] leading-relaxed">
+                            Ticket proceeds and donations will help provide equipment and safe workstations so students can carry out biology, physics and chemistry experiments.
+                        </p>
                     </div>
-                    <div class="p-3 sm:p-3.5 rounded-xl bg-[#111927] border border-white/[0.08] space-y-1">
-                        <div class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#E2B96F]">Student workstations</div>
-                        <p class="text-xs text-[#9BA3B0] leading-relaxed">Benches for supervised practical work.</p>
-                    </div>
-                </div>
 
-                <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
-                    <a href="#donate" class="btn-ivory-primary w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 sm:px-7 py-3 sm:py-3.5 rounded-lg text-xs sm:text-sm font-semibold transition shadow-lg">
-                        <span>Support the Cause</span>
-                        <span aria-hidden="true">&rarr;</span>
-                    </a>
-                    <a href="#tickets" class="text-xs font-semibold text-[#E2B96F] hover:text-[#F5F3EE] transition text-center sm:text-left py-1">
-                        Reserve Concert Seats &rarr;
-                    </a>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-3 border-t border-white/[0.08]">
+                        <div class="p-3 rounded-xl bg-[#111927] border border-white/[0.08] space-y-1">
+                            <div class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#E2B96F]">Lab equipment</div>
+                            <p class="text-xs text-[#9BA3B0] leading-snug">Microscopes, glassware and experiment kits.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-[#111927] border border-white/[0.08] space-y-1">
+                            <div class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#E2B96F]">Student workstations</div>
+                            <p class="text-xs text-[#9BA3B0] leading-snug">Benches for supervised practical work.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
+                        <a href="#donate" class="btn-ivory-primary w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 sm:px-7 py-3 sm:py-3.5 rounded-lg text-xs sm:text-sm font-semibold transition shadow-lg">
+                            <span>Support the Cause</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
+                        <a href="#tickets" class="text-xs font-semibold text-[#E2B96F] hover:text-[#F5F3EE] transition text-center sm:text-left py-1">
+                            Reserve Concert Seats &rarr;
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -333,7 +335,7 @@
                     ['images/artist-musician-flute.jpg', 'Sanwin Jenil, flute', 'object-[center_20%]'],
                     ['images/artist-musician-sitar.jpg', 'Yani, sitar', 'object-[center_22%]'],
                 ]],
-                ['title' => 'Food & Hospitality', 'description' => null, 'images' => [
+                ['title' => 'Food & Hospitality', 'description' => 'Available at the event', 'images' => [
                     ['images/concert-hospitality.jpg', 'Illustrative concert hospitality table with snacks and tea', 'object-center'],
                 ]],
                 ['title' => 'Chavara Hall', 'description' => 'Near South Railway Station, Kochi', 'images' => [
