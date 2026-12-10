@@ -38,6 +38,7 @@ class JoygiversLandingTest extends TestCase
             'joymakers-yes-batch.jpg',
             'joymakers-jeevashraya.jpg',
             'joygivers-nine-team.jpg',
+            'jeevashraya-bird-house.jpg',
             'jeevashraya-joymakers-ceremony.jpg',
             'raag-e-ishq-logo-transparent.png',
             'hero-stage-royal.jpg',
@@ -69,6 +70,8 @@ class JoygiversLandingTest extends TestCase
             ->assertSee('href="/#joymakers"', false)
             ->assertSeeInOrder(['Reviving a Legacy at TDHS', 'A Shelter of Hope for Rescued Cattle', 'Gaushala Adoption in Putthur', 'Jeevashraya', 'The Great Book Exchange'])
             ->assertSee('/joygivers/images/gaushala-putthur-gathering.jpg', false)
+            ->assertSee('/joygivers/images/jeevashraya-bird-house.jpg', false)
+            ->assertDontSee('The Nine Women Collective')
             ->assertDontSee('src="/joygivers/images/joygivers-team-portrait.jpg"', false);
 
         $this->get(route('gallery.show'))->assertSee('href="/projects"', false);
@@ -149,7 +152,8 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('monument to compassion');
         $response->assertSee('Jain Temple');
         $response->assertSee('joymakers-jeevashraya.jpg');
-        $response->assertSee('joygivers-nine-team.jpg');
+        $response->assertSee('jeevashraya-bird-house.jpg');
+        $response->assertDontSee('The Nine Women Collective');
         $response->assertSee('jeevashraya-joymakers-ceremony.jpg');
 
         // JoyMakers Youth Initiative + Featured Quote

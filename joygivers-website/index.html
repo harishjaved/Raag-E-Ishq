@@ -457,17 +457,31 @@
         font-size: 0.875rem;
         line-height: 1.45;
       }
+    }
 
+    .jeevashraya-photos {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+
+    @media (max-width: 899px) {
       .jeevashraya-photos > button:first-child {
-        grid-column: 1 / -1;
+        grid-row: span 2;
       }
 
       .jeevashraya-photos > button:first-child > div:first-child {
-        aspect-ratio: 16 / 9;
+        flex: 1;
+      }
+
+      .jeevashraya-photos > button:first-child > div:last-child {
+        flex: none;
       }
     }
 
     @media (min-width: 900px) {
+      .jeevashraya-photos {
+        grid-template-columns: minmax(0, 0.512fr) repeat(2, minmax(0, 1.333fr));
+      }
+
       .project-layout {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -1135,20 +1149,20 @@
               </div>
             </dl>
 
-            <div class="project-photo-grid jeevashraya-photos grid grid-cols-2 sm:grid-cols-3 sm:auto-rows-fr gap-2.5 sm:gap-3.5 mt-4 sm:mt-6">
+            <div class="project-photo-grid jeevashraya-photos grid gap-2.5 sm:gap-3.5 mt-4 sm:mt-6">
                 <button type="button"
-                        data-lightbox-caption="The nine women of JoyGivers who took complete ownership of Jeevashraya — The 14 Rajlok Bird House."
+                        data-lightbox-caption="The 14 Rajlok Bird House at the Jain Temple in Mattancherry."
                         class="group min-w-0 text-left rounded-2xl overflow-hidden border border-[#DCECD2] bg-[#F4FAF0] focus:outline-none focus:ring-2 focus:ring-leaf-500">
-                  <div class="aspect-[4/3] overflow-hidden">
-                    <img src="./images/joygivers-nine-team.jpg"
-                         alt="Portrait of the nine women of JoyGivers collective standing together"
-                         width="1280"
-                         height="853"
+                  <div class="aspect-[819/1600] overflow-hidden">
+                    <img src="./images/jeevashraya-bird-house.jpg"
+                         alt="The Jeevashraya bird sanctuary with red terracotta panels, photographed at dusk"
+                         width="819"
+                         height="1600"
                          loading="lazy"
-                         class="w-full h-full object-cover object-[center_18%] transition duration-300 group-hover:scale-[1.03]" />
+                         class="w-full h-full object-cover object-bottom" />
                   </div>
                   <div class="px-3 py-2 text-[11px] font-semibold text-forest-700 bg-white border-t border-[#DCECD2]">
-                    The Nine Women Collective
+                    The 14 Rajlok Bird House
                   </div>
                 </button>
 
