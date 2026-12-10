@@ -215,7 +215,6 @@
 
     .tdhs-photos {
       grid-template-columns: minmax(0, 9fr) minmax(0, 16fr);
-      align-self: center;
     }
 
     .project-panel {
@@ -474,6 +473,10 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
+      .tdhs-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
       #books-for-all .project-photo-grid {
         grid-template-columns: minmax(0, 1fr);
       }
@@ -510,6 +513,35 @@
       .concert-spotlight > .project-photo-frame {
         min-height: 15rem;
         aspect-ratio: auto;
+      }
+    }
+
+    @media (min-width: 1240px) {
+      .tdhs-layout {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      }
+
+      .tdhs-layout > .project-panel {
+        gap: 0.5rem;
+        padding: 0.875rem 1rem;
+      }
+
+      .tdhs-layout > .project-panel > p {
+        font-size: 1rem;
+        line-height: 1.45;
+      }
+
+      .tdhs-stats {
+        padding-top: 0.625rem;
+      }
+
+      .tdhs-stats dt {
+        font-size: 0.9375rem;
+      }
+
+      .tdhs-photos > button > div:last-child {
+        display: flex;
+        align-items: center;
       }
     }
 
@@ -924,7 +956,7 @@
                 Reviving a Legacy at TDHS
               </h3>
             </header>
-            <div class="project-layout project-layout-with-facts">
+            <div class="project-layout project-layout-with-facts tdhs-layout">
               <div class="project-panel flex flex-col justify-center gap-3">
                 <h4 class="text-base font-semibold leading-snug text-leaf-700">A 136-year-old library restored</h4>
                 <p class="text-forest-700 leading-relaxed">
