@@ -39,6 +39,7 @@ class JoygiversLandingTest extends TestCase
             'joymakers-jeevashraya.jpg',
             'joygivers-nine-team.jpg',
             'jeevashraya-bird-house.jpg',
+            'jeevashraya-bird-house-preview.jpg',
             'jeevashraya-joymakers-ceremony.jpg',
             'raag-e-ishq-logo-transparent.png',
             'hero-stage-royal.jpg',
@@ -70,7 +71,8 @@ class JoygiversLandingTest extends TestCase
             ->assertSee('href="/#joymakers"', false)
             ->assertSeeInOrder(['Reviving a Legacy at TDHS', 'A Shelter of Hope for Rescued Cattle', 'Gaushala Adoption in Putthur', 'Jeevashraya', 'The Great Book Exchange'])
             ->assertSee('/joygivers/images/gaushala-putthur-gathering.jpg', false)
-            ->assertSee('/joygivers/images/jeevashraya-bird-house.jpg', false)
+            ->assertSee('data-lightbox-src="/joygivers/images/jeevashraya-bird-house.jpg"', false)
+            ->assertSee('src="/joygivers/images/jeevashraya-bird-house-preview.jpg"', false)
             ->assertDontSee('The Nine Women Collective')
             ->assertSeeInOrder([
                 'From book donations to library restoration',
