@@ -279,7 +279,14 @@ class JoygiversLandingTest extends TestCase
         $response->assertDontSee('Music, purpose and community');
         $response->assertSeeInOrder(['3 Lead Singers', '9 Live Musicians']);
 
-        // 4. Aesthetic Band Triptych & 3+9 Ensemble (Evening Schedule & 4-pillar cards removed)
+        // 4. Concert experience and live ensemble
+        $response->assertSeeInOrder([
+            'The Concert Experience',
+            'Soulful Stage Sound',
+            'Curated Setting & Refreshments',
+            'All Generations Welcome',
+            'Every Ticket Builds Futures',
+        ]);
         $response->assertSee('A Musical Journey Through Timeless Hindi Melodies');
         $response->assertSee('>Collection<', false);
         $response->assertDontSee('>Repertoire<', false);
