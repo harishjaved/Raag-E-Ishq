@@ -32,6 +32,7 @@ class JoygiversLandingTest extends TestCase
             'tdhs-library-team.jpg',
             'tdhs-library-ceremony-cropped.jpg',
             'dhyan-foundation-cheque.jpg',
+            'gaushala-putthur-gathering.jpg',
             'book-exchange-stall.jpg',
             'book-exchange-team.jpg',
             'joymakers-yes-batch.jpg',
@@ -102,6 +103,7 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('₹1,75,000');
         $response->assertSee('₹4 lakh');
         $response->assertSee('Gaushala Adoption');
+        $response->assertSee('/joygivers/images/gaushala-putthur-gathering.jpg', false);
         $response->assertSee('Bharat Bhagya Viddhaata');
         $response->assertSee('24 June 2026');
         $response->assertSee('dhyan-foundation-cheque.jpg');
