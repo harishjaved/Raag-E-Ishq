@@ -93,6 +93,12 @@ class EndToEndLifecycleTest extends TestCase
         $paymentPageResponse->assertSee($booking->booking_reference);
         $paymentPageResponse->assertSee('₹5,000');
         $paymentPageResponse->assertSee('Complete Payment for Your Reservation');
+        $paymentPageResponse->assertSeeInOrder([
+            'Booking Reference:',
+            $booking->booking_reference,
+            'Food will also be available at the event.',
+            'Reservation & Verification Status',
+        ]);
         $paymentPageResponse->assertSee('WhatsApp Payment Desk', false);
 
         // Check polling status is initially pending

@@ -68,6 +68,11 @@
                 Booking Reference: <span class="font-mono text-[#E2B96F] font-bold text-sm bg-[#162030] px-2.5 py-0.5 rounded border border-[#D4AF37]/40">{{ $booking->booking_reference }}</span>
                 <span class="block mt-1.5 text-[11px] text-[#9BA3B0]">(Your reservation is only confirmed once payment verification completes.)</span>
             </p>
+            @if ($booking->is_attending)
+                <p class="inline-block rounded-lg border border-white/[0.12] bg-[#162030] px-4 py-2 text-sm font-medium leading-snug text-[#F5F3EE]">
+                    Food will also be available at the event.
+                </p>
+            @endif
         </div>
 
         <!-- 6-Stage Reservation Lifecycle Progress -->
