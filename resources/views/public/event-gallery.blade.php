@@ -59,10 +59,6 @@
                     class="ev-gallery-filter px-4 py-2 rounded-full text-xs font-semibold transition bg-[#162030] text-[#CBD5E1] border border-white/[0.12] hover:border-[#D4AF37]/50">
                 JoyMakers Youth
             </button>
-            <button type="button" data-ev-filter="school" aria-pressed="false"
-                    class="ev-gallery-filter px-4 py-2 rounded-full text-xs font-semibold transition bg-[#162030] text-[#CBD5E1] border border-white/[0.12] hover:border-[#D4AF37]/50">
-                Vyasa Vidyalaya
-            </button>
         </div>
 
         <!-- Featured Jeevashraya Inauguration Video -->

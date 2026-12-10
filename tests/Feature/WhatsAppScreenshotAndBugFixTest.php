@@ -748,8 +748,7 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
         $photos = config('gallery.photos', []);
         $video = config('gallery.video');
 
-        $this->assertCount(20, $photos);
-        $this->assertCount(8, array_filter($photos, fn ($photo) => $photo['category'] === 'school'));
+        $this->assertCount(12, $photos);
         $this->assertSame('jeevashraya-inauguration.mp4', $video['filename'] ?? null);
 
         // Home (JoyGivers site) exposes /gallery links cleanly without cluttering main UI
@@ -773,12 +772,16 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
         $joygiversGallery->assertSee('/joygivers/images/gallery/' . $video['filename'], false);
         $joygiversGallery->assertSee('Jeevashraya Inauguration');
         $joygiversGallery->assertDontSee('joygivers-canopy-table-smiles.jpg');
+        $joygiversGallery->assertDontSee('/gallery/vyasa-', false);
+        $joygiversGallery->assertDontSee('data-gallery-filter="school"', false);
 
         $eventGallery = $this->get(route('event.gallery'));
         $eventGallery->assertOk();
         $eventGallery->assertSee('/images/gallery/' . $video['filename'], false);
         $eventGallery->assertSee('Jeevashraya Inauguration');
         $eventGallery->assertDontSee('joygivers-canopy-table-smiles.jpg');
+        $eventGallery->assertDontSee('/gallery/vyasa-', false);
+        $eventGallery->assertDontSee('data-ev-filter="school"', false);
 
         foreach ($photos as $photo) {
             $filename = $photo['filename'];
