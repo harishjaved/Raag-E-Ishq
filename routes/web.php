@@ -74,6 +74,13 @@ Route::get('/projects', function () {
     $home = file_get_contents(base_path('joygivers-website/index.html'));
     $projects = Str::between($home, '<!-- projects:start -->', '<!-- projects:end -->');
     $projects = Str::replaceMatches('~<h2( id="projects-title"[^>]*>.*?)</h2>~s', '<h1$1</h1>', $projects, 1);
+    foreach (config('joygivers_projects') as $id => $details) {
+        $projects = str_replace(
+            "<!-- project-details:$id -->",
+            view('public.joygivers-project-details', ['details' => $details])->render(),
+            $projects
+        );
+    }
 
     $meta = <<<'HTML'
     <title>Community Projects | JoyGivers</title>
