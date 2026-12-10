@@ -287,14 +287,7 @@ class JoygiversLandingTest extends TestCase
         $response->assertDontSee('Music, purpose and community');
         $response->assertSeeInOrder(['3 Lead Singers', '9 Live Musicians']);
 
-        // 4. Concert experience and live ensemble
-        $response->assertSeeInOrder([
-            'The Concert Experience',
-            'Soulful Stage Sound',
-            'Curated Setting & Refreshments',
-            'All Generations Welcome',
-            'Every Ticket Builds Futures',
-        ]);
+        // 4. Live ensemble
         $response->assertSee('A Musical Journey Through Timeless Hindi Melodies');
         $response->assertSee('>Collection<', false);
         $response->assertDontSee('>Repertoire<', false);
@@ -364,6 +357,14 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('silk-wave-canvas');
         $response->assertSee('donation_goal_card', false);
         $response->assertSee('donation_progress_bar', false);
+        $response->assertSeeInOrder(['id="donate"', 'id="event-experience"', 'id="sponsors"'], false);
+        $response->assertSeeInOrder([
+            'The Concert Experience',
+            'Soulful Stage Sound',
+            'Curated Setting & Refreshments',
+            'All Generations Welcome',
+            'Every Ticket Builds Futures',
+        ]);
         $response->assertSee('₹15,00,000');
         $response->assertSee('15 Lakh');
         $response->assertDontSee('₹10,00,000');

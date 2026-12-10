@@ -125,37 +125,6 @@
      ======================================================================= --}}
 <section id="the-event" class="scroll-mt-16 bg-[#111927] text-[#F5F3EE] pt-6 sm:pt-8 pb-10 sm:pb-14">
     <div class="page-shell space-y-6 sm:space-y-8">
-        <section id="event-experience" aria-labelledby="event-experience-heading" class="scroll-mt-20 space-y-4 sm:space-y-5 pb-3 sm:pb-5">
-            <h2 id="event-experience-heading" class="font-serif-display text-2xl sm:text-4xl font-medium leading-[1.38]">The Concert Experience</h2>
-            <p class="max-w-3xl text-[#B8C0CC] leading-relaxed">
-                JoyGivers brings friends, families, and music lovers together at Chavara Hall for an evening of Bollywood classics and Sufi and ghazal melodies.
-            </p>
-
-            @php
-                $experienceHighlights = [
-                    ['Full Live Ensemble', 'Soulful Stage Sound', 'Three lead singers and nine live musicians perform together, with guitar, keys, flute, sitar, and percussion.'],
-                    ['Warm Hospitality', 'Curated Setting & Refreshments', 'Food will be available at the event, and guests can purchase snacks at the venue.'],
-                    ['Shared Celebration', 'All Generations Welcome', 'Enjoy familiar melodies with family and friends across generations.'],
-                    ['Real Impact', 'Every Ticket Builds Futures', 'Ticket proceeds and donations help equip a science lab at Vyasa Vidyalaya in Kakkanad.'],
-                ];
-            @endphp
-
-            <div class="divide-y divide-white/[0.1] border-y border-white/[0.1]">
-                @foreach ($experienceHighlights as [$label, $title, $description])
-                    <div class="grid gap-2 py-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)_minmax(0,5fr)] md:items-start md:gap-5 sm:py-5">
-                        <span class="text-sm font-semibold text-[#E2B96F]">{{ $label }}</span>
-                        <h3 class="font-serif-display text-xl leading-snug text-[#F5F3EE]">{{ $title }}</h3>
-                        <p class="text-[#B8C0CC] leading-relaxed">{{ $description }}</p>
-                    </div>
-                @endforeach
-            </div>
-
-            <a href="#tickets" class="btn-ivory-primary inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-lg px-6 py-3 text-sm font-semibold">
-                <span>Join the Musical Evening</span>
-                <span aria-hidden="true">&rarr;</span>
-            </a>
-        </section>
-
         <div id="artist" class="scroll-mt-20 grid gap-4 sm:gap-5">
             <div class="grid justify-items-start gap-3 sm:gap-4 max-w-5xl">
                 <div class="flex flex-wrap items-baseline gap-x-4 gap-y-2">
@@ -1629,6 +1598,40 @@
                 <div id="donate_feedback_box" class="hidden mt-5 p-4 rounded-xl border text-xs space-y-2"></div>
             </div>
         </div>
+    </div>
+</section>
+
+
+<section id="event-experience" aria-labelledby="event-experience-heading" class="scroll-mt-20 bg-[#111927] text-[#F5F3EE] public-section border-t border-white/[0.06]">
+    <div class="page-shell space-y-4 sm:space-y-5">
+        <h2 id="event-experience-heading" class="font-serif-display text-2xl sm:text-4xl font-medium leading-[1.38]">The Concert Experience</h2>
+        <p class="max-w-3xl text-[#B8C0CC] leading-relaxed">
+            JoyGivers brings friends, families, and music lovers together at Chavara Hall for an evening of Bollywood classics and Sufi and ghazal melodies.
+        </p>
+
+        @php
+            $experienceHighlights = [
+                ['Full Live Ensemble', 'Soulful Stage Sound', 'Three lead singers and nine live musicians perform together, with guitar, keys, flute, sitar, and percussion.'],
+                ['Warm Hospitality', 'Curated Setting & Refreshments', 'Food will be available at the event, and guests can purchase snacks at the venue.'],
+                ['Shared Celebration', 'All Generations Welcome', 'Enjoy familiar melodies with family and friends across generations.'],
+                ['Real Impact', 'Every Ticket Builds Futures', 'Ticket proceeds and donations help equip a science lab at Vyasa Vidyalaya in Kakkanad.'],
+            ];
+        @endphp
+
+        <div class="divide-y divide-white/[0.1] border-y border-white/[0.1]">
+            @foreach ($experienceHighlights as [$label, $title, $description])
+                <div class="grid gap-2 py-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)_minmax(0,5fr)] md:items-start md:gap-5 sm:py-5">
+                    <span class="text-sm font-semibold text-[#E2B96F]">{{ $label }}</span>
+                    <h3 class="font-serif-display text-xl leading-snug text-[#F5F3EE]">{{ $title }}</h3>
+                    <p class="text-[#B8C0CC] leading-relaxed">{{ $description }}</p>
+                </div>
+            @endforeach
+        </div>
+
+        <a href="#tickets" class="btn-ivory-primary inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-lg px-6 py-3 text-sm font-semibold">
+            <span>Join the Musical Evening</span>
+            <span aria-hidden="true">&rarr;</span>
+        </a>
     </div>
 </section>
 
