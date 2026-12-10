@@ -82,13 +82,14 @@ class JoygiversLandingTest extends TestCase
             ->assertSee('src="/joygivers/images/jeevashraya-bird-house-preview.jpg"', false)
             ->assertDontSee('The Nine Women Collective')
             ->assertSeeInOrder([
-                'What adoption meant in practice',
-                'From 50 students to a continuing programme',
-                'How the exchange worked',
-                'From book donations to library restoration',
-                'The idea behind the bird house',
-                'How the community raised funds',
+                '43 Lives. One Commitment. A Year of Care.',
+                'JoyMakers – Young Minds, Meaningful Actions',
+                'Turning Bookshelves into a World of Possibilities',
+                'Bringing Books and Learning Back to Life',
+                'An idea transformed into an architectural landmark',
+                'A Shelter of Hope – Supporting Dhyan Foundation',
             ])
+            ->assertDontSee('Web designer can include this quote')
             ->assertDontSee('src="/joygivers/images/joygivers-team-portrait.jpg"', false);
 
         foreach (array_keys(config('joygivers_projects')) as $id) {
@@ -125,7 +126,7 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('href="/projects" data-projects-nav', false);
         $response->assertSee('>Projects<', false);
         $response->assertSee('href="/projects#jeevashraya-details"', false);
-        $response->assertDontSee('The idea behind the bird house');
+        $response->assertDontSee('An idea transformed into an architectural landmark');
         $response->assertSee('>JoyMakers<', false);
         $response->assertSee('>Raag-E-Ishq<', false);
         $response->assertSee('>Contact<', false);
