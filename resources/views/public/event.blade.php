@@ -195,17 +195,19 @@
                                     tabindex="-1" aria-label="Show {{ $musician['name'] }}">
                                 <img src="{{ asset($musician['img']) }}" alt="" width="583" height="1024" loading="lazy" decoding="async"
                                      draggable="false" class="{{ $musician['pos'] }}" />
+                                <span class="ensemble-card-caption" aria-hidden="true">
+                                    <span class="ensemble-card-name">{{ $musician['name'] }}</span>
+                                    <span class="ensemble-card-role">{{ $musician['role'] }}</span>
+                                </span>
                             </button>
                         @endforeach
+                        <button type="button" class="ensemble-arrow" data-ensemble-step="-1" aria-label="Previous musician">&larr;</button>
+                        <button type="button" class="ensemble-arrow" data-ensemble-step="1" aria-label="Next musician">&rarr;</button>
                     </div>
 
-                    <div class="ensemble-controls">
-                        <button type="button" class="ensemble-arrow" data-ensemble-step="-1" aria-label="Previous musician">&larr;</button>
-                        <div class="min-w-0 text-center" aria-live="polite" aria-atomic="true">
-                            <div id="ensemble-active-name" class="text-sm sm:text-lg font-semibold leading-tight">{{ $ensembleMusicians[0]['name'] }}</div>
-                            <div id="ensemble-active-instrument" class="mt-1 text-xs sm:text-sm text-[#E2B96F]">{{ $ensembleMusicians[0]['role'] }}</div>
-                        </div>
-                        <button type="button" class="ensemble-arrow" data-ensemble-step="1" aria-label="Next musician">&rarr;</button>
+                    <div class="sr-only" aria-live="polite" aria-atomic="true">
+                        <div id="ensemble-active-name">{{ $ensembleMusicians[0]['name'] }}</div>
+                        <div id="ensemble-active-instrument">{{ $ensembleMusicians[0]['role'] }}</div>
                     </div>
 
                     <div class="ensemble-pagination" role="group" aria-label="Choose a musician">
@@ -398,27 +400,13 @@
     }
 
     .ensemble-stage {
-        --portrait-width: clamp(7rem, 24%, 10rem);
+        --portrait-width: clamp(8rem, 25%, 14.25rem);
         position: relative;
         isolation: isolate;
         overflow: hidden;
-        height: clamp(12rem, 24vw, 15rem);
+        height: clamp(13.75rem, 34vw, 21.75rem);
         touch-action: pan-y;
-        background: radial-gradient(ellipse at 50% 22%, #2b3549, #162030 50%, #0d141f 85%);
-    }
-
-    .ensemble-stage::after {
-        position: absolute;
-        z-index: 10;
-        right: -15%;
-        bottom: -4rem;
-        left: -15%;
-        height: 5.5rem;
-        border: 1px solid #3b465a;
-        border-radius: 50% 50% 0 0 / 54% 54% 0 0;
-        background: #0d141f;
-        pointer-events: none;
-        content: "";
+        background: radial-gradient(ellipse at 50% 33%, #253149, #162030 48%, #0d141f 82%);
     }
 
     .ensemble-portrait {
@@ -430,7 +418,7 @@
         overflow: hidden;
         translate: -50% -50%;
         border: 1px solid #526079;
-        border-radius: 0.75rem;
+        border-radius: 1rem;
         background: #111927;
         opacity: 0;
         visibility: hidden;
@@ -449,6 +437,7 @@
     .ensemble-portrait[data-slot="0"] {
         z-index: 5;
         border-color: #E2B96F;
+        box-shadow: 0 0.75rem 2rem #070b12b3;
         opacity: 1;
         visibility: visible;
     }
@@ -458,46 +447,90 @@
 
     .ensemble-portrait:is([data-slot="-1"], [data-slot="1"]) {
         z-index: 4;
-        transform: translate(calc(var(--side) * 71%), 8%) rotate(calc(var(--side) * 15deg)) scale(.92);
-        filter: brightness(.78);
+        transform: translateX(calc(var(--side) * 83%)) rotate(calc(var(--side) * 3deg)) scale(.88);
+        filter: brightness(.72);
         opacity: 1;
         visibility: visible;
     }
 
     .ensemble-portrait:is([data-slot="-2"], [data-slot="2"]) {
         z-index: 3;
-        transform: translate(calc(var(--side) * 132%), 24%) rotate(calc(var(--side) * 28deg)) scale(.79);
-        filter: brightness(.58);
-        opacity: .94;
+        transform: translateX(calc(var(--side) * 150%)) rotate(calc(var(--side) * 6deg)) scale(.73);
+        filter: brightness(.55);
+        opacity: .86;
         visibility: visible;
     }
 
     .ensemble-portrait:is([data-slot="-3"], [data-slot="3"], [data-slot="-4"], [data-slot="4"]) {
         z-index: 1;
-        transform: translate(calc(var(--side) * 186%), 45%) rotate(calc(var(--side) * 36deg)) scale(.68);
+        transform: translateX(calc(var(--side) * 192%)) scale(.64);
         pointer-events: none;
     }
 
-    .ensemble-controls {
+    .ensemble-card-caption {
+        position: absolute;
+        inset: auto 0 0;
+        display: flex;
+        justify-content: start;
+        padding: 1.625rem 0.625rem 0.625rem;
+        background: linear-gradient(transparent, #0a101be8);
+        text-align: start;
+        pointer-events: none;
+    }
+
+    .ensemble-portrait:is([data-slot="1"], [data-slot="2"]) .ensemble-card-caption {
+        justify-content: end;
+        text-align: end;
+    }
+
+    .ensemble-card-name {
+        color: #F5F3EE;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    .ensemble-card-role {
+        display: none;
+        color: #E2B96F;
+        font-size: clamp(0.75rem, 1.8vw, 0.875rem);
+        line-height: 1.35;
+    }
+
+    .ensemble-portrait[data-slot="0"] .ensemble-card-caption {
         display: grid;
-        grid-template-columns: auto minmax(0, 1fr) auto;
-        align-items: center;
-        gap: 0.75rem;
-        width: min(100%, 26rem);
-        margin-inline: auto;
-        padding: 0.625rem clamp(1rem, 3vw, 1.5rem) 0;
+        gap: 0.25rem;
+        padding: 2.5rem clamp(0.65rem, 2vw, 1rem) 0.875rem;
+        background: linear-gradient(transparent, #0a101b 86%);
+    }
+
+    .ensemble-portrait[data-slot="0"] .ensemble-card-name {
+        font-size: clamp(1.05rem, 2.45vw, 1.35rem);
+        font-weight: 700;
+    }
+
+    .ensemble-portrait[data-slot="0"] .ensemble-card-role {
+        display: block;
     }
 
     .ensemble-arrow {
+        position: absolute;
+        z-index: 8;
+        top: 50%;
+        translate: 0 -50%;
         display: grid;
         width: 2.75rem;
         height: 2.75rem;
         place-items: center;
         border: 1px solid #526079;
         border-radius: 50%;
+        background: #0d141feb;
         color: #F5F3EE;
         font-size: 1.25rem;
     }
+
+    .ensemble-arrow[data-ensemble-step="-1"] { inset-inline-start: clamp(0.5rem, 3.1vw, 2.5rem); }
+    .ensemble-arrow[data-ensemble-step="1"] { inset-inline-end: clamp(0.5rem, 3.1vw, 2.5rem); }
 
     .ensemble-arrow:hover {
         border-color: #E2B96F;
@@ -538,12 +571,16 @@
 
     @media (max-width: 639px) {
         .ensemble-stage {
-            --portrait-width: clamp(4.75rem, 28%, 7rem);
-            height: clamp(8rem, 34vw, 10rem);
+            --portrait-width: clamp(8rem, 48%, 12rem);
+            height: clamp(13.25rem, 63vw, 18rem);
         }
 
-        .ensemble-stage::after {
-            bottom: -4.5rem;
+        .ensemble-portrait:is([data-slot="-1"], [data-slot="1"]) {
+            transform: translateX(calc(var(--side) * 56%)) rotate(calc(var(--side) * 3deg)) scale(.83);
+        }
+
+        .ensemble-portrait:not([data-slot="0"]) .ensemble-card-caption {
+            display: none;
         }
 
         .ensemble-portrait:is([data-slot="-2"], [data-slot="2"]) {
