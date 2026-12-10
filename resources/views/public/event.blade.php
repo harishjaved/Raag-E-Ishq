@@ -170,7 +170,7 @@
                 </div>
             </section>
 
-            <section id="ensemble-musicians" aria-labelledby="ensemble-heading" class="w-full min-w-0 scroll-mt-24 space-y-2 sm:space-y-3 pt-1 sm:pt-2">
+            <section id="ensemble-musicians" aria-labelledby="ensemble-heading" class="mx-auto w-full max-w-[52rem] min-w-0 scroll-mt-24 space-y-2 pt-1">
                 <h3 id="ensemble-heading" class="font-serif-display text-base sm:text-xl font-medium leading-[1.4]">9 Live Musicians</h3>
 
                 @php
@@ -188,34 +188,25 @@
                 @endphp
 
                 <div class="ensemble-showcase" aria-roledescription="carousel" role="group" aria-label="Browse the ensemble">
-                    <div id="ensemble-stage" class="ensemble-stage">
+                    <div id="ensemble-stage" class="ensemble-stage" tabindex="0" role="group"
+                         aria-label="Musician portraits" aria-describedby="ensemble-instructions">
                         @foreach ($ensembleMusicians as $musician)
-                            <button type="button" class="ensemble-portrait" data-ensemble-card data-slot="{{ $loop->index > 4 ? $loop->index - $loop->count : $loop->index }}"
-                                    data-name="{{ $musician['name'] }}" data-instrument="{{ $musician['role'] }}"
-                                    tabindex="-1" aria-label="Show {{ $musician['name'] }}">
+                            <div class="ensemble-portrait" data-ensemble-card data-slot="{{ $loop->index > 4 ? $loop->index - $loop->count : $loop->index }}"
+                                 data-name="{{ $musician['name'] }}" data-instrument="{{ $musician['role'] }}" aria-hidden="true">
                                 <img src="{{ asset($musician['img']) }}" alt="" width="583" height="1024" loading="lazy" decoding="async"
                                      draggable="false" class="{{ $musician['pos'] }}" />
                                 <span class="ensemble-card-caption" aria-hidden="true">
                                     <span class="ensemble-card-name">{{ $musician['name'] }}</span>
                                     <span class="ensemble-card-role">{{ $musician['role'] }}</span>
                                 </span>
-                            </button>
+                            </div>
                         @endforeach
-                        <button type="button" class="ensemble-arrow" data-ensemble-step="-1" aria-label="Previous musician">&larr;</button>
-                        <button type="button" class="ensemble-arrow" data-ensemble-step="1" aria-label="Next musician">&rarr;</button>
                     </div>
 
-                    <div class="sr-only" aria-live="polite" aria-atomic="true">
+                    <p id="ensemble-instructions" class="sr-only">Swipe or use the arrow keys to browse. Tap the portraits or press Space to pause or resume playback. Playback pauses while the carousel has keyboard focus.</p>
+                    <div id="ensemble-active-status" class="sr-only" aria-live="off" aria-atomic="true">
                         <div id="ensemble-active-name">{{ $ensembleMusicians[0]['name'] }}</div>
                         <div id="ensemble-active-instrument">{{ $ensembleMusicians[0]['role'] }}</div>
-                    </div>
-
-                    <div class="ensemble-pagination" role="group" aria-label="Choose a musician">
-                        @foreach ($ensembleMusicians as $musician)
-                            <button type="button" data-ensemble-jump="{{ $loop->index }}"
-                                    aria-label="{{ $loop->iteration }} of {{ $loop->count }}: {{ $musician['name'] }}"
-                                    aria-current="{{ $loop->first ? 'true' : 'false' }}"></button>
-                        @endforeach
                     </div>
                 </div>
             </section>
@@ -400,11 +391,11 @@
     }
 
     .ensemble-stage {
-        --portrait-width: clamp(8rem, 25%, 14.25rem);
+        --portrait-width: clamp(6.5rem, 23%, 10rem);
         position: relative;
         isolation: isolate;
         overflow: hidden;
-        height: clamp(13.75rem, 34vw, 21.75rem);
+        height: clamp(11.5rem, 30vw, 14.5rem);
         touch-action: pan-y;
         background: radial-gradient(ellipse at 50% 33%, #253149, #162030 48%, #0d141f 82%);
     }
@@ -500,12 +491,12 @@
     .ensemble-portrait[data-slot="0"] .ensemble-card-caption {
         display: grid;
         gap: 0.25rem;
-        padding: 2.5rem clamp(0.65rem, 2vw, 1rem) 0.875rem;
+        padding: 1.5rem 0.625rem 0.625rem;
         background: linear-gradient(transparent, #0a101b 86%);
     }
 
     .ensemble-portrait[data-slot="0"] .ensemble-card-name {
-        font-size: clamp(1.05rem, 2.45vw, 1.35rem);
+        font-size: clamp(0.875rem, 2.3vw, 1.125rem);
         font-weight: 700;
     }
 
@@ -513,66 +504,15 @@
         display: block;
     }
 
-    .ensemble-arrow {
-        position: absolute;
-        z-index: 8;
-        top: 50%;
-        translate: 0 -50%;
-        display: grid;
-        width: 2.75rem;
-        height: 2.75rem;
-        place-items: center;
-        border: 1px solid #526079;
-        border-radius: 50%;
-        background: #0d141feb;
-        color: #F5F3EE;
-        font-size: 1.25rem;
-    }
-
-    .ensemble-arrow[data-ensemble-step="-1"] { inset-inline-start: clamp(0.5rem, 3.1vw, 2.5rem); }
-    .ensemble-arrow[data-ensemble-step="1"] { inset-inline-end: clamp(0.5rem, 3.1vw, 2.5rem); }
-
-    .ensemble-arrow:hover {
-        border-color: #E2B96F;
-        color: #E2B96F;
-    }
-
-    .ensemble-pagination {
-        display: flex;
-        justify-content: center;
-        padding: 0.25rem 0.5rem 0.625rem;
-    }
-
-    .ensemble-pagination button {
-        display: grid;
-        width: clamp(1.5rem, 5vw, 2rem);
-        height: 2rem;
-        place-items: center;
-        border-radius: 0.375rem;
-    }
-
-    .ensemble-pagination button::before {
-        width: 0.375rem;
-        height: 0.375rem;
-        border-radius: 1rem;
-        background: #8894a8;
-        content: "";
-    }
-
-    .ensemble-pagination button[aria-current="true"]::before {
-        width: 0.875rem;
-        background: #E2B96F;
-    }
-
-    .ensemble-showcase button:focus-visible {
+    .ensemble-stage:focus-visible {
         outline: 2px solid #E2B96F;
-        outline-offset: 2px;
+        outline-offset: -2px;
     }
 
     @media (max-width: 639px) {
         .ensemble-stage {
-            --portrait-width: clamp(8rem, 48%, 12rem);
-            height: clamp(13.25rem, 63vw, 18rem);
+            --portrait-width: clamp(6.25rem, 36%, 8.5rem);
+            height: clamp(9.75rem, 46vw, 12.75rem);
         }
 
         .ensemble-portrait:is([data-slot="-1"], [data-slot="1"]) {
@@ -2843,12 +2783,18 @@
 
         const ensemble = document.getElementById('ensemble-musicians');
         const portraits = [...ensemble.querySelectorAll('[data-ensemble-card]')];
-        const jumps = [...ensemble.querySelectorAll('[data-ensemble-jump]')];
         const name = document.getElementById('ensemble-active-name');
         const instrument = document.getElementById('ensemble-active-instrument');
+        const status = document.getElementById('ensemble-active-status');
         const stage = document.getElementById('ensemble-stage');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const autoAdvanceInterval = 3600;
         let activeMusician = 0;
         let swipeStart = null;
+        let autoAdvance;
+        let inView = !('IntersectionObserver' in window);
+        let hovered = false;
+        let paused = false;
 
         function showMusician(index) {
             const count = portraits.length;
@@ -2858,21 +2804,72 @@
                 const offset = (position - activeMusician + count + half) % count - half;
                 portrait.dataset.slot = offset;
             });
-            jumps.forEach((button, position) => button.setAttribute('aria-current', String(position === activeMusician)));
             name.textContent = portraits[activeMusician].dataset.name;
             instrument.textContent = portraits[activeMusician].dataset.instrument;
         }
 
-        portraits.forEach((portrait, index) => portrait.addEventListener('click', () => showMusician(index)));
-        jumps.forEach((button, index) => button.addEventListener('click', () => showMusician(index)));
-        ensemble.querySelectorAll('[data-ensemble-step]').forEach(button => {
-            button.addEventListener('click', () => showMusician(activeMusician + Number(button.dataset.ensembleStep)));
-        });
-        ensemble.addEventListener('keydown', event => {
+        function scheduleNextMusician() {
+            clearTimeout(autoAdvance);
+            if (!inView || hovered || paused || document.hidden || reducedMotion.matches || stage.matches(':focus-visible')) return;
+
+            autoAdvance = setTimeout(() => {
+                const bounds = stage.getBoundingClientRect();
+                if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
+
+                status.setAttribute('aria-live', 'off');
+                showMusician(activeMusician + 1);
+                scheduleNextMusician();
+            }, autoAdvanceInterval);
+        }
+
+        function stepMusician(offset) {
+            status.setAttribute('aria-live', 'polite');
+            showMusician(activeMusician + offset);
+            scheduleNextMusician();
+        }
+
+        function togglePlayback() {
+            paused = !paused;
+            scheduleNextMusician();
+        }
+
+        stage.addEventListener('click', togglePlayback);
+        stage.addEventListener('keydown', event => {
+            if (event.key === ' ') {
+                event.preventDefault();
+                if (!event.repeat) togglePlayback();
+                return;
+            }
             if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
             event.preventDefault();
-            showMusician(activeMusician + (event.key === 'ArrowLeft' ? -1 : 1));
+            stepMusician(event.key === 'ArrowLeft' ? -1 : 1);
         });
+        stage.addEventListener('focus', scheduleNextMusician);
+        stage.addEventListener('blur', scheduleNextMusician);
+        stage.addEventListener('pointerenter', event => {
+            if (event.pointerType === 'mouse') {
+                hovered = true;
+                scheduleNextMusician();
+            }
+        });
+        stage.addEventListener('pointerleave', () => {
+            hovered = false;
+            scheduleNextMusician();
+        });
+        document.addEventListener('visibilitychange', scheduleNextMusician);
+        reducedMotion.addEventListener('change', scheduleNextMusician);
+
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(([entry]) => {
+                inView = entry.intersectionRatio >= 0.25;
+                scheduleNextMusician();
+            }, { threshold: 0.25 });
+            observer.observe(stage);
+        } else {
+            window.addEventListener('scroll', scheduleNextMusician, { passive: true });
+            scheduleNextMusician();
+        }
+
         stage.addEventListener('touchstart', event => {
             swipeStart = event.touches[0];
         }, { passive: true });
@@ -2885,7 +2882,7 @@
             swipeStart = null;
             if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
                 event.preventDefault();
-                showMusician(activeMusician + (dx < 0 ? 1 : -1));
+                stepMusician(dx < 0 ? 1 : -1);
             }
         });
 
