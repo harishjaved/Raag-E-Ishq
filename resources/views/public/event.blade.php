@@ -170,7 +170,7 @@
                 </div>
             </section>
 
-            <section id="ensemble-musicians" aria-labelledby="ensemble-heading" class="mx-auto w-full max-w-[52rem] min-w-0 scroll-mt-24 space-y-2 pt-1">
+            <section id="ensemble-musicians" aria-labelledby="ensemble-heading" class="mx-auto w-full max-w-[46rem] min-w-0 scroll-mt-24 space-y-2 pt-1">
                 <h3 id="ensemble-heading" class="font-serif-display text-base sm:text-xl font-medium leading-[1.4]">9 Live Musicians</h3>
 
                 @php
@@ -203,7 +203,7 @@
                         @endforeach
                     </div>
 
-                    <p id="ensemble-instructions" class="sr-only">Swipe or use the arrow keys to browse. Tap the portraits or press Space to pause or resume playback. Playback pauses while the carousel has keyboard focus.</p>
+                    <p id="ensemble-instructions" class="sr-only">Tap a portrait, swipe, or use the arrow keys to browse. Press Space to pause or resume autoplay. Playback pauses while the carousel has keyboard focus.</p>
                     <div id="ensemble-active-status" class="sr-only" aria-live="off" aria-atomic="true">
                         <div id="ensemble-active-name">{{ $ensembleMusicians[0]['name'] }}</div>
                         <div id="ensemble-active-instrument">{{ $ensembleMusicians[0]['role'] }}</div>
@@ -243,16 +243,15 @@
             </h2>
         </div>
 
-        <div class="grid lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-stretch">
-            <figure class="min-w-0 lg:col-span-6 self-start rounded-2xl overflow-hidden border border-white/[0.1] bg-[#162030] shadow-2xl">
+        <div class="grid xl:grid-cols-2 gap-5 sm:gap-6 lg:gap-8 items-stretch">
+            <figure class="relative min-w-0 xl:min-h-[20rem] rounded-2xl overflow-hidden border border-white/[0.1] bg-[#162030] shadow-2xl">
                 <img src="{{ asset('images/cause-classroom-reading.jpg') }}"
                      alt="Students with open books in a classroom"
                      width="1463" height="1075" loading="lazy" decoding="async"
-                     class="block w-full h-auto" />
+                     class="block w-full h-auto xl:absolute xl:inset-0 xl:h-full xl:object-cover" />
             </figure>
 
-            <!-- Right 6 cols: Structured Cause Panel Filling Height Cleanly with Big Headline & Adaptable Button -->
-            <div class="lg:col-span-6 rounded-2xl bg-[#162030] border border-white/[0.1] p-4 sm:p-8 flex flex-col justify-between gap-4 sm:gap-6 shadow-xl">
+            <div class="rounded-2xl bg-[#162030] border border-white/[0.1] p-4 sm:p-6 flex flex-col justify-between gap-4 shadow-xl">
                 <div class="space-y-3 sm:space-y-4">
                     <h3 class="font-serif-display text-xl sm:text-3xl font-medium text-[#F5F3EE] leading-[1.42] sm:leading-[1.48]">
                         What the fundraiser will pay for
@@ -334,8 +333,8 @@
                     ['images/artist-musician-flute.jpg', 'Sanwin Jenil, flute', 'object-[center_20%]'],
                     ['images/artist-musician-sitar.jpg', 'Yani, sitar', 'object-[center_22%]'],
                 ]],
-                ['title' => 'The Live Band', 'description' => 'Sufi & Semi-classical', 'images' => [
-                    ['images/hero-stage-mobile.jpg', 'Illustration of a seated semi-classical music ensemble', 'object-center'],
+                ['title' => 'Food & Hospitality', 'description' => null, 'images' => [
+                    ['images/concert-hospitality.jpg', 'Illustrative concert hospitality table with snacks and tea', 'object-center'],
                 ]],
                 ['title' => 'Chavara Hall', 'description' => 'Near South Railway Station, Kochi', 'images' => [
                     ['images/chavara-auditorium-kochi.jpg', 'Inside the Chavara Cultural Centre auditorium in Kochi', 'object-center'],
@@ -355,7 +354,9 @@
                     </span>
                     <span class="block px-3 py-3 sm:px-4 sm:py-4">
                         <span class="block font-semibold text-sm sm:text-base leading-snug">{{ $highlight['title'] }}</span>
-                        <span class="block mt-1 text-xs sm:text-sm leading-snug text-[#B8C0CC]">{{ $highlight['description'] }}</span>
+                        @if ($highlight['description'])
+                            <span class="block mt-1 text-xs sm:text-sm leading-snug text-[#B8C0CC]">{{ $highlight['description'] }}</span>
+                        @endif
                     </span>
                 </button>
             @endforeach
@@ -389,12 +390,12 @@
     }
 
     .ensemble-stage {
-        --portrait-width: clamp(6.5rem, 23%, 10rem);
+        --portrait-width: clamp(6.5rem, 22%, 10rem);
         position: relative;
         isolation: isolate;
         overflow: hidden;
         height: clamp(11.5rem, 30vw, 14.5rem);
-        touch-action: pan-y;
+        touch-action: pan-y pinch-zoom;
         background: radial-gradient(ellipse at 50% 33%, #253149, #162030 48%, #0d141f 82%);
     }
 
@@ -411,8 +412,8 @@
         background: #111927;
         opacity: 0;
         visibility: hidden;
-        transition: transform 520ms cubic-bezier(.23,.72,.24,1), opacity 350ms ease, filter 350ms ease,
-                    visibility 350ms;
+        transition: transform 360ms cubic-bezier(.23,.72,.24,1), opacity 250ms ease, filter 250ms ease,
+                    visibility 250ms;
     }
 
     .ensemble-portrait img {
@@ -436,7 +437,7 @@
 
     .ensemble-portrait:is([data-slot="-1"], [data-slot="1"]) {
         z-index: 4;
-        transform: translateX(calc(var(--side) * 83%)) rotate(calc(var(--side) * 3deg)) scale(.88);
+        transform: translateX(calc(var(--side) * 90%)) rotate(calc(var(--side) * 3deg)) scale(.88);
         filter: brightness(.72);
         opacity: 1;
         visibility: visible;
@@ -444,7 +445,7 @@
 
     .ensemble-portrait:is([data-slot="-2"], [data-slot="2"]) {
         z-index: 3;
-        transform: translateX(calc(var(--side) * 150%)) rotate(calc(var(--side) * 6deg)) scale(.73);
+        transform: translateX(calc(var(--side) * 173%)) rotate(calc(var(--side) * 6deg)) scale(.73);
         filter: brightness(.55);
         opacity: .86;
         visibility: visible;
@@ -514,7 +515,7 @@
         }
 
         .ensemble-portrait:is([data-slot="-1"], [data-slot="1"]) {
-            transform: translateX(calc(var(--side) * 56%)) rotate(calc(var(--side) * 3deg)) scale(.83);
+            transform: translateX(calc(var(--side) * 83%)) rotate(calc(var(--side) * 3deg)) scale(.83);
         }
 
         .ensemble-portrait:not([data-slot="0"]) .ensemble-card-caption {
@@ -1744,7 +1745,8 @@
                         </div>
                         <a href="https://wa.me/919895126810?text={{ urlencode('Hi Joygivers, I have an enquiry about Raag-E-Ishq tickets at Chavara Hall.') }}"
                            target="_blank" rel="noopener noreferrer"
-                           class="btn-antique-gold w-full sm:w-auto text-center px-4 py-2 rounded-lg font-semibold whitespace-nowrap">
+                           class="btn-antique-gold inline-flex items-center justify-center gap-2 w-full sm:w-auto text-center px-4 py-2 rounded-lg font-semibold whitespace-nowrap">
+                            <img src="{{ asset('images/social-whatsapp.svg') }}" alt="" width="20" height="20" class="shrink-0" />
                             WhatsApp Support
                         </a>
                     </div>
@@ -2523,6 +2525,7 @@
                         </button>
                         <a id="donate_wa_screenshot_btn" href="${escHtml(data.whatsapp_screenshot_url || ('https://wa.me/' + encodeURIComponent(data.whatsapp_desk_phone || '919895126810')))}" target="_blank" rel="noopener noreferrer"
                             class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold transition">
+                            <img src="{{ asset('images/social-whatsapp.svg') }}" alt="" width="20" height="20" class="shrink-0" />
                             <span>Send Screenshot on WhatsApp &rarr;</span>
                         </a>
                         <a href="${escHtml(data.acknowledgement_url)}" class="btn-obsidian-outline px-4 py-2 rounded-lg font-semibold transition">
@@ -2786,12 +2789,11 @@
         const status = document.getElementById('ensemble-active-status');
         const stage = document.getElementById('ensemble-stage');
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const autoAdvanceInterval = 3600;
+        const autoAdvanceInterval = 1000;
         let activeMusician = 0;
-        let swipeStart = null;
+        let gesture = null;
         let autoAdvance;
         let inView = !('IntersectionObserver' in window);
-        let hovered = false;
         let paused = false;
 
         function showMusician(index) {
@@ -2808,7 +2810,7 @@
 
         function scheduleNextMusician() {
             clearTimeout(autoAdvance);
-            if (!inView || hovered || paused || document.hidden || reducedMotion.matches || stage.matches(':focus-visible')) return;
+            if (!inView || gesture || paused || document.hidden || reducedMotion.matches || stage.matches(':focus-visible')) return;
 
             autoAdvance = setTimeout(() => {
                 const bounds = stage.getBoundingClientRect();
@@ -2831,7 +2833,6 @@
             scheduleNextMusician();
         }
 
-        stage.addEventListener('click', togglePlayback);
         stage.addEventListener('keydown', event => {
             if (event.key === ' ') {
                 event.preventDefault();
@@ -2844,16 +2845,6 @@
         });
         stage.addEventListener('focus', scheduleNextMusician);
         stage.addEventListener('blur', scheduleNextMusician);
-        stage.addEventListener('pointerenter', event => {
-            if (event.pointerType === 'mouse') {
-                hovered = true;
-                scheduleNextMusician();
-            }
-        });
-        stage.addEventListener('pointerleave', () => {
-            hovered = false;
-            scheduleNextMusician();
-        });
         document.addEventListener('visibilitychange', scheduleNextMusician);
         reducedMotion.addEventListener('change', scheduleNextMusician);
 
@@ -2868,19 +2859,33 @@
             scheduleNextMusician();
         }
 
-        stage.addEventListener('touchstart', event => {
-            swipeStart = event.touches[0];
-        }, { passive: true });
-        stage.addEventListener('touchcancel', () => { swipeStart = null; });
-        stage.addEventListener('touchend', event => {
-            if (!swipeStart) return;
-            const end = event.changedTouches[0];
-            const dx = end.clientX - swipeStart.clientX;
-            const dy = end.clientY - swipeStart.clientY;
-            swipeStart = null;
-            if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
-                event.preventDefault();
+        stage.addEventListener('pointerdown', event => {
+            if (!event.isPrimary || event.button !== 0) return;
+
+            const portrait = event.target.closest('[data-ensemble-card]');
+            gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, portrait };
+            stage.setPointerCapture(event.pointerId);
+            scheduleNextMusician();
+        });
+        stage.addEventListener('pointerup', event => {
+            if (gesture?.id !== event.pointerId) return;
+
+            const dx = event.clientX - gesture.x;
+            const dy = event.clientY - gesture.y;
+            const portrait = gesture.portrait;
+            gesture = null;
+            if (Math.abs(dx) >= 28 && Math.abs(dx) > Math.abs(dy)) {
                 stepMusician(dx < 0 ? 1 : -1);
+            } else if (portrait && Math.hypot(dx, dy) < 12) {
+                stepMusician(Number(portrait.dataset.slot) < 0 ? -1 : 1);
+            } else {
+                scheduleNextMusician();
+            }
+        });
+        stage.addEventListener('lostpointercapture', event => {
+            if (gesture?.id === event.pointerId) {
+                gesture = null;
+                scheduleNextMusician();
             }
         });
 

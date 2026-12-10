@@ -285,7 +285,8 @@ class JoygiversLandingTest extends TestCase
         $response->assertDontSee('>Repertoire<', false);
         $response->assertSeeInOrder(['id="lead-singers"', 'id="ensemble-musicians"'], false);
         $response->assertSee('Tabla, Flute & Sitar');
-        $response->assertSee('Sufi & Semi-classical');
+        $response->assertSee('Food & Hospitality');
+        $response->assertDontSee('The Live Band');
         $response->assertSee('chavara-auditorium-kochi.jpg');
         $response->assertSee('Snacks will be available for purchase at the venue.');
         $response->assertSee('dates=20270117T113000Z/20270117T133000Z', false);

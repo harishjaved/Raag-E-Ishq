@@ -494,12 +494,13 @@
                 </a>
                 <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer"
                     aria-label="Joygivers on Instagram (@joy_givers2022)" title="Follow @joy_givers2022 on Instagram"
-                    class="inline-flex h-11 w-11 lg:h-9 lg:w-9 items-center justify-center rounded-lg border border-white/[0.14] bg-[#12151B] text-[#E2B96F] hover:border-[#D4AF37]/60 hover:bg-[#1A1E26] transition">
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                        <rect x="3" y="3" width="18" height="18" rx="5" />
-                        <circle cx="12" cy="12" r="4" />
-                        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                    </svg>
+                    class="inline-flex h-11 w-9 min-[375px]:w-11 lg:h-9 lg:w-9 items-center justify-center rounded-lg border border-white/[0.14] bg-[#12151B] hover:border-[#D4AF37]/60 hover:bg-[#1A1E26] transition">
+                    <img src="{{ asset('images/social-instagram.svg') }}" alt="" width="20" height="20" class="inline-block shrink-0 align-middle" />
+                </a>
+                <a href="https://wa.me/919895126810" target="_blank" rel="noopener noreferrer"
+                    aria-label="JoyGivers on WhatsApp"
+                    class="inline-flex h-11 w-9 min-[375px]:w-11 lg:h-9 lg:w-9 items-center justify-center rounded-lg border border-white/[0.14] bg-[#12151B] hover:border-[#D4AF37]/60 hover:bg-[#1A1E26] transition">
+                    <img src="{{ asset('images/social-whatsapp.svg') }}" alt="" width="20" height="20" class="shrink-0" />
                 </a>
                 <a href="{{ $baseHref }}#tickets"
                     class="btn-antique-gold inline-flex items-center min-h-11 lg:min-h-0 gap-1.5 text-xs font-semibold px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg transition whitespace-nowrap">
@@ -513,7 +514,7 @@
                     aria-controls="mobile_nav_drawer"
                     aria-expanded="false"
                     onclick="openMobileNav()"
-                    class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-white/[0.14] bg-[#12151B] text-[#E2B96F] hover:border-[#D4AF37]/50 transition">
+                    class="lg:hidden inline-flex items-center justify-center w-9 min-[375px]:w-11 h-11 rounded-lg border border-white/[0.14] bg-[#12151B] text-[#E2B96F] hover:border-[#D4AF37]/50 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
@@ -541,10 +542,12 @@
                     <a href="{{ route('event.gallery') }}" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">Gallery</a>
                     <a href="{{ $baseHref }}#contact" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">Contact</a>
                     <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg hover:bg-[#12151B] text-[#E2B96F] flex items-center gap-2 mt-2 border-t border-white/[0.08] pt-3">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                            <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-                        </svg>
+                        <img src="{{ asset('images/social-instagram.svg') }}" alt="" width="20" height="20" class="inline-block shrink-0 align-middle" />
                         <span>Instagram (@joy_givers2022)</span>
+                    </a>
+                    <a href="https://wa.me/919895126810" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg hover:bg-[#12151B] text-[#E2B96F] flex items-center gap-2">
+                        <img src="{{ asset('images/social-whatsapp.svg') }}" alt="" width="20" height="20" class="shrink-0" />
+                        <span>WhatsApp</span>
                     </a>
                 </nav>
             </div>
@@ -632,7 +635,14 @@
                     <p>
                         Social Media:
                         <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[#E2B96F] font-semibold hover:underline">
+                            <img src="{{ asset('images/social-instagram.svg') }}" alt="" width="20" height="20" class="inline-block shrink-0 align-middle" />
                             <span>Instagram (@joy_givers2022)</span>
+                        </a>
+                    </p>
+                    <p>
+                        <a href="https://wa.me/919895126810" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[#E2B96F] font-semibold hover:underline">
+                            <img src="{{ asset('images/social-whatsapp.svg') }}" alt="" width="20" height="20" class="shrink-0" />
+                            <span>WhatsApp</span>
                         </a>
                     </p>
                 </div>
