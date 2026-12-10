@@ -62,7 +62,7 @@ class JoygiversLandingTest extends TestCase
 
     public function test_projects_page_shows_the_shared_project_details_and_project_navigation(): void
     {
-        $this->get(route('projects.show'))
+        $projects = $this->get(route('projects.show'))
             ->assertOk()
             ->assertSee('<title>Community Projects | JoyGivers</title>', false)
             ->assertSee('<h1 id="projects-title"', false)
@@ -82,6 +82,11 @@ class JoygiversLandingTest extends TestCase
                 'How the exchange worked',
             ])
             ->assertDontSee('src="/joygivers/images/joygivers-team-portrait.jpg"', false);
+
+        foreach (array_keys(config('joygivers_projects')) as $id) {
+            $projects->assertSee('href="/projects#' . $id . '-details"', false);
+            $projects->assertSee('id="' . $id . '-details" tabindex="-1"', false);
+        }
 
         $this->get(route('gallery.show'))->assertSee('href="/projects"', false);
     }
@@ -111,6 +116,7 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('>About Us<', false);
         $response->assertSee('href="/projects" data-projects-nav', false);
         $response->assertSee('>Projects<', false);
+        $response->assertSee('href="/projects#jeevashraya-details"', false);
         $response->assertDontSee('The idea behind the bird house');
         $response->assertSee('>JoyMakers<', false);
         $response->assertSee('>Raag-E-Ishq<', false);

@@ -77,7 +77,7 @@ Route::get('/projects', function () {
     foreach (config('joygivers_projects') as $id => $details) {
         $projects = str_replace(
             "<!-- project-details:$id -->",
-            view('public.joygivers-project-details', ['details' => $details])->render(),
+            view('public.joygivers-project-details', ['id' => $id, 'details' => $details])->render(),
             $projects
         );
     }

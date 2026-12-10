@@ -226,9 +226,37 @@
 
     .project-heading {
       display: grid;
-      gap: 0.75rem;
+      gap: 0.5rem 0.75rem;
       padding-bottom: clamp(0.625rem, 1.5vw, 1rem);
       border-bottom: 1px solid #DCECD2;
+    }
+
+    .project-more-link {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      justify-self: start;
+      gap: 0.35rem;
+      color: #236521;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .project-more-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    @media (min-width: 640px) {
+      .project-heading {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+      }
+
+      .project-heading > :first-child {
+        grid-column: 1 / -1;
+      }
     }
 
     .project-layout {
@@ -1000,6 +1028,7 @@
               <h3 class="font-editorial text-xl sm:text-3xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
                 Reviving a Legacy at TDHS
               </h3>
+              <a href="/projects#tdhs-library-details" class="project-more-link" aria-label="More details about the TDHS library restoration">More details <span aria-hidden="true">&rarr;</span></a>
             </header>
             <div class="project-layout project-layout-with-facts tdhs-layout">
               <div class="project-panel flex flex-col justify-center gap-3">
@@ -1074,6 +1103,7 @@
               <h3 class="font-editorial text-xl sm:text-3xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
                 A Shelter of Hope for Rescued Cattle
               </h3>
+              <a href="/projects#dhyan-foundation-details" class="project-more-link" aria-label="More details about the Dhyan Foundation shelter">More details <span aria-hidden="true">&rarr;</span></a>
             </header>
             <div class="project-layout project-layout-with-facts">
               <div class="project-panel flex flex-col justify-center gap-3">
@@ -1104,6 +1134,7 @@
                 <span class="text-forest-600">February 2022 &bull; Putthur</span>
               </div>
               <h3 class="font-editorial text-xl sm:text-3xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">Gaushala Adoption in Putthur</h3>
+              <a href="/projects#gaushala-adoption-details" class="project-more-link" aria-label="More details about the Gaushala Adoption in Putthur">More details <span aria-hidden="true">&rarr;</span></a>
             </header>
             <div class="project-layout gaushala-layout">
               <div class="project-summary grid gap-3 text-forest-700 leading-relaxed">
@@ -1157,6 +1188,7 @@
               <h3 class="font-editorial text-xl sm:text-3xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
                 Jeevashraya &mdash; The 14 Rajlok Bird House
               </h3>
+              <a href="/projects#jeevashraya-details" class="project-more-link" aria-label="More details about Jeevashraya">More details <span aria-hidden="true">&rarr;</span></a>
             </header>
             <div class="project-summary mt-4 sm:mt-5 grid gap-3 text-forest-700 leading-relaxed max-w-[68ch]">
               <h4 class="text-base font-semibold leading-snug text-leaf-700">A home for 300+ birds</h4>
@@ -1247,6 +1279,7 @@
               <h3 class="font-editorial text-xl sm:text-3xl font-medium text-forest-900 leading-[1.62] sm:leading-[1.64]">
                 Books for All &mdash; The Great Book Exchange
               </h3>
+              <a href="/projects#books-for-all-details" class="project-more-link" aria-label="More details about Books for All">More details <span aria-hidden="true">&rarr;</span></a>
             </header>
             <div class="project-layout project-layout-with-facts">
               <div class="project-panel flex flex-col justify-center gap-3 sm:gap-4">
