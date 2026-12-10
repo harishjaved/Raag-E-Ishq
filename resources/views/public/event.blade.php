@@ -170,7 +170,7 @@
                 </div>
             </section>
 
-            <section id="ensemble-musicians" aria-labelledby="ensemble-heading" class="mx-auto w-full max-w-[46rem] min-w-0 scroll-mt-24 space-y-2 pt-1">
+            <section id="ensemble-musicians" aria-labelledby="ensemble-heading" class="min-w-0 scroll-mt-24 space-y-2 pt-1">
                 <h3 id="ensemble-heading" class="font-serif-display text-base sm:text-xl font-medium leading-[1.4]">9 Live Musicians</h3>
 
                 @php
@@ -392,7 +392,7 @@
     }
 
     .ensemble-stage {
-        --portrait-width: clamp(6.5rem, 22%, 10rem);
+        container-type: inline-size;
         position: relative;
         isolation: isolate;
         overflow: hidden;
@@ -402,6 +402,7 @@
     }
 
     .ensemble-portrait {
+        --portrait-width: clamp(8rem, 22cqw, 10rem);
         position: absolute;
         top: 50%;
         left: 50%;
@@ -439,7 +440,7 @@
 
     .ensemble-portrait:is([data-slot="-1"], [data-slot="1"]) {
         z-index: 4;
-        transform: translateX(calc(var(--side) * 90%)) rotate(calc(var(--side) * 3deg)) scale(.88);
+        transform: translateX(calc(var(--side) * (25cqw - 1.375rem))) rotate(calc(var(--side) * 3deg)) scale(.88);
         filter: brightness(.72);
         opacity: 1;
         visibility: visible;
@@ -447,7 +448,7 @@
 
     .ensemble-portrait:is([data-slot="-2"], [data-slot="2"]) {
         z-index: 3;
-        transform: translateX(calc(var(--side) * 173%)) rotate(calc(var(--side) * 6deg)) scale(.73);
+        transform: translateX(calc(var(--side) * (50cqw - var(--portrait-width) * .43 - 1rem))) rotate(calc(var(--side) * 6deg)) scale(.73);
         filter: brightness(.55);
         opacity: .86;
         visibility: visible;
@@ -470,7 +471,7 @@
         pointer-events: none;
     }
 
-    .ensemble-portrait:is([data-slot="1"], [data-slot="2"]) .ensemble-card-caption {
+    .ensemble-portrait:is([data-slot="1"], [data-slot="2"], [data-slot="3"]) .ensemble-card-caption {
         justify-content: end;
         text-align: end;
     }
@@ -510,11 +511,34 @@
         outline-offset: -2px;
     }
 
+    @media (min-width: 1024px) {
+        .ensemble-stage { height: 17.5rem; }
+        .ensemble-portrait { --portrait-width: clamp(10rem, 17cqw, 12rem); }
+
+        .ensemble-portrait:is([data-slot="-1"], [data-slot="1"]) {
+            transform: translateX(calc(var(--side) * 14cqw)) rotate(calc(var(--side) * 3deg)) scale(.9);
+        }
+
+        .ensemble-portrait:is([data-slot="-2"], [data-slot="2"]) {
+            transform: translateX(calc(var(--side) * 28cqw)) rotate(calc(var(--side) * 5deg)) scale(.79);
+        }
+
+        .ensemble-portrait:is([data-slot="-3"], [data-slot="3"]) {
+            z-index: 2;
+            transform: translateX(calc(var(--side) * (50cqw - var(--portrait-width) * .38 - 1rem))) rotate(calc(var(--side) * 6deg)) scale(.66);
+            filter: brightness(.5);
+            opacity: .8;
+            visibility: visible;
+            pointer-events: auto;
+        }
+    }
+
     @media (max-width: 639px) {
         .ensemble-stage {
-            --portrait-width: clamp(6.25rem, 36%, 8.5rem);
             height: clamp(9.75rem, 46vw, 12.75rem);
         }
+
+        .ensemble-portrait { --portrait-width: clamp(6.25rem, 36cqw, 8.5rem); }
 
         .ensemble-portrait:is([data-slot="-1"], [data-slot="1"]) {
             transform: translateX(calc(var(--side) * 83%)) rotate(calc(var(--side) * 3deg)) scale(.83);
@@ -1473,10 +1497,10 @@
             <div class="min-w-0 lg:col-span-6 flex flex-col overflow-hidden rounded-2xl bg-[#162030] border border-white/[0.1]" data-donation-card>
                 <figure class="flex flex-1 flex-col">
                     <div class="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:min-h-64 lg:flex-1 overflow-hidden">
-                        <img src="{{ route('joygivers.asset', ['file' => 'gallery/vyasa-library-reading.jpg']) }}"
-                             alt="Three Vyasa Vidyalaya students reading together by the library shelves"
-                             width="1800" height="1200" loading="lazy" decoding="async"
-                             class="absolute inset-0 h-full w-full object-cover object-[center_55%]" />
+                        <img src="{{ asset('images/project-ignite-library-illustration.jpg') }}"
+                             alt="Generated illustration of schoolgirls and boys reading together at a library table"
+                             width="1448" height="1086" loading="lazy" decoding="async"
+                             class="absolute inset-0 h-full w-full object-cover object-center" />
                     </div>
                 </figure>
                 <div class="p-5 sm:p-7 grid justify-items-start gap-3 sm:gap-4">
