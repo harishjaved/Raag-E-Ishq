@@ -69,17 +69,25 @@ class JoygiversLandingTest extends TestCase
             ->assertSee('href="/projects" aria-current="page"', false)
             ->assertSee('href="/#about"', false)
             ->assertSee('href="/#joymakers"', false)
-            ->assertSeeInOrder(['Reviving a Legacy at TDHS', 'A Shelter of Hope for Rescued Cattle', 'Gaushala Adoption in Putthur', 'Jeevashraya', 'The Great Book Exchange'])
+            ->assertSeeInOrder([
+                '<article id="gaushala-adoption"',
+                '<article id="joymakers-programme"',
+                '<article id="books-for-all"',
+                '<article id="tdhs-library"',
+                '<article id="jeevashraya"',
+                '<article id="dhyan-foundation"',
+            ], false)
             ->assertSee('/joygivers/images/gaushala-putthur-gathering.jpg', false)
             ->assertSee('data-lightbox-src="/joygivers/images/jeevashraya-bird-house.jpg"', false)
             ->assertSee('src="/joygivers/images/jeevashraya-bird-house-preview.jpg"', false)
             ->assertDontSee('The Nine Women Collective')
             ->assertSeeInOrder([
-                'From book donations to library restoration',
-                'How the community raised funds',
                 'What adoption meant in practice',
-                'The idea behind the bird house',
+                'From 50 students to a continuing programme',
                 'How the exchange worked',
+                'From book donations to library restoration',
+                'The idea behind the bird house',
+                'How the community raised funds',
             ])
             ->assertDontSee('src="/joygivers/images/joygivers-team-portrait.jpg"', false);
 
