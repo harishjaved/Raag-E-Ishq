@@ -853,6 +853,7 @@
                 <p data-booking-open @if (!$bookingWindow['open']) hidden @endif class="text-xs sm:text-sm text-[#9BA3B0] leading-relaxed">
                     Choose your seats on the auditorium map. Select a ticket category to jump to its section.
                 </p>
+                <p class="text-sm text-[#B8C0CC] leading-relaxed">Food will also be available at the event.</p>
             </div>
             <div class="booking-time-loop inline-flex items-center gap-2.5 w-full sm:w-auto self-start lg:self-auto px-3.5 py-2 rounded-xl bg-[#162030] border border-[#D4AF37]/35 text-xs text-[#E2B96F] font-semibold max-w-full">
                 <span class="relative flex h-2 w-2 flex-shrink-0" aria-hidden="true">
