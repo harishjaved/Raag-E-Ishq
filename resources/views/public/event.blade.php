@@ -219,7 +219,7 @@
             </div>
             <div class="pt-3 sm:pt-0 sm:px-4 space-y-1">
                 <div class="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#E2B96F]">Collection</div>
-                <div class="text-sm sm:text-base font-semibold text-[#F5F3EE]">1970s&ndash;2000s Hindi Cinema &amp; Retro Gems</div>
+                <div class="text-sm sm:text-base font-semibold text-[#F5F3EE]">Bollywood Classics, Sufi &amp; Ghazal Melodies</div>
             </div>
             <div class="pt-3 sm:pt-0 sm:pl-4 space-y-1">
                 <div class="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#E2B96F]">Concert Duration</div>
@@ -232,7 +232,7 @@
 
 
 {{-- =======================================================================
-     SECTION 3: VYASA VIDYALAYA SCIENCE LAB CAUSE SPREAD (Exact Group Classroom Photo)
+     SECTION 3: VYASA VIDYALAYA SCIENCE LAB CAUSE SPREAD
      ======================================================================= --}}
 <section id="the-cause" class="scroll-mt-16 bg-[#0D141F] text-[#F5F3EE] public-section border-y border-white/[0.06]">
     <div class="page-shell space-y-6 sm:space-y-10">
@@ -244,14 +244,12 @@
         </div>
 
         <div class="grid lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-stretch">
-            <div class="min-w-0 lg:col-span-6 flex">
-                <figure class="relative w-full aspect-[4/3] lg:aspect-auto lg:min-h-64 rounded-2xl overflow-hidden border border-white/[0.1] bg-[#162030] shadow-2xl">
-                    <img src="{{ route('joygivers.asset', ['file' => 'gallery/vyasa-microscopes.jpg']) }}"
-                         alt="Vyasa Vidyalaya students using microscopes with their teacher nearby"
-                         width="1800" height="1200" loading="lazy" decoding="async"
-                         class="absolute inset-0 w-full h-full object-cover object-[center_60%]" />
-                </figure>
-            </div>
+            <figure class="min-w-0 lg:col-span-6 self-start rounded-2xl overflow-hidden border border-white/[0.1] bg-[#162030] shadow-2xl">
+                <img src="{{ asset('images/cause-classroom-reading.jpg') }}"
+                     alt="Students with open books in a classroom"
+                     width="1463" height="1075" loading="lazy" decoding="async"
+                     class="block w-full h-auto" />
+            </figure>
 
             <!-- Right 6 cols: Structured Cause Panel Filling Height Cleanly with Big Headline & Adaptable Button -->
             <div class="lg:col-span-6 rounded-2xl bg-[#162030] border border-white/[0.1] p-4 sm:p-8 flex flex-col justify-between gap-4 sm:gap-6 shadow-xl">
