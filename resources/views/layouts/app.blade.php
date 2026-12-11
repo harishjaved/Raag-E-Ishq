@@ -426,7 +426,7 @@
     $useEventTheme = request()->routeIs('event.*', 'booking.*', 'donation.*', 'ticket.*', 'tickets.*');
     $baseHref = $isEventPage ? '' : route('event.show');
 @endphp
-<body id="top" class="concert-site min-h-full flex flex-col {{ $useEventTheme ? 'bg-[#0D141F] text-[#F5F3EE]' : 'bg-[#FAF6F0] text-[#231715]' }} antialiased selection:bg-[#D4AF37]/30 selection:text-[#F5F3EE]">
+<body id="top" class="concert-site {{ $isEventPage ? 'concert-event-page' : '' }} min-h-full flex flex-col {{ $useEventTheme ? 'bg-[#0D141F] text-[#F5F3EE]' : 'bg-[#FAF6F0] text-[#231715]' }} antialiased selection:bg-[#D4AF37]/30 selection:text-[#F5F3EE]">
 
     <!-- Slim Sticky Header & Navigation Bar (Midnight Navy Slate & Champagne Gold) -->
     <header class="sticky top-0 z-50 bg-[#0D141F]/[0.95] text-[#F5F3EE] border-b border-white/[0.08] backdrop-blur-md">

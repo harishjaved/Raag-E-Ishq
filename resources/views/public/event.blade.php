@@ -21,7 +21,7 @@
      ======================================================================= --}}
 <section id="event_hero_section"
          aria-label="Joygivers Presents: Raag-E-Ishq Live Concert"
-         class="silk-wave-wrapper hero-spotlight-host relative text-[#F5F3EE] bg-[#0D141F] overflow-hidden md:min-h-[650px] lg:min-h-[720px] xl:min-h-[760px] flex flex-col justify-start">
+         class="silk-wave-wrapper hero-spotlight-host relative text-[#F5F3EE] bg-[#0D141F] overflow-hidden flex flex-col justify-start">
     <!-- Hidden shader canvas kept strictly behind hero photography -->
     <canvas class="silk-wave-canvas hidden md:block pointer-events-none" style="z-index: -1; opacity: 0;" aria-hidden="true"></canvas>
 
@@ -133,7 +133,7 @@
 {{-- =======================================================================
      SECTION 2: THE PROGRAMME & ENSEMBLE (3 MAIN SINGERS + 9 ANIMATED MUSICIANS)
      ======================================================================= --}}
-<section id="the-event" class="scroll-mt-16 bg-[#111927] text-[#F5F3EE] pt-6 sm:pt-8 pb-10 sm:pb-14">
+<section id="the-event" class="scroll-mt-16 bg-[#111927] text-[#F5F3EE] event-section">
     <div class="page-shell space-y-6 sm:space-y-8">
         <div id="artist" class="scroll-mt-20 grid gap-4 sm:gap-5">
             <div class="grid justify-items-start gap-3 sm:gap-4 max-w-5xl">
@@ -244,9 +244,9 @@
 {{-- =======================================================================
      SECTION 3: VYASA VIDYALAYA SCIENCE LAB CAUSE SPREAD
      ======================================================================= --}}
-<section id="the-cause" class="scroll-mt-16 bg-[#0D141F] text-[#F5F3EE] py-9 sm:py-12 border-y border-white/[0.06]">
+<section id="the-cause" class="scroll-mt-16 bg-[#0D141F] text-[#F5F3EE] event-section border-y border-white/[0.06]">
     <div class="page-shell">
-        <div class="mx-auto max-w-2xl space-y-5 min-[900px]:max-w-[70rem] sm:space-y-6">
+        <div class="event-cause-content mx-auto max-w-2xl space-y-5 sm:space-y-6">
             <div class="max-w-5xl grid justify-items-start gap-3 sm:gap-4">
                 <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">Project Ignite</div>
                 <h2 class="font-serif-display capitalize text-2xl sm:text-4xl font-medium text-[#F5F3EE] leading-[1.38] tracking-tight">
@@ -305,7 +305,7 @@
 {{-- =======================================================================
      SECTION 5: EXPERIENCE THE MOOD OF THE NIGHT (Unified Header + 4-Card Orbit)
      ======================================================================= --}}
-<section id="gallery" class="scroll-mt-16 bg-[#0D141F] text-[#F5F3EE] py-9 sm:py-12 lg:py-14 border-t border-white/[0.06] overflow-hidden">
+<section id="gallery" class="scroll-mt-16 bg-[#0D141F] text-[#F5F3EE] event-section border-t border-white/[0.06] overflow-hidden">
     <div class="page-shell space-y-4 sm:space-y-5"
          role="region" aria-roledescription="carousel" aria-label="Raag-e-Ishq concert gallery">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 md:gap-6 border-b border-white/[0.08] pb-4">
@@ -853,7 +853,7 @@
     }
 </style>
 
-<section id="tickets" class="scroll-mt-16 bg-[#111927] text-[#F5F3EE] public-section border-t border-white/[0.06]">
+<section id="tickets" class="scroll-mt-16 bg-[#111927] text-[#F5F3EE] event-section border-t border-white/[0.06]">
     <div class="page-shell space-y-6 sm:space-y-10">
         <!-- Section Header -->
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
@@ -1224,8 +1224,8 @@
 {{-- =======================================================================
      SECTION 7: RESERVE YOUR SEATS & DIRECT CONTRIBUTION (#register + #donate)
      ======================================================================= --}}
-<section id="register" class="scroll-mt-16 bg-[#0D141F] text-[#F5F3EE] public-section border-t border-white/[0.06]">
-    <div class="page-shell space-y-6 sm:space-y-12">
+<section id="register" class="scroll-mt-16 bg-[#0D141F] text-[#F5F3EE] event-section border-t border-white/[0.06]">
+    <div class="page-shell booking-section-content">
         <div class="grid justify-items-start gap-3 sm:gap-4 max-w-2xl">
             <div class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">Book your tickets</div>
             <h2 class="font-serif-display text-2xl sm:text-5xl font-medium text-[#F5F3EE] !leading-[1.38]">Confirm Your Booking</h2>
@@ -1392,7 +1392,7 @@
             </div>
 
             <!-- RIGHT 5 COLS: High-Contrast Ivory Reservation Card -->
-            <div class="lg:col-span-5 lg:sticky lg:top-20 space-y-5">
+            <div class="reservation-summary min-w-0 lg:col-span-5 space-y-5">
                 <div class="rounded-2xl bg-[#F5F3EE] text-[#0D141F] p-4 sm:p-7 space-y-4 sm:space-y-5 shadow-2xl border border-[#D4AF37]/40">
                     <div class="space-y-1.5 sm:space-y-2">
                         <div class="text-[10px] uppercase tracking-[0.22em] font-semibold text-[#8D662A]">Your Reservation</div>
@@ -1446,7 +1446,7 @@
             $donCount = (int) ($donationProgress['contributors_count'] ?? 0);
             $barWidthStyle = $donRaisedPaise > 0 ? max(1.5, min(100, $donPct)) . '%' : '0%';
         @endphp
-        <div id="donate" class="donation-layout pt-10 sm:pt-16 border-t border-white/[0.08]">
+        <div id="donate" class="donation-layout border-t border-white/[0.08]">
             <!-- Full-Width ₹15,00,000 (15 Lakh) Science Lab Fundraising Target Bar -->
             <div id="donation_goal_card"
                  data-progress-url="{{ route('donation.progress', [], false) }}"
@@ -1622,7 +1622,7 @@
 </section>
 
 
-<section id="event-experience" aria-labelledby="event-experience-heading" class="scroll-mt-20 bg-[#111927] text-[#F5F3EE] public-section border-t border-white/[0.06]">
+<section id="event-experience" aria-labelledby="event-experience-heading" class="scroll-mt-20 bg-[#111927] text-[#F5F3EE] event-section border-t border-white/[0.06]">
     <div class="page-shell space-y-4 sm:space-y-5">
         <h2 id="event-experience-heading" class="font-serif-display text-2xl sm:text-4xl font-medium leading-[1.38]">The Concert Experience</h2>
         <p class="max-w-3xl text-[#B8C0CC] leading-relaxed">
@@ -1659,7 +1659,7 @@
 {{-- =======================================================================
      SECTION 9: SPONSORS & PARTNERS (Chavara Cultural Crest + JoyGivers Green/Gold)
      ======================================================================= --}}
-<section id="sponsors" class="scroll-mt-16 bg-[#0D141F] text-[#F5F3EE] public-section border-t border-white/[0.06]">
+<section id="sponsors" class="scroll-mt-16 bg-[#0D141F] text-[#F5F3EE] event-section border-t border-white/[0.06]">
     <div class="page-shell space-y-6 sm:space-y-8">
         <div class="grid md:grid-cols-12 gap-4 sm:gap-5 items-end">
             <div class="md:col-span-7 grid justify-items-start gap-3 sm:gap-4">
@@ -1721,7 +1721,7 @@
 {{-- =======================================================================
      SECTION 10: CALENDAR, UNIFIED 4-COLUMN INFO STRIP, FAQS & CHAVARA MAP
      ======================================================================= --}}
-<section id="faqs" class="scroll-mt-16 bg-[#111927] text-[#F5F3EE] public-section border-t border-white/[0.06]">
+<section id="faqs" class="scroll-mt-16 bg-[#111927] text-[#F5F3EE] event-section border-t border-white/[0.06]">
     <div class="page-shell space-y-8 sm:space-y-12">
         <!-- Calendar Buttons (Side-by-side 2-col on mobile) + Unified 4-Col Info Strip (2x2 on phone, 4x1 on desktop) -->
         <div class="space-y-4">

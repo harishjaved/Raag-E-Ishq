@@ -173,6 +173,56 @@
   padding-inline: clamp(1rem, 4vw, 3.5rem);
 }
 
+.concert-event-page {
+  --event-section-padding: clamp(2rem, 3.5vw, 3.75rem);
+  --event-content-gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.concert-event-page .page-shell {
+  max-width: clamp(80rem, 88vw, 112rem);
+}
+
+.concert-event-page .event-section {
+  padding-block: var(--event-section-padding);
+}
+
+.concert-event-page .booking-section-content {
+  display: grid;
+  gap: var(--event-content-gap);
+}
+
+.concert-event-page .donation-layout {
+  padding-block-start: var(--event-content-gap);
+}
+
+@media (min-width: 768px) {
+  .concert-event-page #event_hero_section {
+    min-height: clamp(33rem, 74vh, 54rem);
+    min-height: clamp(33rem, 74svh, 54rem);
+  }
+
+  .concert-event-page #hero_stage_image {
+    object-position: center 58%;
+  }
+
+  .concert-event-page .lead-singer-grid img {
+    max-height: 26rem;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 46rem) {
+  .concert-event-page .reservation-summary {
+    position: sticky;
+    top: 5rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .concert-event-page .event-cause-content {
+    max-width: none;
+  }
+}
+
 .joygivers-site {
   --joygivers-card-padding: clamp(0.875rem, 2.3vw, 1.75rem);
 }
