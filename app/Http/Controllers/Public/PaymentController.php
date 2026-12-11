@@ -93,8 +93,8 @@ class PaymentController extends Controller
             'itemsSummary' => $itemsSummary ?: ($booking->is_attending ? 'Concert Seats' : 'Cause Supporter'),
             'whatsappDeskPhone' => $whatsappDeskPhone,
             'whatsappScreenshotUrl' => $whatsappScreenshotUrl,
-            'upiVpa' => config('services.razorpay.merchant_vpa', 'mujammilibrahim007@okhdfcbank'),
-            'upiPayee' => config('services.razorpay.merchant_name', 'Joygivers Event Desk'),
+            'upiVpa' => config('booking-payment.address'),
+            'upiPayee' => config('booking-payment.payee'),
         ]);
     }
 

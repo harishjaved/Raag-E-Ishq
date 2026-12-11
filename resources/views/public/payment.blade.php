@@ -103,11 +103,13 @@
             <!-- Left: UPI QR & Payment Instructions -->
             <div class="md:col-span-6 p-6 rounded-xl bg-[#162030] border border-white/[0.1] space-y-4 text-center">
                 <div class="text-xs font-semibold uppercase tracking-wider text-[#E2B96F]">Scan &amp; Pay via UPI</div>
-                <div class="inline-block p-3 bg-white rounded-lg border border-[#D4AF37]/45 shadow-sm">
+                <div id="booking_payment_qr" role="img" aria-label="BharatPe UPI QR for ticket bookings"
+                     class="inline-block w-full p-3 bg-white rounded-lg border border-[#D4AF37]/45 shadow-sm [&>svg]:w-full [&>svg]:h-auto" style="max-width: 280px;">
                     {!! $qrSvg !!}
                 </div>
                 <div class="space-y-1 text-xs">
                     <div class="text-lg font-serif-display font-semibold text-[#F5F3EE]">Pay <span class="text-[#E2B96F]">{{ $booking->formatted_total }}</span></div>
+                    <p class="text-[#B8C0CC]">Enter your exact booking total in your UPI app.</p>
                     <div class="text-[#9BA3B0]">UPI ID: <strong class="font-mono text-[#F5F3EE]">{{ $upiVpa }}</strong></div>
                     <div class="text-[#9BA3B0]">Payee: <span class="text-[#F5F3EE]">{{ $upiPayee }}</span></div>
                 </div>

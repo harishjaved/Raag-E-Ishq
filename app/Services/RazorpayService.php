@@ -13,13 +13,9 @@ use BaconQrCode\Renderer\RendererStyle\RendererStyle;
 use BaconQrCode\Writer;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
-use Razorpay\Api\Api;
-use Throwable;
 
 class RazorpayService
 {
-    protected ?Api $api = null;
     protected InventoryService $inventoryService;
     protected TicketService $ticketService;
 
@@ -27,95 +23,31 @@ class RazorpayService
     {
         $this->inventoryService = $inventoryService;
         $this->ticketService = $ticketService;
-
-        $keyId = config('services.razorpay.key_id');
-        $keySecret = config('services.razorpay.key_secret');
-        if ($keyId && $keySecret && $keyId !== 'rzp_test_dummyKeyId') {
-            try {
-                $this->api = new Api($keyId, $keySecret);
-            } catch (Throwable $e) {
-                Log::warning('Razorpay API client initialization skipped: ' . $e->getMessage());
-            }
-        }
     }
 
     /**
-     * Create or reuse an active payment attempt for a booking with UPI QR and mobile payment metadata.
+     * Create or reuse an active booking payment attempt for the approved BharatPe QR.
      */
-    public function createPaymentAttempt(Booking $booking, string $method = 'auto'): PaymentAttempt
+    public function createPaymentAttempt(Booking $booking): PaymentAttempt
     {
-        $vpa = config('services.razorpay.merchant_vpa', 'mujammilibrahim007@okhdfcbank');
-        $merchantName = config('services.razorpay.merchant_name', 'Muzammil Ibrahim');
-        $rupees = number_format($booking->total_amount_paise / 100, 2, '.', '');
-        $upiPayload = "upi://pay?pa={$vpa}&pn=" . urlencode($merchantName) . "&am={$rupees}&cu=INR&tr={$booking->booking_reference}&tn=" . urlencode("Raag-E-Ishq - {$booking->booking_reference}");
+        return DB::transaction(function () use ($booking) {
+            $lockedBooking = Booking::query()->lockForUpdate()->findOrFail($booking->id);
+            $payload = config('booking-payment.payload');
 
-        $existing = $booking->paymentAttempts()
-            ->whereIn('status', [PaymentAttempt::STATUS_CREATED, PaymentAttempt::STATUS_AWAITING_PAYMENT])
-            ->where('expires_at', '>', Carbon::now())
-            ->first();
-
-        if ($existing) {
-            if ($existing->qr_payload !== $upiPayload) {
-                $existing->update(['qr_payload' => $upiPayload]);
-            }
-            return $existing;
-        }
-
-        $providerQrId = null;
-        $providerOrderId = null;
-        $qrImageUrl = null;
-
-        // If Razorpay API client is active and network is enabled, attempt provider QR creation
-        if ($this->api) {
-            try {
-                // Attempt Dynamic UPI QR Code creation
-                $qrResponse = $this->api->qrCode->create([
-                    'type' => 'upi_qr',
-                    'name' => 'Joygivers - ' . $booking->booking_reference,
-                    'usage' => 'single_use',
-                    'fixed_amount' => true,
-                    'payment_amount' => $booking->total_amount_paise,
-                    'description' => "Admissions for Raag-E-Ishq ({$booking->booking_reference})",
-                    'close_by' => $booking->hold_expires_at?->timestamp ?? Carbon::now()->addMinutes(30)->timestamp,
-                    'notes' => [
-                        'booking_reference' => $booking->booking_reference,
-                    ],
+            return $lockedBooking->paymentAttempts()
+                ->whereIn('status', [PaymentAttempt::STATUS_CREATED, PaymentAttempt::STATUS_AWAITING_PAYMENT])
+                ->where('expires_at', '>', Carbon::now())
+                ->firstOrCreate([
+                    'provider' => 'bharatpe',
+                    'qr_payload' => $payload,
+                ], [
+                    'amount_paise' => $lockedBooking->total_amount_paise,
+                    'currency' => 'INR',
+                    'method' => 'upi_qr',
+                    'status' => PaymentAttempt::STATUS_AWAITING_PAYMENT,
+                    'expires_at' => $lockedBooking->hold_expires_at,
                 ]);
-
-                $providerQrId = $qrResponse['id'] ?? null;
-                $qrImageUrl = $qrResponse['image_url'] ?? null;
-            } catch (Throwable $e) {
-                // Feature not enabled or fallback required: create Razorpay Order for Checkout / Intent fallback
-                try {
-                    $orderResponse = $this->api->order->create([
-                        'receipt' => $booking->booking_reference,
-                        'amount' => $booking->total_amount_paise,
-                        'currency' => 'INR',
-                        'notes' => [
-                            'booking_reference' => $booking->booking_reference,
-                        ],
-                    ]);
-                    $providerOrderId = $orderResponse['id'] ?? null;
-                } catch (Throwable $orderException) {
-                    Log::warning('Razorpay Order API fallback failed: ' . $orderException->getMessage());
-                }
-            }
-        }
-
-        // Create local payment attempt record
-        return PaymentAttempt::create([
-            'booking_id' => $booking->id,
-            'provider' => 'razorpay',
-            'provider_qr_id' => $providerQrId,
-            'provider_order_id' => $providerOrderId,
-            'amount_paise' => $booking->total_amount_paise,
-            'currency' => 'INR',
-            'method' => $providerQrId ? 'upi_qr' : 'checkout',
-            'qr_image_url' => $qrImageUrl,
-            'qr_payload' => $upiPayload,
-            'status' => PaymentAttempt::STATUS_AWAITING_PAYMENT,
-            'expires_at' => $booking->hold_expires_at,
-        ]);
+        });
     }
 
     /**
@@ -238,11 +170,18 @@ class RazorpayService
             $booking = Booking::where('booking_reference', $bookingRef)->first();
         }
 
-        if (!$booking && !empty($entity['id'])) {
-            $paymentAttempt = PaymentAttempt::where('provider_payment_id', $entity['id'])
-                ->orWhere('provider_order_id', $entity['order_id'] ?? null)
-                ->orWhere('provider_qr_id', $entity['qr_code_id'] ?? null)
-                ->first();
+        $providerIdentifiers = array_filter([
+            'provider_payment_id' => $entity['id'] ?? null,
+            'provider_order_id' => $entity['order_id'] ?? null,
+            'provider_qr_id' => $entity['qr_code_id'] ?? null,
+        ]);
+        if (!$booking && $providerIdentifiers !== []) {
+            $paymentAttempt = PaymentAttempt::where('provider', 'razorpay')
+                ->where(function ($query) use ($providerIdentifiers) {
+                    foreach ($providerIdentifiers as $column => $value) {
+                        $query->orWhere($column, $value);
+                    }
+                })->first();
             $booking = $paymentAttempt?->booking;
         }
 

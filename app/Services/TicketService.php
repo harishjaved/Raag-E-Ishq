@@ -639,7 +639,8 @@ class TicketService
         $amountFormatted = $booking->total_amount_paise % 100 === 0
             ? number_format($booking->total_amount_paise / 100, 0)
             : number_format($booking->total_amount_paise / 100, 2);
-        $vpa = config('services.razorpay.merchant_vpa', 'mujammilibrahim007@okhdfcbank');
+        $vpa = config('booking-payment.address');
+        $payee = config('booking-payment.payee');
         $selectedSeats = $booking->items
             ->flatMap(fn ($item) => is_array($item->seat_codes) ? $item->seat_codes : [])
             ->filter()
@@ -659,8 +660,9 @@ class TicketService
             "",
             "*UPI Payment Details:*",
             "• UPI ID: *" . $vpa . "*",
-            "• Payee: Joygivers Event Desk",
+            "• Payee: *" . $payee . "*",
             "",
+            "Enter your exact booking total in your UPI app.",
             "Please submit your UTR / payment screenshot reference on your booking page within 30 minutes so our team can verify payment and send your QR Entry Passes immediately.",
         ];
         return implode("\n", array_values(array_filter($lines, fn ($l) => $l !== null)));

@@ -53,6 +53,17 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
         $page->assertSee('Send payment screenshot');
         $page->assertSee('https://wa.me/919895126810?text=', false);
         $page->assertSee('payment_screenshot');
+        $page->assertSee('BharatPe UPI QR for ticket bookings');
+        $page->assertSee('JEEVDAYA COWCARE ORGANIZATION');
+        $page->assertSee('href="' . e(config('booking-payment.payload')) . '"', false);
+        $page->assertSee('Enter your exact booking total in your UPI app.');
+
+        $this->get(route('booking.payment', $booking->booking_reference))->assertOk();
+        $attempt = $booking->paymentAttempts()->sole();
+        $this->assertSame('bharatpe', $attempt->provider);
+        $this->assertSame(config('booking-payment.payload'), $attempt->qr_payload);
+        $this->assertSame($booking->total_amount_paise, $attempt->amount_paise);
+        $this->assertStringContainsString('JEEVDAYA COWCARE ORGANIZATION', app(TicketService::class)->buildWhatsAppPaymentMessage($booking));
 
         $fakePng = UploadedFile::fake()->image('gpay-receipt.png', 1400, 900);
         $submit = $this->post(route('booking.submit-payment', $booking->booking_reference), [
