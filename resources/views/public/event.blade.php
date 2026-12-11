@@ -1,6 +1,10 @@
 @extends('layouts.app')
 
 @section('title', 'Raag-E-Ishq Live Concert | Joygivers')
+@section('og_image', asset('images/raag-e-ishq-event-preview.jpg'))
+@section('og_image_alt', 'The Raag-e-Ishq logo over a blue-lit concert stage')
+@section('og_image_width', '1200')
+@section('og_image_height', '630')
 
 @section('content')
 

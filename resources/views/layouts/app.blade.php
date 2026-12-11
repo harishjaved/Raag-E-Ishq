@@ -19,12 +19,22 @@
     <meta property="og:title" content="@yield('og_title', 'Raag-E-Ishq Live Concert | Joygivers')">
     <meta property="og:description" content="@yield('og_description', 'A JoyGivers benefit concert supporting education. 17 January 2027, ' . $concertHours . ' at Chavara Hall, Kochi.')">
     <meta property="og:image" content="@yield('og_image', asset('images/programme-instruments.jpg'))">
+    @hasSection('og_image_width')
+        <meta property="og:image:width" content="@yield('og_image_width')">
+        <meta property="og:image:height" content="@yield('og_image_height')">
+    @endif
+    @hasSection('og_image_alt')
+        <meta property="og:image:alt" content="@yield('og_image_alt')">
+    @endif
     <meta property="og:url" content="@yield('og_url', url()->current())">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('og_title', 'Raag-E-Ishq Live Concert | Joygivers')">
     <meta name="twitter:description" content="@yield('og_description', '17 January 2027, ' . $concertHours . ' at Chavara Hall, Kochi.')">
     <meta name="twitter:image" content="@yield('og_image', asset('images/programme-instruments.jpg'))">
+    @hasSection('og_image_alt')
+        <meta name="twitter:image:alt" content="@yield('og_image_alt')">
+    @endif
 
     <!-- Fonts: Kugile Display Serif, Cormorant Garamond, Playfair Display, Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preload" href="{{ asset('fonts/Kugile_Demo.ttf') }}" as="font" type="font/ttf" crossorigin>
