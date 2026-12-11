@@ -1524,8 +1524,8 @@
                 </div>
             </div>
 
-            <div class="min-w-0 rounded-2xl bg-[#162030] border border-white/[0.12] p-4 sm:p-7 flex flex-col gap-4 sm:gap-5 shadow-xl" data-donation-card>
-                <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 pb-3.5 sm:pb-4 border-b border-white/[0.08]">
+            <div class="donation-form-card min-w-0 rounded-2xl bg-[#162030] border border-white/[0.12] flex flex-col shadow-xl" data-donation-card>
+                <div class="donation-card-heading border-b border-white/[0.08]">
                     <div class="grid justify-items-start gap-3 sm:gap-4">
                         <div class="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">Vyasa Vidyalaya</div>
                         <h3 class="font-serif-display text-xl sm:text-[1.7rem] font-medium text-[#F5F3EE] leading-[1.35]">Your donation</h3>
@@ -1544,7 +1544,7 @@
                             {{ $donationErrors->first() }}
                         </div>
                     @endif
-                    <div class="space-y-3">
+                    <div class="donation-amount">
                         <div class="flex flex-wrap items-baseline justify-between gap-2">
                             <label class="block text-xs font-semibold text-[#F5F3EE]">Donation amount (INR)</label>
                             <span id="donate_selected_summary" class="text-[11px] font-mono font-semibold text-[#E2B96F]">Selected: ₹{{ number_format($donationAmount) }}</span>
@@ -1564,7 +1564,7 @@
                             </button>
                         </div>
 
-                        <div id="donate_custom_panel" @class(['hidden' => ! $customDonation, 'pt-1'])>
+                        <div id="donate_custom_panel" @class(['hidden' => ! $customDonation])>
                             <div class="flex items-center gap-3 rounded-xl bg-[#111927] border border-[#D4AF37]/45 px-4 py-2.5">
                                 <span class="text-sm font-semibold text-[#E2B96F]">₹</span>
                                 <input type="number" id="donate_amount_rupees" name="amount_rupees" min="100" max="5000000" value="{{ $donationAmount }}" required
@@ -1577,26 +1577,26 @@
                         </div>
                     </div>
 
-                    <p id="donor_contact_help" class="text-[#C6CDD7] leading-relaxed">Please provide a WhatsApp number or an email address. Either one is enough.</p>
+                    <p id="donor_contact_help" class="donation-contact-help text-[#C6CDD7]">Please provide a WhatsApp number or an email address. Either one is enough.</p>
                     <div class="donation-contact-fields">
-                        <div class="space-y-1">
+                        <div>
                             <label for="donor_full_name" class="block text-xs font-semibold text-[#F5F3EE]">Donor Name *</label>
                             <input type="text" id="donor_full_name" name="full_name" value="{{ $donationErrors->any() ? old('full_name') : '' }}" autocomplete="name" required maxlength="255" placeholder="Your full name"
                                 class="w-full px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-sm text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
                         </div>
-                        <div class="space-y-1">
+                        <div>
                             <label for="donor_phone" class="block text-xs font-semibold text-[#F5F3EE]">WhatsApp Number</label>
                             <input type="tel" id="donor_phone" name="phone" value="{{ $donationErrors->any() ? old('phone') : '' }}" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" autocomplete="tel-national" data-numeric-phone placeholder="10-digit WhatsApp" aria-describedby="donor_contact_help"
                                 class="w-full px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-sm font-mono text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
                         </div>
-                        <div class="space-y-1">
+                        <div>
                             <label for="donor_email" class="block text-xs font-semibold text-[#F5F3EE]">Email Address</label>
                             <input type="email" id="donor_email" name="email" value="{{ $donationErrors->any() ? old('email') : '' }}" autocomplete="email" maxlength="255" placeholder="donor@example.com" aria-describedby="donor_contact_help"
                                 class="w-full px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-sm text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
                         </div>
                     </div>
 
-                    <div class="grid gap-3">
+                    <div class="donation-actions">
                         <input type="text" id="donor_message" name="donor_note" value="{{ $donationErrors->any() ? old('donor_note') : '' }}" maxlength="400" placeholder="Dedication / Message (Optional)"
                             aria-label="Donation dedication or message"
                             class="w-full min-w-0 px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-sm text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
@@ -1606,7 +1606,7 @@
                         </button>
                     </div>
 
-                    <ul class="donation-impact-notes pt-4 border-t border-white/[0.08] text-[#9BA3B0]" role="list">
+                    <ul class="donation-impact-notes border-t border-white/[0.08] text-[#9BA3B0]" role="list">
                         <li>
                             <span><strong class="text-[#F5F3EE]">₹2,500</strong> equips student glassware &amp; science kits</span>
                         </li>
