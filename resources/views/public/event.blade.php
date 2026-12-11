@@ -1232,7 +1232,7 @@
             </p>
         </div>
 
-        <form id="event_registration_form" action="{{ route('register.store') }}" method="POST"
+        <form id="event_registration_form" action="{{ route('register.store', absolute: false) }}" method="POST"
               data-booking-open @if (!$bookingWindow['open']) hidden @endif
               class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 xl:gap-12 items-start">
             <!-- LEFT 7 COLS: Step 1 (Selected Seats Summary) + Step 2 (Guest Details) -->
@@ -2326,21 +2326,36 @@
         showCartFeedback('');
 
         try {
-            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content')
-                || form.querySelector('input[name="_token"]')?.value
-                || '';
-            const res = await fetch(form.action, {
+            const tokenInput = form.elements.namedItem('_token');
+            const submitReservation = () => fetch(form.action, {
                 method: 'POST',
                 headers: {
                     'Accept': 'application/json',
-                    'X-CSRF-TOKEN': csrfToken,
+                    'X-CSRF-TOKEN': tokenInput.value,
                 },
                 body: new FormData(form),
             });
 
+            let res = await submitReservation();
+            if (res.status === 419) {
+                const session = await fetch(@json(route('register.session', absolute: false)), {
+                    headers: { 'Accept': 'application/json' },
+                    cache: 'no-store',
+                });
+                const refreshed = session.ok ? await session.json() : null;
+                if (typeof refreshed?.token === 'string' && refreshed.token !== '') {
+                    tokenInput.value = refreshed.token;
+                    res = await submitReservation();
+                }
+                if (res.status === 419) {
+                    showCartFeedback('Your booking session expired. Reload this page and try again with cookies enabled for this site.');
+                    return;
+                }
+            }
+
             const contentType = res.headers.get('content-type') || '';
             if (!contentType.includes('application/json')) {
-                form.submit();
+                showCartFeedback('We couldn’t verify your reservation. Check your email for a booking reference before trying again.');
                 return;
             }
 
@@ -2363,8 +2378,7 @@
                 showCartFeedback(data?.message || 'Unable to reserve seats right now. Please try again.');
             }
         } catch {
-            form.submit();
-            return;
+            showCartFeedback('We couldn’t verify your reservation. Check your email for a booking reference before trying again.');
         } finally {
             isSubmittingBooking = false;
             if (submitBtn) {

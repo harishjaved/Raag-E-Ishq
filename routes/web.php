@@ -254,6 +254,7 @@ Route::get('/downloads/{file}', function (string $file) {
 
 // Ticket Reservation & Standalone Donations
 Route::get('/register', fn () => redirect()->route('event.show'))->name('register.show');
+Route::get('/register/session', [RegistrationController::class, 'sessionToken'])->name('register.session');
 Route::post('/register', [RegistrationController::class, 'store'])
     ->name('register.store')
     ->middleware([RestrictBookingHours::class, 'throttle:120,1']);

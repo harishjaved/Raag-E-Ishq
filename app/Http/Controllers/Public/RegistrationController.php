@@ -16,6 +16,12 @@ use Illuminate\Support\Facades\Mail;
 
 class RegistrationController extends Controller
 {
+    public function sessionToken(): JsonResponse
+    {
+        return response()->json(['token' => csrf_token()])
+            ->header('Cache-Control', 'private, no-store');
+    }
+
     public function store(RegistrationRequest $request, InventoryService $inventoryService): RedirectResponse|JsonResponse
     {
         try {
