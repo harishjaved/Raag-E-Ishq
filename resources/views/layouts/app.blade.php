@@ -7,7 +7,11 @@
         $concertHours = \App\Support\ConcertSchedule::hours();
     @endphp
     <title>@yield('title', 'Raag-E-Ishq Live Concert | Joygivers')</title>
-    <link rel="icon" type="image/png" href="{{ asset('images/joygivers-official-logo.png') }}" />
+    <link rel="icon" href="/images/favicon/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/images/favicon/site.webmanifest" />
     <meta name="description" content="@yield('meta_description', 'A JoyGivers benefit concert. 17 January 2027, ' . $concertHours . ' at Chavara Hall, Kochi.')">
 
     <!-- OpenGraph & WhatsApp Rich Link Preview Meta Tags -->
