@@ -237,6 +237,19 @@
   padding-block-start: var(--event-content-gap);
 }
 
+@media (min-width: 1024px) {
+  .concert-event-page .reservation-summary {
+    position: sticky;
+    inset-block-start: 5rem;
+  }
+
+  .concert-event-page .reservation-summary > div {
+    max-block-size: calc(100vh - 6rem);
+    max-block-size: calc(100dvh - 6rem);
+    overflow-y: auto;
+  }
+}
+
 @media (min-width: 768px) {
   .concert-event-page #event_hero_section {
     min-height: clamp(33rem, 74vh, 54rem);
