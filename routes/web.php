@@ -298,6 +298,7 @@ Route::middleware(['auth', 'role:scan'])->group(function () {
 
 // Admin Back Office (Super Admin, Event Manager, Finance Officer - strictly blocks GATE_STAFF)
 Route::prefix('admin')->middleware(['auth', 'role:admin'])->name('admin.')->group(function () {
+    Route::get('/', fn () => redirect()->route('admin.dashboard'));
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/live-state', [DashboardController::class, 'liveState'])->name('live-state');
 

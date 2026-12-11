@@ -99,6 +99,72 @@
   font-weight: 400;
 }
 
+.donation-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  gap: clamp(1.125rem, 2.5vw, 2rem);
+  scroll-margin-top: 5rem;
+}
+
+.donation-layout > #donation_goal_card {
+  grid-column: 1 / -1;
+}
+
+.donation-photo {
+  aspect-ratio: 16 / 9;
+  flex: 1 0 auto;
+  min-height: clamp(12rem, 31vw, 20rem);
+}
+
+.donation-form {
+  display: grid;
+  align-content: start;
+  gap: clamp(0.875rem, 1.7vw, 1.25rem);
+}
+
+.donation-contact-fields,
+.donation-impact-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(13rem, calc((100% - 1rem) / 2))), 1fr));
+  gap: 0.75rem 1rem;
+}
+
+.donation-contact-fields > :first-child {
+  grid-column: 1 / -1;
+}
+
+.donation-contact-fields > div {
+  min-width: 0;
+}
+
+.donation-impact-notes {
+  align-items: start;
+}
+
+.donation-impact-notes li {
+  display: grid;
+  grid-template-columns: 0.375rem minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.donation-impact-notes li::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  margin-top: 0.45em;
+  border-radius: 50%;
+  background: #d4af37;
+}
+
+.donation-impact-notes li + li::before {
+  background: #4e9a84;
+}
+
+.public-reading .donation-impact-notes li {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
 .page-shell {
   box-sizing: border-box;
   width: 100%;

@@ -1446,11 +1446,11 @@
             $donCount = (int) ($donationProgress['contributors_count'] ?? 0);
             $barWidthStyle = $donRaisedPaise > 0 ? max(1.5, min(100, $donPct)) . '%' : '0%';
         @endphp
-        <div id="donate" class="scroll-mt-16 pt-10 sm:pt-16 border-t border-white/[0.08] grid lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-stretch">
+        <div id="donate" class="donation-layout pt-10 sm:pt-16 border-t border-white/[0.08]">
             <!-- Full-Width ₹15,00,000 (15 Lakh) Science Lab Fundraising Target Bar -->
             <div id="donation_goal_card"
                  data-progress-url="{{ route('donation.progress', [], false) }}"
-                 class="lg:col-span-12 rounded-2xl bg-gradient-to-br from-[#162030] via-[#131C2B] to-[#0D141F] border border-[#D4AF37]/30 p-4 sm:p-6 lg:p-7 space-y-4 shadow-xl transition-all duration-300">
+                 class="min-w-0 rounded-2xl bg-gradient-to-br from-[#162030] via-[#131C2B] to-[#0D141F] border border-[#D4AF37]/30 p-4 sm:p-6 lg:p-7 space-y-4 shadow-xl transition-all duration-300">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
                     <div class="space-y-1">
                         <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">
@@ -1508,9 +1508,9 @@
                 </div>
             </div>
 
-            <div class="min-w-0 lg:col-span-6 flex flex-col overflow-hidden rounded-2xl bg-[#162030] border border-white/[0.1]" data-donation-card>
+            <div class="min-w-0 flex flex-col overflow-hidden rounded-2xl bg-[#162030] border border-white/[0.1]" data-donation-card>
                 <figure class="flex flex-1 flex-col">
-                    <div class="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:min-h-64 lg:flex-1 overflow-hidden">
+                    <div class="donation-photo relative overflow-hidden">
                         <img src="{{ asset('images/project-ignite-lab-illustration.jpg') }}"
                              alt="Illustration of school students using a microscope under their teacher’s supervision"
                              width="1448" height="1086" loading="lazy" decoding="async"
@@ -1524,7 +1524,7 @@
                 </div>
             </div>
 
-            <div class="min-w-0 lg:col-span-6 rounded-2xl bg-[#162030] border border-white/[0.12] p-4 sm:p-7 flex flex-col justify-between gap-4 sm:gap-5 shadow-xl" data-donation-card>
+            <div class="min-w-0 rounded-2xl bg-[#162030] border border-white/[0.12] p-4 sm:p-7 flex flex-col gap-4 sm:gap-5 shadow-xl" data-donation-card>
                 <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 pb-3.5 sm:pb-4 border-b border-white/[0.08]">
                     <div class="grid justify-items-start gap-3 sm:gap-4">
                         <div class="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#E2B96F]">Vyasa Vidyalaya</div>
@@ -1537,7 +1537,7 @@
                     $donationAmount = $donationErrors->any() ? max(100, min(5000000, (int) old('amount_rupees', 2500))) : 2500;
                     $customDonation = ! in_array($donationAmount, [2500, 5000], true);
                 @endphp
-                <form id="cause_donation_form" action="{{ route('donate.store', [], false) }}" method="POST" class="space-y-5 flex-1 flex flex-col justify-between">
+                <form id="cause_donation_form" action="{{ route('donate.store', [], false) }}" method="POST" class="donation-form">
                     @csrf
                     @if ($donationErrors->any())
                         <div role="alert" class="p-4 rounded-xl border border-[#F87171]/40 bg-[#2A1016] text-[#FCA5A5] text-sm">
@@ -1545,7 +1545,7 @@
                         </div>
                     @endif
                     <div class="space-y-3">
-                        <div class="flex items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2">
                             <label class="block text-xs font-semibold text-[#F5F3EE]">Donation amount (INR)</label>
                             <span id="donate_selected_summary" class="text-[11px] font-mono font-semibold text-[#E2B96F]">Selected: ₹{{ number_format($donationAmount) }}</span>
                         </div>
@@ -1577,9 +1577,9 @@
                         </div>
                     </div>
 
-                    <p id="donor_contact_help" class="text-xs text-[#C6CDD7]">Please provide a WhatsApp number or an email address. Either one is enough.</p>
-                    <div class="grid sm:grid-cols-2 gap-4">
-                        <div class="sm:col-span-2 space-y-1">
+                    <p id="donor_contact_help" class="text-[#C6CDD7] leading-relaxed">Please provide a WhatsApp number or an email address. Either one is enough.</p>
+                    <div class="donation-contact-fields">
+                        <div class="space-y-1">
                             <label for="donor_full_name" class="block text-xs font-semibold text-[#F5F3EE]">Donor Name *</label>
                             <input type="text" id="donor_full_name" name="full_name" value="{{ $donationErrors->any() ? old('full_name') : '' }}" autocomplete="name" required maxlength="255" placeholder="Your full name"
                                 class="w-full px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-sm text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
@@ -1596,26 +1596,24 @@
                         </div>
                     </div>
 
-                    <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 sm:gap-4 items-stretch">
+                    <div class="grid gap-3">
                         <input type="text" id="donor_message" name="donor_note" value="{{ $donationErrors->any() ? old('donor_note') : '' }}" maxlength="400" placeholder="Dedication / Message (Optional)"
                             aria-label="Donation dedication or message"
-                            class="w-full min-w-0 sm:flex-1 lg:flex-none xl:flex-1 px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-xs sm:text-sm text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
+                            class="w-full min-w-0 px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-sm text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
                         <button type="submit" id="donate_submit_btn"
-                            class="btn-ivory-primary w-full sm:w-auto lg:w-full xl:w-auto flex-shrink-0 py-3 px-4 sm:px-5 rounded-lg font-semibold text-xs sm:text-sm tracking-wide text-center leading-snug transition">
+                            class="btn-ivory-primary w-full min-h-11 py-3 px-4 sm:px-5 rounded-lg font-semibold text-sm tracking-wide text-center leading-snug transition">
                             Support the Cause
                         </button>
                     </div>
 
-                    <div class="grid sm:grid-cols-2 gap-3 pt-4 border-t border-white/[0.08] text-[11px] text-[#9BA3B0]">
-                        <div class="flex items-center gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#D4AF37] flex-shrink-0"></span>
+                    <ul class="donation-impact-notes pt-4 border-t border-white/[0.08] text-[#9BA3B0]" role="list">
+                        <li>
                             <span><strong class="text-[#F5F3EE]">₹2,500</strong> equips student glassware &amp; science kits</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#4E9A84] flex-shrink-0"></span>
+                        </li>
+                        <li>
                             <span><strong class="text-[#F5F3EE]">₹5,000+</strong> funds optical scopes &amp; lab stations</span>
-                        </div>
-                    </div>
+                        </li>
+                    </ul>
                 </form>
 
             </div>

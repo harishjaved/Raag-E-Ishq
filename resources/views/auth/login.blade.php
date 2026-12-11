@@ -1,6 +1,11 @@
 @extends('layouts.app')
 
 @section('title', 'Staff Sign In — Raag-E-Ishq | Joygivers')
+@section('og_title', 'Staff Sign In — Raag-E-Ishq | Joygivers')
+@section('og_image', asset('images/raag-e-ishq-event-preview.jpg'))
+@section('og_image_alt', 'The Raag-e-Ishq logo over a blue-lit concert stage')
+@section('og_image_width', '1200')
+@section('og_image_height', '630')
 
 @section('content')
 <div class="bg-[#FAF6F0] text-[#231715] py-9 sm:py-16 lg:py-20">
