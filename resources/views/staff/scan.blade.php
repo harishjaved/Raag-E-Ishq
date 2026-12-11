@@ -52,7 +52,7 @@
         <div class="p-4 rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl space-y-3">
             <div class="flex items-center justify-between text-xs font-semibold text-slate-400">
                 <span>Live Camera View</span>
-                <button id="toggle_camera_btn" onclick="toggleCamera()" class="text-amber-400 hover:text-amber-300">Pause Camera</button>
+                <button id="toggle_camera_btn" onclick="toggleCamera()" disabled class="text-amber-400 hover:text-amber-300 disabled:opacity-50">Starting Camera…</button>
             </div>
 
             <div id="reader" class="overflow-hidden rounded-2xl border border-slate-800 bg-black min-h-[260px] flex items-center justify-center text-slate-600 text-xs">
@@ -107,6 +107,7 @@
         let missedFrames = 0;
         const clearAfterMissedFrames = 8;
         let cameraRunning = false;
+        let scannerPaused = false;
         let admittedCounter = {{ $todayCheckinsCount }};
         let resultAutoHideTimer = null;
 
@@ -293,21 +294,28 @@
                 return;
             }
             button.disabled = true;
+            button.textContent = 'Starting Camera…';
             html5QrCode ??= new Html5Qrcode('reader', {
                 formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE],
                 verbose: false,
             });
             const config = { fps: 15, qrbox: { width: 220, height: 220 }, aspectRatio: 1.0 };
-            
+            const onFrame = callback => (...args) => {
+                // The library resolves start() before creating the first frame's canvas.
+                if (!cameraRunning) {
+                    cameraRunning = true;
+                    button.textContent = 'Pause Scanner';
+                    button.disabled = false;
+                }
+                callback(...args);
+            };
+
             html5QrCode.start(
                 { facingMode: "environment" },
                 config,
-                onScanSuccess,
-                onScanFailure
-            ).then(() => {
-                cameraRunning = true;
-                button.textContent = 'Pause Camera';
-            }).catch(err => {
+                onFrame(onScanSuccess),
+                onFrame(onScanFailure)
+            ).catch(err => {
                 console.error("Camera error:", err);
                 document.getElementById('reader').innerHTML = `
                     <div class="p-4 text-center text-rose-400 space-y-1">
@@ -316,28 +324,37 @@
                     </div>
                 `;
                 button.textContent = 'Retry Camera';
-            }).finally(() => { button.disabled = false; });
+                button.disabled = false;
+            });
         }
 
         function toggleCamera() {
-            if (cameraRunning) {
-                const button = document.getElementById('toggle_camera_btn');
-                button.disabled = true;
-                html5QrCode.stop().then(() => {
-                    cameraRunning = false;
-                    lastCode = null;
-                    button.textContent = 'Resume Camera';
-                }).catch(err => console.error('Camera pause failed:', err))
-                    .finally(() => { button.disabled = false; });
-            } else {
+            if (!cameraRunning) {
                 startCamera();
+                return;
+            }
+
+            const button = document.getElementById('toggle_camera_btn');
+            try {
+                if (scannerPaused) {
+                    html5QrCode.resume();
+                    scannerPaused = false;
+                    button.textContent = 'Pause Scanner';
+                } else {
+                    html5QrCode.pause();
+                    scannerPaused = true;
+                    lastCode = null;
+                    button.textContent = 'Resume Scanner';
+                }
+            } catch (err) {
+                console.error('Scanner pause or resume failed:', err);
             }
         }
 
         // Handle Decoded QR Payload
         function onScanSuccess(decodedText) {
             missedFrames = 0;
-            if (scanInFlight || decodedText === lastCode) return;
+            if (scannerPaused || scanInFlight || decodedText === lastCode) return;
             lastCode = decodedText;
 
             let url;
