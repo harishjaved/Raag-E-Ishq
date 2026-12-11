@@ -229,13 +229,12 @@
             </p>
             <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
                 <a href="https://wa.me/919895126810?text={{ urlencode('Hi Joygivers, I have an enquiry regarding my confirmed booking ' . $booking->booking_reference) }}"
-                    target="_blank" rel="noopener noreferrer" class="btn-antique-gold inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition">
+                    target="_blank" rel="noopener noreferrer" class="contact-icon" aria-label="WhatsApp booking support" title="WhatsApp booking support">
                     <img src="{{ asset('images/social-whatsapp.svg') }}" alt="" width="20" height="20" class="shrink-0" />
-                    WhatsApp Support
                 </a>
                 <a href="mailto:Joygivers2022@gmail.com?subject={{ urlencode('Enquiry: Booking ' . $booking->booking_reference) }}"
-                    class="btn-obsidian-outline px-4 py-2 rounded-lg text-xs font-semibold transition">
-                    Joygivers2022@gmail.com
+                    class="contact-icon" aria-label="Email booking support" title="Email booking support">
+                    <img src="{{ asset('images/contact-email.svg') }}" alt="" width="24" height="24" />
                 </a>
             </div>
         </div>

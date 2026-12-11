@@ -6,7 +6,7 @@
 
 @php
     $concertHours = \App\Support\ConcertSchedule::hours();
-    $foodAvailabilityNotice = 'Food will also be available at the event.';
+    $foodAvailabilityNotice = 'Guests can enjoy a selection of food and beverages available for purchase at the venue.';
     $calendarDates = \App\Support\ConcertSchedule::start()->utc()->format('Ymd\THis\Z')
         . '/' . \App\Support\ConcertSchedule::end()->utc()->format('Ymd\THis\Z');
     $tierCardButtonClasses = 'w-full py-2 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-semibold transition leading-tight border';
@@ -142,7 +142,7 @@
                     A Musical Journey Through Timeless Hindi Melodies
                 </h2>
                 <p class="text-xs sm:text-sm text-[#9BA3B0] leading-relaxed">
-                    The programme brings together Hindi film classics and Sufi and semi-classical music.
+                    An evening of timeless Hindi melodies, soulful Sufi notes and unforgettable classics.
                 </p>
             </div>
 
@@ -336,7 +336,7 @@
                     ['images/artist-musician-flute.jpg', 'Sanwin Jenil, flute', 'object-[center_20%]'],
                     ['images/artist-musician-sitar.jpg', 'Yani, sitar', 'object-[center_22%]'],
                 ]],
-                ['title' => 'Food & Hospitality', 'description' => 'Available at the event', 'images' => [
+                ['title' => 'Food & Beverages', 'description' => 'Available at the venue on a paid basis.', 'images' => [
                     ['images/concert-hospitality.jpg', 'Illustrative concert hospitality table with snacks and tea', 'object-center'],
                 ]],
                 ['title' => 'Chavara Hall', 'description' => 'Near South Railway Station, Kochi', 'images' => [
@@ -1326,38 +1326,38 @@
                 </div>
 
                 <!-- Step 2: Guest Contact Details -->
-                <div class="border-t border-white/[0.08] pt-7 space-y-4">
+                <div class="booking-details border-t border-white/[0.08] pt-7 space-y-4">
                     <div class="text-[11px] uppercase tracking-[0.2em] font-bold text-[#9BA3B0]">
                         2 &bull; Your Details
                     </div>
 
                     <div class="space-y-4">
-                        <div class="space-y-1.5">
+                        <div class="booking-field space-y-1.5">
                             <label for="full_name" class="block text-xs font-semibold text-[#F5F3EE]">Full name <span class="text-[#D4AF37]">*</span></label>
-                            <input type="text" id="full_name" name="full_name" value="{{ old('full_name') }}" required placeholder="e.g. Aarav Sharma"
+                            <input type="text" id="full_name" name="full_name" autocomplete="name" value="{{ old('full_name') }}" required placeholder="e.g. Aarav Sharma"
                                 class="w-full px-4 py-3 rounded-xl bg-[#162030] border border-white/[0.14] text-sm text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="space-y-1.5">
+                            <div class="booking-field space-y-1.5">
                                 <label for="phone" class="block text-xs font-semibold text-[#F5F3EE]">WhatsApp number <span class="text-[#D4AF37]">*</span></label>
                                 <div class="flex gap-1.5">
                                     <span class="inline-flex items-center px-3 rounded-xl border border-white/[0.14] bg-[#1C283B] text-xs font-semibold text-[#E2B96F]">+91</span>
                                     <input type="tel" id="phone" name="phone" value="{{ old('phone') }}" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric" autocomplete="tel-national" data-numeric-phone placeholder="10-digit number"
-                                        class="min-w-0 flex-1 px-4 py-3 rounded-xl bg-[#162030] border border-white/[0.14] text-sm text-[#F5F3EE] font-mono placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
+                                        class="min-w-0 flex-1 px-4 py-3 rounded-xl bg-[#162030] border border-white/[0.14] text-sm text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
                                 </div>
                             </div>
 
-                            <div class="space-y-1.5">
+                            <div class="booking-field space-y-1.5">
                                 <label for="email" class="block text-xs font-semibold text-[#F5F3EE]">Email address <span class="text-[#D4AF37]">*</span></label>
-                                <input type="email" id="email" name="email" value="{{ old('email') }}" required placeholder="name@example.com"
+                                <input type="email" id="email" name="email" autocomplete="email" value="{{ old('email') }}" required placeholder="name@example.com"
                                     class="w-full px-4 py-3 rounded-xl bg-[#162030] border border-white/[0.14] text-sm text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
                             </div>
                         </div>
                     </div>
 
                     <!-- Booking and Transfer Notice -->
-                    <div class="rounded-xl bg-[#162030] border border-white/[0.08] p-4 sm:p-5 space-y-1.5 text-xs text-[#9BA3B0] leading-relaxed">
+                    <div class="booking-notice rounded-xl bg-[#162030] border border-white/[0.08] p-4 sm:p-5 space-y-1.5 text-xs text-[#9BA3B0] leading-relaxed">
                         <div class="text-[10px] uppercase tracking-[0.2em] font-bold text-[#F5F3EE]">Booking &amp; Transfer Notice</div>
                         <p>
                             As this is a charitable fundraising event, all confirmed and paid bookings are non-refundable. Ticket transfers to another guest are permitted prior to the event; in the unlikely event of cancellation or postponement, full refunds or rescheduled dates will be offered. We appreciate your understanding and support for the cause.
@@ -1366,13 +1366,13 @@
 
                     <!-- Consents -->
                     <div class="space-y-2.5 pt-1">
-                        <label class="flex items-start gap-2.5 cursor-pointer text-xs text-[#F5F3EE]">
+                        <label class="booking-consent flex items-start gap-2.5 cursor-pointer text-[#F5F3EE]">
                             <input type="checkbox" name="privacy_consent" value="1" required class="mt-0.5 w-4 h-4 rounded border-[#D4AF37]/50 bg-[#162030] text-[#D4AF37] focus:ring-0">
                             <span>
                                 I confirm the details for issuing my booking reference and QR entry passes, and acknowledge the charitable event booking policy.
                             </span>
                         </label>
-                        <label class="flex items-start gap-2.5 cursor-pointer text-xs text-[#9BA3B0]">
+                        <label class="booking-consent flex items-start gap-2.5 cursor-pointer text-[#9BA3B0]">
                             <input type="checkbox" name="marketing_opt_in" value="1" {{ old('marketing_opt_in') ? 'checked' : '' }} class="mt-0.5 w-4 h-4 rounded border-white/25 bg-[#162030] text-[#D4AF37] focus:ring-0">
                             <span>
                                 Keep me updated on future JoyGivers musical evenings and supporting education initiatives (optional).
@@ -1616,7 +1616,7 @@
         @php
             $experienceHighlights = [
                 ['Full Live Ensemble', 'Soulful Stage Sound', 'Three lead singers and nine live musicians perform together, with guitar, keys, flute, sitar, and percussion.'],
-                ['Warm Hospitality', 'Curated Setting & Refreshments', 'Food will be available at the event, and guests can purchase snacks at the venue.'],
+                ['Warm Hospitality', 'Curated Setting & Refreshments', 'Guests can enjoy a selection of food and beverages available for purchase at the venue.'],
                 ['Shared Celebration', 'All Generations Welcome', 'Enjoy familiar melodies with family and friends across generations.'],
                 ['Real Impact', 'Every Ticket Builds Futures', 'Ticket proceeds and donations help equip a science lab at Vyasa Vidyalaya in Kakkanad.'],
             ];
@@ -1810,9 +1810,8 @@
                         </div>
                         <a href="https://wa.me/919895126810?text={{ urlencode('Hi Joygivers, I have an enquiry about Raag-E-Ishq tickets at Chavara Hall.') }}"
                            target="_blank" rel="noopener noreferrer"
-                           class="btn-antique-gold inline-flex items-center justify-center gap-2 w-full sm:w-auto text-center px-4 py-2 rounded-lg font-semibold whitespace-nowrap">
+                           class="contact-icon" aria-label="WhatsApp booking support" title="WhatsApp booking support">
                             <img src="{{ asset('images/social-whatsapp.svg') }}" alt="" width="20" height="20" class="shrink-0" />
-                            WhatsApp Support
                         </a>
                     </div>
                 </div>
@@ -2591,7 +2590,7 @@
                         <a id="donate_wa_screenshot_btn" href="${escHtml(data.whatsapp_screenshot_url || ('https://wa.me/' + encodeURIComponent(data.whatsapp_desk_phone || '919895126810')))}" target="_blank" rel="noopener noreferrer"
                             class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold transition">
                             <img src="{{ asset('images/social-whatsapp.svg') }}" alt="" width="20" height="20" class="shrink-0" />
-                            <span>Send Screenshot on WhatsApp &rarr;</span>
+                            <span>Send payment screenshot &rarr;</span>
                         </a>
                         <a href="${escHtml(data.acknowledgement_url)}" class="btn-obsidian-outline px-4 py-2 rounded-lg font-semibold transition">
                             Open Payment &amp; UTR Page &rarr;

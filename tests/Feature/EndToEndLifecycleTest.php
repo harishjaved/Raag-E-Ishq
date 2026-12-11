@@ -96,7 +96,7 @@ class EndToEndLifecycleTest extends TestCase
         $paymentPageResponse->assertSeeInOrder([
             'Booking Reference:',
             $booking->booking_reference,
-            'Food will also be available at the event.',
+            'Guests can enjoy a selection of food and beverages available for purchase at the venue.',
             'Reservation & Verification Status',
         ]);
         $paymentPageResponse->assertSee('WhatsApp Payment Desk', false);

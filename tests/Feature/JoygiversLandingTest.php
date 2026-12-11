@@ -204,12 +204,12 @@ class JoygiversLandingTest extends TestCase
         $response->assertSee('leading-[1.62]', false);
         $response->assertDontSee('Fraunces', false);
         $response->assertSee('Joygivers2022@gmail.com');
-        $response->assertSee('+91 98951 26810');
+        $response->assertSee('href="tel:+919895126810"', false);
         $response->assertDontSee('events@joygivers.org');
         $response->assertDontSee('77366');
         $response->assertSee('@joy_givers2022');
         $response->assertSee('data-footer-instagram', false);
-        $response->assertSee('Follow JoyGivers on Instagram (@joy_givers2022)', false);
+        $response->assertSee('aria-label="Follow JoyGivers on Instagram"', false);
         $response->assertSee('hero-display-title', false);
         $response->assertSee('stat-figure', false);
         $response->assertSee('quote-display', false);
@@ -294,7 +294,7 @@ class JoygiversLandingTest extends TestCase
         $response->assertDontSee('>Repertoire<', false);
         $response->assertSeeInOrder(['id="lead-singers"', 'id="ensemble-musicians"'], false);
         $response->assertSee('Tabla, Flute & Sitar');
-        $response->assertSee('Food & Hospitality');
+        $response->assertSee('Food & Beverages');
         $response->assertDontSee('The Live Band');
         $response->assertSee('chavara-auditorium-kochi.jpg');
         $response->assertSee('Snacks will be available for purchase at the venue.');
@@ -371,7 +371,7 @@ class JoygiversLandingTest extends TestCase
         $response->assertDontSee('₹10,00,000');
         $response->assertDontSee('10 Lakh');
         $response->assertSee('Joygivers2022@gmail.com');
-        $response->assertSee('+91 98951 26810');
+        $response->assertSee('href="tel:+919895126810"', false);
         $response->assertDontSee('events@joygivers.org');
         $response->assertDontSee('77366');
         $response->assertSee('renderDonationProgress', false);
@@ -390,10 +390,12 @@ class JoygiversLandingTest extends TestCase
         $response->assertDontSee('Music Party', false);
         $response->assertDontSee('Non-Stop Party Sound', false);
         $response->assertDontSee('Founded in 2020, JoyGivers is a collective of ten women');
-        $response->assertSee('Email ID:');
-        $response->assertSee('Contact No:');
-        $response->assertSee('Social Media:');
-        $response->assertSee('@joy_givers2022');
+        $response->assertSee('aria-label="Email JoyGivers"', false);
+        $response->assertSee('aria-label="Call JoyGivers"', false);
+        $response->assertSee('aria-label="Follow JoyGivers on Instagram"', false);
+        $response->assertSee('aria-label="Contact JoyGivers on WhatsApp"', false);
+        $response->assertDontSee('Email ID:');
+        $response->assertDontSee('Contact No:');
         $response->assertSee('https://www.instagram.com/joy_givers2022/', false);
         $response->assertSee('Concert Partners &amp; Sponsors', false);
         $response->assertSee('images/chavara-cultural-logo.png', false);
@@ -457,7 +459,7 @@ class JoygiversLandingTest extends TestCase
         $response->assertSeeInOrder([
             'id="register"',
             'Confirm Your Booking',
-            'Food will also be available at the event.',
+            'Guests can enjoy a selection of food and beverages available for purchase at the venue.',
             'id="event_registration_form"',
         ], false);
         $response->assertSee(route('home'));

@@ -28,59 +28,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 
-    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="{{ asset('css/public-body-type.css') }}?v={{ filemtime(public_path('css/public-body-type.css')) }}">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        obsidian: {
-                            950: '#090E16',
-                            900: '#0D141F',
-                            850: '#111927',
-                            800: '#162030',
-                            700: '#1F2C40',
-                        },
-                        burgundy: {
-                            950: '#090E16',
-                            900: '#0D141F',
-                            800: '#162030',
-                            700: '#1F2C40',
-                        },
-                        emerald: {
-                            950: '#090E16',
-                            900: '#0D141F',
-                            800: '#162030',
-                        },
-                        sage: {
-                            200: '#F5F3EE',
-                            400: '#9BA3B0',
-                            500: '#727C8C',
-                        },
-                        gold: {
-                            300: '#EBD383',
-                            400: '#E2B96F',
-                            500: '#D4AF37',
-                            600: '#B89228',
-                            700: '#8D662A',
-                        },
-                        ivory: {
-                            50: '#F5F3EE',
-                            100: '#EBE7DE',
-                            200: '#D4CFC4',
-                        },
-                        espresso: '#162030',
-                    },
-                    fontFamily: {
-                        serif: ['"Kugile"', '"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    }
-                }
-            }
-        };
-    </script>
+    <link rel="stylesheet" href="{{ asset('css/concert-utilities.css') }}?v={{ filemtime(public_path('css/concert-utilities.css')) }}">
     <style>
         @font-face {
             font-family: 'Kugile';
@@ -541,14 +490,14 @@
                     <a href="{{ $baseHref }}#the-cause" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">The Cause</a>
                     <a href="{{ route('event.gallery') }}" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">Gallery</a>
                     <a href="{{ $baseHref }}#contact" onclick="closeMobileNav()" class="px-3 py-2 rounded-lg hover:bg-[#12151B] hover:text-[#E2B96F]">Contact</a>
-                    <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg hover:bg-[#12151B] text-[#E2B96F] flex items-center gap-2 mt-2 border-t border-white/[0.08] pt-3">
-                        <img src="{{ asset('images/social-instagram.svg') }}" alt="" width="20" height="20" class="inline-block shrink-0 align-middle" />
-                        <span>Instagram (@joy_givers2022)</span>
-                    </a>
-                    <a href="https://wa.me/919895126810" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg hover:bg-[#12151B] text-[#E2B96F] flex items-center gap-2">
-                        <img src="{{ asset('images/social-whatsapp.svg') }}" alt="" width="20" height="20" class="shrink-0" />
-                        <span>WhatsApp</span>
-                    </a>
+                    <div class="contact-links mt-2 border-t border-white/[0.08] pt-3">
+                        <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer" class="contact-icon" aria-label="Follow JoyGivers on Instagram" title="Follow JoyGivers on Instagram">
+                            <img src="{{ asset('images/social-instagram.svg') }}" alt="" width="24" height="24" />
+                        </a>
+                        <a href="https://wa.me/919895126810" target="_blank" rel="noopener noreferrer" class="contact-icon" aria-label="Contact JoyGivers on WhatsApp" title="Contact JoyGivers on WhatsApp">
+                            <img src="{{ asset('images/social-whatsapp.svg') }}" alt="" width="24" height="24" />
+                        </a>
+                    </div>
                 </nav>
             </div>
             <a href="{{ $baseHref }}#tickets" onclick="closeMobileNav()"
@@ -624,27 +573,20 @@
 
                 <div class="md:col-span-4 space-y-2.5 text-xs">
                     <h3 class="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#F5F3EE]">Contact</h3>
-                    <p>
-                        Email ID:
-                        <a href="mailto:Joygivers2022@gmail.com" class="text-[#F5F3EE] hover:text-[#E2B96F] underline-offset-2 hover:underline">Joygivers2022@gmail.com</a>
-                    </p>
-                    <p>
-                        Contact No:
-                        <a href="tel:+919895126810" class="text-[#E2B96F] font-semibold hover:underline">+91 98951 26810</a>
-                    </p>
-                    <p>
-                        Social Media:
-                        <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[#E2B96F] font-semibold hover:underline">
-                            <img src="{{ asset('images/social-instagram.svg') }}" alt="" width="20" height="20" class="inline-block shrink-0 align-middle" />
-                            <span>Instagram (@joy_givers2022)</span>
+                    <div class="contact-links">
+                        <a href="mailto:Joygivers2022@gmail.com" class="contact-icon" aria-label="Email JoyGivers" title="Email JoyGivers">
+                            <img src="{{ asset('images/contact-email.svg') }}" alt="" width="24" height="24" />
                         </a>
-                    </p>
-                    <p>
-                        <a href="https://wa.me/919895126810" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[#E2B96F] font-semibold hover:underline">
-                            <img src="{{ asset('images/social-whatsapp.svg') }}" alt="" width="20" height="20" class="shrink-0" />
-                            <span>WhatsApp</span>
+                        <a href="tel:+919895126810" class="contact-icon" aria-label="Call JoyGivers" title="Call JoyGivers">
+                            <img src="{{ asset('images/contact-phone.svg') }}" alt="" width="24" height="24" />
                         </a>
-                    </p>
+                        <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer" class="contact-icon" aria-label="Follow JoyGivers on Instagram" title="Follow JoyGivers on Instagram">
+                            <img src="{{ asset('images/social-instagram.svg') }}" alt="" width="24" height="24" />
+                        </a>
+                        <a href="https://wa.me/919895126810" target="_blank" rel="noopener noreferrer" class="contact-icon" aria-label="Contact JoyGivers on WhatsApp" title="Contact JoyGivers on WhatsApp">
+                            <img src="{{ asset('images/social-whatsapp.svg') }}" alt="" width="24" height="24" />
+                        </a>
+                    </div>
                 </div>
             </div>
 

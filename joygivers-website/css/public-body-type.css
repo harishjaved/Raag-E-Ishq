@@ -2,6 +2,71 @@
   font-size: 1.0625rem;
 }
 
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.contact-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 0.625rem;
+}
+
+.contact-icon img {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.contact-icon:hover {
+  background-color: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.contact-icon:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.project-writeup:focus-visible {
+  outline: 2px solid #518041;
+  outline-offset: 0.375rem;
+  border-radius: 0.125rem;
+}
+
+.project-writeup-title {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.public-reading .booking-details :is(label, input, .booking-notice p) {
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.booking-details :is(.booking-field, .booking-notice, .booking-consent) {
+  min-inline-size: 0;
+}
+
+.booking-details .booking-consent input {
+  flex-shrink: 0;
+  accent-color: #e2b96f;
+}
+
+.booking-details .booking-consent span {
+  font-weight: 400;
+}
+
 .page-shell {
   box-sizing: border-box;
   width: 100%;

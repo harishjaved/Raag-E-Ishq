@@ -1,9 +1,9 @@
-<div id="{{ $id }}-details" tabindex="-1" class="mt-4 scroll-mt-24 border-t border-[#D9EACA] pt-5 sm:mt-6 sm:pt-6">
+<div id="{{ $id }}-details" tabindex="-1" class="project-writeup mt-4 scroll-mt-24 border-t border-[#D9EACA] pt-5 sm:mt-6 sm:pt-6">
     <div class="max-w-prose space-y-3.5 text-forest-700">
         @foreach ($details as [$type, $content])
             @switch($type)
                 @case('title')
-                    <h4 class="font-editorial text-xl font-medium leading-snug text-forest-900 sm:text-2xl">{{ $content }}</h4>
+                    <h4 class="project-writeup-title text-forest-900">{{ $content }}</h4>
                     @break
                 @case('heading')
                     <h5 class="pt-1 font-semibold leading-snug text-leaf-700">{{ $content }}</h5>

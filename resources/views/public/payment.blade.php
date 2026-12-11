@@ -70,7 +70,7 @@
             </p>
             @if ($booking->is_attending)
                 <p class="inline-block rounded-lg border border-white/[0.12] bg-[#162030] px-4 py-2 text-sm font-medium leading-snug text-[#F5F3EE]">
-                    Food will also be available at the event.
+                    Guests can enjoy a selection of food and beverages available for purchase at the venue.
                 </p>
             @endif
         </div>
@@ -120,7 +120,7 @@
                         target="_blank" rel="noopener noreferrer"
                         class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold transition shadow-sm">
                         <img src="{{ asset('images/social-whatsapp.svg') }}" alt="" width="20" height="20" class="inline-block shrink-0 align-middle" />
-                        <span>Send Payment Screenshot on WhatsApp &rarr;</span>
+                        <span>Send payment screenshot &rarr;</span>
                     </a>
                 </div>
             </div>
@@ -182,7 +182,7 @@
                             target="_blank" rel="noopener noreferrer"
                             class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-[#111927] hover:bg-[#16A34A]/15 border border-[#16A34A]/55 text-[#4ADE80] text-xs font-semibold transition">
                             <img src="{{ asset('images/social-whatsapp.svg') }}" alt="" width="20" height="20" class="inline-block shrink-0 align-middle" />
-                            <span>Send Screenshot &amp; UTR on WhatsApp Desk &rarr;</span>
+                            <span>Send screenshot &amp; UTR &rarr;</span>
                         </a>
                     </form>
                 </div>

@@ -70,7 +70,7 @@
                             <a id="donation_wa_screenshot_btn" href="{{ $whatsappScreenshotUrl }}" target="_blank" rel="noopener noreferrer"
                                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold transition shadow-sm">
                                 <img src="{{ asset('images/social-whatsapp.svg') }}" alt="" width="20" height="20" class="inline-block shrink-0 align-middle" />
-                                <span>Send Screenshot on WhatsApp &rarr;</span>
+                                <span>Send payment screenshot &rarr;</span>
                             </a>
                         </div>
                     </div>

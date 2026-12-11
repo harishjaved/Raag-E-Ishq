@@ -50,7 +50,7 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
 
         $page = $this->get(route('booking.payment', $booking->booking_reference));
         $page->assertOk();
-        $page->assertSee('Send Payment Screenshot on WhatsApp');
+        $page->assertSee('Send payment screenshot');
         $page->assertSee('https://wa.me/919895126810?text=', false);
         $page->assertSee('payment_screenshot');
 
@@ -95,7 +95,7 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
 
         $show = $this->get(route('donation.show', $ref));
         $show->assertOk();
-        $show->assertSee('Send Screenshot on WhatsApp');
+        $show->assertSee('Send payment screenshot');
 
         $fakeImg = UploadedFile::fake()->image('donation-upi.png', 1000, 1200);
         $uploadRes = $this->postJson(route('donation.submit-payment', $ref), [
@@ -569,8 +569,8 @@ class WhatsAppScreenshotAndBugFixTest extends TestCase
             $response->assertSeeInOrder([$tier, $amount, $passes]);
         }
         $response->assertSee('Joygivers2022@gmail.com');
-        $response->assertSee('+91 98951 26810');
-        $response->assertSee('@joy_givers2022');
+        $response->assertSee('href="https://wa.me/919895126810"', false);
+        $response->assertSee('href="https://www.instagram.com/joy_givers2022/"', false);
 
         $this->get(route('downloads.file', 'JoyGivers-Raag-e-Ishq-Pitch-Deck.pdf'))->assertOk();
         $this->get(route('downloads.file', 'JoyGivers-Raag-e-Ishq-Pitch-Deck.pptx'))->assertOk();
