@@ -573,18 +573,22 @@
 
                 <div class="md:col-span-4 space-y-2.5 text-xs">
                     <h3 class="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#F5F3EE]">Contact</h3>
-                    <div class="contact-links">
-                        <a href="mailto:Joygivers2022@gmail.com" class="contact-icon" aria-label="Email JoyGivers" title="Email JoyGivers">
-                            <img src="{{ asset('images/contact-email.svg') }}" alt="" width="24" height="24" />
+                    <div class="grid gap-2 text-sm text-[#CBD5E1]">
+                        <a href="mailto:Joygivers2022@gmail.com" class="flex min-w-0 items-center gap-3 rounded-lg hover:text-[#E2B96F]">
+                            <span class="contact-icon"><img src="{{ asset('images/contact-email.svg') }}" alt="" width="24" height="24" /></span>
+                            <span class="min-w-0 break-words"><span class="sr-only">Email </span>Joygivers2022@gmail.com</span>
                         </a>
-                        <a href="tel:+919895126810" class="contact-icon" aria-label="Call JoyGivers" title="Call JoyGivers">
-                            <img src="{{ asset('images/contact-phone.svg') }}" alt="" width="24" height="24" />
+                        <a href="tel:+919895126810" class="flex min-w-0 items-center gap-3 rounded-lg hover:text-[#E2B96F]">
+                            <span class="contact-icon"><img src="{{ asset('images/contact-phone.svg') }}" alt="" width="24" height="24" /></span>
+                            <span><span class="sr-only">Call </span>+91 98951 26810</span>
                         </a>
-                        <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer" class="contact-icon" aria-label="Follow JoyGivers on Instagram" title="Follow JoyGivers on Instagram">
-                            <img src="{{ asset('images/social-instagram.svg') }}" alt="" width="24" height="24" />
+                        <a href="https://www.instagram.com/joy_givers2022/" target="_blank" rel="noopener noreferrer" class="flex min-w-0 items-center gap-3 rounded-lg hover:text-[#E2B96F]">
+                            <span class="contact-icon"><img src="{{ asset('images/social-instagram.svg') }}" alt="" width="24" height="24" /></span>
+                            <span class="min-w-0 break-words"><span class="sr-only">Instagram </span>@joy_givers2022</span>
                         </a>
-                        <a href="https://wa.me/919895126810" target="_blank" rel="noopener noreferrer" class="contact-icon" aria-label="Contact JoyGivers on WhatsApp" title="Contact JoyGivers on WhatsApp">
-                            <img src="{{ asset('images/social-whatsapp.svg') }}" alt="" width="24" height="24" />
+                        <a href="https://wa.me/919895126810" target="_blank" rel="noopener noreferrer" class="flex min-w-0 items-center gap-3 rounded-lg hover:text-[#E2B96F]">
+                            <span class="contact-icon"><img src="{{ asset('images/social-whatsapp.svg') }}" alt="" width="24" height="24" /></span>
+                            <span>WhatsApp</span>
                         </a>
                     </div>
                 </div>

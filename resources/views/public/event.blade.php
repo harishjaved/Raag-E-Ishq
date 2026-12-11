@@ -1583,7 +1583,7 @@
                             class="w-full min-w-0 sm:flex-1 lg:flex-none xl:flex-1 px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-xs sm:text-sm text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
                         <button type="submit" id="donate_submit_btn"
                             class="btn-ivory-primary w-full sm:w-auto lg:w-full xl:w-auto flex-shrink-0 py-3 px-4 sm:px-5 rounded-lg font-semibold text-xs sm:text-sm tracking-wide text-center leading-snug transition">
-                            Support the Cause &amp; Get Reference &rarr;
+                            Support the Cause
                         </button>
                     </div>
 

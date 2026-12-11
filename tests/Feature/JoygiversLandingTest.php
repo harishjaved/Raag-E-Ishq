@@ -72,6 +72,9 @@ class JoygiversLandingTest extends TestCase
             ->assertSeeInOrder([
                 '<article id="gaushala-adoption"',
                 '<article id="joymakers-programme"',
+                '<header id="joymakers"',
+                'What students do',
+                'JoyMakers volunteers with posters for the Jeevashraya bird sanctuary.',
                 '<article id="books-for-all"',
                 '<article id="tdhs-library"',
                 '<article id="jeevashraya"',
@@ -390,10 +393,15 @@ class JoygiversLandingTest extends TestCase
         $response->assertDontSee('Music Party', false);
         $response->assertDontSee('Non-Stop Party Sound', false);
         $response->assertDontSee('Founded in 2020, JoyGivers is a collective of ten women');
-        $response->assertSee('aria-label="Email JoyGivers"', false);
-        $response->assertSee('aria-label="Call JoyGivers"', false);
-        $response->assertSee('aria-label="Follow JoyGivers on Instagram"', false);
-        $response->assertSee('aria-label="Contact JoyGivers on WhatsApp"', false);
+        $response->assertSeeInOrder([
+            'images/contact-email.svg',
+            '>Joygivers2022@gmail.com</span>',
+            'images/contact-phone.svg',
+            '>+91 98951 26810</span>',
+            '>@joy_givers2022</span>',
+            '>WhatsApp</span>',
+        ], false);
+        $response->assertDontSee('Get Reference');
         $response->assertDontSee('Email ID:');
         $response->assertDontSee('Contact No:');
         $response->assertSee('https://www.instagram.com/joy_givers2022/', false);
