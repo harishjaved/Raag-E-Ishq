@@ -23,6 +23,10 @@
 
     <!-- Mobile (< md): Separate Unobstructed 16:9 Stage Image | Desktop (md+): Full-Bleed High-Opacity Hero Background -->
     <div id="hero_stage_media" class="relative w-full aspect-[16/9] overflow-hidden bg-[#070E1A] md:static md:aspect-auto">
+        <picture>
+        <source type="image/webp"
+                srcset="{{ asset('images/hero-stage-royal-960.webp') }} 960w, {{ asset('images/hero-stage-royal-1920.webp') }} 1920w"
+                sizes="100vw" />
         <img id="hero_stage_image"
              src="{{ asset('images/hero-stage-royal.jpg') }}?v={{ @filemtime(public_path('images/hero-stage-royal.jpg')) ?: '20261203' }}"
              alt="Six vocalists and live musicians performing in ivory attire under cobalt blue concert spotlights and sheer stage drapes"
@@ -31,6 +35,7 @@
              fetchpriority="high"
              decoding="async"
              class="pointer-events-none w-full h-full object-cover object-center md:absolute md:inset-0 z-0 opacity-100" />
+        </picture>
         <div aria-hidden="true" class="md:hidden pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-b from-transparent to-[#0D141F]"></div>
     </div>
 
@@ -1523,32 +1528,42 @@
                     </div>
                 </div>
 
-                <form id="cause_donation_form" action="{{ route('donate.store') }}" method="POST" class="space-y-5 flex-1 flex flex-col justify-between">
+                @php
+                    $donationErrors = $errors->getBag('donation');
+                    $donationAmount = $donationErrors->any() ? max(100, min(5000000, (int) old('amount_rupees', 2500))) : 2500;
+                    $customDonation = ! in_array($donationAmount, [2500, 5000], true);
+                @endphp
+                <form id="cause_donation_form" action="{{ route('donate.store', [], false) }}" method="POST" class="space-y-5 flex-1 flex flex-col justify-between">
                     @csrf
+                    @if ($donationErrors->any())
+                        <div role="alert" class="p-4 rounded-xl border border-[#F87171]/40 bg-[#2A1016] text-[#FCA5A5] text-sm">
+                            {{ $donationErrors->first() }}
+                        </div>
+                    @endif
                     <div class="space-y-3">
                         <div class="flex items-center justify-between gap-2">
                             <label class="block text-xs font-semibold text-[#F5F3EE]">Donation amount (INR)</label>
-                            <span id="donate_selected_summary" class="text-[11px] font-mono font-semibold text-[#E2B96F]">Selected: ₹2,500</span>
+                            <span id="donate_selected_summary" class="text-[11px] font-mono font-semibold text-[#E2B96F]">Selected: ₹{{ number_format($donationAmount) }}</span>
                         </div>
 
                         <div class="grid grid-cols-3 gap-2.5">
                             @foreach ([2500, 5000] as $preset)
                                 <button type="button" onclick="setDonationAmount({{ $preset }}, this)"
                                     data-preset-btn="{{ $preset }}"
-                                    class="py-2.5 px-3 rounded-lg border text-sm font-semibold transition {{ $preset === 2500 ? 'bg-[#F5F3EE] text-[#0D141F] border-white' : 'bg-[#1C283B] text-[#F5F3EE] border-white/[0.12] hover:border-[#D4AF37]/50' }}">
+                                    class="py-2.5 px-3 rounded-lg border text-sm font-semibold transition {{ $preset === $donationAmount ? 'bg-[#F5F3EE] text-[#0D141F] border-white' : 'bg-[#1C283B] text-[#F5F3EE] border-white/[0.12] hover:border-[#D4AF37]/50' }}">
                                     ₹{{ number_format($preset, 0) }}
                                 </button>
                             @endforeach
                             <button type="button" id="donate_custom_btn" onclick="enableCustomDonationAmount()"
-                                class="py-2.5 px-3 rounded-lg border text-sm font-semibold transition bg-[#1C283B] text-[#E2B96F] border-[#D4AF37]/40 hover:border-[#D4AF37]">
+                                class="py-2.5 px-3 rounded-lg border text-sm font-semibold transition {{ $customDonation ? 'bg-[#F5F3EE] text-[#0D141F] border-white' : 'bg-[#1C283B] text-[#E2B96F] border-[#D4AF37]/40 hover:border-[#D4AF37]' }}">
                                 Custom
                             </button>
                         </div>
 
-                        <div id="donate_custom_panel" class="hidden pt-1">
+                        <div id="donate_custom_panel" @class(['hidden' => ! $customDonation, 'pt-1'])>
                             <div class="flex items-center gap-3 rounded-xl bg-[#111927] border border-[#D4AF37]/45 px-4 py-2.5">
                                 <span class="text-sm font-semibold text-[#E2B96F]">₹</span>
-                                <input type="number" id="donate_amount_rupees" name="amount_rupees" min="100" max="5000000" value="2500" required
+                                <input type="number" id="donate_amount_rupees" name="amount_rupees" min="100" max="5000000" value="{{ $donationAmount }}" required
                                     oninput="syncCustomDonationAmount(this.value)"
                                     placeholder="Enter custom amount (min ₹100)"
                                     aria-label="Custom donation amount in rupees"
@@ -1562,23 +1577,23 @@
                     <div class="grid sm:grid-cols-2 gap-4">
                         <div class="sm:col-span-2 space-y-1">
                             <label for="donor_full_name" class="block text-xs font-semibold text-[#F5F3EE]">Donor Name *</label>
-                            <input type="text" id="donor_full_name" name="full_name" autocomplete="name" required placeholder="Your full name"
+                            <input type="text" id="donor_full_name" name="full_name" value="{{ $donationErrors->any() ? old('full_name') : '' }}" autocomplete="name" required maxlength="255" placeholder="Your full name"
                                 class="w-full px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-sm text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
                         </div>
                         <div class="space-y-1">
                             <label for="donor_phone" class="block text-xs font-semibold text-[#F5F3EE]">WhatsApp Number</label>
-                            <input type="tel" id="donor_phone" name="phone" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" autocomplete="tel-national" data-numeric-phone placeholder="10-digit WhatsApp" aria-describedby="donor_contact_help"
+                            <input type="tel" id="donor_phone" name="phone" value="{{ $donationErrors->any() ? old('phone') : '' }}" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" autocomplete="tel-national" data-numeric-phone placeholder="10-digit WhatsApp" aria-describedby="donor_contact_help"
                                 class="w-full px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-sm font-mono text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
                         </div>
                         <div class="space-y-1">
                             <label for="donor_email" class="block text-xs font-semibold text-[#F5F3EE]">Email Address</label>
-                            <input type="email" id="donor_email" name="email" autocomplete="email" placeholder="donor@example.com" aria-describedby="donor_contact_help"
+                            <input type="email" id="donor_email" name="email" value="{{ $donationErrors->any() ? old('email') : '' }}" autocomplete="email" maxlength="255" placeholder="donor@example.com" aria-describedby="donor_contact_help"
                                 class="w-full px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-sm text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
                         </div>
                     </div>
 
                     <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 sm:gap-4 items-stretch">
-                        <input type="text" id="donor_message" name="message" maxlength="400" placeholder="Dedication / Message (Optional)"
+                        <input type="text" id="donor_message" name="donor_note" value="{{ $donationErrors->any() ? old('donor_note') : '' }}" maxlength="400" placeholder="Dedication / Message (Optional)"
                             aria-label="Donation dedication or message"
                             class="w-full min-w-0 sm:flex-1 lg:flex-none xl:flex-1 px-3.5 py-2.5 rounded-lg bg-[#1C283B] border border-white/[0.14] text-xs sm:text-sm text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
                         <button type="submit" id="donate_submit_btn"
@@ -1599,7 +1614,6 @@
                     </div>
                 </form>
 
-                <div id="donate_feedback_box" class="hidden mt-5 p-4 rounded-xl border text-xs space-y-2"></div>
             </div>
         </div>
     </div>
@@ -2551,257 +2565,18 @@
         }
     });
 
-    document.getElementById('cause_donation_form')?.addEventListener('submit', async function (e) {
-        e.preventDefault();
-        const form = this;
-        const feedback = document.getElementById('donate_feedback_box');
-        const submitBtn = document.getElementById('donate_submit_btn');
-        if (!feedback || !submitBtn) return;
+    const donationForm = document.getElementById('cause_donation_form');
+    const donationSubmitButton = document.getElementById('donate_submit_btn');
 
-        submitBtn.disabled = true;
-        const originalText = submitBtn.textContent;
-        submitBtn.textContent = 'Recording Contribution...';
-        feedback.classList.add('hidden');
+    donationForm?.addEventListener('submit', () => {
+        donationSubmitButton.disabled = true;
+        donationSubmitButton.textContent = 'Opening Payment…';
+    });
 
-        try {
-            const formData = new FormData(form);
-            const res = await fetch(form.action, {
-                method: 'POST',
-                headers: {
-                    'Accept': 'application/json',
-                    'X-CSRF-TOKEN': formData.get('_token'),
-                },
-                body: formData,
-            });
-
-            const csrfToken = formData.get('_token');
-            const data = await res.json();
-            const escHtml = (val) => String(val ?? '').replace(/[&<>"']/g, (ch) => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-            })[ch]);
-
-            if (!res.ok) {
-                const errMsg = data?.errors ? Object.values(data.errors).flat()[0] : (data?.message || 'Unable to process donation.');
-                feedback.className = 'p-4 rounded-xl border border-[#F87171]/40 bg-[#2A1016] text-[#FCA5A5] text-xs space-y-2';
-                feedback.textContent = errMsg;
-                feedback.classList.remove('hidden');
-            } else {
-                if (data.donation_progress) {
-                    renderDonationProgress(data.donation_progress, true);
-                }
-                feedback.className = 'p-5 rounded-xl border border-[#D4AF37]/45 bg-[#1C283B] text-[#F5F3EE] text-xs space-y-4';
-                feedback.innerHTML = `
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="font-semibold text-[#E2B96F] text-sm">Step 2: Complete UPI Payment &bull; Ref: <span class="font-mono">${escHtml(data.donation_reference)}</span></div>
-                        <span class="px-2.5 py-0.5 rounded-full bg-[#111927] border border-[#D4AF37]/40 text-[10px] uppercase tracking-wider font-semibold text-[#E2B96F]">Awaiting Payment</span>
-                    </div>
-                    <p class="text-[#9BA3B0] leading-relaxed">${escHtml(data.message)}</p>
-                    <div class="flex flex-wrap gap-2 pt-1">
-                        <button type="button" id="donate_open_upi_btn" aria-expanded="false" aria-controls="donate_upi_payment_panel"
-                            class="btn-antique-gold px-4 py-2 rounded-lg font-semibold transition">
-                            Pay ${escHtml(data.formatted_amount)} via UPI &rarr;
-                        </button>
-                        <a id="donate_wa_screenshot_btn" href="${escHtml(data.whatsapp_screenshot_url || ('https://wa.me/' + encodeURIComponent(data.whatsapp_desk_phone || '919895126810')))}" target="_blank" rel="noopener noreferrer"
-                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold transition">
-                            <img src="{{ asset('images/social-whatsapp.svg') }}" alt="" width="20" height="20" class="shrink-0" />
-                            <span>Send payment screenshot &rarr;</span>
-                        </a>
-                        <a href="${escHtml(data.acknowledgement_url)}" class="btn-obsidian-outline px-4 py-2 rounded-lg font-semibold transition">
-                            Open Payment &amp; UTR Page &rarr;
-                        </a>
-                    </div>
-                    <div id="donate_upi_payment_panel" class="hidden pt-4 border-t border-white/[0.1]">
-                        <div class="grid sm:grid-cols-12 gap-5 items-center">
-                            <div class="sm:col-span-5 text-center space-y-2">
-                                <div class="inline-block p-2.5 bg-white rounded-lg border border-[#D4AF37]/45 max-w-[175px] [&>svg]:w-full [&>svg]:h-auto">
-                                    ${data.qr_svg || ''}
-                                </div>
-                                <div class="text-[10px] uppercase tracking-wider text-[#E2B96F] font-semibold">Scan with GPay / PhonePe / Paytm</div>
-                            </div>
-                            <div class="sm:col-span-7 space-y-3">
-                                <div class="p-3 rounded-lg bg-[#111927] border border-white/[0.08] space-y-1.5">
-                                    <div class="text-[10px] uppercase tracking-wider text-[#9BA3B0]">Payee &bull; ${escHtml(data.payee_name || 'Joygivers')}</div>
-                                    <div class="flex flex-wrap items-center justify-between gap-2">
-                                        <span class="font-mono text-xs font-semibold text-[#F5F3EE]">${escHtml(data.upi_vpa)}</span>
-                                        <button type="button" id="donate_copy_vpa_btn" class="px-2.5 py-1 rounded bg-[#162030] border border-white/[0.14] hover:border-[#D4AF37]/50 text-[11px] font-semibold text-[#E2B96F] transition">
-                                            Copy UPI ID
-                                        </button>
-                                    </div>
-                                    <a href="${escHtml(data.upi_uri)}" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#E2B96F] hover:underline pt-0.5">
-                                        <span>Open Mobile UPI App &rarr;</span>
-                                    </a>
-                                </div>
-                                <form id="donate_confirm_utr_form" class="space-y-2">
-                                    <label for="inline_donate_utr" class="block text-[11px] font-semibold text-[#F5F3EE]">
-                                        Completed payment? Enter 12-digit UTR and/or attach UPI screenshot
-                                    </label>
-                                    <div class="flex flex-col sm:flex-row gap-2">
-                                        <input type="text" id="inline_donate_utr" minlength="6" maxlength="35" pattern="[A-Za-z0-9\-_]{6,35}" placeholder="e.g. 432918273645"
-                                            class="min-w-0 flex-1 px-3 py-2 rounded-lg bg-[#111927] border border-white/[0.16] text-xs font-mono text-[#F5F3EE] placeholder:text-[#727C8C] focus:outline-none focus:border-[#D4AF37]">
-                                        <button type="submit" id="donate_confirm_utr_btn"
-                                            class="btn-ivory-primary px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition">
-                                            Confirm Payment &rarr;
-                                        </button>
-                                    </div>
-                                    <div>
-                                        <input type="file" id="inline_donate_screenshot" accept="image/jpeg,image/png,image/webp"
-                                            class="w-full text-[11px] text-[#9BA3B0] file:mr-2 file:py-1 file:px-2.5 file:rounded file:border file:border-[#D4AF37]/40 file:text-[11px] file:font-semibold file:bg-[#162030] file:text-[#E2B96F] bg-[#111927] border border-white/[0.14] rounded-lg p-1 cursor-pointer">
-                                    </div>
-                                    <div id="inline_donate_utr_err" class="hidden text-[11px] text-[#FCA5A5]"></div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                `;
-                feedback.classList.remove('hidden');
-
-                const openBtn = document.getElementById('donate_open_upi_btn');
-                const upiPanel = document.getElementById('donate_upi_payment_panel');
-                const copyBtn = document.getElementById('donate_copy_vpa_btn');
-                const utrForm = document.getElementById('donate_confirm_utr_form');
-                const waDonateBtn = document.getElementById('donate_wa_screenshot_btn');
-                const inlineUtrInput = document.getElementById('inline_donate_utr');
-                const inlineScreenshotInput = document.getElementById('inline_donate_screenshot');
-
-                function syncInlineDonateWaLink() {
-                    if (!waDonateBtn) return;
-                    const liveUtr = (inlineUtrInput?.value || '').trim();
-                    const desk = data.whatsapp_desk_phone || '919895126810';
-                    const text = [
-                        '*Joygivers • Raag-E-Ishq Payment Screenshot*',
-                        '',
-                        `• *Reference:* ${data.donation_reference}`,
-                        `• *Name:* ${data.donor_name || 'Supporter'}`,
-                        '• *Details:* Cause Donation (Zero Seats)',
-                        `• *Amount Paid:* ${data.formatted_amount}`,
-                        `• *UTR / Ref:* ${liveUtr || 'Attached in screenshot below'}`,
-                        `• *Verification Link:* ${data.acknowledgement_url}`,
-                        '',
-                        'Attaching my UPI payment screenshot here for quick verification.'
-                    ].join('\n');
-                    waDonateBtn.href = `https://wa.me/${encodeURIComponent(desk)}?text=${encodeURIComponent(text)}`;
-                }
-
-                inlineUtrInput?.addEventListener('input', syncInlineDonateWaLink);
-
-                openBtn?.addEventListener('click', () => {
-                    upiPanel?.classList.remove('hidden');
-                    openBtn.setAttribute('aria-expanded', 'true');
-                    upiPanel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                    inlineUtrInput?.focus();
-                });
-
-                copyBtn?.addEventListener('click', async () => {
-                    try {
-                        await navigator.clipboard.writeText(String(data.upi_vpa || ''));
-                        copyBtn.textContent = 'Copied!';
-                        setTimeout(() => { copyBtn.textContent = 'Copy UPI ID'; }, 2000);
-                    } catch {
-                        copyBtn.textContent = data.upi_vpa || '';
-                    }
-                });
-
-                utrForm?.addEventListener('submit', async (ev) => {
-                    ev.preventDefault();
-                    const utrBtn = document.getElementById('donate_confirm_utr_btn');
-                    const utrErr = document.getElementById('inline_donate_utr_err');
-                    const utrVal = inlineUtrInput?.value.trim() || '';
-                    const file = inlineScreenshotInput?.files?.[0] || null;
-                    if (utrVal.length > 0 && (utrVal.length < 6 || utrVal.length > 35 || !/^[A-Za-z0-9\-_]+$/.test(utrVal))) {
-                        if (utrErr) {
-                            utrErr.textContent = 'UTR reference must be 6–35 alphanumeric characters or dashes (no spaces).';
-                            utrErr.classList.remove('hidden');
-                        }
-                        return;
-                    }
-                    if (utrVal.length < 6 && !file) {
-                        if (utrErr) {
-                            utrErr.textContent = 'Please enter a valid 6–35 character UTR reference or attach a UPI screenshot.';
-                            utrErr.classList.remove('hidden');
-                        }
-                        return;
-                    }
-
-                    if (utrBtn) {
-                        utrBtn.disabled = true;
-                        utrBtn.textContent = 'Recording...';
-                    }
-                    utrErr?.classList.add('hidden');
-
-                    try {
-                        const submitUrl = data.submit_payment_url || `/donations/${encodeURIComponent(data.donation_reference)}/submit-payment`;
-                        const proofBody = new FormData();
-                        if (utrVal !== '') {
-                            proofBody.append('utr_reference', utrVal);
-                        }
-                        if (file) {
-                            const compressed = await window.joygiversCompressScreenshot(file);
-                            if (compressed?.file) {
-                                proofBody.append('payment_screenshot', compressed.file, compressed.name);
-                            } else if (compressed?.dataUrl) {
-                                proofBody.append('payment_screenshot_data_client', compressed.dataUrl);
-                                proofBody.append('payment_screenshot_name_client', compressed.name || 'payment-screenshot.jpg');
-                            } else {
-                                proofBody.append('payment_screenshot', file);
-                            }
-                        }
-                        const confirmRes = await fetch(submitUrl, {
-                            method: 'POST',
-                            headers: {
-                                'Accept': 'application/json',
-                                'X-CSRF-TOKEN': csrfToken || '',
-                            },
-                            body: proofBody,
-                        });
-                        const confirmData = await confirmRes.json();
-                        if (!confirmRes.ok) {
-                            const msg = confirmData?.errors ? Object.values(confirmData.errors).flat()[0] : (confirmData?.message || 'Unable to verify UTR reference.');
-                            if (utrErr) {
-                                utrErr.textContent = msg;
-                                utrErr.classList.remove('hidden');
-                            }
-                        } else {
-                            if (confirmData.donation_progress) {
-                                renderDonationProgress(confirmData.donation_progress, true);
-                            }
-                            feedback.className = 'p-5 rounded-xl border border-[#D4AF37]/60 bg-[#162030] text-[#F5F3EE] text-xs space-y-3';
-                            feedback.innerHTML = `
-                                <div class="flex items-center gap-2.5">
-                                    <span class="w-6 h-6 rounded-full bg-[#D4AF37] text-[#0B0D10] inline-flex items-center justify-center font-bold text-xs flex-shrink-0">&#10003;</span>
-                                    <div class="font-semibold text-[#E2B96F] text-sm">Thank You for Your Payment! &bull; Ref: <span class="font-mono">${escHtml(confirmData.donation_reference)}</span></div>
-                                </div>
-                                <p class="text-[#F5F3EE] leading-relaxed">${escHtml(confirmData.message)}</p>
-                                <div class="flex flex-wrap items-center gap-3 pt-1">
-                                    <a href="${escHtml(confirmData.acknowledgement_url)}" class="btn-antique-gold px-4 py-2 rounded-lg font-semibold transition">
-                                        View / Print Official Receipt &rarr;
-                                    </a>
-                                    <span class="font-mono text-[11px] text-[#9BA3B0]">UTR: ${escHtml(confirmData.utr_reference)}</span>
-                                </div>
-                            `;
-                        }
-                    } catch {
-                        if (utrErr) {
-                            utrErr.textContent = 'Network issue while recording UTR. Please use the Payment & UTR Page button above.';
-                            utrErr.classList.remove('hidden');
-                        }
-                    } finally {
-                        if (utrBtn) {
-                            utrBtn.disabled = false;
-                            utrBtn.textContent = 'Confirm Payment →';
-                        }
-                    }
-                });
-
-                form.reset();
-                const defaultPresetBtn = document.querySelector('[data-preset-btn="2500"]');
-                setDonationAmount(2500, defaultPresetBtn);
-            }
-        } catch (err) {
-            form.submit();
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.textContent = originalText;
-        }
+    window.addEventListener('pageshow', () => {
+        if (!donationSubmitButton) return;
+        donationSubmitButton.disabled = false;
+        donationSubmitButton.textContent = 'Support the Cause';
     });
 
     function normalizePhoneDigits(raw) {

@@ -88,12 +88,13 @@
                     </div>
                 @endif
 
-                <form id="donation_proof_form" action="{{ route('donation.submit-payment', $donation->donation_reference) }}" method="POST" enctype="multipart/form-data" class="space-y-3 pt-2 border-t border-white/[0.08]">
+                <form id="donation_proof_form" action="{{ route('donation.submit-payment', $donation->donation_reference, false) }}" method="POST" enctype="multipart/form-data" class="space-y-3 pt-2 border-t border-white/[0.08]">
                     @csrf
                     <input type="hidden" id="donation_screenshot_data_client" name="payment_screenshot_data_client" value="">
                     <input type="hidden" id="donation_screenshot_name_client" name="payment_screenshot_name_client" value="">
                     <div class="flex flex-wrap gap-2">
-                        <input type="text" id="donation_utr_input" name="utr_reference" value="{{ old('utr_reference', $donation->utr_reference) }}" required
+                        <label for="donation_utr_input" class="w-full text-sm font-semibold">UTR / Transaction Reference</label>
+                        <input type="text" id="donation_utr_input" name="utr_reference" value="{{ old('utr_reference', $donation->utr_reference) }}"
                             minlength="6" maxlength="35" pattern="[A-Za-z0-9\-_]{6,35}"
                             title="6–35 alphanumeric characters or dashes (e.g. 12-digit UPI UTR)"
                             placeholder="Enter 12-digit UTR / UPI Ref (6–35 chars)"

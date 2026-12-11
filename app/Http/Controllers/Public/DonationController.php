@@ -32,6 +32,14 @@ class DonationController extends Controller
         }
 
         $donation = $inventoryService->createStandaloneDonation($validated, $request->ip());
+        $paymentPath = route('donation.show', ['reference' => $donation->donation_reference], false);
+        $pendingNotice = "Contribution pledge for {$donation->formatted_amount} is registered under reference {$donation->donation_reference} (zero hall seats affected). Complete UPI payment below and submit your UTR reference or screenshot to receive your thank-you acknowledgement.";
+        if (! $request->expectsJson()) {
+            $request->session()->flash('success', $pendingNotice);
+
+            return new RedirectResponse($paymentPath, 303);
+        }
+
         $vpa = config('services.razorpay.merchant_vpa', 'mujammilibrahim007@okhdfcbank');
         $merchantName = config('services.razorpay.merchant_name', 'Joygivers');
         $rupees = number_format($donation->amount_paise / 100, 2, '.', '');
@@ -55,10 +63,7 @@ class DonationController extends Controller
             deskPhone: $whatsappDeskPhone
         );
 
-        $pendingNotice = "Contribution pledge for {$donation->formatted_amount} is registered under reference {$donation->donation_reference} (zero hall seats affected). Complete UPI payment below and submit your UTR reference or screenshot to receive your thank-you acknowledgement.";
-
-        if ($request->expectsJson()) {
-            return response()->json([
+        return response()->json([
                 'status' => 'success',
                 'donation_reference' => $donation->donation_reference,
                 'donation_status' => $donation->status,
@@ -75,11 +80,7 @@ class DonationController extends Controller
                 'submit_payment_url' => route('donation.submit-payment', ['reference' => $donation->donation_reference], false),
                 'donation_progress' => $donationProgress,
                 'message' => $pendingNotice,
-            ], 201);
-        }
-
-        return redirect()->route('donation.show', ['reference' => $donation->donation_reference])
-            ->with('success', $pendingNotice);
+        ], 201);
     }
 
     public function show(string $reference, RazorpayService $razorpayService, PaymentScreenshotService $screenshotService): View|RedirectResponse

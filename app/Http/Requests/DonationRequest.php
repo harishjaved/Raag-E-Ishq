@@ -9,6 +9,10 @@ class DonationRequest extends FormRequest
 {
     use SanitizesInputs;
 
+    protected $errorBag = 'donation';
+
+    protected $redirect = '/event#donate';
+
     public function authorize(): bool
     {
         return true;

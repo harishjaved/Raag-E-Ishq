@@ -543,6 +543,34 @@ class JoygiversLandingTest extends TestCase
         $this->assertEquals(3, $booking->tickets->where('ticket_category_id', $bronze->id)->count());
     }
 
+    public function test_donation_form_redirects_to_the_utr_page_and_retains_validation_input(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $form = [
+            'full_name' => 'Browser Checkout Donor',
+            'amount_rupees' => 1250,
+            'donor_note' => 'For the science lab',
+        ];
+        $this->from('/event')->post('/donate', $form)
+            ->assertRedirect('/event#donate')
+            ->assertSessionHasErrors(['email', 'phone'], null, 'donation')
+            ->assertSessionHasInput('full_name', $form['full_name']);
+        $this->get('/event')->assertSee('Please share either a WhatsApp number or an Email address.');
+
+        $response = $this->post('/donate', $form + ['email' => 'donor@example.test']);
+        $donation = Donation::sole();
+        $paymentPath = route('donation.show', $donation->donation_reference, false);
+        $response->assertStatus(303)->assertHeader('Location', $paymentPath);
+        $this->assertSame($form['donor_note'], $donation->donor_note);
+        $this->get($paymentPath)->assertOk()->assertSee('UTR / Transaction Reference');
+
+        $this->post(route('donation.submit-payment', $donation->donation_reference, false), [
+            'utr_reference' => '123456789012',
+        ])->assertRedirect();
+        $this->assertSame(Donation::STATUS_PAYMENT_SUBMITTED, $donation->fresh()->status);
+    }
+
     public function test_event_page_donation_bar_counts_only_confirmed_donations_toward_fifteen_lakh_target(): void
     {
         $this->seed(DatabaseSeeder::class);
