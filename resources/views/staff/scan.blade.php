@@ -2,14 +2,13 @@
 <html lang="en" class="h-full bg-slate-950 text-slate-100">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Gate Scanner — Raag-E-Ishq</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <link rel="stylesheet" href="{{ asset('css/concert-utilities.css') }}?v={{ filemtime(public_path('css/concert-utilities.css')) }}">
+    <script src="{{ asset('js/vendor/html5-qrcode-2.3.8.min.js') }}" defer></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; touch-action: manipulation; }
+        body { font-family: system-ui, sans-serif; touch-action: manipulation; }
         #reader video { border-radius: 1rem; width: 100% !important; height: auto !important; }
         #reader__scan_region { background: rgba(0,0,0,0.4); border-radius: 1rem; }
         input:-webkit-autofill,
@@ -24,7 +23,7 @@
 <body class="min-h-full flex flex-col bg-slate-950 text-slate-100">
     <!-- Top Navigation Bar -->
     <header class="border-b border-[#D4AF37]/30 bg-[#2C060E]/95 backdrop-blur sticky top-0 z-50 px-5 py-3">
-        <div class="max-w-md mx-auto flex items-center justify-between">
+        <div class="max-w-md mx-auto flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
                 <span class="w-7 h-7 rounded-lg bg-[#D4AF37]/20 text-[#E5C158] font-bold text-xs flex items-center justify-center border border-[#D4AF37]/40">GS</span>
                 <div>
@@ -45,7 +44,7 @@
 
     <main class="flex-grow max-w-md w-full mx-auto px-5 py-5 space-y-4">
         <!-- Live Tri-State Result Display Overlay -->
-        <div id="result_container" class="hidden transition-all duration-300 transform">
+        <div id="result_container" class="hidden" role="status" aria-live="polite">
             <!-- Dynamic Result Card injected via JS -->
         </div>
 
@@ -103,7 +102,10 @@
     <script>
         const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
         let html5QrCode = null;
-        let isProcessing = false;
+        let scanInFlight = false;
+        let lastCode = null;
+        let missedFrames = 0;
+        const clearAfterMissedFrames = 8;
         let cameraRunning = false;
         let admittedCounter = {{ $todayCheckinsCount }};
         let resultAutoHideTimer = null;
@@ -142,6 +144,7 @@
         function withAudioReady(fn) {
             if (!audioCtx || !soundEnabled) return;
             unlockAudioContext().then(() => {
+                if (!soundEnabled) return;
                 try {
                     fn(audioCtx.currentTime);
                 } catch (e) {
@@ -166,13 +169,14 @@
             });
         }
 
-        function playSiren(mode = 'wail') {
+        function playInvalidSound() {
+            if (!soundEnabled) return;
             try {
                 if (navigator.vibrate) navigator.vibrate([180, 80, 180, 80, 260]);
             } catch (e) {}
 
             withAudioReady((now) => {
-                const duration = mode === 'hilo' ? 1.2 : 1.45;
+                const duration = 1.45;
                 const master = audioCtx.createGain();
                 master.gain.setValueAtTime(0.001, now);
                 master.gain.exponentialRampToValueAtTime(0.45, now + 0.04);
@@ -186,26 +190,17 @@
                 osc1.type = 'sawtooth';
                 osc2.type = 'square';
 
-                if (mode === 'hilo') {
-                    const tones = [880, 620, 880, 620, 880, 620];
-                    const step = duration / tones.length;
-                    tones.forEach((hz, idx) => {
-                        osc1.frequency.setValueAtTime(hz, now + idx * step);
-                        osc2.frequency.setValueAtTime(hz * 1.01, now + idx * step);
-                    });
-                } else {
-                    osc1.frequency.setValueAtTime(520, now);
-                    osc1.frequency.exponentialRampToValueAtTime(1020, now + 0.36);
-                    osc1.frequency.exponentialRampToValueAtTime(500, now + 0.72);
-                    osc1.frequency.exponentialRampToValueAtTime(1020, now + 1.08);
-                    osc1.frequency.exponentialRampToValueAtTime(460, now + duration);
+                osc1.frequency.setValueAtTime(520, now);
+                osc1.frequency.exponentialRampToValueAtTime(1020, now + 0.36);
+                osc1.frequency.exponentialRampToValueAtTime(500, now + 0.72);
+                osc1.frequency.exponentialRampToValueAtTime(1020, now + 1.08);
+                osc1.frequency.exponentialRampToValueAtTime(460, now + duration);
 
-                    osc2.frequency.setValueAtTime(525, now);
-                    osc2.frequency.exponentialRampToValueAtTime(1030, now + 0.36);
-                    osc2.frequency.exponentialRampToValueAtTime(505, now + 0.72);
-                    osc2.frequency.exponentialRampToValueAtTime(1030, now + 1.08);
-                    osc2.frequency.exponentialRampToValueAtTime(465, now + duration);
-                }
+                osc2.frequency.setValueAtTime(525, now);
+                osc2.frequency.exponentialRampToValueAtTime(1030, now + 0.36);
+                osc2.frequency.exponentialRampToValueAtTime(505, now + 0.72);
+                osc2.frequency.exponentialRampToValueAtTime(1030, now + 1.08);
+                osc2.frequency.exponentialRampToValueAtTime(465, now + duration);
 
                 const filter = audioCtx.createBiquadFilter();
                 filter.type = 'lowpass';
@@ -222,11 +217,14 @@
             });
         }
 
-        function playDuplicateSound() { playSiren('hilo'); }
-        function playInvalidSound() { playSiren('wail'); }
+        function escapeText(value) {
+            return String(value ?? '').replace(/[&<>"']/g, char => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[char]);
+        }
 
         // Tri-State UI Card Renderer
-        function showResultCard(type, title, message, details = {}) {
+        function showResultCard(type, title, message, details = {}, scrollToResult = true) {
             const container = document.getElementById('result_container');
             container.classList.remove('hidden');
 
@@ -238,7 +236,6 @@
                 colorClasses = 'bg-emerald-950 border-emerald-500 text-emerald-100 shadow-emerald-500/20';
                 iconSvg = `<svg class="w-8 h-8 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>`;
             } else if (type === 'ORANGE_ALREADY_USED') {
-                playDuplicateSound();
                 colorClasses = 'bg-amber-950 border-amber-500 text-amber-100 shadow-amber-500/20';
                 iconSvg = `<svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`;
             } else {
@@ -248,25 +245,25 @@
             }
 
             container.innerHTML = `
-                <div class="p-5 rounded-3xl border-2 ${colorClasses} shadow-2xl space-y-3 animate-bounce-short">
+                <div class="p-5 rounded-3xl border-2 ${colorClasses} shadow-2xl space-y-3">
                     <div class="flex items-center gap-3">
                         ${iconSvg}
                         <div>
-                            <div class="text-xs uppercase font-extrabold tracking-wider">${title}</div>
-                            <div class="text-sm font-semibold">${message}</div>
+                            <div class="text-xs uppercase font-extrabold tracking-wider">${escapeText(title)}</div>
+                            <div class="text-sm font-semibold">${escapeText(message)}</div>
                         </div>
                     </div>
                     ${details.attendee_name ? `
                         <div class="pt-2 border-t border-slate-700/60 text-xs space-y-1">
-                            <div class="flex justify-between"><span>Attendee:</span> <strong class="text-white">${details.attendee_name}</strong></div>
-                            <div class="flex justify-between"><span>Category:</span> <span class="font-bold text-amber-400">${details.category || 'General'}</span></div>
-                            ${details.seat_code ? `<div class="flex justify-between"><span>Seat:</span> <span class="font-mono font-bold text-emerald-300">${details.seat_code}</span></div>` : ''}
-                            <div class="flex justify-between"><span>Ticket #:</span> <span class="font-mono">${details.ticket_number || ''}</span></div>
-                            ${details.checked_in_at ? `<div class="flex justify-between text-[11px] text-slate-400"><span>Admitted At:</span> <span>${details.checked_in_at}</span></div>` : ''}
+                            <div class="flex justify-between gap-2"><span>Attendee:</span> <strong class="text-right break-words min-w-0 text-white">${escapeText(details.attendee_name)}</strong></div>
+                            <div class="flex justify-between"><span>Category:</span> <span class="font-bold text-amber-400">${escapeText(details.category || 'General')}</span></div>
+                            ${details.seat_code ? `<div class="flex justify-between"><span>Seat:</span> <span class="font-mono font-bold text-emerald-300">${escapeText(details.seat_code)}</span></div>` : ''}
+                            <div class="flex justify-between"><span>Ticket #:</span> <span class="font-mono">${escapeText(details.ticket_number)}</span></div>
+                            ${details.checked_in_at ? `<div class="flex justify-between text-[11px] text-slate-400"><span>Admitted At:</span> <span>${escapeText(details.checked_in_at)}</span></div>` : ''}
                         </div>
                     ` : ''}
                     <button onclick="dismissResult()" class="w-full mt-2 py-2 rounded-xl bg-black/40 hover:bg-black/60 text-xs font-bold transition">
-                        Scan Next Ticket
+                        Dismiss
                     </button>
                 </div>
             `;
@@ -276,7 +273,7 @@
                 clearTimeout(resultAutoHideTimer);
             }
             resultAutoHideTimer = setTimeout(dismissResult, 10000);
-            container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            if (scrollToResult) container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
         function dismissResult() {
@@ -285,12 +282,21 @@
                 resultAutoHideTimer = null;
             }
             document.getElementById('result_container').classList.add('hidden');
-            isProcessing = false;
         }
 
         // Camera Initialization
         function startCamera() {
-            html5QrCode = new Html5Qrcode("reader");
+            const button = document.getElementById('toggle_camera_btn');
+            if (typeof Html5Qrcode === 'undefined') {
+                document.getElementById('reader').textContent = 'Camera scanner unavailable. Use Manual Lookup below.';
+                button.disabled = true;
+                return;
+            }
+            button.disabled = true;
+            html5QrCode ??= new Html5Qrcode('reader', {
+                formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE],
+                verbose: false,
+            });
             const config = { fps: 15, qrbox: { width: 220, height: 220 }, aspectRatio: 1.0 };
             
             html5QrCode.start(
@@ -300,7 +306,7 @@
                 onScanFailure
             ).then(() => {
                 cameraRunning = true;
-                document.getElementById('toggle_camera_btn').textContent = 'Pause Camera';
+                button.textContent = 'Pause Camera';
             }).catch(err => {
                 console.error("Camera error:", err);
                 document.getElementById('reader').innerHTML = `
@@ -309,16 +315,20 @@
                         <div class="text-[10px] text-slate-500">Please allow browser camera permissions or use Manual Lookup below.</div>
                     </div>
                 `;
-            });
+                button.textContent = 'Retry Camera';
+            }).finally(() => { button.disabled = false; });
         }
 
         function toggleCamera() {
-            if (!html5QrCode) return;
             if (cameraRunning) {
+                const button = document.getElementById('toggle_camera_btn');
+                button.disabled = true;
                 html5QrCode.stop().then(() => {
                     cameraRunning = false;
-                    document.getElementById('toggle_camera_btn').textContent = 'Resume Camera';
-                });
+                    lastCode = null;
+                    button.textContent = 'Resume Camera';
+                }).catch(err => console.error('Camera pause failed:', err))
+                    .finally(() => { button.disabled = false; });
             } else {
                 startCamera();
             }
@@ -326,33 +336,40 @@
 
         // Handle Decoded QR Payload
         function onScanSuccess(decodedText) {
-            if (isProcessing) return;
-            isProcessing = true;
+            missedFrames = 0;
+            if (scanInFlight || decodedText === lastCode) return;
+            lastCode = decodedText;
 
+            let url;
             try {
-                const url = new URL(decodedText);
-                const uuid = url.searchParams.get('u');
-                const sig = url.searchParams.get('s');
-
-                if (!uuid || !sig) {
-                    showResultCard('RED_INVALID', 'Invalid QR Code', 'This is not a valid Raag-E-Ishq admission ticket.');
-                    return;
-                }
-
-                verifyScan(uuid, sig);
+                url = new URL(decodedText);
             } catch (e) {
-                showResultCard('RED_INVALID', 'Unreadable Format', 'QR code format is not recognized.');
+                showResultCard('RED_INVALID', 'Unreadable Format', 'QR code format is not recognized.', {}, false);
+                return;
             }
+            const uuid = url.searchParams.get('u');
+            const signature = url.searchParams.get('s');
+            if (!uuid || !signature) {
+                showResultCard('RED_INVALID', 'Invalid QR Code', 'This is not a valid Raag-E-Ishq admission ticket.', {}, false);
+                return;
+            }
+            verifyScan(uuid, signature);
         }
 
-        function onScanFailure(error) {
-            // Noisy scan frames ignored
+        function onScanFailure() {
+            if (lastCode !== null && ++missedFrames >= clearAfterMissedFrames) {
+                lastCode = null;
+            }
         }
 
         // Verify with Backend (use same-origin relative URL to avoid host/scheme mismatches)
         function verifyScan(uuid, signature) {
+            scanInFlight = true;
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 10000);
             fetch("{{ route('staff.scan.verify', [], false) }}", {
                 method: 'POST',
+                signal: controller.signal,
                 headers: {
                     'Content-Type': 'application/json',
                     'X-CSRF-TOKEN': csrfToken,
@@ -362,19 +379,26 @@
             })
             .then(res => res.json().then(data => ({ status: res.status, data: data })))
             .then(res => {
-                if (res.status === 200) {
+                if (res.data.result === 'GREEN_VALID') {
                     admittedCounter++;
                     document.getElementById('admitted_count').textContent = admittedCounter;
-                    showResultCard('GREEN_VALID', 'Admitted — Valid Entry', res.data.message, res.data);
-                } else if (res.status === 409) {
-                    showResultCard('ORANGE_ALREADY_USED', 'Already Checked In', res.data.message, res.data);
+                    showResultCard('GREEN_VALID', 'Admitted — Valid Entry', res.data.message, res.data, false);
+                } else if (res.data.result === 'ORANGE_ALREADY_USED') {
+                    showResultCard('ORANGE_ALREADY_USED', 'Already Checked In', res.data.message, res.data, false);
                 } else {
-                    showResultCard('RED_INVALID', 'Entry Rejected', res.data.message, res.data);
+                    const message = res.status === 419
+                        ? 'Your staff session expired. Reload the scanner and sign in again.'
+                        : res.data.message || 'The ticket could not be verified. Try scanning again.';
+                    showResultCard('RED_INVALID', 'Entry Rejected', message, res.data, false);
                 }
             })
             .catch(err => {
                 console.error('Verify error:', err);
-                showResultCard('RED_INVALID', 'Network Error', 'Could not reach verification server. Retry scan.');
+                showResultCard('RED_INVALID', 'Network Error', 'Verification did not finish. Move the ticket out of view, then scan again.', {}, false);
+            })
+            .finally(() => {
+                clearTimeout(timeout);
+                scanInFlight = false;
             });
         }
 

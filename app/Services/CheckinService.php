@@ -79,7 +79,7 @@ class CheckinService
             }
         }
 
-        $ticket = Ticket::with(['category', 'booking.contact', 'checkin.scannedBy'])
+        $ticket = Ticket::with('checkin')
             ->where(function ($q) use ($candidates) {
                 foreach ($candidates as $idx => $candidate) {
                     $method = $idx === 0 ? 'whereRaw' : 'orWhereRaw';
@@ -208,6 +208,9 @@ class CheckinService
             });
         } catch (Throwable $e) {
             $existingCheckin = Checkin::where('ticket_id', $ticket->id)->first();
+            if ($existingCheckin === null) {
+                throw $e;
+            }
             return [
                 'result' => 'ORANGE_ALREADY_USED',
                 'code' => 409,

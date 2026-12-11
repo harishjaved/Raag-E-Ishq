@@ -275,9 +275,7 @@ class TicketService
      */
     public function verifyAdmissionToken(string $uuid, string $signature): array
     {
-        $ticket = Ticket::with(['category', 'booking.contact', 'checkin.scannedBy'])
-            ->where('qr_uuid', $uuid)
-            ->first();
+        $ticket = Ticket::where('qr_uuid', $uuid)->first();
 
         if (!$ticket) {
             return [

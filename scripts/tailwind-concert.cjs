@@ -3,8 +3,9 @@ module.exports = {
         "resources/views/layouts/app.blade.php",
         "resources/views/public/**/*.blade.php",
         "resources/views/auth/**/*.blade.php",
+        "resources/views/staff/scan.blade.php",
         "resources/views/components/**/*.blade.php",
-        "public/js/**/*.js"
+        "public/js/*.js"
     ],
     ...{
         theme: {

@@ -212,7 +212,9 @@ class Phase5GateOperationsTest extends TestCase
         $scanPage->assertOk();
         $scanPage->assertSee('manual_inline_feedback');
         $scanPage->assertSee('"/staff/lookup/manual"', false);
-        $scanPage->assertSee('playSiren');
+        $scanPage->assertSee('playInvalidSound');
+        $scanPage->assertDontSee('playDuplicateSound');
+        $scanPage->assertSee('js/vendor/html5-qrcode-2.3.8.min.js');
         $scanPage->assertSee('sound_toggle_btn');
 
         // Lookup without TKT- prefix and lowercase with extra spaces works cleanly
