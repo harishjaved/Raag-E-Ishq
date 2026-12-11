@@ -212,7 +212,7 @@ class JoygiversLandingTest extends TestCase
         $response->assertDontSee('77366');
         $response->assertSee('@joy_givers2022');
         $response->assertSee('data-footer-instagram', false);
-        $response->assertSee('class="contact-list contact-list--mobile"', false);
+        $response->assertSee('class="contact-list"', false);
         $response->assertSee('>@joy_givers2022</span>', false);
         $response->assertSee('hero-display-title', false);
         $response->assertSee('stat-figure', false);
