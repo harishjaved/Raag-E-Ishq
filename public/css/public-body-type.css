@@ -100,9 +100,10 @@
 }
 
 .donation-layout {
+  --donation-panel-gap: clamp(1.125rem, 2.5vw, 2rem);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
-  gap: clamp(1.125rem, 2.5vw, 2rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(28rem, (100% - var(--donation-panel-gap)) / 2)), 1fr));
+  gap: var(--donation-panel-gap);
   scroll-margin-top: 5rem;
 }
 
